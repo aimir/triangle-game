@@ -7,7 +7,7 @@ using namespace std; typedef double D; const int KM=48; int K,MODE; D HS=.05,KAP
 D Un(){return uniform_real_distribution<D>(0,1)(rng);} D No(){return normal_distribution<D>(0,1)(rng);}
 struct Pl{int a,b;D t;}; struct G{vector<D> lm;vector<Pl> p;}; struct R{D v=-99;int p=0,i=0,j=0;D q[8]={0};};
 D m[KM],d[KM][KM],W[KM][KM];
-struct Rec{D dx,S,T;int r;};
+struct Rec{D dx,S,T;int r;D xr;};static vector<array<D,KM>> rowC[KM];
 // derivative of rows i,j per unit delta; wi,wj rows; dij current
 static inline void der(int i,int j,const D*wi,const D*wj,D dij,D*gi,D*gj,D&S){
   if(i==j){S=0;for(int k=0;k<K;k++)S+=2*m[k]*(k==i?dij:d[i][k])*wi[k];for(int k=0;k<K;k++)gi[k]=-2*m[i]*(k==i?2*dij:d[i][k])*wi[k];gi[i]-=2*(1-S);return;}
@@ -15,14 +15,14 @@ static inline void der(int i,int j,const D*wi,const D*wj,D dij,D*gi,D*gj,D&S){
   for(int k=0;k<K;k++){D di=k==j?dij:d[i][k],dj=k==i?dij:d[j][k];gj[k]=-2*m[i]*di*wj[k];gi[k]=-2*m[j]*dj*wi[k];}
   gj[j]*=2;gi[i]*=2; D x=gi[j]+gj[i];gi[j]=gj[i]=x-2*(1-S);}
 R sim(const G&g,D hs,bool pr=false){D mx=-1e9;for(D x:g.lm)mx=max(mx,x);D z=0;for(int i=0;i<K;i++){m[i]=exp(g.lm[i]-mx);z+=m[i];}for(int i=0;i<K;i++)m[i]/=z;for(int a=0;a<K;a++)for(int b=0;b<K;b++)d[a][b]=0,W[a][b]=1;
-  static vector<Rec> rec[KM];if(MODE==1||MODE==21||MODE==22)for(int i=0;i<K;i++)rec[i].clear();R best;
+  static vector<Rec> rec[KM];if(MODE==1||MODE==21||MODE==22||MODE>=24)for(int i=0;i<K;i++)rec[i].clear(),rowC[i].clear();R best;
   auto ev=[&](int p,int only1,int only2){D x[KM];for(int a=0;a<K;a++){x[a]=0;for(int r=0;r<K;r++)x[a]+=m[r]*d[a][r];}
     for(int j=0;j<K;j++){for(int k=0;k<K;k++){if(j!=only1&&j!=only2&&k!=only1&&k!=only2)continue;if(W[j][k]<1e-6)continue;D T=0,u=0;for(int r=0;r<K;r++)T+=m[r]*d[j][r]*W[r][k],u+=m[r]*W[r][j]*W[r][k];
       D v;if(MODE==23){D T2=0;for(int r=0;r<K;r++)T2+=m[r]*d[k][r]*W[r][j];D z=min(T,T2);v=z<KAP?-1+z:T+T2-1;}else v=MODE==0?T+x[k]+sqrt(u)-1:(u<1e-9?-9:1-(1-T-x[k])/sqrt(u));if(v>best.v){best.v=v;best.p=p;best.i=j;best.j=k;D q[8]={T,x[k],u,x[j],W[j][k]};memcpy(best.q,q,sizeof q);}}}};
   int np=g.p.size();for(int p=0;p<np;p++){int i=g.p[p].a,j=g.p[p].b;D M=max(m[i],m[j]);D tot=1/(1+exp(-g.p[p].t))/M,done=0;int n=0;D S;D gi1[KM],gj1[KM],gi2[KM],gj2[KM],gi3[KM],gj3[KM],gi4[KM],gj4[KM],wi[KM],wj[KM];
     while(done<tot*(1-1e-12)&&n<5000){if(W[i][j]<=1e-10)break;D*Wi=W[i],*Wj=W[j];der(i,j,Wi,Wj,d[i][j],gi1,gj1,S);if(S>=1)break;
       D dm=0;for(int k=0;k<K;k++)dm=max({dm,m[i]*d[i][k],m[j]*d[j][k]});D h=min({tot-done,hs/M,hs/(dm+1e-300)});D lim=W[i][j]/(2*(1-S));bool last=false;if(h>.5*lim){if(W[i][j]<1e-7){h=min(h,lim);last=true;}else h=min(h,.5*lim);}
-      D S0=S,x;D Tb=0,Ta=0;if(MODE==1||MODE==21||MODE==22)for(int k=0;k<K;k++){Tb+=m[k]*d[i][k]*Wj[k];Ta+=m[k]*d[j][k]*Wi[k];}
+      D S0=S,x;D Tb=0,Ta=0;if(MODE==1||MODE==21||MODE==22||MODE>=24)for(int k=0;k<K;k++){Tb+=m[k]*d[i][k]*Wj[k];Ta+=m[k]*d[j][k]*Wi[k];}
       for(int k=0;k<K;k++)wi[k]=Wi[k]+h/2*gi1[k],wj[k]=Wj[k]+h/2*(i==j?gi1[k]:gj1[k]);der(i,j,wi,wj,d[i][j]+h/2,gi2,gj2,x);
       for(int k=0;k<K;k++)wi[k]=Wi[k]+h/2*gi2[k],wj[k]=Wj[k]+h/2*(i==j?gi2[k]:gj2[k]);der(i,j,wi,wj,d[i][j]+h/2,gi3,gj3,x);
       for(int k=0;k<K;k++)wi[k]=Wi[k]+h*gi3[k],wj[k]=Wj[k]+h*(i==j?gi3[k]:gj3[k]);der(i,j,wi,wj,d[i][j]+h,gi4,gj4,x);
@@ -30,11 +30,14 @@ R sim(const G&g,D hs,bool pr=false){D mx=-1e9;for(D x:g.lm)mx=max(mx,x);D z=0;fo
       if(last){wi[j]=0;if(i!=j)wj[i]=0;}
       for(int k=0;k<K;k++){Wi[k]=wi[k];W[k][i]=wi[k];}if(i!=j)for(int k=0;k<K;k++){W[j][k]=wj[k];W[k][j]=wj[k];}
       d[i][j]+=h;if(i!=j)d[j][i]=d[i][j];done+=h;n++;
-      if(MODE==1||MODE==21||MODE==22){D Tb2=0,Ta2=0;for(int k=0;k<K;k++){Tb2+=m[k]*d[i][k]*W[j][k];Ta2+=m[k]*d[j][k]*W[i][k];}Tb=(Tb+Tb2)/2;Ta=(Ta+Ta2)/2;rec[i].push_back({h*m[j],Ta+Tb,Ta,j});if(i!=j)rec[j].push_back({h*m[i],Ta+Tb,Tb,i});}
+      if(MODE==1||MODE==21||MODE==22||MODE>=24){D Tb2=0,Ta2=0;for(int k=0;k<K;k++){Tb2+=m[k]*d[i][k]*W[j][k];Ta2+=m[k]*d[j][k]*W[i][k];}Tb=(Tb+Tb2)/2;Ta=(Ta+Ta2)/2;D xi=0,xj=0;if(MODE>=24)for(int k=0;k<K;k++)xi+=m[k]*d[i][k],xj+=m[k]*d[j][k];rec[i].push_back({h*m[j],Ta+Tb,Ta,j,xj});if(i!=j)rec[j].push_back({h*m[i],Ta+Tb,Tb,i,xi});
+        if(MODE==25){array<D,KM> q;for(int k=0;k<K;k++)q[k]=W[j][k];rowC[i].push_back(q);if(i!=j){for(int k=0;k<K;k++)q[k]=W[i][k];rowC[j].push_back(q);}}}
       else if(MODE!=3&&n%6==0&&p>np/3)ev(p,i,j);}
     if(MODE==0||MODE==14||MODE==23)ev(p,i,j);
     if(pr&&done>0){printf(" (%d,%d) %.6g%s",i,j,done*M,W[i][j]<=1e-10?"c":"");if(p%6==5)puts("");}}
   if(pr)puts("");
+  if(MODE==24)for(int i=0;i<K;i++){D X=0,l=0,Th=0;for(auto&e:rec[i]){X+=e.dx*e.xr;Th+=e.dx*e.T;l+=e.dx;if(l<KAP)continue;D v=X/((1-l)*(1-l)+1e-7);if(v>best.v){best.v=v;best.i=i;best.q[0]=l;best.q[1]=X;best.q[2]=Th;}}}
+  if(MODE==25)for(int i=0;i<K;i++){auto&r=rec[i];int n=r.size();if(!n)continue;for(int t=0;t<n;t+=max(1,n/40)){D z=0;for(int s2=0;s2<n;s2++)z+=r[s2].dx*rowC[i][t][r[s2].r];D v=r[t].xr+z-1;if(v>best.v){best.v=v;best.i=i;best.q[0]=r[t].xr;best.q[1]=z;}}}
   if(MODE==22)for(int i=0;i<K;i++){auto&r=rec[i];int n=r.size();if(n<4)continue;D L=0;for(auto&e:r)L+=e.dx;if(L<1e-6)continue;vector<int> o(n);iota(o.begin(),o.end(),0);sort(o.begin(),o.end(),[&](int x,int y){return r[x].S>r[y].S;});vector<char> e(n,0);D a=0,c=0,tt=0;vector<D> th0;for(int q=0;q<14;q++)th0.push_back(L*1e-5*pow(10.,q*4./14));for(int q=1;q<24;q++)th0.push_back(L*q/24.);sort(th0.begin(),th0.end());size_t next=0;
       for(int q=0;q<n;q++){auto&z=r[o[q]];e[o[q]]=1;a+=z.dx;c+=2*z.dx*(1-z.S);tt+=z.dx*z.T;if((next<th0.size()&&a>=th0[next])||q==n-1){while(next<th0.size()&&a>=th0[next])next++;D Za=0,zz=0;for(int t=n-1;t>=0;t--){if(e[t])zz+=r[t].dx*Za;else Za+=r[t].dx;}
         D th=tt/a,zb=zz/a/a;D v=log(a*a/c);if(KAP>0)v+=10*min(0.,(th-KAP)/KAP);if(ZET>0)v+=10*min(0.,(zb-ZET)/ZET);if(v>best.v){best.v=v;best.i=i;best.q[0]=a;best.q[1]=c;best.q[2]=th;best.q[3]=zb;best.q[4]=L;}}}}

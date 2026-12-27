@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Ph}{\widehat P}\newcommand{\eps}{\varepsilon}
+\title{The fluid pure-local Breaker wins for every $\beta\ge2$}\author{Working draft, not refereed}\date{}
+\begin{document}\maketitle
+This proves the averaged one-vertex statement (D*) of \texttt{local/REDUCTION.md}, hence (D), (L) and $S\le1$, in the \emph{fluid model}. It does not use (P), which is false
+(\texttt{P\_false.tex}). It says nothing by itself about the real game; see the last section.
+
+\section{Model and statement}
+Types $1,\dots,K$ with masses $m_i>0$, $\sum m_i=1$; symmetric $\delta_{ij}\ge0$ and $W_{ij}\in[0,1]$; start $\delta=0$, $W=1$; $\beta\ge2$. Write
+$x_i=\sum_km_k\delta_{ik}$, $U_i=\sum_km_kW_{ik}$, $T_i(j)=\sum_km_k\delta_{ik}W_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $K_{ij}=\sum_km_k\delta_{ik}\delta_{kj}$.
+Maker makes finitely many plays; a play raises $\delta_{ij}$ for one pair with $W_{ij}>0$. During it
+\[dW_{ab}=-\beta W_{ab}\,dK_{ab}\ \text{(forced, all $a,b$)},\qquad dW_{ij}=-\beta(1-S_{ij})\,d\delta_{ij}\ \text{(free, in addition)}.\]
+Maker wins if $S_{ij}>1$ for a pair with $W_{ij}>0$. As long as $S\le1$ at the plays, all $W_{ab}$ are non-increasing.
+
+\textbf{One vertex.} Fix a type $i$. Its plays are parametrised by $t=x_i$, so at time $T$ they fill $[0,x]$, $x=x_i(T)$. Let $r_t$ be the partner type at $t$ and
+$v_t=1-S_{ir_t}$ at the time of the play. If $i$ plays $j$ then $dt=m_jd\delta_{ij}$.
+
+\begin{theorem}\label{main} Let $\beta\ge2$. At every time, for every type $i$ and every measurable $e:[0,x_i]\to[0,1]$,
+\begin{equation}\tag{D*}\textstyle 2\int e_tv_t\,dt\ \ge\ \big(\int e_t\,dt\big)^2 .\end{equation}
+Moreover $S_{ij}\le\sqrt{2/\beta}$ for every pair with $W_{ij}>0$, with strict inequality if $\beta=2$. So Maker never wins.\end{theorem}
+
+\section{Four facts about one vertex}
+Fix $T$ and suppose $S\le1$ at all plays before $T$. For $s,t\in[0,x]$ let $C_{st}=C_{ts}=1-W_{r_sr_t}$, taken at the later of the two plays, i.e.\ at $\max(s,t)$.
+
+\begin{lemma}\label{facts} Let $\kappa=1-x$. Then
+\begin{align}
+&\textstyle(1-x_i)^2-\frac2\beta U_i\ \text{ is non-decreasing in time},\ \text{ and }\ \kappa^2\ge U_i(T)+\iint_{[0,x]^2}C_{st}\,ds\,dt;\label{Q}\\
+&\textstyle\big(1-x_{r_t}\big)^2\ \ge\ U_{r_t}\ \ge\ \int_0^x(1-C_{ts})\,2v_s\,ds\quad\text{at the play }t;\label{row}\\
+&\textstyle v_t=1-x_{r_t}+\sigma_t-\int_0^t(1-C_{ts})ds,\qquad \sigma_t:=\sum_km_k\delta_{r_tk}(1-W_{ik})\ge0\quad\text{at the play }t.\label{v}
+\end{align}
+For $0\le e\le1$ let $z=2\int e_t\sigma_tdt$, $y=2\int e_tx_{r_t}dt$ ($x_{r_t}$ at the play $t$), $s(y)=y-1+e^{-y}$. Then
+\begin{equation}z\ \ge\ s(y).\label{sat}\end{equation}\end{lemma}
+\begin{proof} \eqref{Q}: when $i$ plays $j$, the forced closures $W_{ik}$ caused by $\delta_{jk}$ (all $k$) and the free ones on $W_{ij}$ lower $U_i$ by
+$\beta m_jd\delta_{ij}\big(\sum_km_k\delta_{jk}W_{ik}+1-S_{ij}\big)=\beta(1-T_i(j))dt$; the remaining forced closures at $i$, in this and in other plays, only lower $U_i$ further.
+Also $T_i(j)=\sum_km_k\delta_{ik}W_{kj}=\int_0^t(1-C_{ts})ds=t-\int_0^tC_{ts}ds$. So $\frac2\beta U_i$ falls at least at the rate $2(1-T_i(j))\ge2(1-t)=-\frac{d}{dt}(1-t)^2$,
+and $U_i$ falls at least at the rate $2(1-t)+2\int_0^tC_{ts}ds$. Integrate from $(1-0)^2=U_i=1$. (In particular $x_i\le1$, and $U_i=0$ when $x_i=1$.)
+
+\eqref{row}: the first inequality is \eqref{Q} for the type $r_t$. For the second, the plays of $i$ with partner type $k$ close freely a total part $\frac1{m_k}\int_{r_s=k}\beta v_sds\le1$
+of $W_{ik}$, over the whole time up to $T$. So $U_{r_t}=\sum_km_kW_{r_tk}\ge\int_0^xW_{r_tr_s}(\text{at }t)\,2v_sds$, and $W_{r_tr_s}(\text{at }t)\ge1-C_{ts}$, with equality for $s<t$.
+
+\eqref{v}: $S_{ir_t}=T_i(r_t)+T_{r_t}(i)$, $T_{r_t}(i)=\sum_km_k\delta_{r_tk}W_{ik}=x_{r_t}-\sigma_t$, and $T_i(r_t)$ was computed above.
+
+\eqref{sat}: let $\delta_t(k)$ be $\delta_{r_tk}$ at the play $t$, $D_k(t)=\int_0^te_{s}\delta_s(k)ds$. The forced closures caused by $i$'s own plays give $W_{ik}\le e^{-2D_k(t)}$ at the play $t$. Hence
+$z\ge\sum_km_k\int_0^x2e_t\delta_t(k)(1-e^{-2D_k(t)})dt=\sum_km_k\,s(2D_k(x))\ge s\big(\sum_km_k2D_k(x)\big)=s(y)$ by Jensen, as $s$ is convex.\end{proof}
+
+\section{Equality in (D*) forces a finished star}
+\begin{proposition}\label{tie} Suppose $S\le1$ at all plays before $T$ and (D*) holds for $i$ at time $T$. If $a:=\int e>0$ and $2\int e_tv_tdt=a^2$ for some $e$, then $x_i(T)=1$ (and then $\beta=2$).\end{proposition}
+\begin{proof} Suppose $\kappa=1-x>0$. Put $f=1-e$, $b=\int f=x-a$, so $a+b+\kappa=1$; all integrals are over $[0,x]$. Put
+\[\textstyle Y_t=\int e_sC_{ts}ds,\quad \Ph_t=\int f_s(1-C_{ts})ds,\quad g_t=b-\Ph_t=\int f_sC_{ts}ds\ge0,\quad w=\iint e_se_tC_{st}=\int e_tY_t .\]
+\textbf{Step 1 (first order condition).} $e$ minimises $2\int ev-(\int e)^2$ over $0\le e\le1$, the minimum being $0$. Lowering $e$ slightly where $e>0$ gives $v_t\le a$ for a.e.\ $t$ with $e_t>0$.
+
+\textbf{Step 2 (row bound).} We show $x_{r_t}\le1-(a+\Ph_t)+Y_t\chi_t$ with $\chi_t=\chi(\Ph_t)$,
+\[\chi(p)=\min\Big\{1,\frac{2a}{a+p+\sqrt{p^2+2ap}}\Big\}.\]
+First, (D*) for the weight $s\mapsto1-C_{ts}$ and \eqref{row} give $(1-x_{r_t})^2\ge(\int(1-C_{ts})ds)^2=(a-Y_t+\Ph_t)^2$. Second, (D*) for the weight $e_s+f_s(1-C_{ts})$ and $2\int ev=a^2$ give
+$\int f_s(1-C_{ts})2v_sds\ge(a+\Ph_t)^2-a^2$. So by \eqref{row}
+\[\textstyle(1-x_{r_t})^2\ge\int e_s(1-C_{ts})2v_sds+(a+\Ph_t)^2-a^2=(a+\Ph_t)^2-\eta_t,\qquad\eta_t=\int e_sC_{ts}2v_sds,\]
+where $\eta_t\le a^2$, and $\eta_t\le2aY_t$ by Step 1. Hence
+$1-x_{r_t}\ge(a+\Ph_t)-\dfrac{\eta_t}{(a+\Ph_t)+\sqrt{(a+\Ph_t)^2-\eta_t}}\ge(a+\Ph_t)-\dfrac{2aY_t}{a+\Ph_t+\sqrt{\Ph_t^2+2a\Ph_t}}$.
+
+\textbf{Step 3 (sum over $e$).} In \eqref{v}, $\int_0^t(1-C_{ts})ds\le\int_0^te_s(1-C_{ts})ds+\Ph_t$. With Step 2, $v_t\ge a-Y_t\chi_t+\sigma_t-\int_0^te_s(1-C_{ts})ds$. Multiply by $e_t$ and integrate; the last term gives $\frac12(a^2-w)$, so
+$\frac{a^2}2\ge a^2-\int eY\chi+\frac z2-\frac{a^2-w}2$, that is
+\begin{equation}\textstyle z\ \le\ 2\int e_tY_t\chi_tdt-w=\iint e_se_tC_{st}(\chi_s+\chi_t-1)\,ds\,dt\ \le\ w .\label{A}\end{equation}
+Solving \eqref{v} for $x_{r_t}$ and integrating in the same way, with $a^2=2\int ev$ and $\int e(b-\Ph)=\int eg$,
+\begin{equation}\textstyle y\ \ge\ 2a+z-a^2-(a^2-w)-2\int e_t\Ph_tdt=2a\kappa+2\int e_tg_tdt+w+z .\label{B}\end{equation}
+Finally, \eqref{Q} with the contributions of $e\times e$ and $e\times f$ gives
+\begin{equation}\textstyle \kappa^2\ \ge\ w+2\int e_tg_tdt .\label{Cc}\end{equation}
+By \eqref{sat} $z\ge s(y)\ge s(2a\kappa)>0$. Lemma \ref{static} says that \eqref{A}--\eqref{Cc} imply $s(y)>z$, a contradiction. So $\kappa=0$.
+If $\beta>2$ then \eqref{Q} gives $\kappa^2\ge1-\frac2\beta>0$, so equality is impossible.\end{proof}
+
+\section{The static inequality}
+\begin{lemma}\label{static} Let $a,\kappa>0$, $b\ge0$, $a+b+\kappa=1$; let $e\ge0$ be a weight with $\int e=a$, $0\le g_t\le b$, $\chi_t=\chi(b-g_t)$ with $\chi$ as above, $0\le C_{st}=C_{ts}\le1$, $w=\iint eeC$, and let $z>0$ and $y$ satisfy \eqref{A}, \eqref{B}, \eqref{Cc}. Then $s(y)>z$.\end{lemma}
+Numerically the minimum of $s(y)/z$ is $1.2348$, at $a=\kappa=\frac49$, $b=\frac19$ (\texttt{check\_static.py}). Here is a proof.
+
+\textbf{Notation.} $r=\sqrt z$, $t_0=\sqrt{3/5}=0.77459\ldots$. We use $s(2N)\ge2N^2-\frac43N^3$ and that $s$ is increasing. Since $\chi\le1$, \eqref{A} gives $z\le w\le a^2$; and $w\le\kappa^2$. So $r\le\min(a,\kappa)$.
+
+\textbf{(E) Elementary claim.} \emph{If $y\ge2Pr$ with $P\ge P_0(\kappa):=t_0+(1-t_0)\kappa$ and $r\le\min(\kappa,1-\kappa)$, then $s(y)>z$.} Indeed $s(y)\ge s(2P_0r)\ge2P_0^2r^2(1-\frac23P_0r)$, and
+$2P_0^2(1-\frac23P_0r)$ is increasing in $P_0$ for $P_0r<1$ and decreasing in $r$, so it is at least
+\[\begin{array}{lll}\kappa\le\frac14:&P_0\ge0.7745,\ r\le\frac14:&1.199\cdot0.870>1.04;\\ \frac14\le\kappa\le\frac25:&P_0\ge0.8309,\ r\le\frac25:&1.380\cdot0.778>1.07;\\ \kappa\ge\frac25:&P_0\ge0.8647,\ r\le\frac12:&1.495\cdot0.711>1.06.\end{array}\]
+
+\textbf{Case I: $b\le a/4$.} Then $a\ge\frac45(1-\kappa)$. By \eqref{B} and $w\ge z$, $y\ge2(a\kappa+z)$. The function $r\mapsto\frac{a\kappa}r+r$ decreases for $r^2\le a\kappa$, and $r\le\min(a,\kappa)$, so $\frac y{2r}\ge a+\kappa\ge\frac45+\frac15\kappa\ge P_0$. Use (E).
+
+\textbf{Parameters for $b>a/4$.} Let $c\in(0,1)$ be defined by $1+\frac ba=\frac1c+\frac c4$. From $\frac2\chi=A+\sqrt{A^2-1}$, $A=1+\frac pa$, one gets $A=\frac1\chi+\frac\chi4$; so $\chi(b)=c$, and $\chi(p)=1$ iff $p\le a/4$. Put
+\[\tau=\frac{4c}{4+c^2},\qquad a=\tau(1-\kappa),\qquad G=b-\frac a4=\frac{a(1-c)(4-c)}{4c}.\]
+$\chi$ is convex on $[a/4,b]$ (it equals $2(A-\sqrt{A^2-1})$). Hence $\chi_t\le c+(1-c)h_t$ with $h_t=\min(1,g_t/G)$. Let $h=\frac1a\int e_th_tdt$, $q=aGh\le\int eg$. By \eqref{B}, \eqref{Cc}
+\begin{equation}\textstyle\frac y2\ge a\kappa+q+\frac{w+z}2,\qquad\kappa^2\ge w+2q.\label{red}\end{equation}
+
+\textbf{Case II: $\frac12\le c<1$.} By \eqref{A}, $z\le(2c-1)w+(1-c)\iint eeC(h_s+h_t)\le(2c-1)w+2(1-c)a^2h$, and $2(1-c)a^2h=\frac{8c}{4-c}q$. So $q\ge\mu\,(z-(2c-1)w)$, $\mu=\frac{4-c}{8c}$. Insert this in \eqref{red}. The coefficient of $w$ in the bound for $\kappa^2$ is
+$1-2\mu(2c-1)=\frac{4-5c+2c^2}{4c}>0$, and in the bound for $\frac y2$ it is half of that. As $w\ge z$, we may put $w=z$:
+\[\kappa^2\ge Kz,\qquad \frac y2\ge a\kappa+\frac{1+K}2z\ge a\kappa+\sqrt K\,z,\qquad K=1+\frac{(1-c)(4-c)}{2c}=\frac{4-3c+c^2}{2c}\ge1.\]
+With $R=\sqrt K$: $r\le\min(\kappa/R,a)$, so $r^2\le a\kappa/R$, and on this range $\frac{a\kappa}r+Rr$ is decreasing in $r$; at $r=\kappa/R$ and at $r=a$ it equals $\kappa+Ra$. So
+$\frac y{2r}\ge\kappa+Ra=\kappa+R\tau(1-\kappa)$. Here $(R\tau)^2=\frac{8c(4-3c+c^2)}{(4+c^2)^2}\ge\frac35$, because $\psi(c)=8c(4-3c+c^2)-\frac35(4+c^2)^2$ is concave on $[\frac12,1]$
+($\psi''=-57.6+48c-7.2c^2<0$) with $\psi(\frac12)=0.1625$, $\psi(1)=1$. Hence $\frac y{2r}\ge P_0$. Also $r\le\min(\kappa,a)\le\min(\kappa,1-\kappa)$. Use (E).
+
+\textbf{Case III: $0<c<\frac12$.} The function $(h',h'')\mapsto(2c-1+(1-c)(h'+h''))_+$ is convex in each variable, so on $[0,1]^2$ it is at most the bilinear interpolation of its corner values $0,c,c,1$. Integrating over $e\otimes e$, \eqref{A} gives
+\[z\le a^2\theta^2,\qquad\theta^2=h^2+2ch(1-h)=h\ell,\quad\ell=2c+(1-2c)h\in[2c,1].\]
+So $h>0$. We show
+\begin{equation}a\kappa+q+z\ \ge\ t_0r.\label{III}\end{equation}
+This suffices: $r\le\kappa$ and $r\le a\le\frac8{17}(1-\kappa)$ give $r\le\frac8{25}$, and with $\frac y2\ge a\kappa+q+z\ge t_0r$ we get $s(y)\ge s(2t_0r)\ge r^2(\frac65-\frac45t_0r)\ge1.001\,r^2>z$.
+
+\emph{Proof of \eqref{III}.} Divide by $(1-\kappa)^2$ and write $k=\frac\kappa{1-\kappa}$, $\rho=\frac r{1-\kappa}$, $\Gamma=1-\frac54\tau$ (so $G=\Gamma(1-\kappa)$), $j=\tau\Gamma h$. As $1=\kappa+(1-\kappa)$, \eqref{III} reads
+$\tau k+j+\rho^2-t_0\rho(k+1)\ge0$, and we know $\rho\le\tau\theta$ and $k^2\ge\rho^2+2j$. The coefficient $\tau-t_0\rho$ of $k$ is positive, so let $k=\sqrt{\rho^2+2j}=\rho L$, i.e.\ $\rho=\sqrt{2j/(L^2-1)}$. After division by $\rho$ we need
+\[\tau L+\rho\Big(\frac{L^2+1}2-t_0L\Big)\ge t_0 .\]
+The left side increases with $L$ for $L\ge1.6$: the derivative of $(\frac{L^2+1}2-t_0L)(L^2-1)^{-1/2}$ has the sign of $\frac{L^3}2-\frac32L+t_0$, which is increasing for $L\ge1$ and positive at $1.6$. And $L^2=1+\frac{2j}{\rho^2}\ge1+\frac{2\Gamma}{\tau\ell}\ge\frac2\tau-\frac32\ge2.75$ since $\tau\le\frac8{17}$.
+So the worst case is the largest $\rho$, $\rho=\tau\theta$. Put $u=\sqrt h\in(0,1]$, $d=\sqrt{2c}$, $A=\sqrt{\tau^2\ell+2\tau\Gamma}$; then $\theta=u\sqrt\ell$, $k=uA$, and after division by $\tau u$ the claim is
+\[E:=(1-t_0u\sqrt\ell)A+u(\Gamma+\tau\ell)-t_0\sqrt\ell\ \ge\ 0 .\]
+$\sqrt\ell=\sqrt{d^2+(1-d^2)u^2}$ is convex in $u$, so $\sqrt\ell\le d+(1-d)u$, and
+\[E\ge(A-t_0d)+uB,\qquad B=\Gamma+\tau\ell-t_0A\sqrt\ell-t_0(1-d).\]
+\emph{$A>t_0d$}: $A^2-t_0^2d^2\ge2\tau-\frac52\tau^2+2c\tau^2-\frac65c=\frac{c}{(4+c^2)^2}\,(12.8-40c+30.4c^2-1.2c^4)$; the bracket decreases on $[0,\frac12]$ and is $0.325$ at $\frac12$.
+
+\emph{$B>0$}: $A\le A_1:=\sqrt{2\tau-\frac32\tau^2}$ as $\ell\le1$, and $d\ge\sqrt{2\tau}$ as $\tau\le c$. Consider $\Gamma+\tau\lambda^2-t_0A_1\lambda$ for $\lambda=\sqrt\ell\le1$.
+If $t_0A_1\ge2\tau$ it is smallest at $\lambda=1$, so $B\ge1-\frac\tau4-t_0\sqrt{2\tau}-t_0(1-\sqrt{2\tau})=1-t_0-\frac\tau4>0.1$.
+If $t_0A_1<2\tau$, i.e.\ $\tau>\frac{12}{49}$, it is at least $\Gamma-\frac{t_0^2A_1^2}{4\tau}=0.7-1.025\tau$, so $B\ge0.7-1.025\tau-t_0+t_0\sqrt{2\tau}$, which is concave in $\tau$ and at the ends $\tau=\frac{12}{49},\frac8{17}$ exceeds $0.21$ and $0.19$. So $E>0$. \qed
+
+\section{Proof of Theorem \ref{main}}
+\emph{(D*) at a time implies the bound on $S$ at that time.} Let $W_{ij}>0$, $\zeta^2=1-\frac2\beta$, and $\gamma_t=W_{jr_t}$ (at the present time). Then $\int\gamma=T_i(j)$, and as in \eqref{row} $U_j\ge\beta\int\gamma v\ge\frac\beta2T_i(j)^2$.
+By \eqref{Q} $T_i(j)^2\le\frac2\beta U_j\le(1-x_j)^2-\zeta^2$. With $H=1-x_j\in[\zeta,1]$,
+$S_{ij}\le x_j+T_i(j)\le1-\big(H-\sqrt{H^2-\zeta^2}\big)\le1-(1-\sqrt{1-\zeta^2})=\sqrt{2/\beta}$, since $H-\sqrt{H^2-\zeta^2}$ decreases in $H$.
+If $\beta=2$ and $S_{ij}=1$, then $T_i(j)^2=U_j$ and $2\int\gamma v=(\int\gamma)^2$. Now $U_j\ge m_iW_{ij}>0$, so $\int\gamma>0$, and Proposition \ref{tie} gives $x_i=1$, so $U_i=0$ and $W_{ij}=0$, a contradiction. So $S_{ij}<1$ at every open pair.
+
+\emph{(D*) persists.} Let $T$ be the supremum of the times up to which (D*) holds for all types; $S\le1$ at all plays before $T$ by the first part, and (D*) holds at $T$ by continuity. Suppose the schedule goes on after $T$ with plays of $(i,j)$. Types other than $i,j$ have no new plays, so nothing changes in (D*) for them. Consider $i$ (the same for $j$). $W_{ij}>0$ at $T$, so $S_{ij}(T)<1$, and $v\ge v_0>0$ at the new plays for a short time. Also $x_i(T)<1$, since $U_i>0$. By Proposition \ref{tie} $2\int ev>(\int e)^2$ at time $T$ for all $e$ with $\int e>0$. The set of $e$ with $\int e\ge\frac{v_0}2$ is weak-* compact and both sides are weak-* continuous, so there $2\int ev-(\int e)^2\ge\gamma_0>0$. After a further amount $\epsilon$ of plays let $e$ have mass $a_1$ on the old plays and $\epsilon'\le\epsilon$ on the new ones. The difference $2\int ev-(\int e)^2$ is at least its old value plus $2v_0\epsilon'-2a_1\epsilon'-\epsilon'^2$. If $a_1\ge\frac{v_0}2$ this is positive for small $\epsilon$. If $a_1\le\frac{v_0}2$ it is at least $\epsilon'(v_0-\epsilon')\ge0$ for $\epsilon\le v_0$. So (D*) holds a little beyond $T$, a contradiction. \qed
+
+\section{Remarks}
+\begin{enumerate}
+\item Consequences at $\beta=2$, at all times: $x_i(A)^2\le|A|$ for all sets $A$ of types, i.e.\ (D) (take $e=1$ on the plays into $A$; the free closures there have mass at most $|A|$), and $T_i(j)^2\le U_j$, i.e.\ (L).
+The proof for a type $i$ uses (D*) only for $i$ itself, not for its partners.
+\item The idea. Pairs of partners that are closed to each other are the only thing that can hurt; each costs $Q_i=(1-x_i)^2-U_i$ one unit \eqref{Q}. At a first tie the total forced-closure waste $z$ is at most the amount of closedness inside $e$ \eqref{A}, but \eqref{sat} says that partners with total level $y$ waste at least $y-1+e^{-y}$. The plays $f$ outside $e$ are harmless, since a partner that is open to many of them has the better factor $\chi$ in Step 2.
+\item For $\beta>2$ the bound $S\le\sqrt{2/\beta}$ is a uniform margin of about $(\beta-2)/4$.
+\item \textbf{Not covered.} The step from the fluid model to the real game: Maker need not be type-uniform, codegrees of pairs of partners must follow $W$ (they enter through $C_{st}$), and exceptional pairs need a separate argument (Section 4 of \texttt{sqrt2\_prove/fluid\_claim.tex}). Schedules are finite sequences of plays between finitely many types.
+\end{enumerate}
+\end{document}

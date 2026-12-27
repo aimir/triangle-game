@@ -27,7 +27,7 @@ Since $1-a\ge2d\e(1-d\e)$, $\rho d=1-\eta$, $\rho,d\le1$, we have $\rho(1-a)^2\g
 that is $\sqrt{u_{jk}}>1-2\e=1-T_j(k)-x_k$.
 
 \emph{Positive masses.} For $m_j=m_k=\tau>0$ (and $m_R=1-2p-2\tau$) the same four plays, measured by $\delta_{AR},\delta_{BR},x_j,x_k$, are finitely many initial value problems whose right-hand sides are polynomials in the state and in $\tau$. At $\tau=0$ all $W$ stay positive and all $S$ of played pairs stay below $1$ on the closed time intervals. By continuous dependence this, and the strict inequality at the end, persist for small $\tau$.\end{proof}
-Numerically ($\tau=10^{-15}$, RK4 with $1000$ and $4000$ steps per play, and formula \eqref{u}): $T_j(k)+x_k+\sqrt u-1=9.0652\cdot10^{-8}$.
+Numerically ($\tau=10^{-15}$, RK4 with $1000$ and $4000$ steps per play, and formula \eqref{u}): $T_j(k)+x_k+\sqrt u-1=9.0652\cdot10^{-8}$. The largest value found by search is about $3.3\cdot10^{-4}$; it grows slowly with the number of types.
 
 \begin{theorem}\label{two} For every $C$ there is a legal schedule that ends with an open pair $(j,k)$ such that $T_j(k)=x_k=T_k(j)>0$ and
 \[T_j(k)+x_k+\sqrt{u_{jk}}\;>\;1+C\,T_j(k)\,x_k .\]
