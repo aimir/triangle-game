@@ -1,0 +1,2 @@
+n=4000 beta=2.1 hedge=0 br=G mk=decoy mI=5 mA=420 short=1 sec=100
+n=4000 beta=2.1 hedge=0 br=H mk=decoy mI=5 mA=420 snap=.02 short=1 sec=100
