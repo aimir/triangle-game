@@ -1,0 +1,20 @@
+mk=twostar br=L eps=0 | RESULT n 4000 q 91 beta 2.0703 mk twostar br L seed 11 : no win maxS/q 0.747 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=.01 mclean=.95 | RESULT n 4000 q 91 beta 2.0703 mk twostar br G seed 11 : no win maxS/q 0.879 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=0 mclean=9 | RESULT n 4000 q 91 beta 2.0703 mk twostar br G seed 11 : no win maxS/q 0.879 cleaned 0
+mk=twostar br=L eps=0 | RESULT n 4000 q 91 beta 2.0703 mk twostar br L seed 12 : no win maxS/q 0.747 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=.01 mclean=.95 | RESULT n 4000 q 91 beta 2.0703 mk twostar br G seed 12 : no win maxS/q 0.879 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=0 mclean=9 | RESULT n 4000 q 91 beta 2.0703 mk twostar br G seed 12 : no win maxS/q 0.879 cleaned 0
+mk=twostar br=L eps=0 | RESULT n 4000 q 92 beta 2.1160 mk twostar br L seed 11 : no win maxS/q 0.717 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=.01 mclean=.95 | RESULT n 4000 q 92 beta 2.1160 mk twostar br G seed 11 : no win maxS/q 0.859 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=0 mclean=9 | RESULT n 4000 q 92 beta 2.1160 mk twostar br G seed 11 : no win maxS/q 0.870 cleaned 0
+mk=twostar br=L eps=0 | RESULT n 4000 q 92 beta 2.1160 mk twostar br L seed 12 : no win maxS/q 0.728 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=.01 mclean=.95 | RESULT n 4000 q 92 beta 2.1160 mk twostar br G seed 12 : no win maxS/q 0.870 cleaned 0
+mk=twostar br=G blk=5 lam=600 eps=0 mclean=9 | RESULT n 4000 q 92 beta 2.1160 mk twostar br G seed 12 : no win maxS/q 0.870 cleaned 0
+mk=star 1n | RESULT n 4000 q 92 beta 2.1160 mk star br G seed 11 : no win maxS/q 0.848 cleaned 0
+mk=star 1n | RESULT n 4000 q 92 beta 2.1160 mk star br G seed 12 : no win maxS/q 0.848 cleaned 0
+mk=H h=.1 s=.2 1n | RESULT n 4000 q 92 beta 2.1160 mk H br G seed 11 : no win maxS/q 0.663 cleaned 0
+mk=H h=.1 s=.2 1n | RESULT n 4000 q 92 beta 2.1160 mk H br G seed 12 : no win maxS/q 0.663 cleaned 0
+mk=steer 1n | RESULT n 4000 q 92 beta 2.1160 mk steer br G seed 11 : no win maxS/q 0.848 cleaned 0
+mk=steer 1n | RESULT n 4000 q 92 beta 2.1160 mk steer br G seed 12 : no win maxS/q 0.859 cleaned 0
+mk=attack3 k1=1 1n | RESULT n 4000 q 92 beta 2.1160 mk attack3 br G seed 11 : no win maxS/q 0.554 cleaned 0
+mk=attack3 k1=1 1n | RESULT n 4000 q 92 beta 2.1160 mk attack3 br G seed 12 : no win maxS/q 0.543 cleaned 0

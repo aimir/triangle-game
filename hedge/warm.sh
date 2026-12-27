@@ -1,0 +1,2 @@
+# searches started from the three known plans; CAP=-1: without the "no atypical partner left" condition, 1e9: only that condition, 20: also at most 20 times the average
+for c in -1 1e9 20; do for r in ".3 1" ".4 1" ".5 1" ".35 -1"; do set -- $r; for p in 1 2 3; do echo -n "cap $c a0 $1 p $2 plan $p: "; PLAN=$p CAP=$c ./search_d 2.0005 1 $1 5 9 1e-4 7$p 25 $2 0 0 2 | grep best | sed 's/.*best S/leftover/'; done; done; done

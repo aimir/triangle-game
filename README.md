@@ -18,8 +18,9 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `referee3/` | The referee's own checks of theorem 3 |
 | `local/` | Continuous model for √2: notes (`REDUCTION.md`, `CLAIM.md`) and numerical tools |
 | `sqrt2_refute/` | Search for a Maker win above √2 |
-| `transfer/` | Can the model strategy be used in the real game? `obstacle.pdf` proves that the obvious version fails (not checked by a second agent) |
-| `prove_P/` | Unfinished work on the model inequality. Unchecked; do not rely on it |
+| `transfer/` | Can the model strategy be used in the real game? `obstacle.pdf` proves that the obvious version fails |
+| `prove_P/` | `D_proof.pdf`: the local Breaker is safe in the continuous model for q²/n ≥ 2, with a referee report. The other files there are unfinished work |
+| `excess/`, `hedge/`, `realgame/`, `vertexgame/` | More realistic models: a plan that beats the simple rule, repaired rules, one lemma about the real game, a failed idea. See items 11 to 14 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -49,8 +50,8 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 7. **Exact solver:** n = 10, q = 3 stopped after 5400 s without an answer.
 
 8. **From the model to the real game** (`transfer/`). If Breaker treats vertices as similar when their current Maker degrees are similar, Maker
-   wins for every q²/n < 8/3 (`transfer/obstacle.pdf`, Theorem 1; checked only by the agent that wrote it, and only for rules that do not also close nearly
-   full pairs). A rule that remembers the whole degree history survived every attack tried. Maker can also keep chosen pairs open that the model
+   wins for every q²/n < 8/3 (`transfer/obstacle.pdf`, Theorem 1; written by one AI agent and re-derived step by step by a second one, not checked by a person;
+   only for rules that do not also close nearly full pairs). A rule that remembers the whole degree history survived every attack tried. Maker can also keep chosen pairs open that the model
    would close, so a proof in the model alone is not enough.
 9. **A one-vertex lemma** (`local/LEMMA.md`): would also imply safety in the model. Not proved, and no longer needed because of item 10.
 10. **The local Breaker is safe in the model for every q²/n ≥ 2** (`prove_P/D_proof.pdf`). Hand proof by an AI agent; an independent
@@ -62,6 +63,12 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     share of the pairs. At 2.01 a Breaker who also closes nearly full pairs with a small part of each turn can afford to remove those. Very close to 2 he
     cannot. So in this model that rule does not reach √2. Whether Maker can carry out such a plan in the real game, and whether a
     better rule stops it, is open. The proved bound 1.452 is not affected.
+12. **A repaired rule in that model** (`hedge/`). A Breaker who first claims what the two played vertices need, and then random pairs at them, stops the plan of item 11 down to q²/n = 2.00005
+    in every search made (at most 9 kinds of vertices). This is numerical and about the model only. There is no proof that his claims always suffice.
+13. **A second model, and one lemma about the real game** (`realgame/`). The lemma (`typed_concentration.tex`, checked by two AI agents, not by a person) says that choosing untypical pairs gains Maker
+    nothing beyond a bound computed from Breaker's random claims alone. So a Breaker rule that is safe in the pessimistic model of this folder should carry over to the real game, but two steps of that argument are missing.
+    One rule tried there was beaten: closing nearly full pairs first loses to two stars built at the same time, up to q²/n = 2.1. The same rule without that priority was not beaten.
+14. **A one-vertex relaxation** (`vertexgame/`) gives Maker too much and proves nothing.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).
