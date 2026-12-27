@@ -1,0 +1,6 @@
+B=partner=max Maker deg  q=26 q^2/n=1.69 Maker wins 22/31: star in0.15/0.30 in0.15/0.42 in0.15/0.48 in0.30/0.30 in0.30/0.42 in0.30/0.48 in0.50/0.30 in0.50/0.42 in0.50/0.48 in0.70/0.30 in0.70/0.42 in0.90/0.30 out0.15/0.30 out0.15/0.42 out0.15/0.48 out0.30/0.30 out0.30/0.42 out0.30/0.48 out0.90/0.30 out0.90/0.42 out0.90/0.48
+B=partner=max Maker deg  q=27 q^2/n=1.82 Maker wins 14/31: star in0.15/0.30 in0.15/0.42 in0.15/0.48 in0.30/0.30 in0.30/0.42 in0.30/0.48 in0.50/0.30 in0.50/0.42 in0.50/0.48 out0.15/0.30 out0.15/0.42 out0.15/0.48 out0.30/0.30
+B=partner=max Maker deg  q=28 q^2/n=1.96 Maker wins 3/31: in0.15/0.30 in0.15/0.42 in0.15/0.48
+B=partner=max Maker deg  q=29 q^2/n=2.10 Maker wins 0/31:
+B=partner=max Maker deg  q=30 q^2/n=2.25 Maker wins 0/31:
+B=partner=max Maker deg  q=31 q^2/n=2.40 Maker wins 0/31:

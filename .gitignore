@@ -1,0 +1,15 @@
+# compiled programs (files without an extension); rebuild from the .cpp next to them
+*
+!*/
+!*.*
+# plain-text job lists without an extension
+!transfer/j[0-9]*
+!transfer/*jobs*
+# LaTeX and Python by-products
+*.aux
+*.log.tmp
+*.out
+paper/*.log
+__pycache__/
+*.pyc
+*.o

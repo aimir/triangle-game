@@ -1,0 +1,27 @@
+W0 identity: exact mismatches 0
+nu0 closed form vs quadrature: max abs error 5.69e-15
+X=0.75000100 min margin 1.735e-18 at (0.00000,0.75000); margin at symmetric critical pt 8.333e-02
+X=0.76000000 min margin 1.735e-18 at (0.00000,0.76000); margin at symmetric critical pt 7.525e-02
+X=0.78000000 min margin 1.735e-18 at (0.00000,0.78000); margin at symmetric critical pt 5.714e-02
+X=0.80000000 min margin 1.735e-18 at (0.00000,0.80000); margin at symmetric critical pt 3.607e-02
+X=0.82000000 min margin 1.735e-18 at (0.00000,0.82000); margin at symmetric critical pt 1.153e-02
+X=0.82800000 min margin 1.735e-18 at (0.00000,0.82800); margin at symmetric critical pt 6.030e-04
+X=0.82842000 min margin 1.735e-18 at (0.00000,0.82842); margin at symmetric critical pt 1.008e-05
+X=0.82842700 min margin 1.735e-18 at (0.00000,0.82843); margin at symmetric critical pt 1.764e-07
+X=0.82842712 min margin 1.735e-18 at (0.00000,0.82843); margin at symmetric critical pt 6.712e-09
+exact rational evaluations 106929 violations 0
+X=0.750100000 X1=X-0.1 max=0.6731657442 X-max=7.693e-02
+X=0.750100000 X1=X-0.001 max=0.7491000000 X-max=1.000e-03
+X=0.828427124 X1=X-0.1 max=0.8284271223 X-max=1.414e-09
+X=0.828427124 X1=X-0.001 max=0.8284271223 X-max=1.414e-09
+proof intermediate-step failures 0
+beta=1+sqrt2+1e-02 feasible X found: True
+beta=1+sqrt2-1e-02 feasible X found: False
+beta=1+sqrt2+1e-04 feasible X found: True
+beta=1+sqrt2-1e-04 feasible X found: False
+beta=1+sqrt2+1e-08 feasible X found: True
+beta=1+sqrt2-1e-08 feasible X found: False
+beta=1+sqrt2+1e-16 feasible X found: True
+beta=1+sqrt2-1e-16 feasible X found: False
+beta=1+sqrt2+1e-30 feasible X found: True
+beta=1+sqrt2-1e-30 feasible X found: False

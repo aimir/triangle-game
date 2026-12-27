@@ -1,0 +1,4 @@
+n=3000 beta=2.2 hedge=0 br=U mk=nested short=1 sec=50
+n=3000 beta=2.2 hedge=0 br=N mk=nested short=1 sec=50
+n=3000 beta=2.2 hedge=1 br=T mk=nested short=1 sec=50
+n=3000 beta=2.2 hedge=0 br=E mk=nested short=1 sec=50

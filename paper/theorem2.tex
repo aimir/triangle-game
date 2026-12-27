@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\pot}{\mathrm{pot}}\newcommand{\thr}{\mathrm{th}}\newcommand{\eps}{\varepsilon}\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\title{Breaker wins the triangle game for $q\ge(1.462+o(1))\sqrt n$}\author{Working draft}\date{}
+\begin{document}\maketitle
+Maker claims one edge of $K_n$ per turn, then Breaker claims $q$; there is no banking. Let $q^*(n)$ be the least $q$ for which Breaker can prevent a Maker triangle. The previous upper bound was $(\sqrt{8/3}+o(1))\sqrt n\approx1.633\sqrt n$ (Glazik--Srivastav); the lower bound is $\sqrt{2n}-O(1)$.
+
+\begin{theorem}[Criterion]\label{crit} Let $\beta_0,X>0$ and let $\rho\ge0$ and $e$ be Lipschitz functions on $[0,X]$ such that $g(a):=e(a)-a>0$ and $\beta_0\int_0^Xg=1$. Put
+\[W(a)=1-\beta_0\int_0^ag,\qquad r=\rho W,\qquad N(a)=\exp\Big(-\beta_0\int_0^a\rho\Big).\]
+Suppose that for all $a,b\in[0,X]$
+\begin{align}N(b)\,e(a)+N(a)\,r(b)&<1,\tag{A}\\ N(b)\,(a+r(a))+N(a)\,(b+r(b))&<1.\tag{B}\end{align}
+Then $q^*(n)\le(\sqrt{\beta_0}+o(1))\sqrt n$.\end{theorem}
+\begin{corollary}\label{main} $q^*(n)\le(\sqrt{\beta_0}+o(1))\sqrt n$ with $\beta_0=40000000/18725949$; in particular $q^*(n)\le(1.462+o(1))\sqrt n$.\end{corollary}
+\begin{proof} Take $X=0.99$ and let $\rho$, $e$ be the piecewise linear functions with nodes $a_i=33i/800$ and the values in Table~\ref{tab}. Then $e(a_i)>a_i$ at all nodes, so $g>0$; the integral $\int_0^Xg=18725949/40000000$ is computed exactly by the trapezoid rule, and $\beta_0<1.462^2=2.137444$. For (A) and (B) divide $[0,X]$ into $19200$ equal cells. On a cell $[c,c']$, linearity gives $\rho,e\le$ the larger end value, and since $W$, $N$ are non-increasing, $N\le N(c)$ and $r\le\max(\rho(c),\rho(c'))W(c)$. The program \texttt{cert/verify.py}, which reads the table from \texttt{cert/cert.txt}, evaluates the resulting bound for all $19200^2$ pairs of cells, with $W$, $\int g$, $\int\rho$ in exact rational arithmetic and outward rounding afterwards. It finds that both left-hand sides are at most $0.99971$.\end{proof}
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\begin{tabular}{r|cc@{\quad}r|cc@{\quad}r|cc@{\quad}r|cc@{\quad}r|cc}
+$i$&$\rho$&$e$&$i$&$\rho$&$e$&$i$&$\rho$&$e$&$i$&$\rho$&$e$&$i$&$\rho$&$e$\\\hline
+0&0.039&0.95175&5&0.123&0.95511&10&0.434&0.96183&15&0.722&0.97184&20&1.381&0.98225\\
+1&0.051&0.95231&6&0.157&0.95601&11&0.486&0.96382&16&0.797&0.97395&21&1.833&0.98451\\
+2&0.063&0.95293&7&0.205&0.95711&12&0.538&0.9658&17&0.894&0.97598&22&3.081&0.98719\\
+3&0.078&0.95361&8&0.273&0.95835&13&0.594&0.96774&18&1.018&0.97807&23&9.509&0.99221\\
+4&0.098&0.95432&9&0.372&0.96004&14&0.654&0.96979&19&1.16&0.98017&24&9.53&0.99649\\
+\end{tabular}\caption{Node values $\rho(a_i)$, $e(a_i)$, $a_i=33i/800$.}\label{tab}\end{table}
+
+\noindent\textbf{Idea.} Let $x$ be the Maker degree of a vertex divided by $q$. Breaker (1) closes all threats, (2) adds a few uniformly random claims (``hedges'') at both ends of Maker's edge, (3) tidies up rare exceptions, and (4) uses all other claims greedily for a Glazik--Srivastav type potential, so that every greedy edge serves two needy vertices. The number $\nu_v$ is the probability that a fixed pair at $v$ survives the hedges chosen at $v$, and $M_v$ is the degree of $v$ counted with the weight $\nu_w$ of each neighbour $w$. Although Maker sees all past coin flips, a union bound over all sets of $O(q)$ vertices shows that, apart from $O(\ln n)$ exceptions, the number of threats at $v$ created by a play $uv$ is at most about $\nu_vM_uq$. Condition (B) says that threats and hedges fit into one turn. In (A), $1-\nu_vM_u-r(M_v)\nu_u$ is the rate at which $u$ is guaranteed to be closed when $uv$ is played, and (A) says that this is at least $\nu_vg(M_u)$; so $W(M_u)$ bounds the unclaimed fraction at $u$, and $N(M_u)$ bounds $\nu_u$.
+
+\section{Set-up}
+Fix $\beta>\beta_0$ and let $q=\lceil\sqrt{\beta n}\rceil$, $n$ large. It suffices to show that Breaker wins (extra Breaker edges never hurt him). The game is finite with perfect information, so it is enough to give a \emph{randomised} Breaker strategy that wins with positive probability against every deterministic Maker strategy; Maker may react to all past coin flips but does not see future ones.
+
+\paragraph{Constants.} Let $L\ge1$ bound $|\rho|,|r|,|e|,|g|$ and the Lipschitz constants of $r,e,g$. Extend $r$ by $0$ to $[X,\infty)$ (note $r(X)=0$). By compactness there is $\eta\in(0,\frac1{10})$ such that the left sides of (A), (B) are at most $1-4\eta$ on $[0,X]^2$. Fix $X_1<X$ with $\beta\int_0^{X_1}g>1$, and $C_0=2+1/(\eta\beta)$. Then $\eps>0$ is chosen small in terms of all these, and finally $n$ is large in terms of $\eps$. $C_1,C_2,\dots$ depend on $\beta,\beta_0,\rho,e,\eta,C_0$ but not on $\eps,n$, and $o(1)$ is as $n\to\infty$ for fixed $\eps$. Put $\ell=\lfloor\eps q\rfloor$, $\lambda=\frac{2\ln n}{\eps n}$ (so $\lambda q\to0$).
+
+\paragraph{Notation.} $d_v,b_v$ are the Maker and Breaker degrees of $v$, $N(v)$ its Maker neighbourhood, $U_v$ the set of $w$ with $vw$ unclaimed. $v$ is \emph{closed} if $U_v=\emptyset$. For an unclaimed pair $uv$ let $\thr(uv)=|N(u)\cap U_v|+|N(v)\cap U_u|$. If there is no threat and Maker claims $uv$, the new threats are exactly the pairs $vw$ $(w\in N(u)\cap U_v)$ and $uw$ $(w\in N(v)\cap U_u)$, the sets being taken before the move.
+
+Let $\nu_v$ be the product of the factors $1-1/|U_v|$ over all hedges chosen at $v$ so far (step 2 below), $|U_v|$ taken just before the choice. For $w\in N(v)$ let $\nu_w^{v}$ be the value of $\nu_w$ at the start of the turn in which Maker claimed $vw$, and
+\[M_v=\frac1q\sum_{w\in N(v)}\nu_w^v .\]
+For an unclaimed pair $uv$ let $h_{u|v}=\lceil r(M_u)\nu_vq\rceil$, $h_{v|u}=\lceil r(M_v)\nu_uq\rceil$ and $Q(uv)=\thr(uv)+h_{u|v}+h_{v|u}$.
+
+For each $v$ a \emph{demand} $D_v$ is kept, initially $0$. When Maker claims $uv$, with all quantities taken before the move,
+\[D_u\mathrel{+}=q-|N(u)\cap U_v|-h_{v|u}-\lceil6\eps q\rceil,\qquad D_v\mathrel{+}=q-|N(v)\cap U_u|-h_{u|v}-\lceil6\eps q\rceil .\]
+Let $\pot(v)=e^{\lambda(D_v-b_v)}$ if $v$ is not closed, $\pot(v)=0$ if it is, and $\pot(vw)=\pot(v)+\pot(w)$.
+
+\paragraph{Exceptions.} For $j\ge1$ let $N_j(u)$ be the set of the first $j\lceil\eps q\rceil$ Maker neighbours of $u$, defined once $d_u\ge j\lceil\eps q\rceil$, and $\mu_j(u)=\sum_{w\in N_j(u)}\nu^u_w$ (a constant from then on). A non-closed $v\notin N_j(u)$, $v\ne u$, is \emph{$c$-bad} for $N_j(u)$ at the end of a turn if $|N_j(u)\cap U_v|\ge\nu_v\mu_j(u)+c\eps|N_j(u)|$. $B_c(v)$ is the set of $u$ such that $v$ has been $c$-bad for some $N_j(u)$ at the end of some turn so far. $v$ is \emph{big} from the end of the first turn at which $|B_2(v)|\ge\eps^3n$. An unclaimed pair $uv$ is \emph{risky} from the end of the first turn at which $Q(uv)\ge(1-2\eta)q$. (Initially $Q=2\lceil r(0)q\rceil<(1-2\eta)q$ by (B) at $a=b=0$.)
+
+\paragraph{The strategy.} After Maker claimed $uv$, Breaker (ties are broken by a fixed rule)
+\begin{enumerate}
+\item claims all $\thr(uv)$ threats;
+\item (\emph{hedging}) $h_{u|v}$ times claims an edge from $u$ to a uniformly random element of the current $U_u$, with fresh randomness, and then $h_{v|u}$ times the same at $v$ (values of $h$ before the move; he stops at a vertex once it is closed);
+\item (\emph{cleaning}) claims the $\ell$ oldest unclaimed risky pairs at $u$, the $\ell$ oldest unclaimed risky pairs at $v$, and $\ell$ edges at the vertex that has been big for longest among non-closed big vertices (fewer if there are fewer);
+\item (\emph{greedy}) with every remaining edge claims an unclaimed edge of maximum potential, updating potentials after each claim.
+\end{enumerate}
+We consider the play up to the first turn at whose start (after Maker chose $uv$) $Q(uv)+3\ell>q$, or after which some $d_v>C_0q$; then the strategy \emph{stops}. While it has not stopped, steps 1--3 need at most $Q(uv)+3\ell\le q$ edges. We show that with probability $1-o(1)$ it never stops. Then every threat is closed at once and Breaker wins.
+
+\section{The potential}
+\begin{lemma}\label{pot} At the end of every turn, $D_v-b_v\le\eps n$ for every non-closed $v$.\end{lemma}
+\begin{proof} Let $\Phi_t=\sum_v\pot(v)$ after turn $t$ and $m_t$ the maximum of $\pot(f)$ over the edges $f$ unclaimed after turn $t$ ($0$ if none). In turn $t$ let $uv$ be Maker's edge and $g_t$ the number of greedy claims, so $g_t\ge q-Q(uv)-3\ell$ and $g_t\le q$. Steps 1, 2 raise $b_u$ by at least $|N(v)\cap U_u|+h_{u|v}$ or close $u$. So if $u$ is not closed, $D_u-b_u$ grows before step 4 by at most
+\[q-Q(uv)-6\eps q\le g_t+3\eps q-6\eps q\le(1-3\eps)g_t ,\]
+and the same holds for $v$; other potentials do not grow. As $uv$ was unclaimed after turn $t-1$, $\Phi$ grows before step 4 by at most $(e^{\lambda(1-3\eps)g_t}-1)m_{t-1}\le(1-3\eps)e^{\lambda q}\lambda g_tm_{t-1}\le(1-\frac\eps2)\lambda g_tm_{t-1}$. Every greedy edge has potential at least $m_t$ when it is claimed, and claiming $f$ lowers $\Phi$ by at least $(1-e^{-\lambda})\pot(f)$. (If step 4 runs out of edges the game is over.) Hence
+\[\Phi_t-\Phi_{t-1}\le\lambda g_t\big((1-\tfrac\eps2)m_{t-1}-(1-\tfrac\eps4)m_t\big),\qquad m_t\le e^{\lambda g_t}m_{t-1}.\]
+Let $\Psi_t=\Phi_t+\frac{4\lambda q}\eps m_t$. Then $\Psi_t\le\Psi_{t-1}$: if $m_t\ge m_{t-1}$, then $\Phi_t-\Phi_{t-1}\le-\frac\eps4\lambda g_tm_{t-1}$, while $\frac{4\lambda q}\eps(m_t-m_{t-1})\le\frac{8\lambda q}\eps\lambda g_tm_{t-1}\le\frac\eps4\lambda g_tm_{t-1}$. If $m_t<m_{t-1}$ and $(1-\frac\eps2)m_{t-1}\le(1-\frac\eps4)m_t$, neither term increases. Otherwise $m_t<(1-\frac\eps4)m_{t-1}$, and $\Phi_t-\Phi_{t-1}\le\lambda qm_{t-1}\le\frac{4\lambda q}\eps(m_{t-1}-m_t)$. So $\pot(v)\le\Psi_0=n+o(1)$ and $D_v-b_v\le\ln(2n)/\lambda\le\eps n$.\end{proof}
+
+\section{Concentration}
+\begin{lemma}\label{conc} Fix a set $A$ of vertices, distinct $v_1,\dots,v_k\notin A$, and numbers $\rho_i,\sigma_{i,w}\in(0,1]$ $(1\le i\le k,\ w\in A)$. Let $E$ be the event that for every $i$ there is a time at which $\nu_{v_i}\le\rho_i$, $\nu_w\le\sigma_{i,w}$ for all $w\in A$, and $|A\cap U_{v_i}|\ge\rho_i\sum_{w\in A}\sigma_{i,w}+\eps|A|$. Then $\PP(E)\le e^{-2\eps^2k|A|}$ for every Maker strategy, when Breaker plays as above (so that, apart from the end points of the hedges, every move is determined by the past).\end{lemma}
+\begin{proof} Let $\theta=e^{4\eps}-1$, $s_{i,w}=\min(1,\rho_i/\nu_{v_i})\min(1,\sigma_{i,w}/\nu_w)$ and $Z_i=\prod_{w\in A\cap U_{v_i}}(1+s_{i,w}\theta)$, with the convention $\min(1,\cdot/0)=1$ (such factors are absent, as then the vertex is closed), where $Z_i$ is frozen from the first time $\tau_i$ at which $\nu_{v_i}\le\rho_i$ and $\nu_w\le\sigma_{i,w}$ for all $w\in A$. We show that $\prod_iZ_i$ is a supermartingale. Claims other than hedges do not change any $\nu$ and can only remove factors. Consider a hedge at $x$; let $m=|U_x|$ before it, $y$ the random element, and $s,s'$ the values of the $s_{i,w}$ before and after. If $m=1$ then $x$ becomes closed and, if $x$ is some $v_i$ or in $A$, all factors that involve $x$ disappear; so let $m\ge2$. We have $s'(1-\frac1m)\le s$ if the factor involves $x$, and $s'=s$ otherwise.
+
+If $x=v_i$, the only non-constant change is in $Z_i$ (as $v_i\notin A$, no other $Z_{i'}$ involves $v_i$). If $x\in A$, the factors involving $x$ are those of the pairs $xv_i$ with $v_i\in U_x$ in the non-frozen $Z_i$. If $x$ is neither, no factor changes. In the first two cases let $F$ be the set of factors involving $x$; $y$ removes at most one of them, each with probability $\frac1m$. With $z_f=s'_f\theta/(1+s'_f\theta)\in[0,1)$ the conditional expectation of the product of the new factors is
+\[\prod_{f\in F}(1+s'_f\theta)\Big(1-\frac1m\sum_{f\in F}z_f\Big)\le\prod_{f\in F}(1+s'_f\theta)\Big(1-\frac{z_f}m\Big)=\prod_{f\in F}\Big(1+s'_f\theta\big(1-\tfrac1m\big)\Big)\le\prod_{f\in F}(1+s_f\theta).\]
+This proves the supermartingale property. Initially $\prod Z_i\le\prod_i\prod_{w}(1+\rho_i\sigma_{i,w}\theta)\le\prod_ie^{4\eps\rho_i\sum_w\sigma_{i,w}+2\eps^2|A|}$ by Hoeffding's lemma. At time $\tau_i$ all $s_{i,w}=1$, and as the sets $U$ only shrink, on $E$ we have $|A\cap U_{v_i}|\ge\rho_i\sum_w\sigma_{i,w}+\eps|A|$ at time $\tau_i$; so eventually $\prod Z_i\ge\prod_ie^{4\eps(\rho_i\sum_w\sigma_{i,w}+\eps|A|)}$. Markov's inequality gives the claim.\end{proof}
+\begin{lemma}\label{shrink} Let $s$ be a time and let $A\ne\emptyset$ and a non-closed $v$ depend only on the history up to $s$. With conditional probability at least $1-(1+\frac1\eps)e^{-2\eps^2|A|}$, for all $t\ge s$ until $v$ is closed,
+$|A\cap U_v(t)|\le\frac{\nu_v(t)}{\nu_v(s)}|A\cap U_v(s)|+2\eps|A|$.\end{lemma}
+\begin{proof} Let $A'=A\cap U_v(s)$; if $A'=\emptyset$ there is nothing to prove. For $\rho\in(0,1]$ put $\nu(t)=\nu_v(t)/\nu_v(s)$, $\theta=e^{4\eps|A|/|A'|}-1$, $Z=(1+\min(1,\rho/\nu)\theta)^{|A'\cap U_v|}$, frozen when $\nu\le\rho$. As above $Z$ is a supermartingale, so the probability that at some time $\nu\le\rho$ and $|A'\cap U_v|\ge\rho|A'|+\eps|A|$ is at most $\exp(|A'|\cdot\frac{(4\eps|A|/|A'|)^2}8-4\eps\frac{|A|}{|A'|}\eps|A|)=e^{-2\eps^2|A|^2/|A'|}\le e^{-2\eps^2|A|}$. Take a union bound over $\rho\in\{\eps i:1\le i<1/\eps\}\cup\{1\}$ and round $\nu(t)$ up.\end{proof}
+\begin{lemma}\label{qr} Let $k=\lceil\eps^{-2}\ln n\rceil$. With probability $1-o(1)$, as long as the strategy has not stopped:
+(i) for every $u$, $j$, at most $k$ vertices are ever $2$-bad for $N_j(u)$; (ii) if $v$ is not $2$-bad for $N_j(u)$ at the end of the turn in which $N_j(u)$ is completed, it is never $4$-bad for it.\end{lemma}
+\begin{proof} (i) Suppose $v_1,\dots,v_k$ are $2$-bad for $A=N_j(u)$ at times $t_1\le\dots\le t_k$; then $\eps q\le|A|=:a\le C_0q+1$ and $v_i\notin A$. Let $\rho_i$, $\sigma_{i,w}$ be $\nu_{v_i}(t_i)$, $\nu_w(t_i)$ rounded up to the grid $\Gamma=\{\frac\eps2,\eps,\frac{3\eps}2,\dots\}\cap(0,1)\cup\{1\}$. Since $\nu_w(t_i)\le\nu^u_w$ and $\rho_i\sigma_{i,w}\le\nu_{v_i}(t_i)\nu_w(t_i)+\eps$, being $2$-bad gives $|A\cap U_{v_i}(t_i)|\ge\rho_i\sum_w\sigma_{i,w}+\eps a$, so the event $E$ of Lemma \ref{conc} occurs. For each $w$ the sequence $\sigma_{1,w}\ge\dots\ge\sigma_{k,w}$ is non-increasing in $\Gamma$, which leaves at most $(k+1)^{|\Gamma|}$ possibilities. So for given $a$ the number of choices of $A$, $(v_i)$, $(\rho_i)$, $(\sigma_{i,w})$ is at most $n^{a+k}|\Gamma|^k(k+1)^{|\Gamma|a}$, and each has probability at most $e^{-2\eps^2ka}\le n^{-2a}$. As $a=\Theta(\sqrt n)$ and $k=O(\ln n)$, the product is $\exp(-a\ln n+O(a\ln\ln n)+O(\ln^2n))$, and the sum over $a$ is $o(1)$.
+(ii) For every fixed turn $s$ and all $u,j,v$ apply Lemma \ref{shrink} at the end of turn $s$ to $A=N_j(u)$ if this set was completed in turn $s$ and $v$ is not closed (otherwise there is nothing to prove). There are $O(n^4)$ choices, so the failure probabilities sum to $o(1)$. Otherwise, if $v$ is not $2$-bad at that time $s$, then later, while $v$ is not closed, $|A\cap U_v(t)|<\frac{\nu_v(t)}{\nu_v(s)}\big(\nu_v(s)\mu_j(u)+2\eps|A|\big)+2\eps|A|\le\nu_v(t)\mu_j(u)+4\eps|A|$.\end{proof}
+From now on assume the events of Lemma \ref{qr}. Let $k'=k\lceil1+C_0/\eps\rceil$. For every $u$, at most $k'$ vertices are ever $2$-bad or $4$-bad for some $N_j(u)$. In particular $\sum_v|B_2(v)|\le nk'$.
+
+If $uv$ is unclaimed and $v$ is not $4$-bad for any $N_j(u)$ at the end of a turn, then, as all but at most $\lceil\eps q\rceil$ elements of $N(u)$ lie in the largest $N_j(u)$,
+\begin{equation}\label{T}|N(u)\cap U_v|\le\nu_vM_uq+4\eps C_0q+\lceil\eps q\rceil\le(\nu_vM_u+C_1\eps)q .\end{equation}
+
+\section{Unclaimed fraction and survival probability}
+\begin{lemma}\label{state} There is $\eps_2=\eps_2(\eps)$ with $\eps_2\to0$ as $\eps\to0$ such that, at the end of every turn, every non-closed $u$ satisfies $M_u<X_1$, $d_u\le C_0q-1$ and
+\[\text{\rm(1)}\ \ |U_u|\le(W(M_u)+3\eps)n,\qquad\text{\rm(2)}\ \ \nu_u\le N(M_u)+\eps_2 .\]
+\end{lemma}
+\begin{proof} Induction on turns; at the start $M_u=0$, $W(0)=N(0)=\nu_u=1$. Let $u$ be non-closed at the end of turn $t$, and consider the turns $s\le t$ in which Maker played at $u$, with partner $v=v_s$. Quantities below are at the start of turn $s$, when $u$, $v$ were not closed, so that (1), (2) and $M_u,M_v<X_1$ hold for both by induction. If $v$ is not $4$-bad for any $N_j(u)$ then by \eqref{T}, and then by (2) and (A), $D_u$ increases by at least
+\begin{align*}q\big(1-\nu_vM_u-r(M_v)\nu_u-C_2\eps\big)&=q\big(\nu_vg(M_u)+1-[\nu_ve(M_u)+\nu_ur(M_v)]-C_2\eps\big)\\&\ge q\big(\nu_vg(M_u)+4\eta-2L\eps_2-C_2\eps\big)\ge q\big(\nu_vg(M_u)+3\eta\big).\end{align*}
+The at most $k'$ other turns change $D_u$ by at least $-C_3q$ each, and $q\nu_vg(M_u)\le Lq$. In turn $s$, $M_u$ increases by $\Delta M=\nu_v/q\le1/q$, and $\sum_sg(M_u)\Delta M\ge\int_0^{M_u(t)}g-L\sum(\Delta M)^2\ge\int_0^{M_u(t)}g-LC_0/q$. Hence at the end of turn $t$
+\[D_u\ge q^2\int_0^{M_u}g+3\eta qd_u-C_4k'q=q^2\int_0^{M_u}g+3\eta qd_u-o(n).\]
+By Lemma \ref{pot}, $n-|U_u|\ge b_u\ge D_u-\eps n$, so with $q^2\ge\beta n$
+\[|U_u|\le n\Big(1-\beta\int_0^{M_u}g+2\eps\Big)-3\eta qd_u .\]
+This gives (1) since $\beta\ge\beta_0$. As $|U_u|>0$, it gives $\beta\int_0^{M_u}g<1+2\eps$ and so $M_u<X_1$ for small $\eps$. Finally, $3\eta qd_u\le2n\le2q^2/\beta$ gives $d_u\le C_0q-1$.
+
+For (2): in turn $s$, $h_{u|v}\ge r(M_u)\nu_vq$ hedges are chosen at $u$, while $|U_u|\le(W(M_u)+3\eps)n$ by (1) for the end of turn $s-1$. As $q^2\ge\beta_0n$, $\ln\nu_u$ decreases by at least $\frac{r(M_u)\nu_vq}{(W(M_u)+3\eps)n}\ge\beta_0\psi(M_u)\Delta M$, where $\psi=\rho W/(W+3\eps)$ is Lipschitz with a constant depending on $\eps$. So $\ln\nu_u\le-\beta_0\int_0^{M_u}\psi+O_\eps(1/q)$. Here $0\le\int_0^{a}(\rho-\psi)\le\int_0^X\frac{3\eps\rho}{W+3\eps}$ for all $a\le X$, which tends to $0$ as $\eps\to0$ by dominated convergence, since $W>0$ on $[0,X)$. This is (2), with $\eps_2$ depending only on $\eps$ (and the fixed data) once $n$ is large.\end{proof}
+A vertex closed in turn $t$ had $d_u\le C_0q-1$ before, so no degree ever exceeds $C_0q$.
+
+\section{Exceptional pairs are claimed in time}
+\begin{lemma}\label{few} (i) Every vertex that becomes big is closed within $O_\eps(\sqrt n\ln n)$ further turns. (ii) At the end of every turn $|B_4(v)|\le2\eps^3n$ for every non-closed $v$. (iii) If $uv$ becomes risky at the end of a turn, then at that time $u\in B_4(v)$ or $v\in B_4(u)$. So at most $2\eps^3n+k'$ pairs at a non-closed $v$ have become risky so far.\end{lemma}
+\begin{proof} (i) At most $nk'/(\eps^3n)=k'\eps^{-3}$ vertices ever become big, and in every turn $\ell$ edges are claimed at the oldest non-closed one. So each is closed within $k'\eps^{-3}(n/\ell+1)$ turns.
+(ii) Let $s$ be the last turn before the one at whose end $v$ became big, or the current turn if $v$ is not big. Then $|B_2(v)|<\eps^3n$ after turn $s$. If $u\in B_4(v)\setminus B_2(v)$ with $B_2(v)$ taken after turn $s$, then by Lemma \ref{qr}(ii) the relevant $N_j(u)$ was completed after turn $s$. Each turn completes at most two sets, so $|B_4(v)|\le\eps^3n+O_\eps(\sqrt n\ln n)$ by (i).
+(iii) Suppose $u\notin B_4(v)$ and $v\notin B_4(u)$. By \eqref{T} for both ends, Lemma \ref{state}(2) and (B),
+\[Q(uv)\le q\big(\nu_v(M_u+r(M_u))+\nu_u(M_v+r(M_v))+C_5\eps\big)\le q(1-4\eta+C_6\eps_2+C_5\eps)<(1-2\eta)q .\]
+For the last claim: the pairs $uv$ with $u\in B_4(v)$ number at most $2\eps^3n$; the pairs with $v\in B_4(u)$, i.e.\ those for which $u$ has been $4$-bad for some $N_j(v)$, number at most $k'$. The sets $B_4$ never lose elements.\end{proof}
+\begin{lemma} At the start of every turn, every unclaimed pair satisfies $Q(uv)<(1-\eta)q$.\end{lemma}
+\begin{proof} If Maker plays neither at $u$ nor at $v$ in a turn, then $N(u),N(v),M_u,M_v,\nu_u,\nu_v$ do not change and $Q(uv)$ does not increase. If he plays at $u$ or $v$ (but not $uv$), then $\thr(uv)$ increases by at most $1$, one of $M_u,M_v$ increases by at most $1/q$, and $\nu_u,\nu_v$ do not increase; so $Q(uv)$ increases by at most $C_7=2L+3$. Suppose $uv$ is unclaimed and $Q(uv)\ge(1-\eta)q$ at the end of a turn. When $uv$ became risky, $Q(uv)<(1-2\eta)q+C_7$. So since then Maker played at least $\eta q/C_7-1$ times at $u$ or $v$, hence at least $\eta q/(2C_7)-1$ times at one of them, say $v$. In each of these turns Breaker claimed the $\ell$ oldest unclaimed risky pairs at $v$. By Lemma \ref{few}(iii) at most $2\eps^3n+k'$ risky pairs at $v$ are at least as old as $uv$. So $uv$ was claimed after at most $(2\eps^3n+k')/\ell+1\le3\eps^2q/\beta+2$ of these turns, which is less than $\eta q/(2C_7)-1$ for small $\eps$. This is a contradiction.\end{proof}
+So in every turn steps 1--3 need at most $Q(uv)+3\ell<(1-\eta+3\eps)q<q$ edges. By induction on the turns, the strategy never stops, and Theorem \ref{crit} follows.\qed
+
+\begin{remark} (a) \emph{Step 3 is needed.} If Maker plays a star at $u$, and then at $v$ uses only partners in $U_u$, then $N(v)\cap U_u$ is all of $N(v)$, however small $\nu_u$ is. Such a pair $uv$ is exceptional, and only cleaning deals with it.
+
+(b) \emph{Range of the criterion.} With $\rho=0$ the conditions become $e<1$ and $a+b<1$, so $X\to\frac12$, $\int_0^Xg\to\frac38$ and $\beta_0\to\frac83$: this is the Glazik--Srivastav bound. On the other hand (A) with $b=0$ gives $e<1$, so $g>0$ forces $X<1$ and $\int_0^Xg<\int_0^1(1-a)\,da=\frac12$. Hence the criterion always has $\beta_0>2$, in accordance with the lower bound $q^*(n)\ge\sqrt{2n}-O(1)$. Numerically, its best value is about $\beta_0\approx2.133$, i.e.\ a constant of about $1.460$.
+
+(c) \emph{What is missing for $\sqrt2$.} The criterion treats each pair $uv$ as if Maker had an unlimited supply of vertices in every state $(M,\nu)$, and gives a vertex no credit for claims that Breaker makes there because of later plays at its neighbours. We do not decide here whether $q^*(n)=(\sqrt2+o(1))\sqrt n$.
+
+(d) \emph{The reserve must be small.} The order of the constants matters: $\eps$ is chosen after $\eta$, and near $\beta_0$ the slack $4\eta$ is below $3\cdot10^{-4}$. If $\eps$ is larger than this allows, the reserve alone lets Maker win with a single star. So the theorem is purely asymptotic: it says nothing about $n$ of moderate size.
+\end{remark}
+\end{document}

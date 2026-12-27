@@ -1,0 +1,112 @@
+n=1000 beta=2.14 mk=star csv=1 sec=20 seed=1
+n=1000 beta=2.14 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.14 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.14 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=1000 beta=2.14 mk=raise csv=1 sec=20 seed=1
+n=1000 beta=2.14 mk=mix csv=1 sec=20 seed=1
+n=1000 beta=2.14 mk=argmax csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=star csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=raise csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=mix csv=1 sec=20 seed=1
+n=1000 beta=2.2 mk=argmax csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=star csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=raise csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=mix csv=1 sec=20 seed=1
+n=1000 beta=2.3 mk=argmax csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=star csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=raise csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=mix csv=1 sec=20 seed=1
+n=1000 beta=2.5 mk=argmax csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=star csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=raise csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=mix csv=1 sec=20 seed=1
+n=2000 beta=2.14 mk=argmax csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=star csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=raise csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=mix csv=1 sec=20 seed=1
+n=2000 beta=2.2 mk=argmax csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=star csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=raise csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=mix csv=1 sec=20 seed=1
+n=2000 beta=2.3 mk=argmax csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=star csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=raise csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=mix csv=1 sec=20 seed=1
+n=2000 beta=2.5 mk=argmax csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=star csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=raise csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=mix csv=1 sec=20 seed=1
+n=4000 beta=2.14 mk=argmax csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=star csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=raise csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=mix csv=1 sec=20 seed=1
+n=4000 beta=2.2 mk=argmax csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=star csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=raise csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=mix csv=1 sec=20 seed=1
+n=4000 beta=2.3 mk=argmax csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=star csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=raise csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=mix csv=1 sec=20 seed=1
+n=4000 beta=2.5 mk=argmax csv=1 sec=20 seed=1
+n=8000 beta=2.14 mk=star csv=1 sec=45 seed=1
+n=8000 beta=2.14 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.14 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.14 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=45 seed=1
+n=8000 beta=2.14 mk=raise csv=1 sec=45 seed=1
+n=8000 beta=2.14 mk=mix csv=1 sec=45 seed=1
+n=8000 beta=2.14 mk=argmax csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=star csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=raise csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=mix csv=1 sec=45 seed=1
+n=8000 beta=2.2 mk=argmax csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=star csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=raise csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=mix csv=1 sec=45 seed=1
+n=8000 beta=2.3 mk=argmax csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=star csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=pair p1=0.5 p2=20 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=pair p1=0.6 p2=8 p3=4 csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=pair p1=0.7 p2=10 p3=6 csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=raise csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=mix csv=1 sec=45 seed=1
+n=8000 beta=2.5 mk=argmax csv=1 sec=45 seed=1

@@ -1,0 +1,8 @@
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=3 mA=500 X=.56 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=3 mA=500 X=.64 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=3 mA=900 X=.56 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=3 mA=900 X=.64 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=6 mA=500 X=.56 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=6 mA=500 X=.64 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=6 mA=900 X=.56 del=.04 h1=1.4 short=1 sec=110
+n=9000 beta=2.05 hedge=0 br=N mk=relabel mI=6 mA=900 X=.64 del=.04 h1=1.4 short=1 sec=110

@@ -1,0 +1,1 @@
+for args in "4 5 2 2.0 0 31 50 .2 .01" "5 6 2 2.0 0 32 50 .1 .01" "6 6 3 2.0 0 33 60 .2 .01" "6 6 3 2.0 1 34 60 .2 .01"; do echo "$args"; done | xargs -P2 -I{} sh -c './pool {} > pout_$(echo {} | tr " " _).txt; head -1 pout_$(echo {} | tr " " _).txt >> runs3.log; tail -1 pout_$(echo {} | tr " " _).txt >> runs3.log'

@@ -1,0 +1,5 @@
+n=3000 beta=2.2 hedge=0 br=G mk=decoy mI=16 mA=420 short=1 sec=100
+n=3000 beta=2.2 hedge=0 br=N mk=decoy mI=16 mA=420 short=1 sec=100
+n=3000 beta=2.2 hedge=0 br=E mk=decoy mI=16 mA=420 short=1 sec=100
+n=3000 beta=2.2 hedge=1 br=T mk=decoy mI=16 mA=420 short=1 sec=100
+n=3000 beta=2.2 hedge=0 br=T mk=decoy mI=16 mA=420 short=1 sec=100

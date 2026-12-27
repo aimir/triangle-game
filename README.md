@@ -1,0 +1,50 @@
+# Maker–Breaker triangle game: upper bounds without banking
+
+**Result.** Breaker (q edges per turn, no banking) prevents a triangle on K_n once q ≥ (1.452 + o(1))·√n.
+The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. The exact constant is still open.
+
+| File | What it is |
+|---|---|
+| `paper/theorem3.pdf` (`.tex`) | Best result: the constant 1.452. Builds on the strategy and lemmas of theorem 2 |
+| `cert3/` | Computer-checked part of theorem 3: `certify table.txt 8 0 3 2` and `refcheck table.txt 10` (seconds, compile with `g++ -O2`), and `verify.py` |
+| `paper/theorem2.pdf` (`.tex`) | The strategy, all lemmas, and the constant 1.462, with full proof |
+| `paper/theorem1.pdf` (`.tex`) | Simpler version with a closed-form constant, √(1+√2) ≈ 1.5538 |
+| `cert/verify.py`, `cert/cert.txt` | Computer-checked part of theorem 2: `python3 cert/verify.py` (a few seconds) |
+| `checks/ref2/cert_lip.py` | Independent re-implementation of the same check |
+| `checks/` | Numerical attempts to break the lemmas and the strategy |
+| `src/` | Exact solver for small n, brute force, simulator |
+| `fluid/` | Searches for better strategies |
+| `sqrt2_prove/` | Work that led to theorem 3 and a partial result on the continuous model for √2 |
+| `referee3/` | The referee's own checks of theorem 3 |
+| `local/` | Continuous model for √2: notes (`REDUCTION.md`, `CLAIM.md`) and numerical tools |
+| `sqrt2_refute/` | Search for a Maker win above √2 |
+| `prove_P/`, `transfer/` | Unfinished work in progress on the two missing steps for √2. Unchecked; do not rely on it |
+
+Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
+
+## What was tried for √2, and why it failed
+
+1. **Mirror strategy** (free edges go uniformly between vertices like u and vertices like v). A random search found
+   no attack better than a star, but there is one: Maker first raises centres b to level 1−x, then plays u at level x
+   against them. Every Breaker move is then forced, and two such vertices u, u' reach q threats at level 1/2
+   for every q²/n < 8/3. So the random search was misleading.
+2. **Local criterion** (theorem 2). It can never give a constant ≤ √2, and numerically it stops at about 1.460.
+   The loss comes from a small hedge that must already be paid at fresh vertices.
+3. **What a proof of √2 would need.** In each attack examined by hand, Maker needs so many prepared vertices that
+   Breaker's threat-closing edges give those vertices enough extra claims to pay for the hedging. This is a heuristic.
+   Turning it into a proof needs a potential that tracks such credits globally; I do not have one.
+
+## Later work on √2 (status: open)
+
+4. **A purely local Breaker.** In an idealised continuous model Breaker spends each turn only on vertices of the same kind as the
+   two Maker has just played, and needs no hedging. At q²/n = 2 no Maker plan found so far beats it (numerical search only).
+   By hand: if every unclaimed pair j, k satisfies T_j(k) + x_k + sqrt|U_j ∩ U_k| ≤ 1, then this Breaker is safe in the model
+   (`local/REDUCTION.md`). That inequality passes every search but is **not proved**. A proof would still have to be
+   carried over from the model to the real game, which is also open.
+5. **Simulation of the 1.462 strategy** (`checks/sim2/`): no losses in 195 logged games plus several thousand from a search,
+   n up to 12000. Its "big vertex" step was never triggered, so that step is untested by simulation.
+6. **Search for a Maker win above √2** (`sqrt2_refute/`): none found in a small numerical search.
+7. **Exact solver:** n = 10, q = 3 stopped after 5400 s without an answer.
+
+**Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
+have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

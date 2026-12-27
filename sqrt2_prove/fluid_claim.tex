@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}
+\title{The local Breaker at $\beta=2$: a reduction, a partial proof, and where it stops}\author{Working draft}\date{}
+\begin{document}\maketitle
+Notation of \texttt{local/CLAIM.md}: masses $m_i$ (total $1$), densities $d_{ij}$, open fractions $W_{ij}=e^{-2K_{ij}}F_{ij}$, $K=d*d$, $T_i(j)=\sum_km_kd_{ik}W_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $U_i$, $x_i$. As long as $S\le1$ at all plays, $F$ and $W$ are non-increasing and $F\le1$. For a set $A$ of types, $|A|$ is its mass, $x_i(A)=\sum_{k\in A}m_kd_{ik}$, and $T_k(r;A^c)=\sum_{l\notin A}m_ld_{kl}W_{lr}$.
+\textbf{The claim $S\le1$ is not proved here.} Propositions 1 and 2 are proved; Section 3 is numerical.
+
+\section{Reduction to one vertex and one set (proved)}
+\[\text{(D)}\qquad x_i(A)^2\le|A|\quad\text{for every type $i$ and every set $A$ of types.}\]
+\begin{proposition} If (D) holds at some time, then (L) and $S_{ij}\le1$ hold for all pairs at that time.\end{proposition}
+\begin{proof} Let $0\le f\le1$ be a function of the types and $A_s=\{f>s\}$. By (D) and Jensen,
+\begin{equation}\label{lc}\textstyle\sum_km_kd_{ik}f(k)=\int_0^1x_i(A_s)\,ds\le\int_0^1|A_s|^{1/2}ds\le\big(\sum_km_kf(k)\big)^{1/2}.\end{equation}
+$f=W_{\cdot j}$ gives (L). With $U_j\le(1-x_j)^2$ we get $S_{ij}\le\sqrt{U_j}+x_j\le1$.\end{proof}
+So the claim follows if (D) can be propagated in time. ((D) was listed in \texttt{CLAIM.md} as a stronger numerical fact; the point is that it is sufficient, also for non-uniform $W_{\cdot j}$, and involves one root only.)
+
+\section{A first violation needs a special pattern (proved)}
+\begin{proposition}\label{P} Suppose (D) holds for all types and sets up to a time $t$. Let $r$ be a type and $A$ a set such that, before $t$, no play $(r,k)$ with $k\in A$ and $T_k(r;A^c)>0$ is followed by a play $(r,l)$ with $l\notin A$. Then $x_r(A)^2\le|A|$ at time $t$ with strict slack unless Maker plays a star; so (D) for $(r,A)$ is not violated first by such a history.\end{proposition}
+\begin{proof} Let $u=\sum_{k\in A}m_kW_{rk}$, $V=\sum_{l\notin A}m_lW_{rl}$, $X=x_r$; $u+V\le(1-X)^2$. A play $(r,k)$, $k\in A$, that raises $X$ by $dX$ lowers $u$ by $2(1-T_r(k)-T_k(r;A^c))dX$, and $T_r(k)\le X$.
+
+\emph{First stage}: up to a time $\tau$ all plays of $r$ into $A$ have $T_k(r;A^c)=0$. Each of them changes $\sqrt u$ by at most $-\frac{1-X}{\sqrt u}dX\le-dX$; other plays do not raise $u$. So $x_r(A)+\sqrt u\le\sqrt{|A|}$ at time $\tau$.
+
+\emph{Second stage}: after $\tau$ all plays of $r$ go into $A$. Let $u_1,V_1$ be the values at $\tau$, $s^2=u_1+V_1$, so $s\le1-X_\tau$, and $\alpha=u_1/s^2$, $b=V_1/s^2=1-\alpha$. We show that $r$ plays at most $\sqrt{u_1}$ into $A$ from now on. If $b=0$ this is the first stage, so let $b>0$; also let $\alpha>0$. Measure the plays by $y=(X-X_\tau)/s$. For the play at $y$ with partner $k_y$ let $\delta_y(l)=s\,d_{k_yl}$ (at that time) on $A^c$, and let $\mu$ be the measure $m_lW_{rl}(\tau)/s^2$ on $A^c$, of mass $b$. By \eqref{lc} for $k_y$, $\int_B\delta_yd\mu\le\sqrt{\mu(B)}$ for all $B$. For $y'<y$ we have $W_{k_{y'}k_y}\le e^{-2K}\le e^{-2\langle\delta_{y'},\delta_y\rangle}$, with the inner product of $L^2(\mu)$, since densities only grow and $W_{rl}\le1$. Also $W_{rl}\le W_{rl}(\tau)e^{-2D(l)}$, $D=\int_0^y\delta$. Hence $(1-T_r(k_y))/s\ge1-y+\int_0^y(1-e^{-2\langle\delta_{y'},\delta_y\rangle})dy'$, and $\frac1s\int T_{k}(r;A^c)\,dy\le\frac12\int(1-e^{-2D})d\mu$. So the closed part of $A$ satisfies
+\[\frac{u_1-u}{s^2}\ \ge\ 2y-y^2+2\kappa-\int(1-e^{-2D})\,d\mu,\qquad\kappa=\iint_{y'<y''<y}(1-e^{-2\langle\delta_{y'},\delta_{y''}\rangle}).\]
+By Lemma \ref{core} the right side exceeds $y^2$ when $y^2=1-b=\alpha$. But the left side is at most $\alpha$. So $y$ never reaches $\sqrt\alpha$, i.e.\ $X-X_\tau<\sqrt{u_1}$, and $x_r(A)<\sqrt{|A|}$.\end{proof}
+\begin{lemma}\label{core} Let $0<y<1$, let $\mu$ have mass $b=1-y^2$, and let $\delta_t\ge0$ $(0\le t\le y)$ satisfy $\int_B\delta_td\mu\le\sqrt{\mu(B)}$ for all $B$. Then $2y-2y^2+2\kappa-\int(1-e^{-2D})d\mu>0$.\end{lemma}
+\begin{proof} Let $z=y/\sqrt b$, and let $p\in[0,1]$ be given by $\int Dd\mu=y\,p\sqrt b$. By Jensen $\int(1-e^{-2D})d\mu\le b(1-e^{-2zp})$.
+Let $m\ge1$, $M=m/\sqrt b$, $\hat\delta=\min(\delta,M)$. Then $\int(\delta_t-\hat\delta_t)d\mu\le\max_B(\sqrt{\mu(B)}-M\mu(B))=\frac1{4M}$. The decreasing rearrangement of $\hat\delta_t$ is weakly majorised by the derivative of $\min(Ms,\sqrt s)$, so $\|\hat\delta_t\|_2^2\le1+\frac14\ln(M^2b)=1+\frac12\ln m=:Y$, and $\langle\hat\delta_{t'},\hat\delta_t\rangle\le Y$. By concavity $1-e^{-2w}\ge cw$ on $[0,Y]$ with $c=c(m)=(1-e^{-2Y})/Y$. So
+\[2\kappa\ge c\Big\|\int\hat\delta_tdt\Big\|_2^2\ge\frac cb\Big(\int\!\!\int\hat\delta_tdt\,d\mu\Big)^2\ge c\,b\,z^2\Big(p-\frac1{4m}\Big)_+^2 .\]
+Since $\frac{2y-2y^2}{b}-1=-\frac{1-y}{1+y}$ and $y=z/\sqrt{1+z^2}$ gives $\frac{1-y}{1+y}=(\sqrt{1+z^2}-z)^2=e^{-2\sigma}$ with $\sigma=\operatorname{arsinh}z$, it is enough that for a suitable $m$
+\[e^{-2zp}+c(m)\,z^2\big(p-\tfrac1{4m}\big)_+^2>e^{-2\sigma}.\]
+This is clear if $zp<\sigma$. Let $zp\ge\sigma$.
+
+\emph{$z\ge1$, $m=z$}: the second term is at least $(1-e^{-2})A(z)$, $A(z)=(\sigma-\frac14)^2/(1+\frac12\ln z)$. $A$ is increasing: this means $4z(1+\frac12\ln z)\ge\sqrt{1+z^2}(\sigma-\frac14)$, which follows from $\sqrt{1+z^2}\le\sqrt2z$ and $\sigma\le\ln z+\operatorname{arsinh}1$. And $(1-e^{-2})A(1)>0.34>0.18>e^{-2\operatorname{arsinh}1}\ge e^{-2\sigma}$.
+
+\emph{$z\le1$, $m=1$}: $\sigma\ge z-\frac{z^3}6\ge\frac56z$, so the second term is at least $(1-e^{-2})(\frac7{12}z)^2>0.29z^2$, while $e^{-2\sigma}-e^{-2zp}\le e^{-2\sigma}-e^{-2z}\le2(z-\sigma)e^{-2\sigma}\le\frac{z^3}3e^{-5z/3}<0.08z^2$.\end{proof}
+
+\section{What is missing, and what the numerics say (not proved)}
+The open case: $r$ plays into $A$ at a partner $k$ that has open threats at $r$ outside $A$, and \emph{later} plays outside $A$.
+
+\textbf{The estimates above are not enough for it.} Keep only the facts used in Proposition \ref{P} (the decay $e^{-2K}$, (D) for the partners, $U_r\le(1-x_r)^2$). Then Maker can break (D): let $|A|=a$ be tiny, play $x_1=0.07\sqrt a$ at partners with uniform level $\sqrt{1-a}$ on $A^c$, then close $A^c$ with fresh partners, then play a star on $A$. This gives $x_r(A)\approx1.0024\sqrt a$ as $a\to0$ (ODE integration, and to leading order $\sqrt{1-f^2}+f(1-\sqrt{1-e^{-2}})$ at $f=x_1/\sqrt a$).
+
+\textbf{The real system does not allow this.} A partner with level $p\sqrt{1-a}$ on $A^c$ has itself closed most of $A^c$, so $W_{kl}$ is small for the later partners $l\notin A$ and the plays at $k$ no longer count in $T_r(l)$. \texttt{threestage.cpp} plays the schedule in the full system. For $a=10^{-2}$, $f=0.01$, $p=1$ it gives $0.61$, against $0.96$ without the first stage (for $a=10^{-3}$: $0.47$ against $0.92$). The baselines are below the exact value $1$ because the last star is very sensitive to the step size, so these runs show a large loss but could not resolve an effect of $0.1\%$.
+
+\textbf{Missing lemma (guess).} Some bound of the form: if $k$ has level $p\sqrt{|B|}$ on $B$, then $\sum_{l\in B}m_lW_{kl}$ is at most about $(1-p)^2|B|$ plus a term for the overlaps that $k$ itself has collected. In the potential $x_r(A)+\sqrt{u+2Q}-\sqrt{2Q}$, $2Q=(1-X)^2-U_r$, this cost has to be charged before $A^c$ is closed.
+
+\textbf{Random search} (\texttt{lem\_tiny.cpp}, a copy of \texttt{local/lem.cpp} with masses down to $10^{-7}$ and adaptive steps; 5 types, 6 phases, about 20 s each): the largest $x_i(A)/\sqrt{|A|}$ was $0.985$, and for $|A|\le0.1$, $0.01$, $0.001$ it was $0.955$, $0.86$, $0.61$. The search is weak for tiny $|A|$: it does not even recover the star value $1$ there. Without the adaptive step the same search reports values above $3$; these are overshoot errors, not counterexamples.
+
+\section{From the fluid claim to the real game}
+Even a full proof of (D) would leave: (a) Maker need not be type-uniform, so ``free claims go to pairs of the same type'' has no meaning yet; one needs a rule choosing pairs similar to $uv$, or random hedges whose survival numbers imitate $W$; (b) (D) for all vertices uses $W_{kk'}$ of \emph{pairs of partners}, i.e.\ control of codegrees and not only of $|N(u)\cap U_v|$ as in Lemmas 4--6 of Theorem 2; (c) exceptional pairs, where the cleaning step of Theorem 2 should apply; (d) slack: the claim is tight at the star, so $\beta=2+\delta$ must give a uniform margin along all plays.
+\end{document}

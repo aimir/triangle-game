@@ -1,0 +1,16 @@
+n=1030 beta=2.144659194174757 mk=star eps=0.002 csv=1 cp=9 sec=15 tmax=6000
+n=1030 beta=2.144659194174757 mk=star eps=0.005 csv=1 cp=9 sec=15 tmax=6000
+n=1030 beta=2.144659194174757 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=1030 beta=2.3 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=2031 beta=2.144755277695716 mk=star eps=0.002 csv=1 cp=9 sec=15 tmax=6000
+n=2031 beta=2.144755277695716 mk=star eps=0.005 csv=1 cp=9 sec=15 tmax=6000
+n=2031 beta=2.144755277695716 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=2031 beta=2.3 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=4032 beta=2.1450882857142854 mk=star eps=0.002 csv=1 cp=9 sec=15 tmax=6000
+n=4032 beta=2.1450882857142854 mk=star eps=0.005 csv=1 cp=9 sec=15 tmax=6000
+n=4032 beta=2.1450882857142854 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=4032 beta=2.3 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=8000 beta=2.145124 mk=star eps=0.002 csv=1 cp=9 sec=15 tmax=6000
+n=8000 beta=2.145124 mk=star eps=0.005 csv=1 cp=9 sec=15 tmax=6000
+n=8000 beta=2.145124 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000
+n=8000 beta=2.3 mk=star eps=0.01 csv=1 cp=9 sec=15 tmax=6000

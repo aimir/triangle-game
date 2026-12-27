@@ -1,0 +1,10 @@
+n=8 q=2 BANK: MAKER  nodes=118 tt=118 t=0.0s
+n=8 q=2 orig: MAKER  nodes=60 tt=60 t=0.0s
+n=8 q=3 BANK: BREAKER  nodes=312 tt=312 t=0.0s
+n=8 q=3 orig: BREAKER  nodes=7503 tt=7503 t=0.4s
+n=9 q=3 BANK: BREAKER  nodes=1490 tt=1490 t=0.1s
+n=9 q=3 orig: BREAKER  nodes=1005705 tt=1005705 t=62.5s
+n=10 q=3 BANK: BREAKER  nodes=9114 tt=9114 t=1.2s
+Terminated
+n=11 q=3 BANK: BREAKER  nodes=94039 tt=94039 t=16.1s
+n=11 q=3 orig: timeout nodes=5368832 tt=5368815

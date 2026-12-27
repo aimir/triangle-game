@@ -1,0 +1,2 @@
+M=60 part1: 132 tests, 0 violations, largest p/bound 0.793 (a=8 eps=0.05 rho=0.7 p=0.7623 bound=0.9608)
+M=60 part2: 48 tests, 0 violations, largest p/bound 0.882 (a=3 j0=3 eps=0.05 p=0.8816 bound=1)

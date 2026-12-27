@@ -1,0 +1,1 @@
+n=11 q=3 BANK: BREAKER  nodes=94039 tt=94039 t=16.2s

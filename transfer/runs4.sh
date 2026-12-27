@@ -1,0 +1,1 @@
+for args in "4 4 7 2.0 1 41 150 .01 .1" "4 6 6 2.0 1 42 150 .01 .1" "4 4 7 2.0 1 43 150 .01 .05" "5 4 8 2.0 1 44 200 .01 .3" "4 1 7 2.0 0 45 60 .01 .1" "4 1 7 2.0 0 46 60 .01 .05"; do echo "$args"; done | xargs -P1 -I{} sh -c './blind {} > out_$(echo {} | tr " " _).txt; head -1 out_$(echo {} | tr " " _).txt >> runs4.log; tail -1 out_$(echo {} | tr " " _).txt >> runs4.log'

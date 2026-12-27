@@ -1,0 +1,55 @@
+n=1030 beta=2.144659194174757 mk=star sec=25 csv=1 seed=1 cp=0.02
+n=1030 beta=2.144659194174757 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=1 cp=0.02
+n=1030 beta=2.144659194174757 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=1 cp=0.02
+n=1030 beta=2.144659194174757 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=1030 beta=2.144659194174757 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=1030 beta=2.144659194174757 mk=star sec=25 csv=1 seed=2 cp=0.02
+n=1030 beta=2.144659194174757 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=2 cp=0.02
+n=1030 beta=2.144659194174757 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=2 cp=0.02
+n=1030 beta=2.144659194174757 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=2 cp=0.02
+n=1030 beta=2.144659194174757 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=2 cp=0.02
+n=1030 beta=2.144659194174757 mk=star sec=25 csv=1 seed=3 cp=0.02
+n=1030 beta=2.144659194174757 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=3 cp=0.02
+n=1030 beta=2.144659194174757 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=3 cp=0.02
+n=1030 beta=2.144659194174757 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=3 cp=0.02
+n=1030 beta=2.144659194174757 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=3 cp=0.02
+n=2031 beta=2.144755277695716 mk=star sec=25 csv=1 seed=1 cp=0.02
+n=2031 beta=2.144755277695716 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=1 cp=0.02
+n=2031 beta=2.144755277695716 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=1 cp=0.02
+n=2031 beta=2.144755277695716 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=2031 beta=2.144755277695716 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=2031 beta=2.144755277695716 mk=star sec=25 csv=1 seed=2 cp=0.02
+n=2031 beta=2.144755277695716 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=2 cp=0.02
+n=2031 beta=2.144755277695716 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=2 cp=0.02
+n=2031 beta=2.144755277695716 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=2 cp=0.02
+n=2031 beta=2.144755277695716 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=2 cp=0.02
+n=2031 beta=2.144755277695716 mk=star sec=25 csv=1 seed=3 cp=0.02
+n=2031 beta=2.144755277695716 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=3 cp=0.02
+n=2031 beta=2.144755277695716 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=3 cp=0.02
+n=2031 beta=2.144755277695716 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=3 cp=0.02
+n=2031 beta=2.144755277695716 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=3 cp=0.02
+n=4032 beta=2.1450882857142854 mk=star sec=25 csv=1 seed=1 cp=0.02
+n=4032 beta=2.1450882857142854 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=1 cp=0.02
+n=4032 beta=2.1450882857142854 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=1 cp=0.02
+n=4032 beta=2.1450882857142854 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=4032 beta=2.1450882857142854 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=4032 beta=2.1450882857142854 mk=star sec=25 csv=1 seed=2 cp=0.02
+n=4032 beta=2.1450882857142854 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=2 cp=0.02
+n=4032 beta=2.1450882857142854 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=2 cp=0.02
+n=4032 beta=2.1450882857142854 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=2 cp=0.02
+n=4032 beta=2.1450882857142854 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=2 cp=0.02
+n=4032 beta=2.1450882857142854 mk=star sec=25 csv=1 seed=3 cp=0.02
+n=4032 beta=2.1450882857142854 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=3 cp=0.02
+n=4032 beta=2.1450882857142854 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=3 cp=0.02
+n=4032 beta=2.1450882857142854 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=3 cp=0.02
+n=4032 beta=2.1450882857142854 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=3 cp=0.02
+n=8000 beta=2.145124 mk=star sec=25 csv=1 seed=1 cp=0.02
+n=8000 beta=2.145124 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=1 cp=0.02
+n=8000 beta=2.145124 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=1 cp=0.02
+n=8000 beta=2.145124 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=8000 beta=2.145124 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=11935 beta=2.144950822371177 mk=star sec=25 csv=1 seed=1 cp=0.02
+n=11935 beta=2.144950822371177 mk=pair p1=0.6 p2=8 p3=4 sec=25 csv=1 seed=1 cp=0.02
+n=11935 beta=2.144950822371177 mk=pair p1=0.35 p2=3 p3=10 sec=25 csv=1 seed=1 cp=0.02
+n=11935 beta=2.144950822371177 mk=forced mu=1 m=1 nb=1.437 kf=0.3 c4=0.218 s0=0 set=0.381 hi=0.608 lo=0.295 mar=0.015 kap=0.966 stopU=0.7 c1=0 c2=2.111 c3=0.431 K=14 lev=0.635 rr=2 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02
+n=11935 beta=2.144950822371177 mk=forced mu=3 m=1 nb=1.197 kf=0.397 c4=0 s0=0 set=0.365 hi=0.558 lo=0.53 mar=0.272 kap=0.978 stopU=0.722 c1=0 c2=2.111 c3=0.275 K=14 lev=0.685 rr=0 fin=0.2 rounds=1 sec=70 csv=1 seed=1 cp=0.02

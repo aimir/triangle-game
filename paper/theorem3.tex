@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\thr}{\mathrm{th}}
+\title{A two-state criterion for Breaker in the triangle game}\author{}\date{}
+\begin{document}\maketitle
+This note improves the constant of \texttt{paper/theorem2.tex} (called [T2] below; notation, strategy and lemmas are taken from there).
+In [T2] the number of hedges at $u$ depends only on the levels, and every vertex is assumed to sit on the worst possible survival curve $\nu=N(M)$. Here Breaker uses the \emph{pair} (level, survival number) of both end points, so a partner whose survival number is already small pays less, and a partner may use its surplus $1-\nu$ to pay for the hedges of the other end.
+
+\section{The criterion}
+Let $0<X<1$ and $\Sigma=[0,X]\times[0,1]$. Let $p:[0,X]\to[0,\infty)$ be Lipschitz and $N(a)=\exp(-\int_0^ap)$. Let $G:\Sigma\to\mathbb R$ be continuous and, for a finite division of $\Sigma$ into closed rectangles (\emph{cells}), equal to a polynomial $G_D$ on each cell $D$; let $G(X,z)\le0$ for all $z$. Put $S=\{s\in\Sigma:G(s)>0\}$ and assume $(0,1)\in S$. For $s=(a,z)$ write $\nu(s)=zN(a)$. For a cell $D\ni s$, $\nu'\in[0,1]$, $h\ge0$ let
+\[J_D(s;\nu',h)=-\nu'a+\nu'\,\partial_aG_D(s)+z\,\partial_zG_D(s)\Big(p(a)\nu'-\frac h{G(s)}\Big).\]
+A pair $(s,s')$, $s=(a,z)$, $s'=(a',z')$, of elements of $S$ is \emph{feasible} if there are $h,h'\ge0$ with
+\begin{align}
+&\nu(s')a+\nu(s)a'+h+h'<1,\tag{C1}\\
+&h'<1+J_D(s;\nu(s'),h)\ \ (\forall D\ni s),\qquad h<1+J_{D'}(s';\nu(s),h')\ \ (\forall D'\ni s'),\tag{C2}\\
+&h>p(a)G(s)\nu(s')\ \text{ if }z=1,\qquad h'>p(a')G(s')\nu(s)\ \text{ if }z'=1.\tag{C3}
+\end{align}
+\begin{theorem}\label{main} If all pairs $(s,s')\in S\times S$ are feasible, then $q^*(n)\le(\sqrt{\beta_0}+o(1))\sqrt n$ with $\beta_0=1/G(0,1)$.\end{theorem}
+If $G$ does not depend on $z$ and $h,h'$ are taken minimal in (C3), this is the criterion of [T2] (with $W=\beta_0G$, $p=\beta_0\rho$, $e=1$ minus the loss rate).
+\begin{corollary}\label{cor} $q^*(n)\le(\sqrt{\beta_0}+o(1))\sqrt n$ with $\beta_0=\frac{500000}{237177}<2.10814$; in particular $q^*(n)\le(1.452+o(1))\sqrt n$.\end{corollary}
+
+\section{Proof of the theorem}
+Fix $\beta>\beta_0$ (and $\beta\le2\beta_0$), $q=\lceil\sqrt{\beta n}\rceil$, and put $4c=\beta/\beta_0-1$, $c_1=c/(2\beta)$, $K=\{s\in\Sigma:G(s)\ge c_1\}$. $K$ is a compact subset of $S$; as $G$ is Lipschitz and $G(X,\cdot)\le0$, all $(a,z)\in K$ have $a\le X-c_2$ for some $c_2>0$.
+\begin{lemma}[choice of the hedges]\label{sel} There are a Lipschitz function $h:K\times K\to[0,1]$ and $\eta\in(0,\frac1{10})$ such that for all $s=(a,z)$, $s'=(a',z')$ in $K$, with $h=h(s;s')$, $h'=h(s';s)$:
+\begin{itemize}\item[(i)] $\nu(s')a+\nu(s)a'+h+h'\le1-4\eta$;
+\item[(ii)] $h'\le1+J_D(s;\nu(s'),h)-3\eta$ for every cell $D$ at distance at most $\eta$ from $s$ ($\partial G_D$ is evaluated at $s$ by extending the polynomial);
+\item[(iii)] if $z\ge1-\eta$, then $h\ge p(a)G(s)\nu(s')+4\eta$.\end{itemize}\end{lemma}
+\begin{proof} Let $(s_0,s_0')\in K\times K$ and let $h_0,h_0'$ be as in (C1)--(C3). There are finitely many closed cells, so every cell that contains a point close enough to $s_0$ contains $s_0$; if $z_0<1$ then $z<1$ for all points close to $s_0$. All conditions are strict inequalities between continuous functions. So the same numbers $h_0,h'_0$ satisfy (C1)--(C3) for all pairs in a neighbourhood of $(s_0,s'_0)$. Take a finite subcover of $K\times K$ and a subordinate Lipschitz partition of unity, and let $F=(F_1,F_2):K\times K\to[0,1]^2$ be the corresponding convex combination of the pairs $(h_0,h_0')$. For fixed $(s,s')$ conditions (C1)--(C3) are finitely many \emph{linear} inequalities in $(h,h')$, so $F(s,s')$ satisfies them. The conditions are symmetric under exchanging $(s,h)$ and $(s',h')$, so $h(s;s'):=\frac12(F_1(s,s')+F_2(s',s))$ and $h(s';s)=\frac12(F_1(s',s)+F_2(s,s'))$ also satisfy them. This function is Lipschitz. If (i), (ii) or (iii) failed for every $\eta>0$, there would be a sequence of counterexamples with $\eta\to0$ and with a fixed cell $D$ in (ii), and a limit point in $K\times K$ would violate one of the strict inequalities (C1)--(C3) by continuity.\end{proof}
+Constants $C,C_0,C_1,\dots$ below depend on $\beta$ and the data $p,G,h,\eta$ only. In particular $C_0=2+\max G/\eta$. Then $\eps>0$ is small in terms of these, and $n$ is large in terms of $\eps$. $\ell=\lfloor\eps q\rfloor$, $\lambda=\frac{2\ln n}{\eps n}$.
+
+\paragraph{State of a vertex.} For every vertex $v$ Breaker keeps numbers $M_v$ (initially $0$) and $y_v$ (initially $1$), and $s_v=(M_v,z_v)$ with $z_v=y_v/N(M_v)$; so $\nu(s_v)=y_v$. When Maker claims $uv$, then with all values before the move
+\[M_u\mathrel{+}=\frac{y_v}q,\qquad y_u\mathrel{\cdot}=\exp\Big(-\frac{h(s_u;s_v)}{q\,G(s_u)}\Big),\]
+and the same with $u,v$ exchanged; states of other vertices do not change. These numbers are functions of the play. As in [T2], $\nu_v$ is the product of the factors $1-1/|U_v|$ over the hedges chosen at $v$, and $\nu^v_w$ is the value of $\nu_w$ at the start of the turn in which Maker claimed $vw$.
+
+\paragraph{Strategy.} It is the strategy of [T2] with $h_{u|v}=\lceil q\,h(s_u;s_v)\rceil$, $h_{v|u}=\lceil q\,h(s_v;s_u)\rceil$ (values before the move) and otherwise the same definitions: $\thr(uv)=|N(u)\cap U_v|+|N(v)\cap U_u|$, $Q(uv)=\thr(uv)+h_{u|v}+h_{v|u}$, the demands $D_u\mathrel{+}=q-|N(u)\cap U_v|-h_{v|u}-\lceil6\eps q\rceil$, the sets $N_j(u)$, bad vertices, big vertices, risky pairs, and the four steps (threats, hedging, cleaning, greedy). It stops at the first turn at whose start $Q(uv)+3\ell>q$, or after which some degree exceeds $C_0q$, or after which a non-closed vertex has a state outside $K$ (then $h$ would not be defined). We show that with probability $1-o(1)$ it never stops, so that Breaker wins.
+
+\paragraph{What carries over literally.} Lemma 3 of [T2] (at the end of every turn $D_v-b_v\le\eps n$ for non-closed $v$) uses only $Q(uv)=\thr+h_{u|v}+h_{v|u}$, the form of the demands and the greedy step. Lemmas 4--6 of [T2] (concentration, shrinking, at most $k'=O_\eps(\ln n)$ bad vertices for all sets $N_j(u)$, $j\ge1$, together) use only that all moves except the end points of the hedges are determined by the past, that hedges are uniform in the current $U$, and that degrees are at most $C_0q$. They concern the numbers $\nu_v$. All this holds here: the states $(M,y)$, and so the hedge numbers, are functions of the play, the processes in these lemmas are now frozen at the stopping time defined above, and $\eps$ is chosen after the new constant $C_0$ and after the Lipschitz constant of $h$. So with probability $1-o(1)$: if $uv$ is unclaimed and $v$ is not $4$-bad for any $N_j(u)$, then
+\begin{equation}\label{T}|N(u)\cap U_v|\le\nu_v\sum_{w\in N(u)}\nu_w^u+4\eps C_0q+\lceil\eps q\rceil .\end{equation}
+
+\begin{lemma}\label{state} While the strategy has not stopped, at the end of every turn every non-closed $u$ satisfies: (1) $s_u\in K$ and $z_u\le1$; (2) $|U_u|\le q^2G(s_u)$; (3) $\nu_u\le y_u$; (4) $d_u\le C_0q-1$.\end{lemma}
+\begin{proof} Induction on turns. At the start $s_u=(0,1)$, $\nu_u=y_u=1$ and $|U_u|<n\le q^2/\beta<q^2G(0,1)$, and $G(0,1)=1/\beta_0\ge c_1$. Let $u$ be non-closed at the end of turn $t$, and consider a turn $r\le t$ in which Maker played at $u$, with partner $v$; quantities below are at the start of turn $r$, when $u$ and $v$ are not closed and satisfy (1)--(4) by induction.
+
+(3): $h_{u|v}\ge q\,h(s_u;s_v)$ hedges are chosen at $u$, each with a factor at most $1-1/|U_u|\le\exp(-1/(q^2G(s_u)))$ by (2). So $\nu_u$ is multiplied by at most the factor of $y_u$. With \eqref{T} and (3) for all vertices, if $v$ is not $4$-bad for any $N_j(u)$ we get
+\begin{equation}\label{T2}|N(u)\cap U_v|\le(y_vM_u+C_1\eps)q .\end{equation}
+
+$z_u\le1$: with $h=h(s_u;s_v)$, $\ln z_u$ changes by $\frac1q\big(p(M_u)y_v-h/G(s_u)\big)+O(q^{-2})$. If $z_u\ge1-\eta$ this is at most $-\frac{4\eta}{q\max G}+O(q^{-2})<0$ by Lemma \ref{sel}(iii). If $z_u<1-\eta$, then $z_u$ remains below $1$, because it changes by $O(1/q)$ only.
+
+(2): let $s=s_u$ before and $s^+$ after turn $r$, so $s^+\in\Sigma$ for large $n$, and
+\[s^+-s=\frac1q\Big(y_v,\ z_u\big(p(M_u)y_v-h/G(s)\big)\Big)+O(q^{-2}).\]
+$G$ is a polynomial on the intersection of the segment $[s,s^+]$ with each cell, and these intersections are intervals. All cells that occur have distance at most $\eta$ from $s$. So $G(s^+)-G(s)$ is an average of the numbers $\nabla G_D(s)\cdot(s^+-s)+O(q^{-2})$ over such cells $D$, and Lemma \ref{sel}(ii) with $\nu(s_v)=y_v$ gives
+\[G(s^+)-G(s)\ge\frac1q\big(h(s_v;s_u)-1+y_vM_u+3\eta\big)-Cq^{-2}.\]
+If $v$ is not $4$-bad for any $N_j(u)$, then by \eqref{T2} the demand $D_u$ grows in turn $r$ by at least
+\[q\big(1-y_vM_u-h(s_v;s_u)-C_2\eps\big)\ge q^2\big(G(s)-G(s^+)\big)+2\eta q .\]
+In the at most $k'$ other turns, $D_u$ changes by at least $-C_3q$ and $q^2|G(s)-G(s^+)|\le C_3q$. Summing over all turns at $u$, we get $D_u\ge q^2(G(0,1)-G(s_u))+2\eta qd_u-C_4k'q$ at the end of turn $t$. By Lemma 3 of [T2], $|U_u|\le n-b_u\le n-D_u+\eps n$. Since $q^2G(0,1)=q^2/\beta_0\ge(1+4c)n$, for small $\eps$ and large $n$
+\[|U_u|\le q^2G(s_u)-2cn-2\eta qd_u .\]
+This is (2). As $|U_u|>0$, it also gives $G(s_u)\ge2cn/q^2\ge c_1$, so $s_u\in K$, and $d_u\le q\max G/(2\eta)\le C_0q-1$.\end{proof}
+So neither the degree condition nor the condition on the states ever stops the strategy (a vertex closed in a turn had degree at most $C_0q-1$ before it).
+
+\paragraph{Exceptional pairs.} Lemma 8 of [T2] and its proof hold with one change: if $u$ is not $4$-bad for any $N_j(v)$ and $v$ is not $4$-bad for any $N_j(u)$, then \eqref{T2} for both ends and Lemma \ref{sel}(i) give $Q(uv)\le q(y_vM_u+y_uM_v+h(s_u;s_v)+h(s_v;s_u)+C_5\eps)\le q(1-4\eta+C_5\eps)<(1-2\eta)q$. So a pair becomes risky only if it is exceptional, a non-closed vertex has at most $2\eps^3n+k'$ risky pairs, and big vertices are closed in $O_\eps(\sqrt n\ln n)$ turns. Lemma 9 of [T2] ($Q(uv)<(1-\eta)q$ for all unclaimed $uv$ at the start of every turn) needs that $Q(uv)$ does not grow in a turn that does not touch $u$ or $v$, and grows by at most a constant $C_7$ otherwise. The first is clear, as then $s_u,s_v$ do not change. For the second: $\thr(uv)$ grows by at most $1$, the states of $u$ and $v$ lie in $K$, where $G\ge c_1$, so they move by $O(1/q)$, and $h$ is Lipschitz, so each hedge number changes by $O(1)$. The rest of the proof is unchanged. So steps 1--3 always need at most $(1-\eta+3\eps)q<q$ edges, the strategy never stops, and Theorem \ref{main} follows.\qed
+
+\section{The certificate}\label{cert}
+The file \texttt{table.txt} contains nodes $0=a_0<\dots<a_{31}=X=0.99$ and $0=z_0<\dots<z_{10}=1$, numbers $p_i\ge0$ and $\Lambda_{ij}$, all as finite decimals. Let $p$ be linear and $\Lambda$ bilinear between nodes, and
+\[G(a,z)=\tfrac12(1-a)^2-\Lambda(a,z).\]
+The cells are the rectangles of the grid. $\Lambda_{31,j}\ge\frac12(1-X)^2$, so $G(X,\cdot)\le0$. $\Lambda$ is the ``loss'' against the ideal star. Since $\partial_aG=-(1-a)-\partial_a\Lambda$, (C2) becomes
+\[h'<1-\nu(s')\big(1+\partial_a\Lambda_D+z\,p\,\partial_z\Lambda_D\big)+\frac{z\,\partial_z\Lambda_D}{G}\,h .\]
+$\partial_z\Lambda\ge0$ in all cells, so the coefficient $\kappa_D=z\partial_z\Lambda_D/G$ is non-negative.
+\begin{lemma} All pairs in $S\times S$ are feasible for this table.\end{lemma}
+\begin{proof}[Proof (computer)] A \emph{block} is a sub-rectangle $B=[a^-,a^+]\times[z^-,z^+]$ of a cell. For all $s\in B\cap S$ and all cells $D\ni s$ (these are the cell of $B$ and the neighbouring cells that $B$ touches) we have, by monotonicity bounding each factor separately ($p$ and $\partial_a\Lambda_D,\partial_z\Lambda_D$ are linear in each variable on a cell, and $\frac12(1-a)^2$ is monotone),
+\begin{gather*}\nu(s)\le\nu_B:=z^+N(a^-),\quad p(a)\le p_B,\quad G(s)\le G_B:=\tfrac12(1-a^-)^2-\min_{\text{corners}}\Lambda,\\\kappa_D(s)\ge\kappa_{B,D},\qquad 1+\partial_a\Lambda_D+zp\,\partial_z\Lambda_D\le\theta_{B,D},\end{gather*}
+with explicit $\kappa_{B,D}\ge0$, $\theta_{B,D}\ge0$. If $G_B\le0$ the block does not meet $S$. For two blocks $B,B'$ it is enough to have constants $h,h'\ge0$ with
+\[\nu_{B'}a^++\nu_Ba'^++h+h'<1,\quad h'<1-\nu_{B'}\theta_{B,D}+\kappa_{B,D}h\ (\forall D),\quad h<1-\nu_B\theta_{B',D'}+\kappa_{B',D'}h'\ (\forall D'),\]
+\[h>p_BG_B\nu_{B'}\text{ if }z^+=1,\qquad h'>p_{B'}G_{B'}\nu_B\text{ if }z'^+=1 .\]
+These conditions are linear, and the set of $(h,h')$ satisfying all but the first is closed under componentwise minima; the program finds the least solution by increasing $h$, $h'$ from their lower bounds, and then the inequalities are evaluated for the numbers found. If a pair of blocks fails, both blocks are divided into four and the $16$ pairs are examined, up to depth 8. The program \texttt{certify.cpp} does this for all pairs of blocks of the starting division (each cell into $3\times2$ blocks) and succeeds for all of them. Every strict inequality is required with a margin of $10^{-7}$; the calculation is in double precision, and all quantities are $O(1)$ except $\kappa\le10^3$ (larger values are replaced by $10^3$), so rounding errors are far below the margin. (Since $G$ occurs in the denominator of $\kappa$, errors are amplified near the edge of $S$; on a sample of large-$\kappa$ blocks the largest error of the capped $\kappa$, measured against exact rationals, was $1.05\cdot10^{-10}$. The outward-rounded program below does not depend on this estimate.) Command: \texttt{certify table.txt 8 0 3 2}.
+
+\texttt{verify.py} is a second implementation (different language and code path, its own subdivision into halves in each direction, margin $10^{-8}$, table properties checked in exact rational arithmetic). It accepts a pair only after evaluating all inequalities for explicit numbers $h,h'$. Run as \texttt{verify.py table.txt 11 k 40} for $k=0,\dots,39$ it leaves no pair undecided ($5.6\cdot10^7$ pairs examined). An earlier version of its search for $h,h'$ stopped too early and left some pairs undecided; only the search was changed, not the acceptance test. Neither of these two programs uses outward-rounded arithmetic; the margins above are what covers rounding.
+
+\texttt{refcheck.cpp} is a third program, written separately during a review of this text (the reviewer had also read the other two programs). It uses outward-rounded interval arithmetic (including a rigorous bound for $\exp$), exact dyadic block corners and exact integers for the table conditions. \texttt{refcheck table.txt 10} leaves no pair undecided ($5.1\cdot10^7$ pairs examined), and it still succeeds when a slack of $10^{-4}$ is demanded in every inequality (\texttt{refcheck table.txt 14 0 1 1e-4}).
+
+As a test of the programs: if $\Lambda$ is multiplied by $0.97$ in all rows except the last (which is kept, so that $G(X,\cdot)\le0$ still holds), \texttt{certify} and \texttt{refcheck} both report pairs that are not feasible. The smallest pointwise slack found in a scan (\texttt{pointcheck.py}) is about $1.1\cdot10^{-4}$, far above the margins.\end{proof}
+Since $\Lambda(0,1)=0.02564600$, we have $\beta_0=1/(\frac12-\Lambda(0,1))=500000/237177$, which proves Corollary \ref{cor}.
+\end{document}

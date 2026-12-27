@@ -1,0 +1,8 @@
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=34446 maxS/q=0.926(levels 0.45,0.57) maxQ/q=0.926 stage=5 rec: I1 level 0.57, open to A0 0.93, to F 0.15; I0 level 0.62, best S -0.01; t=29
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=34477 maxS/q=0.926(levels 0.38,0.65) maxQ/q=0.926 stage=5 rec: I1 level 0.65, open to A0 0.93, to F 0.07; I0 level 0.61, best S -0.01; t=29
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=32834 maxS/q=0.926(levels 0.44,0.57) maxQ/q=0.926 stage=5 rec: I1 level 0.57, open to A0 0.94, to F 0.09; I0 level 0.59, best S -0.01; t=27
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=32866 maxS/q=0.934(levels 0.40,0.65) maxQ/q=0.934 stage=5 rec: I1 level 0.65, open to A0 0.94, to F 0.02; I0 level 0.58, best S -0.01; t=27
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=34894 maxS/q=0.934(levels 0.46,0.57) maxQ/q=0.934 stage=5 rec: I1 level 0.57, open to A0 0.93, to F 0.15; I0 level 0.62, best S 0.93; t=29
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=34929 maxS/q=0.934(levels 0.41,0.62) maxQ/q=0.934 stage=5 rec: I1 level 0.62, open to A0 0.93, to F 0.10; I0 level 0.61, best S -0.01; t=28
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=33270 maxS/q=0.934(levels 0.44,0.57) maxQ/q=0.934 stage=5 rec: I1 level 0.57, open to A0 0.93, to F 0.10; I0 level 0.59, best S -0.01; t=27
+n=9000 q=136 beta=2.055 br=N mk=relabel seed=1 ok turns=33330 maxS/q=0.941(levels 0.40,0.65) maxQ/q=0.941 stage=5 rec: I1 level 0.65, open to A0 0.93, to F 0.02; I0 level 0.58, best S -0.01; t=27

@@ -1,0 +1,1 @@
+n=10 q=3 orig: timeout nodes=814080 tt=814067
