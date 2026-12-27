@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\title{Carrying the local Breaker over to the real game: an obstacle}\author{Working draft}\date{}
+\begin{document}\maketitle
+
+In the continuous model (\texttt{local/CLAIM.md}) Breaker answers a play between two types by free claims between the same two types. In the real game nobody announces types, so Breaker has to decide which vertices $v'$ are ``similar to $v$'' when Maker plays $uv$. This note says which notions of similarity fail, which one is left, and what would have to be proved about the model for the remaining one. It gives no new bound for $q^*(n)$.
+
+The first natural choice is to call vertices similar when they currently have about the same Maker degree. Sections 1--3 prove that this fails for every $\beta=q^2/n<8/3$ (Theorem \ref{obst}), although Breaker wins the game for every $\beta>2.1082$ by \texttt{paper/theorem3.tex}. The reason is that similarity by current degree has no memory. Maker makes a small set $A_1$ look like the bulk of the vertices while one vertex $i_1$ is raised on it, then moves the bulk so that it looks like another small set $A_0$, and raises $i_0$ on that. Each time the free claims at the centre go to the bulk, where they are useless, and the pair $i_0i_1$ ends up with about twice the threats of a star.
+
+\textbf{What Theorem \ref{obst} does not cover.} It is about rules that only claim threats and free pairs as described there. A Breaker who also closes the few pairs that are close to $q$ threats (``cleaning'', as in \texttt{paper/theorem2.tex}) stops this particular Maker, who uses only two centres. Against cleaning Maker needs a positive proportion of centres. I only computed that version, see Section \ref{num}.
+
+\section{The rule and the theorem}
+The \emph{level} of a vertex is its Maker degree divided by $q$. Fix $K\ge1$, put $\Delta=1/K$, and let $J_s=[s\Delta,(s+1)\Delta)$. The \emph{class} of a vertex is the $s$ with level in $J_s$.
+
+\medskip\noindent\textbf{Level rules.} After Maker claimed $uv$, Breaker first claims all threats (if there are more than $q$, Maker wins). He makes the remaining claims, called \emph{free}, one at a time. For each he chooses one end $z\in\{u,v\}$; this choice may depend in any way on the past, including his coin flips. Let $z'$ be the other end. He then claims $zw$ for a uniformly random $w$ among the \emph{candidates}: the vertices with $zw$ unclaimed that had the class of $z'$ just before Maker's move. If $z$ has no candidate he uses $z'$ instead of $z$; if neither end has one, he claims anything.
+
+\medskip The free choice of the end covers ``half at each end'' and ``always at the end that needs it more''.
+
+\begin{theorem}\label{obst} For $2<\beta<8/3$ there is $K_0$ such that for every $K\ge K_0$, $q=\lfloor\sqrt{\beta n}\rfloor$ and every level rule with $K$ classes, Maker has a strategy that wins with probability $1-o(1)$ as $n\to\infty$.\end{theorem}
+
+\section{Two tools}
+Two facts are used all the time. (a) Every Breaker claim (threat or free) contains an end of Maker's current edge. So a pair is unclaimed as long as neither of its ends has been played. (b) Suppose $N$ claims are made, each hitting a certain set of pairs with conditional probability at most $p$ given the past. Then the number of hits is stochastically dominated by a $\mathrm{Bin}(N,p)$ variable, so it is at most $2Np$ with probability $1-o(1)$ if $Np\to\infty$, and at most $\omega$ with probability $1-o(1)$ if $\omega/(Np)\to\infty$, $\omega\ge 1$.
+
+\begin{lemma}[Hiding]\label{hide} Let $V$ be a set that starts as $V_0$, $|V_0|=M$, and from which elements are removed one at a time, either a uniformly random element of the current $V$ (given the past), or an element chosen by any rule that depends on the past. Suppose at most $M-g$ elements are removed in total. Let $H\subset V_0$. With probability at least $1-e^{-g|H|/(8M)}$, at every time at least $\frac{g}{2M}|H|$ elements of $H$ have not been removed by uniform removals.\end{lemma}
+\begin{proof} Take a uniformly random order $\pi$ of $V_0$. Carry out each uniform removal by going on in $\pi$ to the next element that is still in $V$. Given what has been revealed, the unrevealed part of $\pi$ is in uniformly random order, so this is a uniform element of $V$, as required. Every revealed element has been removed, so at most $M-g$ elements are ever revealed, and the elements of $H$ among the last $g$ of $\pi$ are never removed uniformly. Their number is hypergeometric with mean $g|H|/M$, and Chernoff's bound gives the claim.\end{proof}
+
+\section{Proof of Theorem \ref{obst}}
+\paragraph{Constants.} Let $f(x)=\frac\beta2(2x-x^2)$, which increases on $[0,1]$. As $f(\frac12)=\frac{3\beta}8<1$, we can fix $x_1\in(\frac12,1)$ with $f(x_1)<1$; put $2\gamma=1-f(x_1)$. Then choose $\eta$ small in terms of $\gamma$, then $\Delta=1/K$ small in terms of $\eta$, $\gamma$, $x_1$, and then $n$ large. Precisely we need $20\eta\le\gamma$, $\Delta\le\eta^2/1000$, $15\Delta^{1/4}\le\gamma/4$, $2\Delta^{1/4}\le\gamma/20$ and $4\Delta<2x_1-1$. Let $x_1\in J_{s_1}$ and $b=s_1\Delta$, so $x_1-\Delta<b\le x_1$ and $b>\frac14$. Put $D_1=\lceil\Delta q\rceil$, $D_2=\lceil2\Delta q\rceil$. Vertices of degree $D_1$, $D_1+1$ have class $1$, those of degree $D_2$ class $2$. We use $q^2\le3n$, $D_1q\le6\Delta n$, $D_2q\le9\Delta n$, and $r=\lceil n^{3/4}\rceil$.
+
+Split the vertices into $P$ ($\lfloor\eta n\rfloor$ vertices), $L$ ($8\lfloor\eta n\rfloor$), $Q$ ($\lfloor\eta n\rfloor$), $A$ and $R$ ($r$ each), $F_0\ (\lfloor\eta n\rfloor)$ and the rest $F$; so $|F|\ge(1-12\eta)n$. If ever more than $q$ threats appear, Maker wins at once, so assume this does not happen before the end. ``Whp'' means with probability $1-o(1)$.
+
+\paragraph{Stage 1: a set of partners in class 2.} Maker plays pairs $pl$ with $p\in P$, $d_p<D_2$, $l\in L$, $d_l<D_1$, such that $p$ still has at least $n/4$ unclaimed pairs to $F$; he goes on while there is such an unclaimed pair. Before each play $l$ has class $0$, so $p$ always has candidates (in $F$). There are at most $\eta nD_2$ plays and at most $9\eta\Delta n^2$ claims. At the end at most $\eta nD_2/D_1\le2\eta n+1$ vertices of $L$ have degree $D_1$. A vertex $p$ with $d_p<D_2$ has either more than $5\eta n$ claimed pairs to $L$, or at least $n/4$ claimed pairs to $F$; so there are at most $2\Delta n+36\eta\Delta n\le\eta n/2$ such $p$. Let $P'$ be the set of the at least $\eta n/3$ vertices of $P$ with degree $D_2$. No vertex outside $P\cup L$ has been played, and a claim made at a $p$ has the form $pw$. At each $p$ at most $D_2q\le9\Delta n$ free claims were made.
+
+\paragraph{Stage 2: $A$ moves to class 1.} Maker plays pairs $aq'$, $a\in A$, $d_a<D_1$, $q'\in Q$ with $d_{q'}\le4rD_1/|Q|+1=O_{\eta}(n^{1/4})$, as long as he can. Before each play both ends have class $0$. Each $a$ has made at most $D_1q\le6\Delta n$ free claims, and claims at $q'\in Q$ number at most $O(n^{1/4})q=o(n)$ per vertex; hence both ends always have at least $n/2$ candidates, in $F$, and a claim hits a given set of $r$ vertices with probability at most $2r/n$. Altogether at most $rD_1q\le6\Delta rn$ claims are made, and (b) gives whp the following.
+\begin{itemize}
+\item At most $12\Delta r\cdot 2r\le24\Delta r^2$ pairs in $A\times Q$ are claimed by free claims at the end in $Q$. So all but $o(r)$ vertices $a$ have at most $6\Delta n+\eta n/4$ claimed pairs to $Q$ throughout. As at most $|Q|/4+1$ vertices of $Q$ reach the degree bound, these $a$ all reach degree $D_1$. Let $A'\subset A$ be the set of vertices of degree $D_1$, $|A'|\ge(1-\Delta)r$.
+\item At most $24\Delta r^2$ pairs between $A$ and $R$ are claimed (only free claims at the end in $A$ can do this).
+\item At most $25\Delta r^2$ pairs inside $A$ are claimed: at most $24\Delta r^2$ by free claims, and as threats at most $rD_1\cdot(4rD_1/|Q|+2)\le \frac{50\Delta^2}{\eta}r^2+o(r^2)\le\Delta r^2$.
+\end{itemize}
+\emph{Choice of $i_0,i_1$.} By averaging there is $i_0\in A'$ with at most $100\Delta r$ claimed pairs to each of $A$ and $R$. All but $100\Delta r$ vertices of $R$ have at least $\frac23r$ unclaimed pairs to $A'$. Let $R_1$ be the set of those that also have an unclaimed pair to $i_0$; $|R_1|\ge(1-200\Delta)r$. There is $i_1\in R_1$ with at most $50\Delta r$ claimed pairs to $A$. Put
+\[H_1=R_1\setminus\{i_1\},\qquad H_0=\{a\in A'\setminus\{i_0\}:\ ai_0,ai_1\text{ unclaimed, at most }\sqrt\Delta r\text{ claimed pairs from $a$ to }A\}.\]
+Then $|H_1|,|H_0|\ge r/2$. Also $i_0i_1$ is unclaimed, and $i_0$ has at most $6\Delta n$ claimed pairs to $F$.
+
+\paragraph{Stage 3: $i_1$ is raised on $H_1$, hidden in class 0.} Until $d_{i_1}=X_1:=\lceil x_1q\rceil$, Maker plays $i_1a$ with $a\in H_1$ unplayed, $i_1a$ unclaimed, and at most $\ln n$ claimed pairs between $a$ and $N(i_1)$. Let $d=d_{i_1}$ before the play. The threats are the unclaimed pairs from $a$ to $N(i_1)$, at least $d-\ln n$ of them, so at most $q-d+\ln n$ free claims follow. The candidates at $i_1$ are the vertices of class $0$ joined to $i_1$ by an unclaimed pair. This set $V$ starts as a set containing $F$ and $H_1$, and it only shrinks, by free claims at $i_1$ and by the leaves $a$. At most
+\[\sum_{d<X_1}(q-d+\ln n)+X_1\le f(x_1)n+o(n)=(1-2\gamma)n+o(n)\]
+elements are removed, while $|V|\geq (1-12\eta)n$ at the start. So $V$ is never empty, and Lemma \ref{hide} with $g=\gamma n$ shows that whp at all times at least $\frac\gamma2|H_1|-X_1\ge\frac\gamma5r$ vertices of $H_1$ are unplayed and joined to $i_1$ by an unclaimed pair.
+
+\emph{The other conditions on $a$.} A pair $a'a$ with $a'\in N(i_1)$ and $a$ unplayed can only be claimed by a free claim at $a'$ in the turn in which $i_1a'$ was played, and only while $i_1$ has class $0$, since $a$ has class $0$. That makes at most $D_1q\le6\Delta n$ claims, each uniform over at least $n/2$ candidates ($a'$ had not been played before). So whp at most $24\Delta r$ such pairs are claimed and at most $24\Delta r/\ln n=o(r)$ vertices $a$ violate the condition. Hence Maker can always continue.
+
+\emph{What is preserved.} Whp $a'i_0$ is unclaimed for all but $n^{0.3}$ vertices $a'\in N(i_1)$: such a pair can only be claimed by a free claim at $a'$ in the turn of $i_1a'$ while $i_1$ has class $1$, so in at most $D_1$ turns; the candidates then include the at least $\frac23r$ vertices of $A'$ with an unclaimed pair to $a'$ minus those claimed in this turn, so the expected number is at most $6\Delta n\cdot\frac2r=O(n^{1/4})$. The pairs $i_1i_0$ and $i_1a$ $(a\in H_0)$ are not claimed, since $i_0$ and $H_0$ have class $1$, all $a'$ have class $0$, and $a'$ has no other Maker neighbours.
+
+\paragraph{Stage 4: the bulk moves to class 1.} Call $p\in P'$ \emph{good} while $d_p<q/4$, at most $|F_0|/2$ pairs from $p$ to $F_0$ are claimed. Maker plays unclaimed pairs $fp$ with $f\in F$, $d_f<D_1$, and $p$ good, as long as there are any. Then $p$ has candidates in $F_0$, whose vertices keep class $0$ (they are never played). There are at most $nD_1$ plays and $6\Delta n^2$ claims. At most $nD_1/(q/4-D_2)\le 5\Delta n+o(n)$ vertices $p$ reach degree $q/4$. A pair from $p$ to $F_0$ is only claimed by a free claim at $p$ (vertices of $F_0$ have class $0$ and $p$ has class at least $2$, so $F_0$ contains no candidates for $f$); at most $9\Delta n$ of these are made at $p$ in Stage 1, so at most $6\Delta n^2/(\eta n/4)=24\Delta n/\eta$ vertices $p$ stop being good for this reason. Thus at least $\eta n/4$ vertices of $P'$ stay good. A vertex $f$ with $d_f<D_1$ at the end has claimed pairs to all of these up to at most $D_1$ of them, so the number of such $f$ is at most $(9\eta\Delta n^2+6\Delta n^2)/(\eta n/5)\le\eta n$. Let $F^*\subset F$ be the set of vertices of degree $D_1$, $|F^*|\ge(1-13\eta)n$.
+
+\emph{What is preserved.} Every claim in this stage contains some $f\in F$ or $p\in P'$. A free claim at $f$ goes to a vertex of the class of $p$, which lies between $2$ and $K/4<s_1$; the other claims at $f$ go to $N(p)\subset L\cup F$. So no pair from $i_0$ to $F$ is claimed, and no pair inside $\{i_0,i_1\}\cup A\cup R$.
+
+\paragraph{Stage 5: $i_0$ is raised on $H_0$, hidden in class 1.} Until $d_{i_0}=Y:=\lceil bq\rceil-1$, Maker plays $i_0a$ with $a\in H_0$ unplayed in this stage, $i_0a$ unclaimed, and at most $\Delta^{1/4}q$ claimed pairs between $a$ and $N(i_0)\cap H_0$. Let $d=d_{i_0}$ before the play, so $|N(i_0)\cap H_0|=d-D_1$. There are at least $d-D_1-\Delta^{1/4}q$ threats at $a$, hence at most $q-d+D_1+\Delta^{1/4}q$ free claims. The threats at $i_0$ go to $N(a)\subset Q$, at most $D_1$ per turn. The set $V$ of candidates at $i_0$ (class $1$, unclaimed pair to $i_0$) contains at the start $H_0$ and at least $(1-13\eta-6\Delta)n$ vertices of $F^*$. It only shrinks, since the only vertices played are $i_0$ and vertices $a$, which keep class $1$. In total at most
+\[\sum_{d<Y}\big(q-d+2D_1+\Delta^{1/4}q+1\big)\le f(b)n+\big(12\Delta+3\Delta^{1/4}\big)n+o(n)\le(1-2\gamma)n+\tfrac\gamma4n+o(n)\]
+elements are removed. So $V$ is never empty, and by Lemma \ref{hide} with $g=\gamma n$ whp at all times at least $\frac\gamma5r$ vertices of $H_0$ are unplayed and joined to $i_0$ by an unclaimed pair.
+
+\emph{The other condition on $a$.} Let $a$ be unplayed in this stage. A claimed pair $a'a$ with $a'\in N(i_0)\cap H_0$ was claimed in Stage 2, or by a free claim at $a'$ in the turn of $i_0a'$ while $i_0$ had class $1$. In the latter case the candidates at $a'$ include all but $o(n)+6\Delta n$ vertices of $F^*$ (claims on pairs from $a'$ to $F$ were made only at $a'$, in Stage 2 and in this turn), and at most $6\Delta n$ such claims are made; whp at most $24\Delta r$ of them hit $H_0$. So the number of claimed pairs between $N(i_0)\cap H_0$ and unplayed $a\in H_0$ is at most $q\sqrt\Delta r+24\Delta r\le2\sqrt\Delta\,qr$, and at most $2\Delta^{1/4}r\le\frac\gamma{20}r$ vertices $a$ violate the condition. Hence Maker can always continue.
+
+\emph{What is preserved.} Before each play the class of $i_0$ is less than $s_1$, because $d_{i_0}<bq$, and the class of $i_1$ is at least $s_1\geq 2$. Free claims at $i_0$ go to class $1$, free claims at $a$ to the class of $i_0$, and threats go from $i_0$ to $Q$ and from $a$ to $N(i_0)\subset Q\cup H_0$. So $i_0i_1$, the pairs $ai_1$ with $a\in H_0$, and the pairs from $i_0$ to $N(i_1)$ (class $0$) are not claimed.
+
+\paragraph{The end.} Maker claims $i_0i_1$. All $Y-D_1$ neighbours of $i_0$ in $H_0$ are joined to $i_1$ by unclaimed pairs, and all but $n^{0.3}$ of the $X_1$ neighbours of $i_1$ are joined to $i_0$ by unclaimed pairs. The number of threats is at least
+\[bq-2-(\Delta q+1)+x_1q-n^{0.3}\ge(2x_1-2\Delta)q-o(q)>q,\]
+so Breaker cannot claim them all and Maker wins.\qed
+
+\begin{remark} (1) The number $8/3$ is where a star that is closed only by free claims at its centre can no longer reach level $\frac12$. (2) Finer classes do not help; the theorem holds for every fixed $K\ge K_0$. (3) The proof uses that the random partner is uniform among the candidates. If Breaker prefers needy partners, the hidden sets must also be needy. Maker can arrange that by some preparatory plays; this version was only computed in the continuous model and simulated, see Section \ref{num}. (4) A class that records the whole history of the level is not covered. Then the bulk separates from $A_1$ or from $A_0$ for good, and the attack above fails.\end{remark}
+
+\section{What can be proved in the positive direction}\label{pos}
+\begin{lemma}[Uniform margin in the model]\label{margin} Let $\beta>2$. Assume that in the continuous model with constant $\beta$ (free claims $-\beta(1-S)$ on the played type pair) every reachable state satisfies
+\[x_i(B)^2\le\tfrac2\beta|B|\qquad\text{for every type $i$ and every set $B$ of types},\tag{$D_\beta$}\]
+where $x_i(B)=\sum_{k\in B}m_kd_{ik}$ and $|B|=\sum_{k\in B}m_k$. Then $S_{ij}\le\sqrt{2/\beta}<1$ for every pair with $W_{ij}>0$, for all schedules and all numbers of types.\end{lemma}
+\begin{proof} For $h$ with values in $[0,1]$ on the types, $\sum_km_kd_{ik}h_k=\int_0^1x_i(\{h>t\})dt\le\int_0^1\sqrt{\tfrac2\beta|\{h>t\}|}\,dt\le\sqrt{\tfrac2\beta\sum_km_kh_k}$. With $h=W_{j\cdot}$ this gives $T_i(j)\le\sqrt{2U_j/\beta}$. A play of $(j,k)$ closes at $j$ at rate at least $\beta(1-S_{jk}+T_k(j))=\beta(1-T_j(k))\ge\beta(1-x_j)$ per unit of level, so $U_j\le1-\frac\beta2(2x_j-x_j^2)$. With $y=1-x_j$ and $c=1-\frac2\beta$ we get $T_i(j)\le\sqrt{y^2-c}$ and $S_{ij}\le x_j+T_i(j)\le1-y+\sqrt{y^2-c}$. This increases in $y\in[\sqrt c,1]$ and equals $\sqrt{2/\beta}$ at $y=1$.\end{proof}
+So the stronger, quantitative version of the assumption can be stated in one line, and it gives a margin that does not depend on the number of types. $(D_\beta)$ is unproved; for $\beta=2$ it is the inequality $x_i(B)^2\le|B|$ of \texttt{local/CLAIM.md}.
+
+\begin{lemma}[Random partners that are needy enough]\label{soft} Let $\varphi_1,\dots,\varphi_m\ge0$, not all $0$, $p\ge1$. If $w$ is chosen with probability proportional to $\varphi_w^p$, then $\EE\varphi_w\ge m^{-1/p}\max_w\varphi_w$.\end{lemma}
+\begin{proof} By the power mean inequality $\sum\varphi^{p+1}\ge m^{-1/p}(\sum\varphi^p)^{1+1/p}$, and $(\sum\varphi^p)^{1/p}\ge\max\varphi$.\end{proof}
+With $p=\ln n/\varepsilon$ and $\varphi=\mathrm{pot}$ the loss is a factor $e^{-\varepsilon}$. This shows that a random partner can be almost as useful, in the sense of the potential of \texttt{theorem2.tex}, as the best one in any prescribed family. I have not carried out the rest of the argument for such claims (the concentration lemmas of \texttt{theorem2.tex} for non-uniform claims), so this is a tool and not a result about the game.
+
+\begin{lemma}[Threats of most pairs are as predicted]\label{avg} Let $C_1,\dots,C_m$ be a partition of the vertices, $d_{ij}\ge0$, and suppose that Maker's graph satisfies
+\[\Big|\sum_{u\in X}|N(u)\cap Y|-\frac qn\sum_{i,j}d_{ij}|X\cap C_i||Y\cap C_j|\Big|\le\delta^2qn\qquad\text{for all }X,Y.\tag{R}\]
+Then for every $Y$ all but at most $\delta n$ vertices $u$ satisfy $|N(u)\cap Y|\le q\big(\frac1n\sum_jd_{ij}|Y\cap C_j|+\delta\big)$, where $u\in C_i$. In particular this holds for $Y=U_v$, for every $v$, however $U_v$ came about.\end{lemma}
+\begin{proof} Let $X$ be the set of the other $u$. Then the left side of (R) is more than $\delta q|X|$.\end{proof}
+This answers the worry that $T_i(j)$ is a sum over only $\Theta(\sqrt n)$ vertices. For single pairs the worry is justified. But under (R) all except $2\delta n^2$ ordered pairs have at most the predicted number of threats, up to $2\delta q$, and no concentration of the claims is needed for that. There are therefore at most $2\sqrt\delta n$ vertices that lie in more than $\sqrt\delta n$ exceptional pairs. Few exceptional pairs per vertex, and few exceptional vertices, are what the cleaning step of \texttt{theorem2.tex} can pay for with $\varepsilon q$ claims per turn if $\delta\ll\varepsilon$.
+
+\section{Which rule is left, and what it needs}\label{open}
+\paragraph{Similarity must be a partition with memory.} Theorem \ref{obst} shows that memory is needed. It is also necessary that similarity is an equivalence relation. Suppose free claims for the partner $v$ are spread over all $v'$ whose whole degree history is within a tolerance of that of $v$. Maker gives the bulk $F$ a degree within the tolerance of both $A_0$ and $A_1$, whose degrees differ by more than the tolerance. Then $i_1$ is hidden while it is raised on $A_1$ and $i_0$ while it is raised on $A_0$, as in Theorem \ref{obst}, and nothing has to be moved later. The same happens if ``similar'' means ``has a common Maker neighbour'', since $F$ can share neighbours with $A_0$ and with $A_1$ while $A_0$ and $A_1$ share none. (These two variants were not written out as proofs; the first was simulated.)
+
+\paragraph{The remaining candidate.} After Maker claimed $uv$, Breaker
+\begin{enumerate}
+\item claims the threats;
+\item spends at most $\varepsilon q$ claims at $u$ and $v$ on pairs that have at least $(1-\eta)q$ threats, and on closing exceptional vertices completely;
+\item spends at most $\varepsilon q$ claims on pairs $uv'$ and $u'v$ such that $v,v'$ (or $u,u'$) have at least $k_0$ common Maker neighbours. The purpose is to prevent many parallel dense blocks of size $o(n)$, which are exactly what makes (R) impossible for a bounded number of classes;
+\item keeps a partition with a bounded number of classes that satisfies (R) for Maker's graph and is also regular for the graph of unclaimed pairs. The partition is only ever refined. All other claims are $uv'$ or $u'v$ with $v'$ uniform in the class of $v$, $u'$ uniform in the class of $u$.
+\end{enumerate}
+
+\paragraph{Why the assumption about the model is not enough.} Lemma \ref{avg} speaks about most pairs, but Maker plays only $O(nq)=o(n^2)$ pairs, and all of them may be exceptional. For example, let Maker play only edges of a bipartite graph without $4$-cycles. When he plays $uv$, no $w\in N(u)$ has been closed to $v$ by a threat, so there are more threats than the types predict, fewer free claims, and more closed pairs of the kind ``two neighbours of one vertex''. So even with announced types the pair $(d,W)$ does not follow the equations of the model. The model has to allow for this:
+
+\medskip\noindent\textbf{Excess model.} As the continuous model, with an additional kernel $F$, the probability that a pair survives the free claims alone. For each play of $(i,j)$ Maker chooses $\theta\in[0,1]$. The forced claims are those of the model with $W$ replaced by $\theta F$ in the threat counts, and the free claims are $\beta(1-\theta S^F_{ij})$, where $S^F$ is computed with $F$. The number $S$ to be controlled is still computed with $W$.
+
+\medskip\noindent\textbf{Statement needed.} For every $\beta>2$ there is $\eta>0$ such that in the excess model $S_{ij}\le1-\eta$ for all $i,j$ with $W_{ij}>0$, all numbers of types and all schedules.
+
+\medskip This is stronger than the assumption about the original model. I do not claim that the assumption implies it, nor that it is sufficient. A proof of the transfer from it would still have to show: (i) step 3 costs little and really makes (R) possible with boundedly many classes; (ii) structure that Maker builds before the partition is refined changes $W$ only slightly (the errors of different time steps are orthogonal, which suggests a total error of order $\sqrt{\text{step length}}$ in $L^2$); (iii) the cleaning in step 2 can be paid for at all times. For none of the three do I have a complete proof.
+
+\section{Numerical evidence}\label{num}
+All values of $S$ in the continuous models come from random search with local improvement, so they are lower bounds for what Maker can reach.
+
+\paragraph{Excess model} (\texttt{excess.cpp}, $\beta=2.05$, both terms of $S$ at least $0.1$). The best $S$ found is $0.589$, $0.610$, $0.656$ with $2,3,4$ types; a star has $0.844$. If the final pair is also allowed to be exceptional (\texttt{pess.cpp}), $S=1.08$ is reached with $3$ types. The exceptional pairs of that attack that I could realise (\texttt{groups.py}) number only $O(q)$ per vertex, so cleaning would remove them.
+
+\paragraph{Level rule with needy partners or with a positive proportion of centres} (\texttt{relabel.py}, continuous model). With partners weighted by need, tiny sets of centres and two auxiliary stars that keep $A_0,A_1$ needy, $S=1.02$ at $\beta=2.2$, unchanged with a four times finer step; for much stronger weighting the best run gave $0.97$. With uniform partners and centres of positive mass, Maker also raises a crowd on $F$ together with each centre, so that claims at the hosts are wasted too. Then $S>1$ is reached with centres of mass $0.002$ each at $\beta=2.05$ and $0.0005$ each at $\beta=2.2$ (one step size only). So cleaning does not save the level rule if its rate is small compared with these masses.
+
+\paragraph{Real game.} $n=5000$, $q=103$, $\beta=2.122$; the largest $S/q$ in the whole game. Maker never won in these runs, so the table only compares strategies at this size.
+\begin{center}\small\begin{tabular}{l|ccccc}
+Breaker&star&relabel&chain&nested sets&decoys\\\hline
+Theorem 2 with hedges&0.91&0.55&0.51&0.86&0.65\\
+needy partner, no classes&0.91&0.66&--&0.81&0.67\\
+level classes, needy partner&0.79&\textbf{0.95}&\textbf{0.92}&0.67&0.45\\
+level classes, uniform, half at each end&0.86&\textbf{0.96}&--&0.92&0.46\\
+level classes, uniform, needier end&0.79&\textbf{0.94}&--&0.66&0.45\\
+history within a tolerance&0.79&0.65&\textbf{0.92}&0.67&0.45\\
+history in cells (a partition)&0.76&0.62&0.25&0.66&--\\
+\end{tabular}\end{center}
+``Relabel'' is the Maker of Theorem \ref{obst} with $9$ vertices in place of each $i_\nu$, ``chain'' the variant with a tolerance. Rows 1--6 for star, relabel and nested sets: largest of three seeds; all other entries: one seed. The entries $0.76$ and $0.66$ in the last row are with cleaning at rate $0.05q$, which changed none of the other entries of that row. The partition here uses degree histories only; steps 3 and 4 of the candidate rule were not implemented.
+\end{document}

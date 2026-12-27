@@ -18,7 +18,8 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `referee3/` | The referee's own checks of theorem 3 |
 | `local/` | Continuous model for √2: notes (`REDUCTION.md`, `CLAIM.md`) and numerical tools |
 | `sqrt2_refute/` | Search for a Maker win above √2 |
-| `prove_P/`, `transfer/` | Unfinished work in progress on the two missing steps for √2. Unchecked; do not rely on it |
+| `transfer/` | Can the model strategy be used in the real game? `obstacle.pdf` proves that the obvious version fails (not checked by a second agent) |
+| `prove_P/` | Unfinished work on the model inequality. Unchecked; do not rely on it |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -47,6 +48,12 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
    n up to 12000. Its "big vertex" step was never triggered, so that step is untested by simulation.
 6. **Search for a Maker win above √2** (`sqrt2_refute/`): none found in a small numerical search.
 7. **Exact solver:** n = 10, q = 3 stopped after 5400 s without an answer.
+
+8. **From the model to the real game** (`transfer/`). If Breaker treats vertices as similar when their current Maker degrees are similar, Maker
+   wins for every q²/n < 8/3 (`transfer/obstacle.pdf`, Theorem 1; checked only by the agent that wrote it, and only for rules that do not also close nearly
+   full pairs). A rule that remembers the whole degree history survived every attack tried. Maker can also keep chosen pairs open that the model
+   would close, so a proof in the model alone is not enough.
+9. **A replacement for the false inequality** (`local/LEMMA.md`): a statement about a single vertex that would imply safety in the model. Open.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

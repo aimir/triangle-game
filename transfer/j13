@@ -1,0 +1,14 @@
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=N clean=0 mk=relabel h1=1.7 del=.045 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=N clean=0 mk=relabel h1=1.7 del=.045 mI=60 mA=900 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=N clean=0 mk=relabel chain=1 hF=.7 hA=1.45 del=.065 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=N clean=.05 mk=relabel h1=1.7 del=.045 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=N clean=.05 mk=relabel h1=1.7 del=.045 mI=60 mA=900 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=N clean=.05 mk=relabel chain=1 hF=.7 hA=1.45 del=.065 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=0 mk=relabel h1=1.7 del=.045 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=0 mk=relabel h1=1.7 del=.045 mI=60 mA=900 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=0 mk=relabel chain=1 hF=.7 hA=1.45 del=.065 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=.05 mk=relabel h1=1.7 del=.045 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=.05 mk=relabel h1=1.7 del=.045 mI=60 mA=900 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=.05 mk=relabel chain=1 hF=.7 hA=1.45 del=.065 mI=9 mA=450 X=.62
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=.05 del=.045 mk=star tmax=12000
+n=5000 beta=2.1 hedge=0 snap=.02 short=1 sec=80 br=C clean=.05 del=.045 mk=nested tmax=12000

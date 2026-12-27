@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\e}{\varepsilon}
+\title{Inequality (P) for the fluid local Breaker is false; what can replace it}\author{Working draft}\date{}
+\begin{document}\maketitle
+\textbf{Model} ($\beta=2$). Types with masses $m_i$, $\sum m_i=1$; $\delta=0$, $W=1$ at the start; $x_i=\sum_km_k\delta_{ik}$, $U_i=\sum_km_kW_{ik}$, $T_i(j)=\sum_km_k\delta_{ik}W_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $u_{jk}=\sum_rm_rW_{rj}W_{rk}$. A play $(i,j)$ of size $d$ raises $\delta_{ij}$ by $d$, lowers $W_{ij}$ by $2(1-S_{ij})d$ (free) and, for all $k$, lowers $W_{jk}$ by $2m_i\delta_{ik}W_{jk}d$ and $W_{ik}$ by $2m_j\delta_{jk}W_{ik}d$ (forced; twice this on the diagonal). A schedule is \emph{legal} if every pair has $W>0$ and $S<1$ while it is played.
+\[\text{(P)}\qquad T_j(k)+x_k+\sqrt{u_{jk}}\le1\quad\text{whenever }W_{jk}>0.\]
+
+\section{(P) is false}
+\begin{theorem}\label{one} There is a legal schedule with five types and four plays that ends with $W_{jk}=1$, $T_j(k)=x_k=T_k(j)$ and $T_j(k)+x_k+\sqrt{u_{jk}}>1$. So (P) is false, and so is the weaker statement $S_{jk}+\sqrt{u_{jk}}\le1$.\end{theorem}
+\begin{proof} Let $\e=10^{-3}$, $\eta=12\e$, $p=2\eta\e+2\e^2=2.6\cdot10^{-5}$, $\rho=1-2p$, $d=(1-\eta)/\rho$. The types are $R$ (mass $\rho$), $A$, $B$ (mass $p$ each) and $j,k$. We first compute with $m_j=m_k=0$, measuring the plays of $j$ and $k$ by their level. The plays are: (1) $(A,R)$ until $\delta_{AR}=d$; (2) $(B,R)$ until $\delta_{BR}=d$; (3) $(j,A)$ until $x_j=\e$; (4) $(k,B)$ until $x_k=\e$. Note $\eta>2p$, so $d<1$, and $(1-\eta)^2\le\rho$.
+
+\emph{Plays 1 and 2.} $A$ and $B$ have the only neighbour $R$; $R$ has the neighbours $A,B$. So the only forced closures are on $RR$, $AA$, $AB$, $BB$. When $\delta_{AR}=s$ in play 1, $W_{RR}=e^{-2ps^2}$, $W_{AA}=e^{-2\rho s^2}$ and $S_{AR}=\rho sW_{RR}+psW_{AA}$. When $\delta_{BR}=s$ in play 2, $W_{RR}=e^{-2p(d^2+s^2)}$, $W_{BB}=e^{-2\rho s^2}$, $W_{AB}=e^{-2\rho ds}$ and $S_{BR}=\rho sW_{RR}+psW_{BB}+pdW_{AB}$. Hence $S\le(\rho+2p)d=d<1$, and $S\ge\rho s(1-2p(d^2+s^2))$ in play 2 (more in play 1). Since $W'=-2(1-S)$ on the pair played,
+\[W_{AR},W_{BR}\ \ge\ 1-2d+\rho d^2-3\rho pd^4\ =\ \rho^{-1}\big(\eta^2-2p-3p(1-\eta)^4\rho^{-2}\big)>0,\]
+because $\eta^2=1.44\cdot10^{-4}$ and $5p\rho^{-2}<1.31\cdot10^{-4}$. After play 2, $W_{AA}=W_{AB}=W_{BB}=w:=e^{-2\rho d^2}\ge e^{-2}$.
+
+\emph{Plays 3 and 4.} At level $\sigma$ of $j$ the forced closures are on $jR$ only (those on $AA$ carry the factor $m_j=0$): $W_{jR}=e^{-2d\sigma}$. So $T_A(j)=\rho de^{-2d\sigma}$, $T_j(A)=\sigma w$ and $\frac{d}{d\sigma}(pW_{jA})=-2(1-S_{jA})$ give, with $a=e^{-2d\e}$,
+\[pW_{jA}=p-2\e+w\e^2+\rho(1-a)\quad\text{at }\sigma=\e.\]
+As $1-a\ge2d\e-2d^2\e^2$, this is at least $p-2\eta\e-2\e^2(1-\eta)^2/\rho+w\e^2>0$; the same bound holds for $\sigma<\e$. Also $S_{jA}\le1-\eta+\e<1$. Play 4 is identical with $k,B$. It does not touch $jR,jA,jB,Ak$ or $jk$: $j$ and $k$ have no common neighbour, and neither have $A$ and $k$. So $W_{jk}=W_{Ak}=W_{jB}=1$.
+
+\emph{The end.} $T_j(k)=\e W_{Ak}=\e$, $T_k(j)=\e$, $x_k=\e$, and
+\begin{equation}\label{u}u_{jk}=\rho a^2+2pW_{jA}=\rho a^2+2p-4\e+2w\e^2+2\rho(1-a)=1-4\e+2w\e^2+\rho(1-a)^2 .\end{equation}
+Since $1-a\ge2d\e(1-d\e)$, $\rho d=1-\eta$, $\rho,d\le1$, we have $\rho(1-a)^2\ge4\e^2(1-\eta)^2(1-\e)^2\ge4\e^2(1-2\eta-2\e)$. Therefore
+\[u_{jk}-(1-2\e)^2\ \ge\ 2\e^2\big(w-4\eta-4\e\big)\ \ge\ 2\e^2(0.135-0.052)>0,\]
+that is $\sqrt{u_{jk}}>1-2\e=1-T_j(k)-x_k$.
+
+\emph{Positive masses.} For $m_j=m_k=\tau>0$ (and $m_R=1-2p-2\tau$) the same four plays, measured by $\delta_{AR},\delta_{BR},x_j,x_k$, are finitely many initial value problems whose right-hand sides are polynomials in the state and in $\tau$. At $\tau=0$ all $W$ stay positive and all $S$ of played pairs stay below $1$ on the closed time intervals. By continuous dependence this, and the strict inequality at the end, persist for small $\tau$.\end{proof}
+Numerically ($\tau=10^{-15}$, RK4 with $1000$ and $4000$ steps per play, and formula \eqref{u}): $T_j(k)+x_k+\sqrt u-1=9.0652\cdot10^{-8}$.
+
+\begin{theorem}\label{two} For every $C$ there is a legal schedule that ends with an open pair $(j,k)$ such that $T_j(k)=x_k=T_k(j)>0$ and
+\[T_j(k)+x_k+\sqrt{u_{jk}}\;>\;1+C\,T_j(k)\,x_k .\]
+So (P) cannot be repaired by an error term $C\,T_j(k)x_k$, and $S+\sqrt u\le1$ cannot be repaired by $C\,T_j(k)T_k(j)$.\end{theorem}
+\begin{proof} Let $N\ge1$, $\kappa\in(0,1)$, $\rho_i=2^{-i}$ for $i\le N$ and $\rho_{N+1}=2^{-N}$. Define $0=x_0<x_1<\dots<x_N<1$ by $(1-x_i)^2=1-(1-\kappa)(1-2^{-i})$ and $d_i=(x_i-x_{i-1})/\rho_i$, $d_{N+1}=0$, $X=\sum_i\rho_id_i^2$. For $\kappa\to0$ we have $1-x_i\to2^{-i/2}$, so $\rho_id_i^2\to(\sqrt2-1)^2$ and $X\to N(\sqrt2-1)^2$. Choose $N$ and then $\kappa$ with $2X-2>C$. These numbers are now fixed.
+
+The types are $R_1,\dots,R_{N+1}$ with masses $(1-2p)\rho_i$, $A$ and $B$ with mass $p$, and $j,k$ with mass $0$ (small positive masses follow at the end by continuity, as before). $A$ plays $R_1,\dots,R_N$ in this order until $\delta_{AR_i}=d_i$; then $B$ does the same; then $j$ plays $A$ up to level $\e$; then $k$ plays $B$ up to level $\e$.
+
+\emph{Plays of $A$ and $B$ for $p=0$.} All $W_{R_iR_l}$ stay $1$, so $S_{AR_i}=T_A(R_i)=x_A$ during the plays of $A$, and $W_{AR_i}$ ends at $1-\rho_i^{-1}\int_{x_{i-1}}^{x_i}2(1-x)dx=1-\rho_i^{-1}\big((1-x_{i-1})^2-(1-x_i)^2\big)=1-(1-\kappa)=\kappa>0$. Also $S\le x_N<1$. The same holds for $B$. By continuity in $p$ these plays are legal for all small $p$, and $w:=W_{AA}=W_{AB}=W_{BB}=\exp(-2(1-2p)X)$ at their end. Put $p=\e$ and let $\e\to0$; write $\rho_i'=(1-2\e)\rho_i$ and $x_N'=\sum\rho_i'd_i\to x_N$.
+
+\emph{Plays of $j$ and $k$.} As in Theorem \ref{one}, $W_{jR_i}=e^{-2d_i\sigma}$ at level $\sigma$, $S_{jA}=\sigma w+\sum\rho_i'd_ie^{-2d_i\sigma}\le\e+x_N'<1$ for small $\e$, and with $a_i=e^{-2d_i\e}$
+\[pW_{jA}=p-2\e+w\e^2+\sum_i\rho_i'(1-a_i)\ \ge\ \e-2\e+2\e x_N'-2\e^2X .\]
+We may take $N\ge5$ and $\kappa$ small, so that $x_N>3/4$; then this is positive for small $\e$ (and also at all $\sigma<\e$). Nothing else that matters changes, $W_{Ak}=W_{jB}=W_{jk}=1$, and $T_j(k)=T_k(j)=x_k=\e$. As $\sum_i\rho_i'=1-2p$,
+\begin{equation}\label{ugen}u_{jk}=\sum_i\rho_i'a_i^2+2pW_{jA}=1-4\e+2w\e^2+\sum_i\rho_i'(1-a_i)^2 .\end{equation}
+For $\e\to0$ this gives $\e^{-2}\big(u_{jk}-(1-2\e)^2\big)\to4X+2e^{-2X}-4$, hence
+\[\e^{-2}\big(T_j(k)+x_k+\sqrt{u_{jk}}-1\big)\ \to\ 2X+e^{-2X}-2\ >\ C.\qedhere\]\end{proof}
+\begin{remark} Where the heuristic for (P) breaks. To first order $1-W\approx2(\delta+\delta^2)$ would replace $w=e^{-2X}$ by $1-2X$, and the limit above would be $-1<0$, in agreement with the positive semidefinite form. The true value $e^{-2X}$ is larger by enough to change the sign for $X\ge1$: the pairs inside the partner set of $j$ are \emph{less} closed than the linearisation says (saturation).\end{remark}
+
+\section{What an error in (P) costs}
+\begin{proposition}\label{rep} (a) Let $0\le c\le1$ and suppose that $T_j(k)+x_k+c\sqrt{u_{jk}}\le1$ for all open pairs at all times. Then $S\le1$ for all open pairs. If $c>0$, then moreover $2\int e(1-S)\ge c^2(\int e)^2$ for every vertex and every weight $0\le e\le1$ on its plays, so $x_i(A)\le\sqrt{|A|}/c$ for every $i$ and $A$.
+
+(b) The same for an additive error: if $T_j(k)+x_k+\sqrt{u_{jk}}\le1+c$ for all open pairs, then $S_{jk}\le1+c-\sqrt{u_{jk}}$.\end{proposition}
+\begin{proof} $T_k(j)\le x_k$, so $S_{jk}\le T_j(k)+x_k$. This gives $S\le1$ in (a), and (b). For the second claim let $i$ have plays $t\in[0,\ell]$ (level of $i$), partners $r_t$, $S_t=S(i,r_t)$, let $w(t',t)$ be the openness of $(r_{t'},r_t)$ at the later of the two times, and put $\Lambda(e)=2\int e(1-S)$. Fix $\theta>0$ and consider only weights with $e_t=0$ where $S_t>1-\theta$. Let $q=\inf\sqrt{\Lambda(e)}/\int e$ over these; $q\ge\sqrt{2\theta}>0$, because $\int e\le x_i\le1$. For fixed $t$ the weight $e'_{t'}=e_{t'}w(t,t')1_{t'>t}$ is admissible, and $\Lambda(e')\le\sum_km_kW_{ik}(t)W_{r_tk}(t)=u_t$, since the free closures on $(i,k)$ after time $t$ are at most $W_{ik}(t)$ and $W$ does not increase. The hypothesis for the pair $(r_t,i)$ gives $1-S_t\ge(t-T_i(r_t))+c\sqrt{u_t}\ge\int_{t'<t}(1-w(t',t))dt'+cq\int e'$. Hence $\Lambda(e)\ge2\int e_t\big[\int_{t'<t}e_{t'}(1-w)+cq\int_{t'>t}e_{t'}w\big]dt\ge\min(1,cq)(\int e)^2$, so $q^2\ge\min(1,cq)$ and $q\ge c$. Let $\theta\to0$: the claim holds for all $e$ that vanish where $S_t=1$. The set $Z$ of plays with $S_t=1$ is a null set. Indeed, for $t\in Z$ the hypothesis gives $u_t=0$ and $\int_{t'<t}(1-w(t',t))dt'=0$. If $t'<t$ are both in $Z$, then $r_t$ is open to $i$ at time $t'$, so $u_{t'}=0$ forces $w(t',t)=0$; so $Z\cap[0,t)$ is null for every $t\in Z$.\end{proof}
+\end{document}

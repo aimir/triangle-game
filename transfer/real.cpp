@@ -55,14 +55,14 @@ int main(int argc,char**v){for(int i=1;i<argc;i++){string s=v[i];auto p=s.find('
  int maxth=0,maxQ=0,th2=0,maxd=0;db thx=0,thy=0,t2x=0,t2y=0,Qx=0,Qy=0,maxM=0,maxDb=-9;long turns=0,overQ=0,over3=0,rowsQ=0;bool lost=false;long lostturn=-1;int lostth=0;db lx=0,ly=0;
  db exU=-9,exUx=0,exN=-9,exNx=0;vector<db>bU(11,-9),bN(11,-9),sU(11,0);vector<long>cU(11,0);Hist H1,H2,H3,H4;db fr1=0,fmin1=9;long fn1=0;db wb2=-9,wb5=-9;int Q2=0;db Q2b=0;long turnsQ=0;db cntmax[3]={0,0,0},cntsum[3]={0,0,0};long cntc=0;
  int wx=-1,wy=-1,thT=0,alT=0;db thTx=0,thTy=0;vector<char>role(n,0);
- // ---------- local Breakers: br=T theorem 2; U half at each end, uniform over the open vertices of the level class of the partner; N level class + need-weighted;
+ // ---------- local Breakers: br=T theorem 2; U half at each end, uniform over the open vertices of the level class of the partner; N level class + need-weighted; V level class, needier end, uniform partner;
  // G need-weighted without classes; H like N but the class needs equal levels (up to del) at all earlier snapshots too, taken every snap*nq/2 turns; E like N but with the true types announced by Maker (lab)
  string br=ARG.count("br")?ARG["br"]:"T";db del=P("del",.05)*q,temp=P("temp",1)*q;vector<int>lab(n,0);
  vector<vector<int>>snaps;long snapev=(long)(P("snap",.05)*n*q/2);
  auto locals=[&](int x,int y,int dx,int dy,int k){ if(br=="H"&&(long)snaps.size()<turns/snapev)snaps.push_back(vector<int>(d.begin(),d.end())); // k free claims after the play xy; dx,dy degrees before the move
   // inclass: only partners in the class of the other end; claims that find no such partner go back to the other end, and only then anywhere
   auto put=[&](int z,int other,int dother,int c,bool inclass)->int{if(c<=0||!du[z])return 0;static vector<pair<db,int>>C;C.clear();i16*p=Up(z);
-    for(int i=0;i<du[z];i++){int w=p[i];bool in=br=="G"?true:br=="E"?lab[w]==lab[other]:br=="H"?(fabs((db)d[w]-dother)<=del&&[&]{for(auto&sn:snaps)if(abs(sn[w]-sn[other])>del)return false;return true;}()):fabs((db)d[w]-dother)<=del;if(inclass&&!in)continue;db g=-log(-log(((R()>>11)+.5)*0x1p-53));C.push_back({(br=="U"?0:D[w]/temp)+g,w});}
+    for(int i=0;i<du[z];i++){int w=p[i];bool in=br=="G"?true:br=="E"?lab[w]==lab[other]:br=="H"?(fabs((db)d[w]-dother)<=del&&[&]{for(auto&sn:snaps)if(abs(sn[w]-sn[other])>del)return false;return true;}()):fabs((db)d[w]-dother)<=del;if(inclass&&!in)continue;db g=-log(-log(((R()>>11)+.5)*0x1p-53));C.push_back({(br=="U"||br=="V"?0:D[w]/temp)+g,w});}
     c=min(c,(int)C.size());partial_sort(C.begin(),C.begin()+c,C.end(),greater<pair<db,int>>());for(int i=0;i<c;i++)breaker(z,C[i].second);return c;};
   db sp=br=="U"?.5:1/(1+exp(-(D[x]-D[y])/temp));int kx=(int)floor(k*sp+(R()%1000)/1000.);kx=min(kx,k);k-=put(x,y,dy,kx,true);k-=put(y,x,dx,k,true);k-=put(x,y,dy,k,true);
   int k2=(k+1)/2;k-=put(x,y,dy,k2,false);k-=put(y,x,dx,k,false);k-=put(x,y,dy,k,false);return k;};

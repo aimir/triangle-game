@@ -1,0 +1,120 @@
+n=5000 beta=2.1 hedge=1 br=T mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=1 br=T mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=1 br=T mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=1 br=T mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.1 hedge=0 br=G mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=G mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=G mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=G mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.1 hedge=0 br=N mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=N mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=N mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=N mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.1 hedge=0 br=U mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=U mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=U mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=U mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.1 hedge=0 br=V mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=V mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=V mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=V mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.1 hedge=0 br=H mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=H mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=H mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=H mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.1 hedge=1 br=T mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=1 br=T mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=1 br=T mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=G mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=G mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=G mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=N mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=N mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=N mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=U mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=U mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=U mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=V mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=V mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=V mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=H mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=H mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=H mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=1 br=T mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=1 br=T mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=1 br=T mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=G mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=G mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=G mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=N mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=N mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=N mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=U mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=U mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=U mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=V mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=V mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=V mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.1 hedge=0 br=H mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.1 hedge=0 br=H mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.1 hedge=0 br=H mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=1 br=T mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=1 br=T mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=1 br=T mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=1 br=T mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.3 hedge=0 br=G mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=G mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=G mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=G mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.3 hedge=0 br=N mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=N mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=N mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=N mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.3 hedge=0 br=U mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=U mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=U mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=U mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.3 hedge=0 br=V mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=V mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=V mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=V mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.3 hedge=0 br=H mk=star seed=1 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=H mk=relabel seed=1 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=H mk=nested del=.045 seed=1 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=H mk=decoy mI=5 mA=450 seed=1 snap=.02 short=1 sec=200
+n=5000 beta=2.3 hedge=1 br=T mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=1 br=T mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=1 br=T mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=G mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=G mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=G mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=N mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=N mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=N mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=U mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=U mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=U mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=V mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=V mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=V mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=H mk=star seed=2 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=H mk=relabel seed=2 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=H mk=nested del=.045 seed=2 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=1 br=T mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=1 br=T mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=1 br=T mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=G mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=G mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=G mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=N mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=N mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=N mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=U mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=U mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=U mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=V mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=V mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=V mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000
+n=5000 beta=2.3 hedge=0 br=H mk=star seed=3 snap=.02 short=1 sec=60 tmax=8000
+n=5000 beta=2.3 hedge=0 br=H mk=relabel seed=3 mI=9 mA=450 X=.62 del=.045 h1=1.7 snap=.02 short=1 sec=100
+n=5000 beta=2.3 hedge=0 br=H mk=nested del=.045 seed=3 snap=.02 short=1 sec=60 tmax=20000

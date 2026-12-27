@@ -1,0 +1,5 @@
+n=5000 beta=2.1 hedge=0 br=N mk=relabel chain=1 hF=.7 hA=1.45 mI=9 mA=450 X=.62 del=.065 short=1 sec=60
+n=5000 beta=2.1 hedge=0 br=H mk=relabel chain=1 hF=.7 hA=1.45 mI=9 mA=450 X=.62 del=.065 snap=.02 short=1 sec=60
+n=5000 beta=2.1 hedge=0 br=H mk=relabel chain=1 hF=.7 hA=1.45 mI=9 mA=450 X=.55 del=.065 snap=.02 short=1 sec=60
+n=5000 beta=2.1 hedge=0 br=C mk=relabel chain=1 hF=.7 hA=1.45 mI=9 mA=450 X=.62 del=.065 snap=.02 short=1 sec=60
+n=5000 beta=2.1 hedge=1 br=T mk=relabel chain=1 hF=.7 hA=1.45 mI=9 mA=450 X=.62 del=.065 snap=.02 short=1 sec=60

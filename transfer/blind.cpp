@@ -8,6 +8,7 @@ D U(){return uniform_real_distribution<D>(0,1)(rng);} D N(){return normal_distri
 struct G{vector<D> m;vector<int>a,b,s;vector<D>u;}; struct St{D d[KM][KM][RM],W[KM][KM][RM];};
 struct Rs{D v;int p,i,j,e;D a,b,xi,xj,Ui,Uj,w;};
 inline int md(int x){return ((x%R)+R)%R;}
+
 D T(const St&s,const D*m,int i,int j,int e){D t=0;for(int k=0;k<K;k++)for(int f=0;f<R;f++)t+=m[k]/R*s.d[i][k][f]*s.W[k][j][md(e-f)];return t;}
 void rate(const St&s,const D*m,int i,int j,int sh,D g[KM][KM][RM]){
   memset(g,0,sizeof(D)*KM*KM*RM);bool self=(i==j)&&md(2*sh)==0;D S=T(s,m,i,j,sh)+T(s,m,j,i,md(-sh));D fr=BT*(1-S);
