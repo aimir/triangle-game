@@ -1,0 +1,4 @@
+beta 2.030 mI0 0.300 mJ0 0.075 p_I 0.459 p_J 0.762 | x_I 0.541 x_J 0.540 ok [True, True] | typical pair (I,J): S 1.0808 W 1.000 | W_IB 0.188 W_JB 0.000 W_IR0 0.007 W_JR0 0.226 W(I,RJ) 1.000 W(J,RI) 1.000 max play threat 1.0000 
+beta 2.020 mI0 0.200 mJ0 0.050 p_I 0.584 p_J 0.804 | x_I 0.530 x_J 0.530 ok [True, True] | typical pair (I,J): S 1.0600 W 1.000 | W_IB 0.178 W_JB 0.000 W_IR0 0.123 W_JR0 0.222 W(I,RJ) 1.000 W(J,RI) 1.000 max play threat 1.0000 
+beta 2.010 mI0 0.120 mJ0 0.030 p_I 0.682 p_J 0.844 | x_I 0.560 x_J 0.560 ok [True, True] | typical pair (I,J): S 1.1200 W 1.000 | W_IB 0.157 W_JB 0.059 W_IR0 0.149 W_JR0 0.181 W(I,RJ) 1.000 W(J,RI) 1.000 max play threat 1.0000 
+beta 2.020 mI0 0.250 mJ0 0.060 p_I 0.529 p_J 0.791 | x_I 0.560 x_J 0.560 ok [True, True] | typical pair (I,J): S 1.1200 W 1.000 | W_IB 0.139 W_JB 0.000 W_IR0 0.100 W_JR0 0.262 W(I,RJ) 1.000 W(J,RI) 1.000 max play threat 1.0000 

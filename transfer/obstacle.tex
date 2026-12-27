@@ -104,6 +104,8 @@ This answers the worry that $T_i(j)$ is a sum over only $\Theta(\sqrt n)$ vertic
 
 \medskip\noindent\textbf{Statement needed.} For every $\beta>2$ there is $\eta>0$ such that in the excess model $S_{ij}\le1-\eta$ for all $i,j$ with $W_{ij}>0$, all numbers of types and all schedules.
 
+\medskip\noindent\textbf{Added later: this statement is false.} An explicit schedule in \texttt{excess/attack3.py} (see \texttt{excess/NOTES.md}) ends, at $\beta=2.01$, $2.02$ and $2.03$, with a positive proportion of open pairs with $S>1$. The rest of this section is kept as it was written.
+
 \medskip This is stronger than the assumption about the original model. I do not claim that the assumption implies it, nor that it is sufficient. A proof of the transfer from it would still have to show: (i) step 3 costs little and really makes (R) possible with boundedly many classes; (ii) structure that Maker builds before the partition is refined changes $W$ only slightly (the errors of different time steps are orthogonal, which suggests a total error of order $\sqrt{\text{step length}}$ in $L^2$); (iii) the cleaning in step 2 can be paid for at all times. For none of the three do I have a complete proof.
 
 \section{Numerical evidence}\label{num}

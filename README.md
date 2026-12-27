@@ -41,9 +41,8 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
    two Maker has just played, and needs no hedging. At q²/n = 2 no Maker plan found so far beats it (numerical search only).
    By hand: if every unclaimed pair j, k satisfies T_j(k) + x_k + sqrt|U_j ∩ U_k| ≤ 1, then this Breaker is safe in the model
    (`local/REDUCTION.md`). **That inequality is false**, by a very small amount (largest excess found so far: 0.00017;
-   counterexamples in `prove_P/`, reproduced by `local/check_P_false.cpp`). Breaker is still safe in those examples, so
-   safety in the model is open, but it needs a different argument. A proof would still have to be
-   carried over from the model to the real game, which is also open.
+   counterexamples in `prove_P/`, reproduced by `local/check_P_false.cpp`). Breaker is still safe in those examples,
+   and item 10 gives a different argument for safety in the model. Carrying it over to the real game is open.
 5. **Simulation of the 1.462 strategy** (`checks/sim2/`): no losses in 195 logged games plus several thousand from a search,
    n up to 12000. Its "big vertex" step was never triggered, so that step is untested by simulation.
 6. **Search for a Maker win above √2** (`sqrt2_refute/`): none found in a small numerical search.
@@ -53,7 +52,14 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
    wins for every q²/n < 8/3 (`transfer/obstacle.pdf`, Theorem 1; checked only by the agent that wrote it, and only for rules that do not also close nearly
    full pairs). A rule that remembers the whole degree history survived every attack tried. Maker can also keep chosen pairs open that the model
    would close, so a proof in the model alone is not enough.
-9. **A replacement for the false inequality** (`local/LEMMA.md`): a statement about a single vertex that would imply safety in the model. Open.
+9. **A one-vertex lemma** (`local/LEMMA.md`): would also imply safety in the model. Not proved, and no longer needed because of item 10.
+10. **The local Breaker is safe in the model for every q²/n ≥ 2** (`prove_P/D_proof.pdf`). Hand proof by an AI agent; a second line-by-line
+    check by the coordinating agent found no error; an independent referee report is still to come. In the model no open pair ever has more than
+    sqrt(2n/q²) · q threats. This is about the model only.
+11. **The same rule fails in a more realistic model** (`excess/`). In the real game Maker can pick pairs that are not typical for their kind. When the
+    model allows this, an explicit Maker plan ends with a positive share of open pairs carrying 1.12·q threats at q²/n = 2.01 and 2.02
+    (numerical solution of the model equations). So a proof of √2 needs a different Breaker rule or a reason why Maker cannot do this in the
+    real game. Whether he can is open; the proved bound 1.452 is not affected.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).
