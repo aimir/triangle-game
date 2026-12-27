@@ -2,7 +2,7 @@
 
 Notation as in CLAIM.md. All statements are about the *fluid* pure-local Breaker, not the real game.
 
-(P)  For every open pair (j,k):  T_j(k) + x_k + sqrt(u_jk) <= 1,  u_jk = |U_j cap U_k| = sum_r m_r W_rj W_rk.   STATUS: numerical only.
+(P)  For every open pair (j,k):  T_j(k) + x_k + sqrt(u_jk) <= 1,  u_jk = |U_j cap U_k| = sum_r m_r W_rj W_rk.   STATUS: FALSE (see below).
 
 (D*) Let i have plays t in [0,l] (t = level of i), partner type r_t, S_t = S(i,r_t) at time t. For every weight e:[0,l]->[0,1]:
      Lam(e) := 2 int e_t (1-S_t) dt >= (int e)^2.
@@ -20,11 +20,17 @@ Proof of (P) => (D*). Assume S_t <= 1-eps on [0,l] and (P) for (r_t,i) at time t
  So q^2 >= min(1,q), hence q>=1.  QED
 
 WARNINGS
-* CLAIM.md lists S+sqrt(u)<=1 as false; that was a step-size artefact.
+* (P) IS FALSE. Counterexample (prove_P/verify_cex.py, reproduced with separate code in local/check_P_false.cpp): eps=1e-3, eta=12eps,
+  p=2 eta eps+2 eps^2; A and B (mass p) star R to level 1-eta, then a tiny j plays A to level eps and a tiny k plays B to level eps.
+  Then W_jk=1, T_j(k)=x_k=eps and (P)-1 = 9.07e-8. A second one has (P)-1 = 1.7e-4. In both, S <= .982-.988, so S<=1 is not refuted.
+  The implication (P) => (D*) above is still correct but has a false premise. If (P) held up to an error c for every schedule, the
+  same argument would give q >= 1-2c; no bound on the error is known.
+* S+sqrt(u)<=1 is false as well: the first example has S+sqrt(u)-1 = 9.07e-8. So CLAIM.md's original entry was right, and its Correction is wrong
+  on this point, although the coarse-step violations it was based on were artefacts.
 * relax7.py/relax8.py: the "-1.4" was a local optimum. a=b=0.93 is feasible there (tiny hosts, late plays), so that relaxation proves nothing.
 * relax4/relax6 goal 1 (negative slack) needs x_l+T_i(l)<=1 as input and rests on local NLP solves only.
 
-# Work on (P) (nothing below is a proof of (P))
+# Work on (P), written before the counterexample (the numerical suprema below missed it)
 
 Symmetric form. a_jk = x_j - T_j(k) (level of j that is closed to k), b_jk = x_k - T_k(j). (P) for (j,k) and (k,j) together:
   x_j + x_k + sqrt(u_jk) <= 1 + min(a_jk, b_jk).

@@ -39,7 +39,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 4. **A purely local Breaker.** In an idealised continuous model Breaker spends each turn only on vertices of the same kind as the
    two Maker has just played, and needs no hedging. At q²/n = 2 no Maker plan found so far beats it (numerical search only).
    By hand: if every unclaimed pair j, k satisfies T_j(k) + x_k + sqrt|U_j ∩ U_k| ≤ 1, then this Breaker is safe in the model
-   (`local/REDUCTION.md`). That inequality passes every search but is **not proved**. A proof would still have to be
+   (`local/REDUCTION.md`). **That inequality is false**, by a very small amount (largest excess found so far: 0.00017;
+   counterexamples in `prove_P/`, reproduced by `local/check_P_false.cpp`). Breaker is still safe in those examples, so
+   safety in the model is open, but it needs a different argument. A proof would still have to be
    carried over from the model to the real game, which is also open.
 5. **Simulation of the 1.462 strategy** (`checks/sim2/`): no losses in 195 logged games plus several thousand from a search,
    n up to 12000. Its "big vertex" step was never triggered, so that step is untested by simulation.

@@ -27,3 +27,5 @@ Tools: ode.cpp / ode2.cpp (attack search), lem.cpp (tests a functional, see MODE
 
 
 **Correction.** `S + sqrt(|U_i n U_j|) <= 1` and `a/sqrt(U_j)+b/sqrt(U_i) <= 1` were listed above as false. Those verdicts came from too coarse Euler steps. The first one holds in all RK2 runs. See REDUCTION.md.
+
+**Correction to the correction.** `S + sqrt(|U_i n U_j|) <= 1` is false after all: a five-type example has S + sqrt(u) - 1 = 9.07e-8 with a fourth-order integrator, unchanged from 500 to 8000 steps per play. See the warnings in REDUCTION.md and `check_P_false.cpp`. The status of `a/sqrt(U_j)+b/sqrt(U_i) <= 1` was not rechecked.
