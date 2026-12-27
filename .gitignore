@@ -13,3 +13,4 @@ paper/*.log
 __pycache__/
 *.pyc
 *.o
+*/obstacle.log
