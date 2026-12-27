@@ -28,9 +28,17 @@ Best value found by a short random search over the sizes in the plan (`massopt.p
 
 At beta = 2.05 and mass 1e-6 the best found was 0.88.
 
-So the plan needs tiny final sets. A Breaker who also spends eps q claims per turn on closing nearly full pairs ("cleaning") can close all of I x J when the
-mass of I and J is below about eps beta x, and he can afford eps up to a fraction of beta - 2. **The plan is therefore no evidence against
-"partition + uniform partner + cleaning".** It does show that cleaning is needed, not just convenient.
+So the plan needs tiny final sets. A Breaker who also spends eps q claims per turn on closing nearly full pairs ("cleaning") closes at most a mass
+eps beta x_i of such pairs at a vertex through its own plays, and as much again through the plays at the other end. He can afford eps only up to
+about (beta-2)/(2 beta), because the remaining (1-eps)q claims must still beat a star.
+
+* At beta = 2.01 this is enough to close all of I x J when their mass is about 1e-3 or less, so there the plan is no evidence against "partition + uniform
+  partner + cleaning".
+* **Very close to 2 it is not enough.** At beta = 2.0001 the plan gives 1.149 with mass 1e-4 (`near2.py`, the same to three decimals for steps .002, .001,
+  .0005), while cleaning can close at most about 6e-5 at each vertex. In general the plan only gets easier as beta falls to 2 and the cleaning budget goes to 0.
+
+So in this model the rule fails for beta close enough to 2, with or without cleaning (numerical, not proved). It may still be safe from some constant slightly
+above 2 on.
 
 ## The schedule
 Hosts R^I and R^J, each with one large level class and many tiny ones; bulk B.
@@ -41,9 +49,10 @@ Hosts R^I and R^J, each with one large level class and many tiny ones; bulk B.
    This uses up the last open host-host pairs, which is why I and J have to be so small.
 3. R^I stays open to J and R^J open to I, so a pair ij has x_i + x_j > 1.
 
-## What would now be needed for sqrt 2 along this route
-S <= 1 - eta(beta) in the per-type version for all final pairs whose two types have mass at least c (beta - 2), together with the transfer steps (i)-(iii)
-of `transfer/obstacle.tex`. Not proved and only lightly tested.
+## Consequence for sqrt 2
+The type-uniform rule, also with cleaning, cannot give sqrt 2 by way of this model. Either the exact model describes the real game better than this one
+(Maker cannot really choose his pairs so freely), or Breaker needs a rule that spreads part of his claims at the hosts over all vertices.
+There may be room for that: the claims already made at a host r make r less useful to its neighbours b, so b needs fewer claims than the rule gives it.
 
 ## Corrections
 - The first version said that the statement asked for in `transfer/obstacle.tex` is false. As worded there (one theta per play) this is **not** established:
@@ -51,3 +60,4 @@ of `transfer/obstacle.tex`. Not proved and only lightly tested.
   `attack2.py` keeps a floor under W, which amounts to a choice per neighbour type.
 - It listed beta = 2.03. `recheck.py` did not confirm this value (best 0.94).
 - It drew conclusions about the real game without considering cleaning.
+- The second version asked for S <= 1 - eta for types of mass at least c (beta - 2). The run at beta = 2.0001 shows that this fails too in the per-type version.

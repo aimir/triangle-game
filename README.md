@@ -53,14 +53,15 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
    full pairs). A rule that remembers the whole degree history survived every attack tried. Maker can also keep chosen pairs open that the model
    would close, so a proof in the model alone is not enough.
 9. **A one-vertex lemma** (`local/LEMMA.md`): would also imply safety in the model. Not proved, and no longer needed because of item 10.
-10. **The local Breaker is safe in the model for every q²/n ≥ 2** (`prove_P/D_proof.pdf`). Hand proof by an AI agent; a second line-by-line
-    check by the coordinating agent found no error; an independent referee report is still to come. In the model no open pair ever has more than
+10. **The local Breaker is safe in the model for every q²/n ≥ 2** (`prove_P/D_proof.pdf`). Hand proof by an AI agent; an independent
+    AI referee re-derived every step and found it correct, apart from one circular sentence that is now repaired (`prove_P/referee/REPORT.md`). No person
+    has checked it. In the model no open pair ever has more than
     sqrt(2n/q²) · q threats. This is about the model only.
 11. **A more realistic model** (`excess/`). In the real game Maker can pick pairs that are not typical for their kind. When the model allows this, an
-    explicit Maker plan beats the rule of item 10 at q²/n = 2.01 and 2.02 (numerical solution of the model equations), but only for a tiny
-    share of the pairs (sets of at most about 1 vertex in 10,000 in the searches made). A Breaker who also closes nearly full pairs with a small part
-    of each turn can afford to remove those. So this plan does not rule the rule out once that step is added; whether the combination is
-    safe is open, in the model and in the real game. The proved bound 1.452 is not affected.
+    explicit Maker plan beats the rule of item 10 at q²/n = 2.0001, 2.01 and 2.02 (numerical solution of the model equations), but only for a tiny
+    share of the pairs. At 2.01 a Breaker who also closes nearly full pairs with a small part of each turn can afford to remove those. Very close to 2 he
+    cannot. So in this model that rule does not reach √2. Whether Maker can carry out such a plan in the real game, and whether a
+    better rule stops it, is open. The proved bound 1.452 is not affected.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

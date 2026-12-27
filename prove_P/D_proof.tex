@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Ph}{\widehat P}\newcommand{\eps}{\varepsilon}
-\title{The fluid pure-local Breaker wins for every $\beta\ge2$}\author{Working draft, not refereed}\date{}
+\title{The fluid pure-local Breaker wins for every $\beta\ge2$}\author{Working draft, checked by one independent AI referee}\date{}
 \begin{document}\maketitle
 This proves the averaged one-vertex statement (D*) of \texttt{local/REDUCTION.md}, hence (D), (L) and $S\le1$, in the \emph{fluid model}. It does not use (P), which is false
 (\texttt{P\_false.tex}). It says nothing by itself about the real game; see the last section.
@@ -33,9 +33,9 @@ Fix $T$ and suppose $S\le1$ at all plays before $T$. For $s,t\in[0,x]$ let $C_{s
 For $0\le e\le1$ let $z=2\int e_t\sigma_tdt$, $y=2\int e_tx_{r_t}dt$ ($x_{r_t}$ at the play $t$), $s(y)=y-1+e^{-y}$. Then
 \begin{equation}z\ \ge\ s(y).\label{sat}\end{equation}\end{lemma}
 \begin{proof} \eqref{Q}: when $i$ plays $j$, the forced closures $W_{ik}$ caused by $\delta_{jk}$ (all $k$) and the free ones on $W_{ij}$ lower $U_i$ by
-$\beta m_jd\delta_{ij}\big(\sum_km_k\delta_{jk}W_{ik}+1-S_{ij}\big)=\beta(1-T_i(j))dt$; the remaining forced closures at $i$, in this and in other plays, only lower $U_i$ further.
-Also $T_i(j)=\sum_km_k\delta_{ik}W_{kj}=\int_0^t(1-C_{ts})ds=t-\int_0^tC_{ts}ds$. So $\frac2\beta U_i$ falls at least at the rate $2(1-T_i(j))\ge2(1-t)=-\frac{d}{dt}(1-t)^2$,
-and $U_i$ falls at least at the rate $2(1-t)+2\int_0^tC_{ts}ds$. Integrate from $(1-0)^2=U_i=1$. (In particular $x_i\le1$, and $U_i=0$ when $x_i=1$.)
+$\beta m_jd\delta_{ij}\big(\sum_km_k\delta_{jk}W_{ik}+1-S_{ij}\big)=\beta(1-T_i(j))dt$; the remaining forced closures at $i$, in this and in other plays, only lower $U_i$ further (among them the terms for $W_{ii}$ and $W_{ij}$, and those for $i=j$; all terms are $\le0$).
+Also $T_i(j)=\sum_km_k\delta_{ik}W_{kj}=\int_0^t(1-C_{ts})ds=t-\int_0^tC_{ts}ds$. Here $T_i(j)\le S_{ij}\le1$. So $\frac2\beta U_i$ falls at least at the rate $2(1-T_i(j))\ge2(1-t)=-\frac{d}{dt}(1-t)^2$,
+and $U_i$ falls at least at the rate $2(1-t)+2\int_0^tC_{ts}ds$. Integrate from $(1-0)^2=U_i=1$. (By the first inequality in \eqref{Q}, with $T_i(j)\le t$ and $T_i(j)\le1$, the level cannot pass $1$, and $U_i=0$ when $x_i=1$.)
 
 \eqref{row}: the first inequality is \eqref{Q} for the type $r_t$. For the second, the plays of $i$ with partner type $k$ close freely a total part $\frac1{m_k}\int_{r_s=k}\beta v_sds\le1$
 of $W_{ik}$, over the whole time up to $T$. So $U_{r_t}=\sum_km_kW_{r_tk}\ge\int_0^xW_{r_tr_s}(\text{at }t)\,2v_sds$, and $W_{r_tr_s}(\text{at }t)\ge1-C_{ts}$, with equality for $s<t$.
@@ -110,23 +110,23 @@ $\sqrt\ell=\sqrt{d^2+(1-d^2)u^2}$ is convex in $u$, so $\sqrt\ell\le d+(1-d)u$, 
 \emph{$A>t_0d$}: $A^2-t_0^2d^2\ge2\tau-\frac52\tau^2+2c\tau^2-\frac65c=\frac{c}{(4+c^2)^2}\,(12.8-40c+30.4c^2-1.2c^4)$; the bracket decreases on $[0,\frac12]$ and is $0.325$ at $\frac12$.
 
 \emph{$B>0$}: $A\le A_1:=\sqrt{2\tau-\frac32\tau^2}$ as $\ell\le1$, and $d\ge\sqrt{2\tau}$ as $\tau\le c$. Consider $\Gamma+\tau\lambda^2-t_0A_1\lambda$ for $\lambda=\sqrt\ell\le1$.
-If $t_0A_1\ge2\tau$ it is smallest at $\lambda=1$, so $B\ge1-\frac\tau4-t_0\sqrt{2\tau}-t_0(1-\sqrt{2\tau})=1-t_0-\frac\tau4>0.1$.
+Note $A_1\le\sqrt{2\tau}$. If $t_0A_1\ge2\tau$ it is smallest at $\lambda=1$, so $B\ge1-\frac\tau4-t_0\sqrt{2\tau}-t_0(1-\sqrt{2\tau})=1-t_0-\frac\tau4>0.1$.
 If $t_0A_1<2\tau$, i.e.\ $\tau>\frac{12}{49}$, it is at least $\Gamma-\frac{t_0^2A_1^2}{4\tau}=0.7-1.025\tau$, so $B\ge0.7-1.025\tau-t_0+t_0\sqrt{2\tau}$, which is concave in $\tau$ and at the ends $\tau=\frac{12}{49},\frac8{17}$ exceeds $0.21$ and $0.19$. So $E>0$. \qed
 
 \section{Proof of Theorem \ref{main}}
-\emph{(D*) at a time implies the bound on $S$ at that time.} Let $W_{ij}>0$, $\zeta^2=1-\frac2\beta$, and $\gamma_t=W_{jr_t}$ (at the present time). Then $\int\gamma=T_i(j)$, and as in \eqref{row} $U_j\ge\beta\int\gamma v\ge\frac\beta2T_i(j)^2$.
+\emph{If (D*) holds at a time and $S\le1$ at all earlier plays, then the bound on $S$ holds at that time.} Let $W_{ij}>0$, $\zeta^2=1-\frac2\beta$, and $\gamma_t=W_{jr_t}$ (at the present time). Then $\int\gamma=T_i(j)$, and as in \eqref{row} $U_j\ge\beta\int\gamma v\ge\frac\beta2T_i(j)^2$.
 By \eqref{Q} $T_i(j)^2\le\frac2\beta U_j\le(1-x_j)^2-\zeta^2$. With $H=1-x_j\in[\zeta,1]$,
 $S_{ij}\le x_j+T_i(j)\le1-\big(H-\sqrt{H^2-\zeta^2}\big)\le1-(1-\sqrt{1-\zeta^2})=\sqrt{2/\beta}$, since $H-\sqrt{H^2-\zeta^2}$ decreases in $H$.
 If $\beta=2$ and $S_{ij}=1$, then $T_i(j)^2=U_j$ and $2\int\gamma v=(\int\gamma)^2$. Now $U_j\ge m_iW_{ij}>0$, so $\int\gamma>0$, and Proposition \ref{tie} gives $x_i=1$, so $U_i=0$ and $W_{ij}=0$, a contradiction. So $S_{ij}<1$ at every open pair.
 
-\emph{(D*) persists.} Let $T$ be the supremum of the times up to which (D*) holds for all types; $S\le1$ at all plays before $T$ by the first part, and (D*) holds at $T$ by continuity. Suppose the schedule goes on after $T$ with plays of $(i,j)$. Types other than $i,j$ have no new plays, so nothing changes in (D*) for them. Consider $i$ (the same for $j$). $W_{ij}>0$ at $T$, so $S_{ij}(T)<1$, and $v\ge v_0>0$ at the new plays for a short time. Also $x_i(T)<1$, since $U_i>0$. By Proposition \ref{tie} $2\int ev>(\int e)^2$ at time $T$ for all $e$ with $\int e>0$. The set of $e$ with $\int e\ge\frac{v_0}2$ is weak-* compact and both sides are weak-* continuous, so there $2\int ev-(\int e)^2\ge\gamma_0>0$. After a further amount $\epsilon$ of plays let $e$ have mass $a_1$ on the old plays and $\epsilon'\le\epsilon$ on the new ones. The difference $2\int ev-(\int e)^2$ is at least its old value plus $2v_0\epsilon'-2a_1\epsilon'-\epsilon'^2$. If $a_1\ge\frac{v_0}2$ this is positive for small $\epsilon$. If $a_1\le\frac{v_0}2$ it is at least $\epsilon'(v_0-\epsilon')\ge0$ for $\epsilon\le v_0$. So (D*) holds a little beyond $T$, a contradiction. \qed
+\emph{(D*) persists.} Let $T$ be the supremum of the times up to which (D*) holds for all types \emph{and} $S\le1$ at every play. By continuity (D*) holds at $T$, and $S\le1$ at all plays before $T$. So by the first part $S_{ij}(T)<1$ for each of the finitely many open pairs: for $\beta>2$ because $\sqrt{2/\beta}<1$, for $\beta=2$ by the strict inequality. By continuity $S\le1$ at all plays shortly after $T$, and it remains to extend (D*). Suppose the schedule goes on after $T$ with plays of $(i,j)$. Types other than $i,j$ have no new plays, so nothing changes in (D*) for them. Consider $i$ (the same for $j$). $W_{ij}>0$ at $T$, so $S_{ij}(T)<1$, and $v\ge v_0>0$ at the new plays for a short time. Also $x_i(T)<1$, since $U_i>0$. By Proposition \ref{tie} $2\int ev>(\int e)^2$ at time $T$ for all $e$ with $\int e>0$. The set of $e$ with $\int e\ge\frac{v_0}2$ is weak-* compact and both sides are weak-* continuous, so there $2\int ev-(\int e)^2\ge\gamma_0>0$. After a further amount $\epsilon$ of plays let $e$ have mass $a_1$ on the old plays and $\epsilon'\le\epsilon$ on the new ones. The difference $2\int ev-(\int e)^2$ is at least its old value plus $2v_0\epsilon'-2a_1\epsilon'-\epsilon'^2$. If $a_1\ge\frac{v_0}2$ this is positive for small $\epsilon$ (this case does not occur if $x_i(T)=0$). If $a_1\le\frac{v_0}2$ it is at least $\epsilon'(v_0-\epsilon')\ge0$ for $\epsilon\le v_0$. So (D*) holds a little beyond $T$, a contradiction. \qed
 
 \section{Remarks}
 \begin{enumerate}
 \item Consequences at $\beta=2$, at all times: $x_i(A)^2\le|A|$ for all sets $A$ of types, i.e.\ (D) (take $e=1$ on the plays into $A$; the free closures there have mass at most $|A|$), and $T_i(j)^2\le U_j$, i.e.\ (L).
-The proof for a type $i$ uses (D*) only for $i$ itself, not for its partners.
+Proposition \ref{tie} for a type $i$ uses (D*) only for $i$ itself; the condition $S\le1$ at all plays needs (D*) for one end of every pair played.
 \item The idea. Pairs of partners that are closed to each other are the only thing that can hurt; each costs $Q_i=(1-x_i)^2-U_i$ one unit \eqref{Q}. At a first tie the total forced-closure waste $z$ is at most the amount of closedness inside $e$ \eqref{A}, but \eqref{sat} says that partners with total level $y$ waste at least $y-1+e^{-y}$. The plays $f$ outside $e$ are harmless, since a partner that is open to many of them has the better factor $\chi$ in Step 2.
-\item For $\beta>2$ the bound $S\le\sqrt{2/\beta}$ is a uniform margin of about $(\beta-2)/4$.
+\item For $\beta>2$ the bound $S\le\sqrt{2/\beta}$ is a uniform margin, about $(\beta-2)/4$ for $\beta$ near $2$.
 \item \textbf{Not covered.} The step from the fluid model to the real game: Maker need not be type-uniform, codegrees of pairs of partners must follow $W$ (they enter through $C_{st}$), and exceptional pairs need a separate argument (Section 4 of \texttt{sqrt2\_prove/fluid\_claim.tex}). Schedules are finite sequences of plays between finitely many types.
 \end{enumerate}
 \end{document}

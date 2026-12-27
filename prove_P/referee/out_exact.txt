@@ -1,0 +1,23 @@
+ok   parameter identities (tau, G, Gamma, mu, K, (R tau)^2, A^2-t0^2 d^2)
+ok   4-5c+2c^2>0 
+ok   (E) k<=1/4 1.04508067
+ok   (E) 1/4..2/5 1.07494887
+ok   (E) k>=2/5 1.06449842
+ok   (E) printed factors 
+ok   case I: 4/5>=t0 
+ok   psi(1/2)=0.1625, psi(1)=1 
+ok   psi'' coefficients 
+ok   psi''<0 on [1/2,1] (it increases there, value at 1) 
+ok   tau(1/2)=8/17 
+ok   r<=8/25: a kappa=r 
+ok   6/5-4/5 t0 r >=1.001 1.00170325
+ok   L: 2/tau-3/2>=2.75>1.6^2 
+ok   L^3/2-3L/2+t0>0 at 1.6 0.42259667
+ok   bracket at 1/2 = 0.325 
+ok   bracket decreasing: -40+60.8c<=-9.6 
+ok   B, first range: 1-t0-tau/4>0.1 0.10775627
+ok   threshold 12/49 
+ok   B, second range at 12/49 0.21648766
+ok   B, second range at 8/17 0.19451954
+ok   identities (III)->L-form and (III)->E
+ALL OK

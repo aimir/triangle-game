@@ -1,0 +1,4 @@
+interval proof of E>0 on c in [1e-4,1/2], u in [0,1]: (True, 2193, 26)
+min E/d = 0.00579, min (A-t0 d)/d = 0.00579, min B = 0.21349, min [E-(A-t0d)-uB] = -2.50e-16
+min (B - claimed lower bound) = 0.00000, min claimed = 0.16419
+random (III): min of (tau k+j+rho^2)/(rho(k+1)) = 0.78208  (needs >= 0.77460)

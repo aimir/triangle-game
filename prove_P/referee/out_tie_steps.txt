@@ -1,0 +1,2 @@
+samples 300000, with chi<1 somewhere on e: 103158, with b>a/4: 119170; minima (should be >= -1e-14):
+{'Step1': np.float64(2.3073649694959305e-08), 'Step2': np.float64(-3.3306690738754696e-16), '(A)': np.float64(-3.3306690738754696e-16), '(B)': np.float64(-3.637978807091713e-12)}

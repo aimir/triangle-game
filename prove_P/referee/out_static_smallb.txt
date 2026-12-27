@@ -1,0 +1,11 @@
+two-level grid: min s(y)/z = 1.23535 at c=0.9999 kappa=0.4450 h=1.0000
+   c=1.00e-06  min 2.0000
+   c=1.03e-04  min 1.9998
+   c=9.73e-03  min 1.9803
+   c=1.01e-01  min 1.8448
+   c=3.01e-01  min 1.6408
+   c=5.01e-01  min 1.4937
+   c=7.01e-01  min 1.3727
+   c=9.01e-01  min 1.2770
+a=kappa=4/9,b=1/9: s(y)/z = 1.234806
+(E) true min of s(2P0 r)/r^2 at r=min(kappa,1-kappa): 1.19626

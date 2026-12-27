@@ -1,0 +1,4 @@
+random seed 11: 70469 schedules; min 2int ev/(int e)^2 = 1.218520; min (ratio-1)/max(kappa,1e-3) = 2.25868; max S/sqrt(2/beta) on open pairs = 0.885542; min v = 1.13e-01
+  recheck h=1e-3: ratio 1.218520 tie 2.25868 Srel 0.881378 (x of tie type 0.90325)
+  recheck h=1e-3: ratio 1.218520 tie 2.25868 Srel 0.881378 (x of tie type 0.90325)
+  recheck h=1e-3: ratio 1.228606 tie 2.26792 Srel 0.885542 (x of tie type 0.89920)
