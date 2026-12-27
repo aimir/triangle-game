@@ -45,7 +45,7 @@ fcl=float(sys.argv[9]) if len(sys.argv)>9 else 0
 CE=sum(y[k]*y[l]*(1-w(k,l))*(1 if k<l else .5) for k in A for l in A if k<=l)
 if fcl>0: o.subject_to(CE>=fcl*x*x/2)
 fa=sum(free[k] for k in A);obj=fa/(x*x+1e-9);o.minimize(obj)
-o.solver('ipopt',{'print_time':0,'ipopt.print_level':0,'ipopt.sb':'yes','ipopt.max_iter':600,'ipopt.max_cpu_time':25.})
+o.solver('ipopt',{'print_time':0,'ipopt.print_level':0,'ipopt.sb':'yes','ipopt.max_iter':600,'ipopt.mu_init':float(__import__('os').environ.get('MU','0.1')),'ipopt.bound_push':1e-6,'ipopt.bound_frac':1e-6,'ipopt.max_cpu_time':25.})
 res=[];te=time.time()+T;n=0;np.set_printoptions(precision=4,suppress=True,linewidth=170)
 best=None
 def tie():
@@ -60,12 +60,28 @@ def tie():
     for k in range(N): m[k]=max(1e-4,2*yy[k]*(1-lev)-yy[k]**2);lev+=yy[k]
     m[N:]=1e-3+rng.random(H)*.02;m/=max(1,m.sum())
     return yy,m,rng.random((N,C))*rng.choice([1e-3,.05,.5]),np.ones(N*(N+1)//2)*.98
+def two():
+    # blocks: xi at each A block, partners tight on the open region, Z plays after an A block closed to it
+    yy=np.zeros(N);xi=1.0;X=rng.uniform(xl,xh);nA=len(A);cuts=rng.dirichlet(np.ones(nA))*X
+    rest=(1-X)*rng.choice([1,1,.97,.9,.7]);zi=[k for k in range(N) if pat[k]=='Z'];zz=rng.dirichlet(np.ones(len(zi))*rng.choice([.5,2]))*rest if zi else []
+    for a,k in enumerate(A): yy[k]=cuts[a]
+    for a,k in enumerate(zi): yy[k]=zz[a]
+    m=np.zeros(C);xs=1-np.concatenate([[0],np.cumsum(yy)]);
+    for k in range(N): m[k]=max(1e-5,(xs[k]**2-xs[k+1]**2)*(1 if pat[k]=='Z' else rng.uniform(.2,1)))
+    m[N:]=max(1e-3,xs[N]**2)/H;m/=max(1,m.sum());ww=np.ones(N*(N+1)//2)*.97;dd=np.zeros((N,C));q=rng.choice([.5,.9,1,1])
+    for k in A:
+        reg=np.array([1. if c>=N or c>k else 0. for c in range(C)]);mass=(reg*m).sum()+1e-9;prof=reg*rng.random(C)**rng.choice([0,1]);prof/=(prof*m).sum()+1e-9
+        dd[k]=prof*q*np.sqrt(mass)*.95
+        for l in range(k+1,N): ww[ix[k,l]]=.05
+        ww[ix[k,k]]=.1
+    return yy+1e-4,m,dd+1e-4,ww
 while time.time()<te:
     n+=1;u=rng.random()
     if best is not None and u<.5:
         amp=rng.choice([.02,.1,.4]);q=lambda v:np.maximum(1e-6,v*np.exp(amp*rng.normal(size=v.shape))+amp*.05*rng.random(v.shape))
         s,mm,dd,ww=[q(v) for v in best];s/=max(1,s.sum()/.99);mm/=max(1,mm.sum());ww=np.minimum(ww,1)
-    elif u<.8: s,mm,dd,ww=tie()
+    elif u<.65: s,mm,dd,ww=tie()
+    elif u<.92: s,mm,dd,ww=two()
     else:
         s=rng.random(N)**rng.choice([1,3]);s*=rng.choice([.3,.6,.95])/s.sum();mm=rng.random(C)**rng.choice([1,4]);mm/=mm.sum()
         dd=rng.random((N,C))*rng.choice([.1,1,3])*(rng.random((N,C))<rng.choice([.3,1]));ww=rng.random(N*(N+1)//2)**rng.choice([.2,1,4])

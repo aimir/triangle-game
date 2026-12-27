@@ -1,0 +1,1 @@
+for f in .01 .05 .15; do for a in "AZA .1 .9" "ZAZA .05 .4" "ZAZA .4 .9" "ZAZAZ .1 .6"; do set -- $a; for mu in 1e-5 1e-2; do MU=$mu timeout 95 python3 onev4.py $1 2 11 75 $2 $3 2 C $f 2>/dev/null | grep -v WARN | sed "s/^/mu $mu /"; done; done; done

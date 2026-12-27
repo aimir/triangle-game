@@ -43,3 +43,18 @@ Vertex j with plays t (= level of j), partner type r_t, d_t = density of r_t's M
 
 ## Numerics: onev4.py (finite version, ipopt). WARNING: it gets stuck in local optima (from random starts it misses the star). Constraint 'C' in that file is
    not justified; run with it switched off.
+
+## Reformulation (exact) and where a proof stands
+With c^Z_t = part of c_t coming from plays outside E, the claim is
+ (*)  int_E (c^Z_t + xi_t - sig_t) dt >= int int_{t'<t, both in E} W(t',t).
+Two pointwise bounds are available for xi_t - sig_t:
+ (A) xi_t - sig_t >= (all later plays open to r_t) - c_t + loss_t.   Tight for the star.
+ (B) xi_t - sig_t >= xi_t - N(O_t), N(O)=int_0^1 sqrt|{O>a}|da <= sqrt|O|, |O_t| <= xi_t^2-2K_t.  N is the norm dual to (2). Tight for partners that
+     are complete stars on what is still open to j.
+(A) alone pays every open pair at its earlier play, except for a deficit of at most c_t. (B) alone pays at the later play:
+kappa (thinning) + gap (later plays outside E closed to r_t shrink O). A pair needs W, and W <= exp(-2 kappa).
+In the small-set limit (B) alone suffices with margin .317. For the star (A) alone suffices. A proof needs a rule that splits each pair between
+its two plays, depending on the level ratio q_t = sig_t/xi_t.
+Facts for such a rule: partners with ratios q', q at levels xi' > xi can have kappa=0 only if q'^2 + (xi/xi')^2 q^2 <= 1.
+Pairs inside E can be closed at negligible cost by direct edges between partners (then W=0 and the pair needs nothing in (*)).
+Sharp test case: three blocks E0,E1,E2 with E0-E1 closed by direct edges and E1-E2 open.
