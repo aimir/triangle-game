@@ -1,0 +1,5 @@
+[2.02, 0.56, 0.25, 0.06, 0.52, 0.765, 6.0, 0.001, 0.03, 1e-08] done [True, False] x 0.560 0.480  T_I(J) 0.5600 T_J(I) 0.4802  S 1.0402  W_IJ 1.000  most negative W before clipping -1.9e-03  max th*S 1.0000
+[2.02, 0.56, 0.25, 0.06, 0.52, 0.765, 6.0, 0.0005, 0.03, 1e-07] done [True, False] x 0.560 0.480  T_I(J) 0.5600 T_J(I) 0.4805  S 1.0405  W_IJ 1.000  most negative W before clipping -1.8e-03  max th*S 1.0000
+[2.02, 0.56, 0.25, 0.063, 0.52, 0.765, 6.0, 0.0005, 0.02, 1e-08] done [True, False] x 0.560 0.478  T_I(J) 0.5600 T_J(I) 0.4775  S 1.0375  W_IJ 1.000  most negative W before clipping -1.1e-03  max th*S 1.0000
+[2.01, 0.56, 0.15, 0.045, 0.635, 0.79, 6.0, 0.0005, 0.02, 1e-08] done [True, True] x 0.560 0.560  T_I(J) 0.5600 T_J(I) 0.5600  S 1.1200  W_IJ 1.000  most negative W before clipping -1.3e-03  max th*S 1.0000
+[2.01, 0.56, 0.17, 0.05, 0.62, 0.78, 6.0, 0.0005, 0.02, 1e-08] done [True, True] x 0.560 0.560  T_I(J) 0.5600 T_J(I) 0.5600  S 1.1200  W_IJ 1.000  most negative W before clipping -1.2e-03  max th*S 1.0000

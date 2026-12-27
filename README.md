@@ -56,10 +56,11 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 10. **The local Breaker is safe in the model for every q²/n ≥ 2** (`prove_P/D_proof.pdf`). Hand proof by an AI agent; a second line-by-line
     check by the coordinating agent found no error; an independent referee report is still to come. In the model no open pair ever has more than
     sqrt(2n/q²) · q threats. This is about the model only.
-11. **The same rule fails in a more realistic model** (`excess/`). In the real game Maker can pick pairs that are not typical for their kind. When the
-    model allows this, an explicit Maker plan ends with a positive share of open pairs carrying 1.12·q threats at q²/n = 2.01 and 2.02
-    (numerical solution of the model equations). So a proof of √2 needs a different Breaker rule or a reason why Maker cannot do this in the
-    real game. Whether he can is open; the proved bound 1.452 is not affected.
+11. **A more realistic model** (`excess/`). In the real game Maker can pick pairs that are not typical for their kind. When the model allows this, an
+    explicit Maker plan beats the rule of item 10 at q²/n = 2.01 and 2.02 (numerical solution of the model equations), but only for a tiny
+    share of the pairs (sets of at most about 1 vertex in 10,000 in the searches made). A Breaker who also closes nearly full pairs with a small part
+    of each turn can afford to remove those. So this plan does not rule the rule out once that step is added; whether the combination is
+    safe is open, in the model and in the real game. The proved bound 1.452 is not affected.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

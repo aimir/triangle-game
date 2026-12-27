@@ -1,6 +1,6 @@
 > **Status.** Superseded for the exact model by `prove_P/D_proof.tex`, which proves (D) there by another route. The version without hypothesis (4)
 > reduces to an explicit inequality with positive minimum in every numerical test (`red.py`, `dual.py`, `func.py`); it is not proved.
-> It does **not** apply to the excess model: there hypothesis (1), the random thinning of the open set, fails as well (`excess/NOTES.md`).
+> It does **not** apply to the excess model: there hypothesis (1), the random thinning of the open set, can fail as well.
 
 # One-vertex lemma (OV): enough for S <= 1 in the continuous model.  Does not use (P).
 
