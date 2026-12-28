@@ -1,6 +1,12 @@
 # From the group model to the real board: calibrated claims
 
-Written by an AI agent. Labels: PROVED (complete in calib.tex, checked by its author only) / PLAN (idea with a sketch, not a proof) / OPEN.
+Written by an AI agent. Labels: PROVED (complete in calib.tex, re-derived line by line by a second AI agent, ../calibcheck/REPORT.md, no error found; no person has checked it) / PLAN (idea with a sketch, not a proof) / OPEN.
+
+**CORRECTIONS (after the report ../calibcheck/REPORT.md).**
+* Steps 3b and 5 of the plan below are FALSE as written: tests of a single row against type cells do not see a hidden set of about q vertices, and one fast row can then have a linear number of atypical pairs, with a constant error of S, before it can be killed. No Maker win follows. A repair (tests against patterns of open pairs to a few sample vertices) is in the report, Theorem B, DERIVED.
+* Step 6 is doubtful if the constant depends on the number of cells. A design that avoids the comparison of two trajectories is ../board/DESIGN.md.
+* The hypothesis about the group model is now proved with computer help for every beta > 2: ../pairrule/s1.tex.
+* New in calib.tex: Theorem "Functions that change with time" (found by the second agent, checked by the first).
 Notation: ../pairrule/NOTES.md (group model, pair rule), beta = q^2/n. D: Maker density (load), H: open fraction, S_xk = |N(x) & O(k)| + |N(k) & O(x)| (in units of q on the board).
 
 ## In short
@@ -8,7 +14,7 @@ Notation: ../pairrule/NOTES.md (group model, pair rule), beta = q^2/n. D: Maker 
   Rule: potential with one term for every test function F; always claim the open pairs with the smallest value of G = sum of kappa*lambda_F*F. Reason: the played pair was open, so its value is at least the minimum over open pairs, and the minimum only rises.
 * PROVED (Corollary rows). For every partition of the vertices into M parts, chosen after the fact, all but K q vertices x have (free claims at x in each part) = (dues of x in this part) up to eps n in total. The number q is the right order: for fewer rows it is false (take the part N(x)).
 * PROVED (Corollary sets, codeg). Relative error version for small sets; exponential tail for the number of paths of length two.
-* PLAN: Transfer theorem below. Together with "S <= 1 - eta(beta) for the pair rule in the group model for every beta > 2" (../pairrule, in progress) it would give q* = (sqrt 2 + o(1)) sqrt n. NOT PROVED.
+* PLAN: Transfer theorem below. Together with "S <= 1 - eta(beta) for the pair rule in the group model for every beta > 2" (../pairrule/s1.tex, computer-assisted) it would give q* = (sqrt 2 + o(1)) sqrt n. NOT PROVED.
 
 ## Transfer theorem (PLAN)
 Statement wanted: let beta > 2 and eta > 0 be such that in the group model the pair rule keeps S <= 1 - eta at all open pairs for every finite plan. Then q*(n) <= (sqrt beta + o(1)) sqrt n.
