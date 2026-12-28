@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{definition}{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}\newcommand{\thr}{\mathrm{th}}\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\La}{\Lambda}\newcommand{\om}{\omega}\newcommand{\LL}{\mathcal L}\newcommand{\Dt}{\widetilde D}\newcommand{\Dh}{\widehat D}
+\title{From a continuous model without $n$ to the triangle game:\\ a conditional theorem}\author{Working draft}\date{}
+\begin{document}\maketitle
+Maker claims one edge of $K_n$ per turn, then Breaker claims at most $q$; there is no banking. Maker wants a triangle; $q^*(n)$ is the least $q$ with which Breaker prevents it. [T] is \texttt{transfer2/transfer.tex}, [L2] is \texttt{link2/link2.tex}, P is the continuous model of \texttt{smallcase/smallactive.tex}, Section~1.
+
+\paragraph{Result.} Section \ref{model} defines a game $\LL$ (``P with late information''). Its positions are finite lists of real numbers and labels. The number $n$ does not occur in it, and Breaker's rule has bounded complexity: he names the targets of his claims by one of $B$ labels, and a cell changes its label at most $D$ times, with a delay that Maker controls. The hypothesis $(H)_\beta$ says that Breaker keeps $S\le1$ in $\LL$, with parameters that do not depend on the number of cells. Theorem \ref{main} says: \emph{if $(H)_\beta$ holds for every $\beta>\beta_0$, then $q^*(n)\le(\sqrt{\beta_0}+o(1))\sqrt n$.} The proof is complete (Sections \ref{strat}--\ref{proof}).
+
+\textbf{Not done.} $(H)_\beta$ is proved here only for $\beta>4$ (Proposition \ref{four}, a test that the hypothesis is not absurd; it gives back $q^*\le(2+o(1))\sqrt n$). So there is no new bound for $q^*(n)$, and it is open whether $(H)_\beta$ is true for $2<\beta\le4$. A first version of the hypothesis was false for $\beta\le2.15$ (Proposition \ref{noblock}). The number of cells in $\LL$ is finite but not bounded.
+
+%%SECTION 1
+\section{The model with late information}\label{model}
+\paragraph{Parameters.} $\beta>0$; $\La\ge1$; $\tau,\delta,\chi\in(0,1)$ with $\La\delta\le\chi^2$; integers $B\ge1$, $D\ge0$. Put $\xi=\tau e^{-\La}$.
+
+\paragraph{Position.} A finite set $I$ of \emph{cells} with masses $m_i>0$, $\sum m_i=1$; symmetric numbers $d_{ij}\ge0$ (Maker's density), $d_{ii}=0$; a \emph{label} $\la_i\in\{1,\dots,B\}$ for each cell; numbers $p_i(j)\in(0,1]$ for $i\ne j$. At the start $d=0$, $p=1$, and Breaker chooses the labels (he knows $I$ and the masses). Put
+\[F_{ij}=p_i(j)p_j(i),\qquad K_{ij}=\sum_km_kd_{ik}d_{kj},\qquad\rho_{ij}=(1-\beta K_{ij})^+,\qquad x_i=\sum_jm_jd_{ij},\]
+\[S_{ij}=\sum_{k\ne j}m_kd_{ik}F_{kj}+\sum_{k\ne i}m_kd_{jk}F_{ki},\qquad w_i(R)=\sum_{j\ne i,\ \la_j\in R}m_jF_{ij}\rho_{ij}\quad(R\subset\{1,\dots,B\}).\]
+$F_{ij}$ is the share of pairs that survive free claims, $\rho_{ij}$ the share without a common Maker neighbour, $w_i(R)$ the open mass between $i$ and the cells with labels in $R$. 
+\paragraph{Time and blocked pairs.} The \emph{time} is the sum of $m_im_jh$ over the steps so far (see below); it is divided into \emph{windows} $[r\delta,(r+1)\delta)$, $r=0,1,\dots$ The \emph{gain} of a cell $i$ at a moment is the increase of its level $x_i$ in the steps made since the start of the previous window (so in the current window and the one before). If after a step both cells $i,j$ have a gain of more than $\chi$, the pair $ij$ becomes \emph{blocked}, and it remains blocked for ever.
+A pair $i\ne j$ is \emph{playable} if $\rho_{ij}>0$, $F_{ij}\ge\xi$ and $ij$ is not blocked.
+
+\paragraph{A step.}
+\begin{enumerate}
+\item Maker chooses a playable pair $ij$ and a number $h>0$ with $m_ih\le\delta$, $m_jh\le\delta$, such that $x_i,x_j\le\La$ after $d_{ij}$ has been raised by $h$. Let $S$ be the value of $S_{ij}$ before the step and $f=\beta(1-S)^+m_im_jh$. Then $d_{ij}$ (and so $K$, $\rho$, $w$) is brought up to date.
+\item Breaker chooses at most $B$ \emph{row claims} $(x,R,s)$, $x\in I$, $R\subset\{1,\dots,B\}$, $s\ge0$, with $\sum s\le f$. One after the other they are carried out: for all $j\ne x$ with $\la_j\in R$
+\begin{equation}\label{price}p_x(j)\ \text{ is multiplied by }\ \exp\Big(-\frac{s}{m_x\,(w_x(R)+\tau)}\Big).\end{equation}
+In the whole game the sum of the numbers $s$ over all claims at $x$ must not exceed $B\,m_x$.
+\item Breaker may give \emph{orders} (cell, new label), at most $D$ for each cell in the whole game. Maker carries out any of the orders that have been given and not yet been carried out. He must carry out each order within the time $\delta$, and orders for the same cell in the order in which they were given.
+\end{enumerate}
+\textbf{Breaker wins} if after every step $S_{ij}\le1$ for every playable pair.
+
+\begin{definition}[$(H)_\beta$] For every $\La\ge1$ there are $\tau,\delta,\chi,B,D$ as above such that for \emph{every} finite set $I$ and all masses Breaker has a winning rule. (A rule is a function of the history of the game, and it may use everything in the history.)\end{definition}
+\begin{theorem}\label{main} If $(H)_\beta$ holds, then $q^*(n)\le(\sqrt{\beta}+o(1))\sqrt n$. In particular, if $(H)_\beta$ holds for every $\beta>2$, then $q^*(n)=(\sqrt2+o(1))\sqrt n$.\end{theorem}
+
+\paragraph{Comparison with P.} Lowering $F$ on a set of pairs costs the open mass of these pairs, as in P. The following points are different. Points (1)--(4) make the game harder for Breaker.
+\begin{itemize}
+\item[(1)] \emph{Late information and bounded complexity.} A claim at $x$ goes to all cells with a label in $R$, not to one type. Labels are few and change rarely, and a change comes with a delay that Maker chooses. (Breaker may divide the cells at the start into classes of small mass, as far as the masses allow it; then a single pair $ij$ can be closed at the price of the class of $j$.) Maker may treat cells with the same label differently. Which $x$, $R$, $s$ are chosen may depend on everything.
+\item[(2)] \emph{Price.} In \eqref{price} the open mass is increased by the constant $\tau$. So $p_x$ never becomes $0$, and pairs remain playable until $F<\xi$, where $\xi$ is much smaller than $\tau$. For a single star this costs $O(\tau(\La+\ln\frac1\tau))$ in total.
+\item[(3)] \emph{Threats.} $S$ contains $F_{kj}$ also when $\rho_{kj}=0$. In P such $k$ are left out. This makes a difference only when all pairs between two cells have been closed by threats. The open mass $w$ is as in P.
+\item[(4)] \emph{Steps} have positive size at most $\delta$, and Breaker answers after each of them.
+\item[(5)] Plays inside a cell and threats inside a cell ($k=j$ in $S_{ij}$) are left out. This makes $(H)_\beta$ weaker, so the theorem stronger. As the number of cells is arbitrary, Maker can use two cells instead of one.
+\item[(6)] \emph{Blocked pairs} help Breaker. At most the mass $\frac{4\delta}\chi\le\frac{4\chi}\La$ of cells has a gain of more than $\chi$ at the same time, so in P Breaker could close all pairs between them at a small cost. In $\LL$ he cannot aim at all of them, because their labels come too late. If one leaves this point out and lets all labels be $1$ at the start, then the hypothesis is false near $\beta=2$, see Proposition \ref{noblock}.
+\end{itemize}
+No margin is needed: it is enough that $S\le1$. The margin of the proof comes from the difference between $\beta$ and a slightly larger $\beta'$. A rule with $S\le1-\eta$ is of course sufficient. In the proof only equal masses and steps of equal size are used, see Remark (1) at the end of Section \ref{proof}.
+
+%%SECTION 2
+\section{Breaker's strategy in the triangle game}\label{strat}
+Let $(H)_\beta$ hold and let $\beta'>\beta$. We show that Breaker wins the triangle game for all large $n$ with $q'=\lceil\sqrt{\beta'n}\rceil$ claims per turn. This proves Theorem \ref{main}; the second statement uses the known bound $q^*(n)\ge\sqrt{2n}-O(1)$. The game is finite with perfect information. So it is enough to give a randomised strategy that wins with positive probability against every fixed deterministic Maker.
+
+\paragraph{Constants.} $q=\sqrt{\beta n}$ (a real number), $\ka=\min\big(\frac18,\frac17(\sqrt{\beta'/\beta}-1)\big)$, so that $q'\ge(1+7\ka)q$; $C_0=\frac1{\ka\beta}+1$; $\La=\max(\frac5\ka,\frac{25}{\ka\beta},C_0,1)$. $(H)_\beta$ gives $\tau,\delta,\chi,B,D$ for this $\La$. Further $\eps=\frac\ka{24}$,
+\[\eps_0=\frac\tau{4B},\qquad\om=\frac{4\ln n}{\eps_0n},\qquad P=\lceil n^{3/8}\rceil,\qquad P'=\lceil\ln^2n\rceil .\]
+$C,C_1,K,\dots$ and the constants in $O(\cdot)$, $o(\cdot)$ depend only on the constants above, not on $n$. $n$ is large. Note that $\om q=O(\ln n/\sqrt n)$.
+
+\paragraph{Notation on the board.} A pair is \emph{open}, Maker's or Breaker's. $N(v)$ is the set of Maker neighbours of $v$, $d_v=|N(v)|$, $U_v$ the set of $y$ with $vy$ open, $G_v$ the set of $y\ne v$ that have no common Maker neighbour with $v$. For an open pair $\thr(uv)=|N(u)\cap U_v|+|N(v)\cap U_u|$. In each turn Breaker claims all threats at once, so
+\begin{equation}\label{inv}\text{after the threats of a turn have been claimed, }U_v\subset G_v\text{ for all }v .\end{equation}
+In particular Maker never completes a triangle, as long as Breaker can carry out his strategy.
+
+\paragraph{The model on the side.} Breaker plays $\LL$ with $I=V$, $m_v=\frac1n$ and his winning rule. When Maker claims the edge $uv$, Maker's step in $\LL$ is the pair $uv$ with $h=\sqrt{n/\beta}$. Then for vertices $u,v,x$
+\begin{equation}\label{transl}\begin{aligned}&\tfrac hn=\tfrac1q,\qquad x_v=\tfrac{d_v}q,\qquad\beta K_{uv}=|N(u)\cap N(v)|,\qquad\rho_{uv}=1[u\in G_v],\\&S_{uv}=\frac1q\Big(\sum_{w\in N(u)}F_{wv}+\sum_{w\in N(v)}F_{wu}\Big)\end{aligned}\end{equation}
+(the last one for pairs that are not Maker's), and $n\,w_x(R)=\sum_{y\in G_x,\la_y\in R}F_{xy}$. A row claim $(x,R,s)$ is translated into the number $\hat s=n^2s$. The rule gives
+\begin{equation}\label{budget}\textstyle\sum\hat s\le n^2\beta(1-S_{uv})\frac h{n^2}=(1-S_{uv})\,q\ \text{ in a turn,}\quad\sum\hat s\le Bn\ \text{ over all claims at one $x$ in the game,}\end{equation}
+and in \eqref{price} the factor is $\exp(-\hat s/N)$ with $N=n(w_x(R)+\tau)$.
+
+\emph{Orders.} All orders form one queue. At the end of each turn whose number is a multiple of $P$ the oldest order is carried out. There are at most $Dn$ orders, so each of them is carried out after at most $(Dn+1)P$ turns, and in this time the sum of $m_um_vh=\frac1{nq}$ is at most $(Dn+1)P/(nq)\to0$. So this is allowed for large $n$. A window has $\delta nq+O(1)$ turns. The gain of $v$ is $\frac1q$ times the number of turns at $v$ in the current and the previous window.
+
+\emph{All of this is determined by Maker's edges.} The rule is a function of the history of $\LL$. So the labels, all numbers $p$, $F$, $\rho$, $S$ and the row claims after $t$ turns are functions of the first $t$ edges of Maker. The random choices on the board do not enter. This is used in Lemma \ref{rows}.
+
+\paragraph{Random claims.} For a row claim $(x,R,\hat s)$ Breaker makes $k=\lceil\hat s\rceil$ claims one after the other: each is the pair $xy$ with $y$ uniformly random in $U_x(R)=\{y\in U_x:\la_y\in R\}$, with fresh randomness (nothing, if the set is empty). After each of the $k$ claims the numbers $p_x(y)$, $\la_y\in R$, are multiplied by $1-\theta:=\exp(-\frac{\hat s}{kN})$. So after all $k$ claims $p$ has the value of the model.
+
+\paragraph{Marked, exceptional and heavy.} (i) A pair is \emph{marked} at the moment at which $F_{xy}$ becomes smaller than $\tau$ for the first time, if it is open then.
+
+(ii) \emph{Checkpoint} $t$ is a moment in turn $t$ defined below; checkpoint $0$ is the start. For $c>0$ the ordered pair $(u,v)$ is \emph{$c$-exceptional} at a checkpoint if $uv$ is open and for some $R\subset\{1,\dots,B\}$
+\[|\{w\in N(u)\cap U_v:\la_w\in R\}|>\sum_{w\in N(u),\,\la_w\in R}F_{wv}+cq .\]
+
+(iii) For a vertex $x$ and a label $l$ let $V_l$ be the set of vertices with label $l$ and
+\[D_x(l)=|U_x\cap V_l|-\sum_{y\in G_x\cap V_l}F_{xy}.\]
+$x$ becomes \emph{heavy} at the first checkpoint at which $D_x(l)>\eps_0n$ for some $l$, and remains heavy. $X$ is the set of heavy vertices; it changes only at checkpoints.
+
+\paragraph{Potential of the heavy rows.} For $x\in X$ let
+\[D^\circ_x(l)=|(U_x\cap V_l)\setminus X|-\sum_{y\in(G_x\cap V_l)\setminus X}F_{xy},\qquad\Dt_x(l)=D^\circ_x(l)-|X|-r_x-z_x(l),\qquad g_x(l)=e^{\om\Dt_x(l)} .\]
+Here $z_x(l)$ smooths the changes of labels: if at the end of turn $t_0$ an order is carried out and thereby $D^\circ_x(l)$ changes by $c$ (so $|c|\le1$), then $z_x(l)=(1-j/P')\,c$ at checkpoint $t_0+j$ for $0\le j\le P'$, and $z_x(l)=0$ if there was no order in the last $P'$ turns ($P'<P$, so at most one order counts; $c$ is taken with the old set $X$, and it is defined for all $x\in V$). The integer $r_x$ is a counter, $0$ at the start. If Maker claims $uv$, then $r_x$ is raised by $1$ for each of the two orientations $(u,v)$ with $x\in N(u)$ for which $(u,v)$ was irregular at the last checkpoint (see below), and by the number of $z\in X$ for which $xz$ is claimed as a threat in this turn.
+
+(iv) To describe the numbers $\Dt$ with few bits we round them. $\nu=\frac\eps{8C_0}$. When $x$ becomes heavy, $\Dh_x(l)=\lfloor\Dt_x(l)\rfloor$. At a later checkpoint $\Dh_x(l)$ is changed only if $|\Dt_x(l)-\Dh_x(l)|\ge\nu/\om$, and then again to $\lfloor\Dt_x(l)\rfloor$. So $|\Dt-\Dh|<\nu/\om$ at all checkpoints for large $n$.
+The ordered pair $(u,v)$ is \emph{irregular} at a checkpoint if $uv$ is open and there are a label $l$ and an integer $a$ such that $Q=N(u)\setminus\{x\in X:\Dh_x(l)\ge a\}$ satisfies
+\[|Q\cap U_v|>\sum_{x\in Q}F_{xv}+\eps q .\]
+$k_n=\lceil K\ln^2n\rceil$ and $k_X=\lceil K_X\sqrt n\ln n\rceil$ with constants $K,K_X$ from Lemmas \ref{few} and \ref{rows}.
+
+\paragraph{A turn.} Maker claims an open pair $uv$. Numbers without a time refer to the start of the turn.
+\begin{enumerate}
+\item Breaker claims all threats.
+\item He makes the random claims for the row claims of the model, as described.
+\item For each row claim $(x,R,\hat s)$ he claims the $\lceil\ka\hat s\rceil$ open marked pairs at $x$ that have been marked for longest (all, if there are fewer).
+\item He claims $\lceil\ka q\rceil$ open pairs $uy$ at $u$ (all, if there are fewer), first those for which $y$ now has a gain of at least $\frac\chi2$. The same at $v$.
+\item \emph{Heavy rows.} Let $M=\max g_x(l)$ over $x\in X$ and all $l$, with the values of the last checkpoint. If $M\ge n$, let $(x^*,l^*)$ be a row with $g_{x^*}(l^*)=M$. He claims $\lceil(qS_{uv}-\thr(uv))^+\rceil+\lceil\ka q\rceil$ open pairs $x^*y$ with $y\in V_{l^*}\setminus X$.
+\item If the number of the turn is a multiple of $P$, the oldest order is carried out. Now is the \emph{checkpoint}: $X$, $z$, $r$, $\Dh$ are brought up to date.
+\item He claims all open pairs $uy$ for which $(u,y)$ is $\eps$-exceptional at this checkpoint, and all open $vy$ for which $(v,y)$ is.
+\item \emph{Queue.} He claims $\lceil\ka q\rceil$ open pairs $xy$ for which $(x,y)$ or $(y,x)$ has been $\eps$-exceptional at some checkpoint so far, the oldest ones first (all, if there are fewer).
+\end{enumerate}
+Ties are broken by a fixed rule. Claims that are not used are made nowhere (they could only help Breaker).
+
+\paragraph{Stopping.} The strategy \emph{stops} at the start of turn $t+1$ if one of the following holds; all numbers refer to checkpoint $t$, and ``open'' to the start of turn $t+1$.
+\begin{itemize}
+\item[(S1)] $F_{uv}<\xi$ for some open pair $uv$.
+\item[(S2)] Some $(u,v)$ with $uv$ open is $3\eps$-exceptional.
+\item[(S3)] $D_x(l)>3\eps_0n$ for some $x$ and $l$.
+\item[(S4)] $|X|\ge k_X$, or for some $u$ there are at least $k_n$ vertices $v$ such that $(u,v)$ has been $\eps$-exceptional or irregular at some checkpoint so far.
+\end{itemize}
+If several of them hold at the same time, (S4) counts as the reason if it is among them. After stopping nothing is claimed and nothing changes. The claims after a checkpoint only remove open pairs. So the inequalities that define ``not exceptional'', ``not irregular'' and the upper bounds for $D_x(l)$ at checkpoint $t$ remain true up to the start of turn $t+1$.
+
+\begin{lemma}\label{block} As long as the strategy has not stopped, no open pair is blocked in $\LL$ at the start of a turn.\end{lemma}
+\begin{proof} Suppose that $uv$ was blocked after turn $t_0$ and is open. Let $r$ be the number of the window at that time and let $b$ be the start of window $r-1$ (or $0$). Both ends were played more than $\chi q$ times since $b$. Let $u$ be the one that was played $\lceil\frac\chi2q\rceil$ times since $b$ at the later moment. Consider the turns at $u$ after this moment and up to $t_0$; there are at least $\frac\chi2q-1$ of them. In each of them $v$ had been played at least $\frac\chi2q$ times since $b$. The gain at an earlier moment counts from $b$ or from an earlier time, so the gain of $v$ was at least $\frac\chi2$. As $uv$ was not claimed, step 4 claimed $\lceil\ka q\rceil$ pairs $uy$ with partners $y$ of gain at least $\frac\chi2$ in each of these turns. These are at least $(\frac\chi2q-1)\ka q=(\frac12\chi\ka\beta-o(1))n$ different vertices $y$, and each of them was played at least $\frac\chi2q$ times in the windows $r-2,r-1,r$. These windows have at most $3\delta nq+O(1)$ turns, with two ends each. So there are at most $(\frac{12\delta}\chi+o(1))n$ such vertices. Hence $\chi^2\ka\beta\le24\delta+o(1)\le\frac{24}\La\chi^2+o(1)\le\frac{24}{25}\ka\beta\chi^2+o(1)$, a contradiction for large $n$.\end{proof}
+\begin{lemma}\label{turn} If the strategy has not stopped at the start of a turn, then the turn can be carried out with at most $q'$ claims, Maker's step is allowed in $\LL$, and in step 2 always
+\begin{equation}\label{valid}|U_x(R)|\le N=n(w_x(R)+\tau)\end{equation}
+at the moment at which the claims for $(x,R,\hat s)$ begin. So $\theta\le1/|U_x(R)|$ for each single random claim with $U_x(R)\neq\emptyset$. Every $D_x(l)$ changes by at most $C_1q$ in a turn, and also between two consecutive checkpoints.\end{lemma}
+\begin{proof} \emph{The step in $\LL$.} $uv$ is open. So $\rho_{uv}=1$ by \eqref{inv}, and $F_{uv}\ge\xi$, because (S1) does not hold. With Lemma \ref{block} the pair is playable. $m_uh=\frac1q\le\delta$. In every turn at $u$ step 4 claims $\lceil\ka q\rceil$ pairs at $u$ or closes $u$. So a vertex with an open pair has degree at most $\frac n{\ka q}=\frac q{\ka\beta}$, and after Maker's move $d_u\le\frac q{\ka\beta}+1\le C_0q$. So levels are at most $C_0\le\La$. Hence Breaker's winning rule applies, and $S_{uv}\le1$ at the start of the turn.
+
+\emph{Number of claims.} As (S2) does not hold for $R=\{1,\dots,B\}$ and both orientations, $\thr(uv)\le(S_{uv}+6\eps)q$. By \eqref{budget} steps 1, 2 and the first part of 5 need at most
+\[\thr(uv)+(1-S_{uv})q+B+(qS_{uv}-\thr(uv))^++1\le(1+6\eps)q+B+1\]
+claims. Step 3 needs at most $\ka q+B$, step 4 $2\ka q+2$, the rest of step 5 $\ka q+1$, step 7 at most $2k_n$ (if it would need more, he makes only $2k_n$ claims and (S4) holds at the start of the next turn), step 8 $\ka q+1$. The sum is at most $(1+6\eps+5\ka)q+o(q)<(1+7\ka)q\le q'$.
+
+\emph{Change of $D_x(l)$.} In a turn $|U_x\cap V_l|$ changes by at most $q'+1$ through claims and by at most $1$ through step 6. The sum of $F_{xy}$ changes by at most $C_0q$ because vertices leave $G_x$ (if $x=u$, these are vertices of $N(v)$, if $x\in N(u)$ it is at most the vertex $v$, and so on), by at most $1$ in step 6, and in step 2 by at most
+\[\sum_{y\in G_x,\la_y\in R}F_{xy}\big(1-e^{-\hat s/N}\big)\le nw_x(R)\frac{\hat s}N\le\hat s\]
+for a row claim at $x$, by at most $1$ for a row claim at another vertex. Together this is $O(q)$, and two consecutive checkpoints lie in two consecutive turns.
+
+\emph{\eqref{valid}.} By \eqref{inv}, not (S3) and the last statement, at each moment of step 2 $|U_x(R)|=\sum_{l\in R}|U_x\cap V_l|\le nw_x(R)+B(3\eps_0n+C_1q)\le n(w_x(R)+\tau)$ for large $n$. During the $k$ claims $|U_x(R)|$ does not grow, and $1-\theta=\exp(-\frac{\hat s}{kN})\ge1-\frac1N$.\end{proof}
+So Theorem \ref{main} follows if the strategy, with probability $1-o(1)$, never stops: then all threats are always claimed at once, and by \eqref{inv} there is never an open pair with a common Maker neighbour.
+
+%%SECTION 3
+\section{What random claims do}\label{prob}
+A fixed deterministic Maker plays against the strategy. Time counts single claims. All decisions except the random ends $y$ are determined by the past. All statements are about the play until the strategy stops; so \eqref{valid} holds for all random claims, and in each of them $\theta\le\frac1m$, $m=|U_x(R)|$ (if $m\ge1$).
+
+\begin{lemma}[weights]\label{wt} Let $\vartheta>0$ and let $E$ be a finite set of pairs. Every $e\in E$ has at each time a weight, at the start $1+s_e\vartheta$ with $s_e\in[0,1]$. A weight may be \emph{frozen} at any time that is determined by the past, and then it never changes. The other weights change only as follows. When $e$ is claimed, its weight becomes $1$ for ever. As long as $e$ is not claimed, its weight is $1+s_e\vartheta$, where $s_e\le1$ may decrease at any time, and may increase only in a random claim $(x,R)$ with $e=xy$, $y\in U_x(R)$, and then to at most $\min(1,s_e/(1-\frac1m))$. Then the product of all weights is a supermartingale.\end{lemma}
+\begin{proof} (As for Lemma \texttt{exp} of [T].) Frozen weights are constant factors, and claims that are not random can only lower the product. In a random claim $(x,R)$ with $m\ge2$ let $F$ be the set of the unclaimed, not frozen $e=xy\in E$ with $y\in U_x(R)$, and $s'_e=\min(1,s_e/(1-\frac1m))$. The random $y$ sets at most one of the weights in $F$ to $1$, each with probability $\frac1m$. With $\zeta_e=s'_e\vartheta/(1+s'_e\vartheta)\in[0,1)$ the expectation of the new product over $F$ is at most
+\[\prod_F(1+s'_e\vartheta)\Big(1-\frac1m\sum_F\zeta_e\Big)\le\prod_F(1+s'_e\vartheta)\Big(1-\frac{\zeta_e}m\Big)=\prod_F\Big(1+s'_e\vartheta\big(1-\tfrac1m\big)\Big)\le\prod_F(1+s_e\vartheta).\]
+If $m=1$, the only pair in $F$ is claimed.\end{proof}
+
+\begin{lemma}\label{three} \begin{itemize}
+\item[(a)] Let $E_1,\dots,E_k$ be disjoint sets of pairs, $|E_i|\le a$, $\sigma_e\in(0,1]$ for $e\in\bigcup E_i$ and $\Delta>0$. The probability that for every $i$ there is a time at which $F_e\le\sigma_e$ for all open $e\in E_i$ and at least $\sum_{E_i}\sigma_e+\Delta$ pairs of $E_i$ are open, is at most $e^{-2k\Delta^2/a}$.
+\item[(b)] Let $s$ be a checkpoint, and let the vertex $v$, the set $A\subset V\setminus\{v\}$, $|A|\le a$, and the function $\sigma:\{1,\dots,B\}\to(0,1]$ be determined by the past of $s$. For $t\ge s$ let $\varphi_t(l)$ be the product of the factors $1-\theta$ of the single random claims $(v,R)$ with $l\in R$ between $s$ and $t$, and $A_t$ the set of the $w\in A\cap U_v(t)$ whose label did not change between $s$ and $t$. Given the past of $s$, the probability that at some $t\ge s$ we have $\varphi_t\le\sigma$ and $|A_t|\ge\sum_{w\in A_s}\sigma(\la_s(w))+\Delta$ is at most $e^{-2\Delta^2/a}$.
+\item[(c)] With probability at least $1-ne^{-2\tau^2n}$ for every vertex $x$ less than $2\tau n$ pairs at $x$ are ever marked.\end{itemize}\end{lemma}
+\begin{proof} We use Hoeffding's inequality $1+\sigma(e^b-1)\le e^{b\sigma+b^2/8}$ for $\sigma\in[0,1]$, and $\vartheta=e^b-1$.
+
+(a) $b=4\Delta/a$, $s_e=\min(1,\sigma_e/F_e)$. All weights of $E_i$ are frozen from the first time on at which $F_e\le\sigma_e$ for all open $e\in E_i$. In a random claim $(x,R)$ the number $F_e$ falls, for open $e$, exactly if $e=xy$ with $y\in U_x(R)$, by the factor $1-\theta\ge1-\frac1m$. So Lemma \ref{wt} applies. At the start $F_e=1$, so the product is at most $\exp(\sum_i(b\sum_{E_i}\sigma_e+b^2a/8))$. If the event occurs, then at the freezing time of $E_i$ there are at least as many open pairs in $E_i$ as at the time in the event, all with $s_e=1$. So the product is at least $\exp(\sum_ib(\sum_{E_i}\sigma_e+\Delta))$ from then on. By Markov's inequality the probability is at most $\exp(k(b^2a/8-b\Delta))=e^{-2k\Delta^2/a}$.
+
+(b) The same for the pairs $vw$, $w\in A_s$, from time $s$ on, with $s_{vw}=\min(1,\sigma(\la_s(w))/\varphi(\la_s(w)))$. When the label of $w$ changes, $s_{vw}$ is set to $0$. As long as the label is $\la_s(w)$ and $vw$ is open, $\varphi(\la_s(w))$ changes in a random claim $(v,R)$ exactly if $w\in U_v(R)$. The product is at most $\exp(b\sum_{A_s}\sigma+b^2a/8)$ at time $s$.
+
+(c) Fix $x$, take all pairs $xy$, $s_{xy}=\tau/F_{xy}$ as long as $F_{xy}\ge\tau$, and freeze the weight of $xy$ with the value $1+\vartheta$ when $xy$ is marked. (If $F_{xy}$ falls below $\tau$ in a claim that does not hit $xy$, then $\min(1,s_{xy}/(1-\frac1m))=1$, so this is allowed.) At the start the product is at most $e^{n(b\tau+b^2/8)}$. If $2\tau n$ pairs are marked, it is at least $e^{2b\tau n}$. With $b=4\tau$ the probability is at most $e^{n(b^2/8-b\tau)}=e^{-2\tau^2n}$.\end{proof}
+
+\begin{lemma}[few heavy rows]\label{rows} If $K_X$ is large enough, then with probability $1-o(1)$ there are never $k_X=\lceil K_X\sqrt n\ln n\rceil$ heavy vertices.\end{lemma}
+\begin{proof} Suppose that $x_1,\dots,x_k$, $k=k_X$, become heavy, at the checkpoints $t_i$ with the labels $l_i$. Let
+\[E_i=\{x_iy:\ y\in G_{x_i}(t_i)\cap V_{l_i}(t_i),\ y\notin\{x_1,\dots,x_k\}\},\qquad\sigma_e=F_e(t_i)\ (e\in E_i).\]
+The sets are disjoint. At $t_i$ at least $\sum_{E_i}\sigma_e+\eps_0n-k\ge\sum_{E_i}\sigma_e+\frac{\eps_0}2n$ pairs of $E_i$ are open, since $U_x\subset G_x$ and $D_{x_i}(l_i)>\eps_0n$. So for these $E_i$, $\sigma_e$ the event of Lemma \ref{three}(a) occurs with $\Delta=\frac{\eps_0}2n$, $a=n$. For fixed $E_i,\sigma_e$ its probability is at most $e^{-k\eps_0^2n/2}$.
+
+How many families $(E_i),(\sigma_e)$ are possible? $G$, the labels and $F$ at a checkpoint are functions of the edges that Maker has claimed so far (Section \ref{strat}). There are at most $\frac12C_0qn+1$ turns, so at most $e^{2C_0qn\ln n}$ sequences of edges. With the $x_i,t_i,l_i$ there are at most $e^{2C_0qn\ln n}(Bn^3)^k$ families. As $q=\sqrt{\beta n}$, the sum of the probabilities tends to $0$ if $K_X\eps_0^2>8C_0\sqrt\beta$.\end{proof}
+\begin{remark} This answers the question whether forced claims must be booked with the value of P or with the number of real threats ([L2], NOTES). Maker can choose a vertex $x$ and waste common neighbours on partners of $x$ that are closed already. Then $x$ has more open pairs than the model says. But this costs him so many edges that he can do it for $O(\sqrt n\ln n)$ vertices only. These are treated by step 5.\end{remark}
+
+\begin{lemma}[few exceptional partners]\label{few} If $K$ is large enough, then with probability $1-o(1)$ for every $u$ there are less than $k_n=\lceil K\ln^2n\rceil$ vertices $v$ such that $(u,v)$ is $\eps$-exceptional or irregular at some checkpoint.\end{lemma}
+\begin{proof} \emph{Changes of $\Dh$.} For fixed $x$ and $l$ the total variation of $\Dt_x(l)$ in the game, taken over the checkpoints, is at most $C_2n$. For a vertex $y$ contributes to $|(U_x\cap V_l)\setminus X|$ and to the sum over $(G_x\cap V_l)\setminus X$ terms with values in $[0,1]$; they are monotone except for the at most $D$ changes of the label of $y$. $|X|$ grows to at most $n$. The order carried out at one checkpoint changes $z_x(l)$ by variation at most $2$, and there are at most $Dn$ orders. Finally $r_x$ grows to at most $C_0qk_n+n$: as long as (S4) does not hold, each of the at most $C_0q$ vertices $u\in N(x)$ has less than $k_n$ partners $v$ for which $(u,v)$ was irregular, and each pair $xz$ is claimed once. Each change of $\Dh_x(l)$ after the first needs a variation of at least $\frac\nu\om-1\ge\frac\nu{2\om}$. So $\Dh_x(l)$ changes at most $1+2C_2n\om/\nu=O(\ln n)$ times.
+
+\emph{The event.} Suppose that for some $u$ there are different $v_1,\dots,v_k$, $k=k_n$, and checkpoints $t_1\le\dots\le t_k$ such that $(u,v_i)$ is $\eps$-exceptional or irregular at $t_i$. So there is a set $Q_i\subset N_{t_i}(u)$ with $|Q_i\cap U_{v_i}|>\sum_{w\in Q_i}F_{wv_i}+\eps q$ at time $t_i$, where $Q_i$ is given by a set $R_i$ of labels, or by a label $l_i$ and an integer $a_i$. Put $E_i=\{wv_i:w\in Q_i\}$; $|E_i|\le C_0q$. These sets are disjoint: if $wv_i=w'v_j$ with $i<j$, then $w=v_j\in N_{t_i}(u)$, so $uv_j$ is Maker's at time $t_i\le t_j$; but $uv_j$ is open at $t_j$, a contradiction.
+
+\emph{Rounded survival numbers.} For a vertex $x$ and a label $l$ let $L_x(l,t)$ be the sum of $\hat s/N$ over the row claims $(x,R,\hat s)$ with $l\in R$ up to checkpoint $t$. As $N\ge\tau n$, \eqref{budget} gives $L_x(l,t)\le B/\tau$. If $z$ has the labels $\la_0,\la_1,\dots$ from the checkpoints $0=\tau_0\le\tau_1\le\dots$ on, then
+\[-\ln p_x(z)=\sum_j\big(L_x(\la_j,\min(\tau_{j+1},t))-L_x(\la_j,\min(\tau_j,t))\big)\quad\text{at checkpoint }t,\]
+with at most $D+1$ non-zero terms. Replace $L$ by $\hat L=\zeta\lfloor L/\zeta\rfloor$ with a constant $\zeta>0$ such that $e^{4(D+1)\zeta}\le1+\frac\eps{2C_0}$. This changes $\ln F_{xz}$ by at most $2(D+1)\zeta$. Let $\hat F$ be the value obtained and $\sigma_e=\min(1,e^{2(D+1)\zeta}\hat F_e(t_i))$ for $e\in E_i$. Then $F_e(t_i)\le\sigma_e\le F_e(t_i)+\frac\eps{2C_0}$. So at $t_i$ more than $\sum_{E_i}\sigma_e+\frac\eps2q$ pairs of $E_i$ are open, and the event of Lemma \ref{three}(a) occurs with $\Delta=\frac\eps2q$, $a=C_0q$. Its probability is at most $e^{-k\eps^2q/(2C_0)}$.
+
+\emph{Number of families.} $(E_i)$ and $(\sigma_e)$ are determined by: $u$; the $v_i,t_i$ and $R_i$ or $l_i,a_i$ ($e^{O(k\ln n)}$ choices); the set $N_{t_k}(u)$ and the times at which its elements became neighbours of $u$ ($e^{O(q\ln n)}$ choices); and for each of the at most $C_0q+k$ vertices $x\in N_{t_k}(u)\cup\{v_1,\dots,v_k\}$ the following data: its labels and the times of their changes; the time at which it became heavy, and the times and values of the changes of $\Dh_x(l)$ for all $l$; the times at which $L_x(l,\cdot)$ reaches the multiples of $\zeta$, for all $l$. For one vertex these are $O(\ln n)$ times and integers of absolute value at most $n^2$, so $e^{O(\ln^2n)}$ choices. Altogether there are at most $e^{K_1(q+k)\ln^2n}$ families, where $K_1$ does not depend on $K$. For $K>8C_0K_1/\eps^2$ and large $n$ this is at most $e^{k\eps^2q/(4C_0)}$, and the probability of the event tends to $0$, also after summing over $u$.\end{proof}
+
+%%SECTION 4
+\section{The strategy does not stop}\label{proof}
+\begin{lemma}[no open pair with small $F$]\label{low} If the statement of Lemma \ref{three}(c) holds, {\rm(S1)} never occurs.\end{lemma}
+\begin{proof} Let $uv$ be open at the start of a turn with $F_{uv}<\xi=\tau e^{-\La}$. As $uv$ is open, it was marked when $F_{uv}$ fell below $\tau$, during some row claim. Before this row claim $F_{uv}\ge\tau$. So the sum of $\hat s/N$ over this and all later row claims $(u,R,\hat s)$ with $\la_v\in R$ and $(v,R,\hat s)$ with $\la_u\in R$ is more than $\La$. Since $N\ge\tau n$, for one of the two ends, say $u$, the sum of $\hat s$ over these row claims at $u$ is more than $\frac12\La\tau n$. For each of them $\lceil\ka\hat s\rceil$ open marked pairs at $u$ were claimed in step 3 of the same turn. $uv$ was marked at that time and was not claimed, so these pairs were not marked later than $uv$, and their number was not smaller than required. Together these are more than $\frac12\ka\La\tau n\ge\frac52\tau n$ marked pairs at $u$, a contradiction.\end{proof}
+
+\begin{lemma}[no exceptional open pair]\label{noexc} With probability $1-o(1)$ {\rm(S2)} is never the first reason for stopping.\end{lemma}
+\begin{proof} \emph{Own claims.} With probability $1-o(1)$ the following holds for all checkpoints $s\le t$, all $u\ne v$ with $v\notin N_s(u)$ and all $R$ (the index $s$ or $t$ gives the time). Let $A=\{w\in N_s(u):\la_s(w)\in R\}$, and let $\varphi$ be the product of Lemma \ref{three}(b) between $s$ and $t$. Then
+\begin{equation}\label{own}\#\{w\in A\cap U_v(t):\text{ the label of }w\text{ did not change in }(s,t]\}\le\sum_{w\in A\cap U_v(s)}\varphi(\la_s(w))+\eps q .\end{equation}
+Otherwise let $\sigma(l)$ be $\min(1,\cdot)$ of $\varphi(l)$ rounded up to a multiple of $\frac\eps{2C_0}$. Then the event of Lemma \ref{three}(b) occurs with $\Delta=\frac\eps2q$, $a=C_0q$, which has probability at most $e^{-\eps^2q/(2C_0)}$. There are only $n^{O(1)}$ choices of $s,u,v,R,\sigma$.
+
+\emph{The queue is fast.} As long as (S4) does not hold, less than $nk_n$ ordered pairs have ever been $\eps$-exceptional. Let $uv$ be a pair that is in the queue from checkpoint $t_1$ on and is open at the start of turn $t+1$, $t\ge t_1$. In step 8 of each of the turns $t_1,\dots,t$ at least $\ka q$ pairs were claimed that are not younger in the queue than $uv$. So $t-t_1<T:=nk_n/(\ka q)=O(\sqrt n\ln^2n)$.
+
+\emph{Growth.} Suppose that at checkpoint $t$ the pair $(u,v)$ is $3\eps$-exceptional and $uv$ is still open at the start of turn $t+1$, and that the strategy has not stopped before. Let $t_1$ be the first checkpoint at which $(u,v)$ was $\eps$-exceptional; $t_1\ge1$, since $N(u)=\emptyset$ at checkpoint $0$. Then $t-t_1<T$. If Maker played at $u$ in one of the turns $t_1,\dots,t$, let $s$ be the last one of these. Since $uv$ was not claimed in step 7 of turn $s$, $(u,v)$ was not $\eps$-exceptional at checkpoint $s$. In particular $s<t$. If there is no such turn, let $s=t_1-1$. In both cases: $(u,v)$ is not $\eps$-exceptional at checkpoint $s$, $0<t-s\le T+1$, and Maker does not play at $u$ in the turns $s+1,\dots,t$, so $N_s(u)=N_t(u)=:Y$.
+
+Let $R\subset\{1,\dots,B\}$ and $A=\{w\in Y:\la_s(w)\in R\}$. In the turns $s+1,\dots,t$ at most $T/P+2=o(q)$ vertices change their label. Let $A'$ be the set of the other vertices of $A$. By \eqref{own}
+\[|\{w\in Y\cap U_v(t):\la_t(w)\in R\}|\le o(q)+\eps q+\sum_{w\in A\cap U_v(s)}\varphi(\la_s(w)).\]
+The last sum is $\int_0^1|\{w\in A\cap U_v(s):\varphi(\la_s(w))>y\}|\,dy$. For each $y$ the set consists of the $w\in Y\cap U_v(s)$ with labels in a subset of $R$. As $(u,v)$ is not $\eps$-exceptional at $s$, the sum is at most $\sum_{w\in A}F_{wv}(s)\varphi(\la_s(w))+\eps q$. For $w\in A'$ we have $p_v(w)(t)=p_v(w)(s)\varphi(\la_s(w))$, hence
+\[F_{wv}(s)\varphi(\la_s(w))-F_{wv}(t)\le p_w(v)(s)-p_w(v)(t)\le\sum\frac{\hat s}{\tau n},\]
+the last sum over the row claims at $w$ in the turns $s+1,\dots,t$. The sum over all $w\in Y$ is at most $\frac{(T+1)q}{\tau n}=o(q)$ by \eqref{budget}. Altogether
+\[|\{w\in Y\cap U_v(t):\la_t(w)\in R\}|\le\sum_{w\in Y,\ \la_t(w)\in R}F_{wv}(t)+2\eps q+o(q)\]
+for every $R$. So $(u,v)$ is not $3\eps$-exceptional at checkpoint $t$, a contradiction.\end{proof}
+
+\begin{lemma}[row bound]\label{rowb} With probability $1-o(1)$ {\rm(S3)} is never the first reason for stopping.\end{lemma}
+\begin{proof} Let $\Phi_t=\sum_{x\in X}\sum_lg_x(l)$ at checkpoint $t$, and $X_t$ the set $X$ after checkpoint $t$. We show
+\begin{equation}\label{drift}\EE\big[\Phi_t-2Bn^4|X_t|\ \big|\ \text{past of checkpoint }t-1\big]\le\Phi_{t-1}-2Bn^4|X_{t-1}|+n ,\end{equation}
+if the strategy has not stopped at the start of turn $t$ (otherwise nothing changes). Then $\EE\Phi_t\le2Bn^5+nt\le n^6$ for all $t$. As there are at most $n^2$ turns, Markov's inequality shows that with probability at least $1-\frac1n$ always $\Phi_t\le n^9$. Then $\Dt_x(l)\le\frac{9\ln n}\om=\frac94\eps_0n$ for all heavy $x$. Moreover $|X|<k_X$ and $r_x\le C_0qk_n+k_X=o(n)$, as long as (S4) does not hold: the first part of $r_x$ counts pairs $(u,v)$, $u\in N(x)$, that were irregular, the second one vertices of $X$. So for heavy $x$
+\[D_x(l)\le D^\circ_x(l)+|X|\le\Dt_x(l)+2|X|+r_x+1\le\tfrac94\eps_0n+o(n)<3\eps_0n ,\]
+and for the other $x$ we have $D_x(l)\le\eps_0n$. So (S3) does not hold.
+
+\emph{Proof of \eqref{drift}.} Let Maker's edge in turn $t$ be $uv$. Fix $X=X_{t-1}$ and $g_x(l)$, the values at checkpoint $t-1$, and let $M$ be the maximum of the $g_x(l)$, $x\in X$ ($M=0$ if $X=\emptyset$). Let $\Delta_x(l)$ be the change of $\Dt_x(l)$ from checkpoint $t-1$ to $t$, for $x\in X$ and with the old set $X$ also at checkpoint $t$. We estimate $\EE\sum g_x(l)\Delta_x(l)$. The changes come from the following events.
+
+\emph{(A) Maker's edge and the threats}, together with the change of $r$. The edge $uv$ itself lowers two of the numbers $\Dt$. Consider the pairs $xv$ with $x\in N(u)$; the pairs $xu$ with $x\in N(v)$ are treated in the same way. By Maker's move $x$ leaves $G_v$, if it was there, and if $xv$ is open, it is claimed. So $xv$ contributes
+\[a_x=F_{xv}1[x\in G_v]-1[xv\text{ open}]\]
+to $D_x(\la_v)$ and to $D_v(\la_x)$, with the values at the start of the turn. Let $e=\sum_{x\in N(u)}F_{xv}-|N(u)\cap U_v|$. As (S2) does not hold, $e\ge-3\eps q$. We show that the contribution of these pairs to $\sum g\Delta$ is at most $M(e+3\eps q)$.
+
+\emph{Case $v\notin X$.} Then $a_x$ appears only in the rows $(x,\la_v)$, $x\in N(u)\cap X$. If $(u,v)$ is irregular, $r_x$ grows by $1$ for all these $x$, and the contribution is not positive. Let $(u,v)$ not be irregular, $g_x=g_x(\la_v)$ and $\hat g_x=\exp(\om\Dh_x(\la_v))$. Then $\hat g_x\le e^\nu M$ and $|\hat g_x-g_x|\le(e^\nu-1)g_x\le2\nu M$. For $y\geq0$ let $A_y=\{x\in N(u)\cap X:\hat g_x>y\}$ and $Q_y=N(u)\setminus A_y$. The definition of ``irregular'' gives
+\begin{equation}\label{compl}\sum_{x\in A_y}a_x\le\sum_{x\in A_y}F_{xv}-|A_y\cap U_v|=e-\Big(\sum_{x\in Q_y}F_{xv}-|Q_y\cap U_v|\Big)\le e+\eps q .\end{equation}
+Since $\sum\hat g_xa_x=\int_0^{e^\nu M}\sum_{A_y}a_x\,dy$, and $|a_x|\le1$, $|N(u)|\le C_0q$, $0\le e+\eps q\le2C_0q$,
+\[\sum_{x\in N(u)\cap X}g_xa_x\le e^\nu M(e+\eps q)+2\nu MC_0q\le M(e+\eps q+6\nu C_0q)\le M(e+3\eps q).\]
+($e+\eps q\ge0$ is the case $A_y=\emptyset$ of \eqref{compl}.)
+
+\emph{Case $v\in X$.} The rows of $x\in N(u)\cap X$ do not contain the pair $xv$, because $v\in X$. The rows $(v,l)$ get $\sum a_x$ over $x\in N(u)\setminus X$ with $\la_x=l$. Moreover $r_v$ grows by at least $b=|N(u)\cap X\cap U_v|$. Let $M_v=\max_lg_v(l)$ and $R_y=\{l:g_v(l)>y\}$. As $(u,v)$ is not $3\eps$-exceptional (use the complement of $R_y$, as in \eqref{compl}),
+\[\sum_{x\in N(u)\setminus X,\ \la_x\in R_y}a_x\le\sum_{x\in N(u),\ \la_x\in R_y}F_{xv}-|\{x\in N(u)\cap U_v:\la_x\in R_y\}|+b\le e+3\eps q+b .\]
+Integration over $0<y<M_v$ gives a contribution of at most $M_v(e+3\eps q+b)$ from the $a_x$, and the growth of $r_v$ gives at most $-M_vb$. The sum is at most $M(e+3\eps q)$.
+
+The numbers $e$ for the two orientations have the sum $qS_{uv}-\thr(uv)$. So (A) contributes at most
+\begin{equation}\label{Apart}M\big(qS_{uv}-\thr(uv)+6\eps q\big).\end{equation}
+
+\emph{(B) Row claims.} Let $(y,R,\hat s)$ be one of them and $m=|U_y(R)|\le N$ before it, $\varphi=1-e^{-\hat s/N}$.
+
+Rows of $x\in X$, $x\neq y$: if $y\in X$, there is no effect. If $y\notin X$ and $\la_x\in R$, then $D^\circ_x(\la_y)$ grows by at most $F_{xy}\varphi\le\frac{\hat s}{\tau n}$. All row claims of the turn together contribute at most $M|X|\frac q{\tau n}\le Mk_X\frac q{\tau n}=O(M\ln n)$.
+
+Rows of $y$, if $y\in X$: let $l\in R$, $J=(U_y\cap V_l)\setminus X$ and $\Sigma=\sum F_{yz}$ over $z\in(G_y\cap V_l)\setminus X$. The claims hit $\min(k,m)$ different vertices of $U_y(R)$, chosen uniformly, $k=\lceil\hat s\rceil$. So the expected number of hits in $J$ is $|J|\min(1,\frac km)\ge|J|\varphi$, because $\frac km\ge\frac{\hat s}N\ge\varphi$. Hence the expected change of $D^\circ_y(l)$, given the past of the row claim, is at most $\varphi(\Sigma-|J|)=-\varphi D^\circ_y(l)$. If $g_y(l)>2$ at checkpoint $t-1$, then $\Dt_y(l)>\frac{\ln2}\om$ there, which is larger than $C_1q+1$, so $D^\circ_y(l)>0$ during the turn and the expected change is at most $0$. If $g_y(l)\le2$, the change is at most $\varphi\Sigma\le\frac{\hat s}Nnw_y(R)\le\hat s$. So all rows of this kind contribute at most $2Bq$.
+
+\emph{(C) The other claims} (steps 7 and 8 of turn $t-1$ and steps 3--5 of turn $t$) only lower the numbers $D^\circ$. If $M\ge n$, step 5 lowers $\Dt_{x^*}(l^*)$ by its number $c\ge(qS_{uv}-\thr(uv))^++\ka q$ of claims. There are enough open pairs for this: $M\ge n$ means $\Dt_{x^*}(l^*)\ge\frac{\ln n}\om=\frac{\eps_0}4n$, so $|(U_{x^*}\cap V_{l^*})\setminus X|\ge D^\circ_{x^*}(l^*)\ge\frac{\eps_0}4n-1$ at checkpoint $t-1$, and since then only $O(q)$ claims were made. The contribution is $-Mc$.
+
+\emph{(D) Orders.} When an order is carried out, $D^\circ_x(l)-z_x(l)$ does not change. In each of the next $P'$ turns $-z_x(l)$ grows by at most $\frac1{P'}$, for two labels $l$. So the contribution is at most $2Mk_X/P'=O(M\sqrt n/\ln n)=o(Mq)$.
+
+\emph{Sum.} If $M\ge n$, then for large $n$, as $6\eps=\frac\ka4$,
+\[\EE\sum g_x(l)\Delta_x(l)\le M\big(qS_{uv}-\thr(uv)+6\eps q\big)-M\big((qS_{uv}-\thr(uv))^++\ka q\big)+o(Mq)+2Bq\le-\frac\ka2Mq .\]
+If $M<n$, it is at most $O(Mq+q)=O(nq)$.
+
+\emph{Second order.} $|\om\Delta_x(l)|\le1$ for large $n$ by Lemma \ref{turn} (and $r_x$, $z_x$ change by $O(q)$). So $e^{\om\Delta}\le1+\om\Delta+\om^2\Delta^2$. Let $b_x$ be the number of claims at $x$ in the steps considered. For all $x$ except $u$, $v$ and the at most $B$ vertices of row claims, $|\Delta_x(l)|\le2b_x+B+6$; for the exceptions it is $O(q)$. As $\sum_xb_x=O(q)$, we get $\sum_{x\in X,l}\Delta_x(l)^2=O(q^2+|X|)=O(n)$. Hence
+\[\EE\sum_{x\in X_{t-1}}\sum_lg_x(l)e^{\om\Delta_x(l)}\le\Phi_{t-1}+\om\,\EE\sum g_x(l)\Delta_x(l)+O(\om^2nM).\]
+If $M\ge n$, the last two terms are at most $\om M(-\frac\ka2q+O(\ln n))<0$. If $M<n$, they are $O(\om nq+\om^2n^2)=O(\sqrt n\ln n)<n$.
+
+\emph{New heavy vertices.} When a vertex $z$ is added to $X$ at checkpoint $t$, $D^\circ_x(l)$ grows by at most $1$ for the other $x\in X$ and $|X|$ grows by $1$, so $\Dt_x(l)$ does not grow. For the new heavy $z$ itself $\Dt_z(l)\le D_z(l)+|X|-|X|+1$, and $D_z(l)\le\eps_0n+C_1q$, because $z$ was not heavy at checkpoint $t-1$. So $g_z(l)\le e^{\om(\eps_0n+C_1q+1)}\le2n^4$, and $z$ adds at most $2Bn^4$ to $\Phi$. This proves \eqref{drift}.\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}] By Lemmas \ref{rows} and \ref{few}, (S4) occurs with probability $o(1)$. By Lemma \ref{low} with Lemma \ref{three}(c), and by Lemmas \ref{noexc} and \ref{rowb}, the same is true for (S1), (S2) and (S3) as the first reason for stopping. So with probability $1-o(1)$ the strategy never stops. Then all threats are claimed at once in every turn by Lemma \ref{turn}, and Maker gets no triangle. So for every $\beta'>\beta$ and all large $n$ Breaker wins with $\lceil\sqrt{\beta'n}\rceil$ claims per turn.\end{proof}
+\begin{remark} (1) \emph{Less is needed.} The proof uses the rule of $\LL$ only for $I=V$ with equal masses $\frac1n$, for steps with $m_ih=\frac1q$, and for schedules in which each pair is played at most once. So $(H)_\beta$ may be weakened to these schedules, for all large $n$. In the same way: let $\mathcal C$ be a class of Makers. If the rule wins $\LL$ against all schedules that come from edge sequences of Makers in $\mathcal C$, with parameters that do not depend on $n$, then Breaker beats all Makers in $\mathcal C$ with $(\sqrt\beta+o(1))\sqrt n$ claims per turn. The number of labels, not the number of cells, enters into the estimates.
+(2) \emph{Why $S$ is taken without the factor $1[\rho>0]$.} In \eqref{compl} the excess $e$ pays for the damage. The excess must be the difference between the number of threats that the model has booked and the real number, for the \emph{same} set $N(u)$. If the model left out the pairs that have a common neighbour, the sets would depend on $v$, and the number of exceptional partners $v$ of a vertex $u$ would no longer be $O(\ln^2n)$.
+(3) \emph{Why two rows do not cost twice.} A threat $xv$ of the model that is not real hurts the row of $x$ and the row of $v$, but gives only one additional claim. The way out is that the pair $xv$ can hurt the row of $x$ only once. So the pairs between heavy vertices cost at most $|X|=o(n)$ and are left out in $D^\circ$; and rows that are not heavy need no help.\end{remark}
+
+%%SECTION 5
+\section{A test: the hypothesis holds for $\beta>4$}\label{test}
+A hypothesis with many requirements could be false for every $\beta$. The following shows that this is not the case. It uses one label, and it gives back the classical bound $q^*(n)\le(2+o(1))\sqrt n$.
+\begin{proposition}\label{four} $(H)_\beta$ holds for every $\beta>4$, with $D=0$ and only one label in use. Blocked pairs are not needed for this.\end{proposition}
+\begin{proof} $\La$ is given, $\chi=\frac12$, and $\delta\le\frac1{4\La}$. With one label $p_i(j)$ does not depend on $j$; call it $a_i$. So $F_{ij}=a_ia_j$. Let $c<\frac\beta2$ be so close to $\frac\beta2$ that $c+\frac\beta c<\beta$ (possible, since $\frac\beta2+2<\beta$).
+
+\emph{Rule.} When $ij$ has been played by $h$, Breaker makes the row claims $(i,s_i)$, $(j,s_j)$ with $s_i=c\,a_jm_im_jh$ and $s_j=c\,a_im_im_jh$ (values of $a$ before the step).
+
+Let $M_i$ be the sum of $m_jh\,a_j$ over the steps with the end $i$ so far ($a_j$ before the step). $M_i\le x_i\le\La$. The sum of the claims at $i$ is $cM_im_i\le Bm_i$ for $B=\lceil c\La\rceil+2$.
+
+Let $\psi(a)=a+\tau\ln a$. As $w_i\le a_i$, a claim $s=s_i$ multiplies $a_i$ by $e^{-y}$ with $y\ge y_0:=\frac{s}{m_i(a_i+\tau)}$, and $y_0\le c\delta/\tau$, because $m_jh\le\delta$. So $\psi(a_i)$ falls by $a_i(1-e^{-y})+\tau y\ge(a_i+\tau)y_0(1-\frac{y_0}2)\ge(1-\frac{c\delta}{2\tau})\frac s{m_i}$. With $c''=c(1-\frac{c\delta}{2\tau})$ we get $\psi(a_i)\le1-c''M_i$ at all times. If $ij$ is playable, then $a_i,a_j\ge F_{ij}\ge\xi$, so $\psi(a_i)\ge a_i-\theta$ with $\theta=\tau\ln\frac1\xi=\tau(\La+\ln\frac1\tau)$, and
+\[M_i\le\frac{1-a_i+\theta}{c''},\qquad S_{ij}\le a_jM_i+a_iM_j\le\frac{a_i+a_j-2a_ia_j+2\theta}{c''},\]
+since the numbers $a_k$ never grow. We claim that for small $\tau$ and then small $\delta$
+\begin{equation}\label{bil}c(a+b)+\frac\beta{c''}(a+b-2ab+2\theta)\le\beta\qquad\text{for all }a,b\in[0,1].\end{equation}
+For $\theta=0$, $c''=c$ the left side is linear in $a$ and in $b$, so its maximum is at a corner; the values there are $0$, $c+\frac\beta c$ and $2c$, all smaller than $\beta$. As $\theta\to0$ for $\tau\to0$ and $c''\to c$ for $\delta\to0$, \eqref{bil} follows. It gives $S_{ij}\le1$ for playable pairs at all times, and $s_i+s_j=c(a_i+a_j)m_im_jh\le\beta(1-S_{ij})m_im_jh$, so the claims are allowed.\end{proof}
+
+\begin{proposition}\label{noblock} Let $\LL_0$ be the game $\LL$ without blocked pairs and with the label $1$ for all cells at the start. For $0<\beta\le2.15$, every $\La\ge10$ and all $\tau,\delta,B,D$ there are cells and masses for which Maker wins $\LL_0$. So the hypothesis for $\LL_0$ is false for these $\beta$.\end{proposition}
+\begin{proof} \emph{Cells.} Two cells $1,2$ of mass $\mu$ and $L$ cells of mass $m=(1-2\mu)/L$ (the bulk). $o(1)$ is for $L\to\infty$ and, after $L$ has been chosen, $\mu\to0$; it may depend on $\tau,\delta$. In the plan below the time is at most $2\mu<\delta$. So Maker need not carry out any order, all labels are always $1$, and $p_i(j)=a_i$ for all $j$.
+
+\emph{Plan.} $z=\frac15$. (1) Maker plays the pair $12$ in small steps until both cells have level $z$. Let $C_1\mu,C_2\mu$ be the sums of the claims at the cells $1,2$ so far. By symmetry let $C_1\le C_2$ (otherwise exchange the two cells). (2) Maker plays $1k$ with bulk cells $k$, a new one in every step, with $mh=L^{-1/2}$ in each step (allowed for large $L$ and small $\mu$). He stops when $S_{1k}>1$ for the next cell $k$. Let $y$ be the level that cell $1$ has gained in (2). Always $y\le1+o(1)$, see below, so at most $(1+o(1))\sqrt L$ bulk cells are played.
+
+\emph{Prices.} All claims together are at most $\beta$ times the time, so at most $2\beta\mu$. So $a_k\ge\exp(-\frac{2\beta\mu}{m\tau})=1-o(1)$ for all bulk cells $k$. A bulk cell has no common neighbour with cell $1$, and with cell $2$ only if it has been played; these are $O(\sqrt L)$ of $L$ cells. So $w_i\ge(1-o(1))a_i$ for $i=1,2$ (for the only relevant case that the set $R$ of the claim contains the label $1$), and a claim $s$ at the cell $i$ lowers $a_i$ by at most $\frac{a_is}{\mu w_i}\le(1+o(1))\frac s\mu$. Hence $a_i\ge1-c-o(1)$ as long as the claims at $i$ have the sum $c\mu$, $c=O(1)$.
+
+\emph{Budget.} In (1) $S_{12}=0$, so $c:=C_1+C_2\le\beta z\le0.43$. So $a_1a_2\ge0.3$ in (1), and $12$ remains playable. In (2), for a new cell $k$,
+\[S_{1k}=a_k\Big(za_2+\sum_{k'\text{ played}}mh\,a_{k'}\Big)\ge za_2+y-o(1).\]
+So Maker stops at the latest when $y$ exceeds $1+o(1)$. Let $P_1\mu,P_2\mu$ be the sums of the claims at the cells $1,2$ in (2), $u=C_2+P_2$ and $\alpha=\max(0,1-u)$. In (2) always $a_2\ge\alpha-o(1)$, so
+\[P_1+P_2\le\beta\int_0^\infty(1-z\alpha-y)^+dy+o(1)=\frac\beta2(1-z\alpha)^2+o(1),\]
+\[C_1+P_1\le c-u+\frac\beta2(1-z\alpha)^2+o(1).\]
+We have $u\ge C_2\ge\frac c2$. For $\frac c2\le u\le1$ the right side is convex in $u$, and for $u\ge1$ it decreases. So it is at most its value for $u=\frac c2$ or $u=1$. Both values grow with $c$ and with $\beta$. For $c=\beta z$ and $\beta=2.15$ they are $0.215+1.075\cdot0.843^2<0.98$ and $0.43-1+1.075<0.51$. So $a_1\ge1-C_1-P_1-o(1)\ge0.02-o(1)$ at all times, and $F_{1k}\ge0.01>e^{-10}\ge\xi$. So all pairs $1k$ with new $k$ remain playable ($\rho_{1k}=1$), and at the end one of them has $S_{1k}>1$. Maker has won.\end{proof}
+\begin{remark} $\LL_0$ was the first version of the model. In $\LL$ the pair $12$ is blocked at level about $\chi$, and this plan gives nothing. Different labels for $1$ and $2$ at the start would also stop it. It shows how a requirement of the proof (late labels) can make the hypothesis false although Theorem \ref{main} remains true. I do not know whether a similar plan exists against $\LL$ itself for some $\beta>2$. In particular I have not examined plans that repeat small plays of such pairs over many windows.\end{remark}
+
+%%SECTION 6
+\section{What has been settled, and what is missing}\label{end}
+\paragraph{The four difficulties} listed at the end of [L2] (NOTES, Section 4):
+\begin{itemize}
+\item[(a)] \emph{Fast vertices are not known in advance.} In the proof no vertex needs to be known in advance. Whoever is fast is a cell of $\LL$, and Breaker learns it through labels that come late. The difficulty is now a part of the hypothesis, in a form without $n$.
+\item[(b)] \emph{Plays between slow vertices, leaves of large level.} The same: the proof does not distinguish centres and leaves. Every vertex has a row of survival numbers, one for each label.
+\item[(c)] \emph{Exceptional pairs and needy vertices.} Exceptional pairs: there are $O(n\ln^2n)$ of them in the whole game, a queue closes each of them within $O(\sqrt n\ln^2n)$ turns, and in this time nothing changes by more than $o(q)$, because a claim in $\LL$ changes $p_x$ by a factor $1-O(\frac1n)$. This is simpler than in [T]. The $\mu n$ needy vertices of [L2], Theorem 5, do not occur here; if a rule leaves some cells without their need, then it must cope with this inside $\LL$.
+\item[(d)] \emph{Real threats and threats of the model.} Settled in favour of the value of P: Maker does not have to be given the choice. See Lemma \ref{rows}, step 5 and \eqref{compl}.
+\end{itemize}
+
+\paragraph{Missing for a bound below the known ones.}
+\begin{itemize}
+\item[(1)] \emph{A winning rule for $\LL$ with $\beta\le4$.} None is known to me. In [T], Section 7, the bound of \texttt{paper/theorem2.tex} is an instance of the label game there. It uses aimed claims for the vertex that needs them most, and these are not row claims of $\LL$. I have not tried to extend $\LL$ by them.
+\item[(2)] \emph{P itself.} It is not known whether Breaker wins P for all $\beta>2$. A winning rule of P need not have bounded complexity, and I have no theorem that transforms one into a rule of $\LL$.
+\item[(3)] \emph{Number of cells.} $(H)_\beta$ asks for a rule for every finite number of cells, with fixed $\tau,\delta,\chi,B,D$. For fixed $\beta$ and fixed parameters a failure of $(H)_\beta$ is witnessed by a finite set of cells. I do not know a bound for the number of cells that must be checked.
+\end{itemize}
+
+\paragraph{Differences to the label game of {\rm[T]}.} There the position has $n$ vertices, Maker names the ends of random claims within limits that depend on $n$, and exceptional pairs are part of the rules. Here no random choice, no graph and no $n$ is left. The price is the constant $\tau$ in \eqref{price} (in [T] the threshold for the size of a class is $o(n)$) and the bound $B$ for the claims at one cell.
+
+\section{Weakest points}\label{weak}
+A referee should look first at the following places.
+\begin{enumerate}
+\item \emph{Lemma \ref{rowb}, part (A)}: inequality \eqref{compl}, the case $v\in X$ with the counter $r_v$, and that \eqref{Apart} is paid by step 5 although every threat lies in two rows.
+\item \emph{Lemma \ref{rows}}: the union bound over all sequences of Maker's edges. It needs that $F$, the labels and $G$ depend on Maker's edges only and not on the random claims. This is the reason why the numbers of the model are used as survival numbers, and why the rule of $\LL$ may not look at the board.
+\item \emph{Lemma \ref{three}}: the factor $1-\theta$ of the model may be closer to $1$ than $1-\frac1m$, but not smaller. This needs \eqref{valid}, which in turn needs the row bound for \emph{all} vertices $x$ at all times. There is no circle, because each reason for stopping is considered up to the first stop.
+\item \emph{Lemma \ref{few}}: the sets $Q_i$ of the second kind depend on the random numbers $\Dt$; they are described by $O(\ln^2n)$ bits per vertex.
+\item \emph{The strength of $(H)_\beta$.} I have not excluded that $(H)_\beta$ is false for some $\beta>2$ although Breaker wins the real game there. Points (1)--(4) in Section \ref{model} say where this could come from. The first version $\LL_0$ was false for $\beta\le2.15$ (Proposition \ref{noblock}).
+\item \emph{Asymptotics.} $n$ must be very large in terms of $\tau,B,D,\beta'-\beta$. Nothing is said about moderate $n$.
+\end{enumerate}
+\end{document}

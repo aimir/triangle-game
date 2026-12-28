@@ -1,0 +1,8 @@
+beta 4.4 maker random   largest S 0.115  slack of the bound +0.046  steps over budget 0  steps 15657
+beta 4.4 maker greedyS  largest S 0.364  slack of the bound +0.046  steps over budget 0  steps 7370
+beta 4.4 maker hosts    largest S 0.420  slack of the bound +0.046  steps over budget 0  steps 8154
+beta 4.4 maker look     largest S 0.284  slack of the bound +0.046  steps over budget 0  steps 14520
+beta 3.0 maker random   largest S 0.170  slack of the bound +0.067  steps over budget 0  steps 18070
+beta 3.0 maker greedyS  largest S 0.547  slack of the bound +0.067  steps over budget 29  steps 10595
+beta 3.0 maker hosts    largest S 0.632  slack of the bound +0.067  steps over budget 1  steps 12047
+beta 3.0 maker look     largest S 0.444  slack of the bound +0.067  steps over budget 0  steps 16235

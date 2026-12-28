@@ -1,0 +1,10 @@
+g++ -O3 -march=native -o full full_strategy.cpp ; ./full n beta maker seed step5     (n=1500, beta 4.4, seed 1; tau .05, kappa .05, one label)
+maker 0 random pair with many real threats, 1 stars at 6 vertices, 2 waste threats at one vertex, 3 pair with large model S
+
+n 1500 maker 0 step5 1: turns 11322, model S max 0.375, real thr/q - S max 0.039, row error max 0.0059 n (limit 0.0375), invalid row claims 0, claims per turn max 1.145 q
+n 1500 maker 1 step5 1: turns 192, model S max 0.375, real thr/q - S max 0.016, row error max 0.0031 n, invalid row claims 0, claims per turn max 1.145 q
+n 1500 maker 2 step5 1: turns 320, model S max 0.373, real thr/q - S max 0.003, row error max 0.0147 n, invalid row claims 0, claims per turn max 1.194 q
+n 1500 maker 2 step5 0: turns 320, model S max 0.373, real thr/q - S max 0.003, row error max 0.0911 n (over the limit), invalid row claims 0, claims per turn max 1.132 q
+n 1500 maker 3 step5 1: turns 11496, model S max 0.375, real thr/q - S max 0.042, row error max 0.0059 n, invalid row claims 0, claims per turn max 1.132 q
+
+No pair was ever marked in these runs, so Lemma three(c) and Lemma low are NOT tested here.

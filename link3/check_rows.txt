@@ -1,0 +1,6 @@
+n 3000 beta 4.4 victims 1 compensation 0: turns 1497, largest D_x/n before -0.0303, after 0.2225, open pairs of a victim/n 0.477, unreal threats per turn/q 0.004, row bound violated at 0 claims, largest th/q 0.45
+n 3000 beta 4.4 victims 1 compensation 1: turns 1510, largest D_x/n before -0.0303, after 0.0000, open pairs of a victim/n 0.253, unreal threats per turn/q 0.004, row bound violated at 0 claims, largest th/q 0.45
+n 6000 beta 4.4 victims 1 compensation 0: turns 3033, largest D_x/n before -0.0278, after 0.2252, open pairs of a victim/n 0.473, unreal threats per turn/q 0.003, row bound violated at 0 claims, largest th/q 0.46
+n 6000 beta 4.4 victims 1 compensation 1: turns 3040, largest D_x/n before -0.0278, after 0.0006, open pairs of a victim/n 0.248, unreal threats per turn/q 0.003, row bound violated at 0 claims, largest th/q 0.46
+n 6000 beta 4.4 victims 6 compensation 0: turns 17475, largest D_x/n before -0.0274, after 0.2107, open pairs of a victim/n 0.450, unreal threats per turn/q 0.007, row bound violated at 0 claims, largest th/q 0.46
+n 6000 beta 4.4 victims 6 compensation 1: turns 17493, largest D_x/n before -0.0274, after 0.0007, open pairs of a victim/n 0.247, unreal threats per turn/q 0.007, row bound violated at 0 claims, largest th/q 0.46

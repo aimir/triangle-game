@@ -1,0 +1,5 @@
+beta 2.0: smallest F_1k at the end 9.69e-02 (shares 0.5, 1.0);  playable for Lambda=10 iff F >= 4.5e-08
+beta 2.1: smallest F_1k at the end 4.90e-02 (shares 0.5, 1.0);  playable for Lambda=10 iff F >= 4.5e-08
+beta 2.15: smallest F_1k at the end 2.53e-02 (shares 0.5, 1.0);  playable for Lambda=10 iff F >= 4.5e-08
+beta 2.3: smallest F_1k at the end 4.92e-23 (shares 0.5, 1.0);  playable for Lambda=10 iff F >= 4.5e-08
+beta 2.6: smallest F_1k at the end 7.63e-88 (shares 0.5, 1.0);  playable for Lambda=10 iff F >= 4.5e-08
