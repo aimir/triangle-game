@@ -1,0 +1,35 @@
+== class: mass of level > .05 at most CAP. rule W = 6000; controls: 1 pure, 6001 W without the closing phase, 6002 W without levelling
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 QUIET=1 gs 2.005 5 8 1 .005 1 45 .003 1 0
+beta 2.0050 K 5 P 8 rule 1 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 172124 restarts 46 best S 0.9984; h 0.9990 h/2 1.0005 h/4 0.9984 h/8 0.9863 (star 0.9501)
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 QUIET=1 gs 2.005 5 8 6001 .005 1 45 .003 1 0
+beta 2.0050 K 5 P 8 rule 6001 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 296804 restarts 199 best S 0.9227; h 0.9227 h/2 0.9255 h/4 0.9251 h/8 0.9246 (star 0.9501)
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 QUIET=1 gs 2.005 5 8 6002 .005 1 45 .003 1 0
+beta 2.0050 K 5 P 8 rule 6002 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 283000 restarts 162 best S 0.9228; h 0.9228 h/2 0.9290 h/4 0.9326 h/8 0.9344 (star 0.9501)
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 QUIET=1 gs 2.005 5 8 6000 .005 1 90 .003 1 0
+beta 2.0050 K 5 P 8 rule 6000 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 608433 restarts 391 best S 0.9252; h 0.9252 h/2 0.9275 h/4 0.9266 h/8 0.9288 (star 0.9501)
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 QUIET=1 gs 2.005 5 8 6000 .005 2 90 .003 1 0
+beta 2.0050 K 5 P 8 rule 6000 par 1.00 phi 0.00 mmin 0.0030 seed 2: evals 622445 restarts 404 best S 0.9232; h 0.9232 h/2 0.9273 h/4 0.9274 h/8 0.9298 (star 0.9501)
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.05 QUIET=1 gs 2.002 6 10 6000 .0025 3 150 .001 1 0
+beta 2.0020 K 6 P 10 rule 6000 par 1.00 phi 0.00 mmin 0.0010 seed 3: evals 329802 restarts 192 best S 0.9508; h 0.9508 h/2 0.9553 h/4 0.9545 h/8 0.9550 (star 0.9684)
+== layered attack, pair (u,v), value r=(S-x)/(1-x), x = larger level; r >= 1 means S >= 1 (KEY=3)
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 KEY=3 ROUNDS=3 layer 2.0002 7 1 .005 1 60 .06 .0005 | grep -E 'beta|alpha'
+beta 2.0002 layers 7 rule 1 par 1.00 phi 0.00 tiny 0.0005 seed 1: evals 24 restarts 1 best S 1.3375; h/2 1.5037 h/4 1.3375 h/8 0.7769 (star 0.9900)
+  alpha 0.0553 level A 0.536 level v 0.0535  S after A 0.000 after v 0.000
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 KEY=3 ROUNDS=3 layer 2.0002 7 6001 .005 1 60 .06 .0005 | grep -E 'beta|alpha'
+beta 2.0002 layers 7 rule 6001 par 1.00 phi 0.00 tiny 0.0005 seed 1: evals 1186 restarts 1 best S 1.3984; h/2 1.3987 h/4 1.3985 h/8 1.3984 (star 0.9900)
+  alpha 0.0685 level A 0.654 level v 0.6376  S after A 0.000 after v 0.000
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 KEY=3 ROUNDS=3 layer 2.0002 7 6002 .005 1 60 .06 .0005 | grep -E 'beta|alpha'
+beta 2.0002 layers 7 rule 6002 par 1.00 phi 0.00 tiny 0.0005 seed 1: evals 29087 restarts 7 best S 0.4080; h/2 0.4865 h/4 0.4471 h/8 0.4207 (star 0.9900)
+  alpha 0.0720 level A 0.527 level v 0.0761  S after A 0.000 after v 0.000
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 KEY=3 ROUNDS=3 layer 2.0002 7 6000 .005 1 60 .06 .0005 | grep -E 'beta|alpha'
+beta 2.0002 layers 7 rule 6000 par 1.00 phi 0.00 tiny 0.0005 seed 1: evals 28092 restarts 8 best S 0.1576; h/2 0.1577 h/4 0.1576 h/8 0.1575 (star 0.9900)
+  alpha 0.0636 level A 0.651 level v 0.1838  S after A 0.000 after v 0.000
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 KEY=3 ROUNDS=3 layer 2.0002 7 4020 .005 1 60 .06 .0005 | grep -E 'beta|alpha'
+beta 2.0002 layers 7 rule 4020 par 1.00 phi 0.00 tiny 0.0005 seed 1: evals 51188 restarts 27 best S 0.0681; h/2 0.0682 h/4 0.0681 h/8 0.0546 (star 0.9900)
+  alpha 0.0787 level A 0.297 level v 0.0585  S after A 0.000 after v 0.000
+# ELL=.05 LAM=.3 TT=.35 SIGW=.55 GAM=.4 MU=.1 CAP=.08 KEY=3 ROUNDS=2 layer 2.0002 9 6000 .005 2 90 .04 .0002 | grep -E 'beta|alpha'
+beta 2.0002 layers 9 rule 6000 par 1.00 phi 0.00 tiny 0.0002 seed 2: evals 26957 restarts 8 best S 0.1682; h/2 0.1683 h/4 0.1682 h/8 0.1681 (star 0.9900)
+  alpha 0.0621 level A 0.651 level v 0.1937  S after A 0.000 after v 0.000
+# KEY=3 ROUNDS=2 layer 2.0002 9 4020 .005 2 90 .15 .0002 | grep -E 'beta|alpha'
+beta 2.0002 layers 9 rule 4020 par 1.00 phi 0.00 tiny 0.0002 seed 2: evals 24651 restarts 8 best S 0.4277; h/2 0.4283 h/4 0.4277 h/8 0.4238 (star 0.9900)
+  alpha 0.3841 level A 0.389 level v 0.4131  S after A 0.000 after v 0.000

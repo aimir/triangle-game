@@ -1,0 +1,12 @@
+Theorem: l=1/100 lambda=2/25 t=1/10 sigma=4/5 alpha=1/100000 D=120
+   K1  l<lam<t<1-2lam, 3lam<1, 0<sig<1              margin 2.000e-02  ok
+   K2  r=1-2.01K > 0                                margin 4.667e-01  ok
+   K3  delta<1, a=2 sig(1-delta) > 1                margin 3.743e-01  ok
+   K4  late diverting is paid                       margin 6.090e-02  ok
+   K5a 2 s0 Y > mu                                  margin 3.358e-02  ok
+   K5b r(2 s0 Y-mu)^2 > 4 s0 alpha                  margin 4.898e-04  ok
+   K6  (1-sig)(1-delta)t <= min(t-lam,1-3lam)       margin 2.821e-03  ok
+   K7  D1 < D                                       margin 1.314e+01  ok
+   K8  alpha D < l (corollary)                      margin 8.800e-03  ok
+   D0=0.6579 r=0.4667 delta=0.1410 a=1.3743 Ustar=0.0227 mu=0.0916 D1=106.8588 alD=0.0012
+   ALL OK

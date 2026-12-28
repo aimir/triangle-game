@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=2.3cm}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}{Theorem}\newtheorem{cor}{Corollary}\newtheorem{prop}{Proposition}\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\Fb}{\bar F}\newcommand{\al}{\alpha}\newcommand{\la}{\lambda}\newcommand{\si}{\sigma}\newcommand{\ga}{\gamma}\newcommand{\de}{\delta}\newcommand{\ze}{\zeta}\newcommand{\eps}{\varepsilon}
+\title{Model P: for every $\beta>2$ Breaker is safe\\ until a fixed mass has been raised to a fixed level}\author{}\date{}
+\begin{document}\maketitle
+\noindent Status: everything below is proved by hand; the side conditions (K1)--(K8) are inequalities between rational numbers and are checked in exact arithmetic by \texttt{constants.py}. Nobody else has checked the text. It concerns model P only, not the step from P to the game on a graph.
+
+\section{Model and result}
+Types $i$ have masses $m_i>0$, $\sum m_i=1$. $d_{ij}=d_{ji}$ is Maker's density, $F_{ij}=F_{ji}\in[0,1]$ the share of pairs that survived free claims, $K_{ij}=\sum_km_kd_{ik}d_{kj}$, $\rho_{ij}=\max(0,1-\beta K_{ij})$, and the open share is $F_{ij}\rho_{ij}$
+(\texttt{../smallcase/smallactive.tex}, Lemma 1). $\Fb_{ij}=F_{ij}$ if $\rho_{ij}>0$, else $0$; the pair $(i,j)$ is \emph{open} if $\Fb_{ij}>0$. $T_i(j)=\sum_km_kd_{ik}\Fb_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $U_v=\sum_km_kF_{vk}\rho_{vk}$, and the \emph{level} is $x_v=\sum_km_kd_{vk}$.
+
+A play of the open pair $(i,j)$ by $dd$ raises $d_{ij}$ by $dd$ and gives Breaker $\beta(1-S_{ij})m_im_j\,dd$ free claims (half if $i=j$). Lowering $F_{ab}$ by $u$ costs $m_am_b\rho_{ab}u$ (half if $a=b$). Several pairs may be played at the same time, and a type may be split at any time;
+all rules below depend only on the state, so parts of a type that Maker treats alike are treated alike, and we may use the final partition from the start. Schedules are finite sequences of plays at constant rates. $F$ and $\Fb$ never grow, $d$ and $x$ never fall.
+
+Put $\ze=\sqrt{1-2/\beta}$ and $g(x)=1-\beta x+\frac\beta2x^2=\frac\beta2\bigl((1-x)^2-\ze^2\bigr)$. For $\beta\ge2$, $0\le x\le1$ we have $g(x)\le(1-x)^2$.
+
+\begin{theorem}\label{W} Let $l_0=1/100$, $\al_0=10^{-5}$. For every $\beta>2$ Breaker has a rule such that, against every schedule, $S_{ij}\le1-\eta(\beta)$ holds at all open pairs as long as the types of level $>l_0$ have total mass $\le\al_0$.
+For $2<\beta\le2.01$ one can take $\eta=\min(1/50,\ .85\,\ze)$; for larger $\beta$ the value at $2.01$.\end{theorem}
+There is no other restriction: any number of types, any masses, any plays (also inside the light part, with arbitrary splits), and Breaker is told nothing. In other words, Maker cannot win before he has raised mass $\al_0$ to level $l_0$.
+\begin{cor}\label{V} Let $A_0$ be a set of types with $m(A_0)\le\al_0$, and let every play have at least one end in $A_0$. Then for every $\beta>2$ the same rule keeps $S\le1-\eta(\beta)$ at all open pairs for ever. Breaker need not know $A_0$, and Maker may split the rest as he likes.\end{cor}
+
+\section{The rule}
+Parameters: $l=l_0$, $\la=.08$, $t=.1$, $\si=.8$, and numbers $r,\de,\mu$ computed in (\ref{const}); $\ga=r/\beta$. A type is \emph{light} if its level is $\le l$, \emph{closing} if it is in $(l,\la)$, \emph{middle} in $[\la,1-t)$, \emph{late} from $1-t$ on. In a play $(u,v)$ let $x_u\ge x_v$. The free claims go to $u\times v$, except for a share that $u$ \emph{diverts}. Shares are counted in units in which all free claims are $1-S_{uv}$.
+\begin{itemize}\itemsep1pt
+\item $u$ closing, $v$ light: $u$ diverts $c_u=\ga(\eps_u-\mu)^+$, where $\eps_u=1-\sum_km_kF_{uk}$, to the open pairs $(u,k)$ with $x_k>l$ ($k=u$ included): the largest of these $F_{uk}$ are lowered, all together. If there is no such open pair, nothing is diverted.
+\item $u$ late: $u$ diverts $c_u=\min(1-S_{uv},\ \si(1-\de)(1-x_u))$ to lower the largest $\Fb_{uk}$ over all $k$, all together.
+\item All other cases: nothing is diverted.
+\end{itemize}
+By Lemma 2 of \texttt{smallactive.tex} (Breaker runs the game for $\beta=2.01$ alongside with the same Maker plays and copies $F$; levels are the same) it is enough to treat $2<\beta\le2.01$. We use $\beta\ge2$ in rates and $\beta\le2.01$ in $\rho$.
+
+\paragraph{Constants.} With $\al=\al_0$ and $D=120$ let
+\begin{equation}\label{const}\begin{gathered}
+D_0=\frac1{2(1-3\la)},\quad r=1-2.01\Bigl(\al D^2+\frac l{2(t-l)}+D_0t\Bigr),\quad \de=\frac{D_0t}r+\frac{D_0\al}t,\\ a=2\si(1-\de),\quad 
+U^*=t^2+2.01\,\la\bigl(l+\si(1-\de)t\bigr),\quad \mu=\al+\frac{2.01\,l+U^*}r,\\ s_0=1-\la-l,\quad Y=\la-l-\al D,\quad D_1=\frac a{a-1}\cdot\frac1{2(1-\si)(1-\de)t}.\end{gathered}\end{equation}
+\texttt{constants.py} checks: (K1) $l<\la<t<1-2\la$, $3\la<1$; (K2) $r>0$; (K3) $\de<1<a$; (K4) $\si(1-\de)t<\frac r{2.01}\bigl(1-2\al-\frac{2.01\la+2U^*}r\bigr)$; (K5) $2s_0Y>\mu$ and $r(2s_0Y-\mu)^2>4s_0\al$; (K6) $(1-\si)(1-\de)t\le\min(t-\la,1-3\la)$; (K7) $D_1<D$; (K8) $\al D<l$.
+(Rounded: $r=.467$, $\de=.141$, $a=1.374$, $U^*=.0227$, $\mu=.0916$, $D_1=106.9$.)
+
+\section{Proof of Theorem \ref{W}}
+Fix a time $\tau$ up to which the types of level $>l$ have mass $\le\al$ and $d_{ij}\le D$ for all pairs. Let $A$ be the set of types with level $>l$ \emph{at time $\tau$} and $B$ the rest; $m(A)\le\al$, and types of $B$ were light all the time. All statements are about times $\le\tau$. We show $d_{ij}\le D_1<D$ and the bound for $S$;
+since $d$ is continuous in time, the bound $D$ can then never be the first to fail.
+
+With $A,B$ now fixed, let $s\le\tau$ be such that at all times up to $s$
+\begin{equation}\label{H}\rho_{vb}\ge r\ \ (v\in A,\ b\in B),\qquad x_v\le1\ \ \text{for all }v .\end{equation}
+Lemmas \ref{el}--\ref{pot} are proved for times up to $s$. They show that (\ref{H}) holds at $s$ with strict inequalities (Lemma \ref{el}(d), Lemma \ref{pot}). It holds strictly at time 0, and $\rho$, $x$ are continuous; so $s=\tau$.
+
+Facts used all the time: only non-light types divert, so a type of $B$ never diverts; a type $w$ that diverts lies in $A$; the level that a type gets from partners in $A$ is at most $\al D$; claims of a play $(u,v)$ other than those diverted by $u$ change only $F_{uv}$.
+
+\begin{lemma}[elementary bounds]\label{el} (a) While $u$ is closing, $c_u\le\la$.
+(b) $d_{kj}\le D_0$ as long as $x_k,x_j<\la$ (also $k=j$).
+(c) For $v\in A$, $b\in B$, the part of $d_{vb}$ made before $v$ is late is at most $1/(2(t-l))$.
+(d) $\rho_{vb}>r$ for $v\in A$, $b\in B$, provided $x_v<1$; and always $\Fb_{vb}=F_{vb}$.
+(e) For $v\in A$, $b\in B$, before $v$ is late $F_{vb}$ changes only in plays $(v,b)$, and there $-dF_{vb}\le\frac\beta r\,dd$.\end{lemma}
+\begin{proof} (e) Diverted claims of $v$ go to pairs $v\times\{x_k>l\}\subseteq v\times A$ before $v$ is late; $b$ never diverts; other types' diverted claims are on their own pairs. In a play $(v,b)$ at most $\beta m_vm_b\,dd$ claims fall on the pair, at cost $m_vm_b\rho_{vb}\ge m_vm_br$ per unit, by (\ref{H}).
+
+(a) By (e), $\eps_u\le m(A)+\sum_{b\in B}m_b(1-F_{ub})\le\al+\frac\beta rx_u$. Hence $c_u\le\frac r\beta(\al-\mu)+x_u\le\la$, as $\mu\ge\al$.
+
+(b) In such a play $S_{kj}\le x_k+x_j\le2\la$, at most $\la$ is diverted, so $-dF_{kj}\ge\beta(1-3\la)\,dd/\rho_{kj}\ge2(1-3\la)\,dd$ (for $k=j$ both the claims and the cost are halved). $F$ falls by at most 1, and only open pairs are played.
+
+(c) If $v$ is not late, $S_{vb}\le x_v+l$. If $v$ is closing or light, $1-S_{vb}-c_v\ge1-2\la-l\ge t-l$ by (K1); if $v$ is middle, nothing is diverted and $1-S_{vb}\ge t-l$. So $-dF_{vb}\ge2(t-l)\,dd$.
+
+(d) $K_{vb}=\sum_{k}m_kd_{vk}d_{kb}$. The part $k\in A$ is at most $\al D^2$. For $k\in B$ split $d_{vk}$ at the time when $v$ becomes late. The first part contributes at most $\frac1{2(t-l)}\sum_km_kd_{kb}\le\frac l{2(t-l)}$ by (c), the second at most $D_0$ times the level that $v$ gained after becoming late, by (b); this is $<D_0t$ if $x_v<1$.
+So $\beta K_{vb}<1-r$. The second part of (d) is (\ref{H}) with $r>0$.\end{proof}
+
+\begin{lemma}[two non-light types]\label{fin} If $x_k,x_j\ge\la$, then $\Fb_{kj}=0$ (also for $k=j$).\end{lemma}
+\begin{proof} Let $w\in\{k,j\}$ be the one that passes level $l$ later (any one in case of a tie), $k'$ the other one. While $w$ is closing we have $x_{k'}>l$. Suppose $(w,k')$ is open at the end of this phase. Then during the whole phase there was an open pair $(w,i)$, $x_i>l$, so all that $w$ diverted was spent on pairs $w\times A$; this costs at most $m_wm(A)\le m_w\al$.
+
+In the phase the level of $w$ grows by $\la-l$, at least $Y$ of it with partners in $B$; these plays are of the diverting kind. Let $y$ be the level from $B$-partners since the start of the phase. In such a play all free claims are on pairs of $w$ and $S\le\la+l$, so $\eps_w$ grows at least at rate $\beta(1-\la-l)\ge2s_0$ in $y$; hence $\eps_w\ge2s_0y$.
+The claims diverted are at least $m_w\int_0^Y\beta\ga(2s_0y-\mu)^+dy=m_wr(2s_0Y-\mu)^2/(4s_0)>m_w\al$ by (K5). (The share fits, since $c_w\le\la\le1-S$.) Contradiction. Closed pairs stay closed.\end{proof}
+
+\begin{lemma}[potential]\label{pot} For $v\in A$, at all times: $U_v\le g(x_v)+\beta\int c\,dz_v$, where the integral is over the plays of $v$ in which the partner diverts a share $c$. At the time $t_v$ when $x_v=1-t$ we have $U_v\le U^*$. If $v$ is late, then $U_v\le g(x_v)\le(1-x_v)^2$. In particular $x_v\le1-\ze$ always.\end{lemma}
+\begin{proof} Consider a play $(v,k)$; the level of $v$ grows by $dz=m_k\,dd$. $K_{vj}$ grows at least by $m_kd_{kj}\,dd$, so forced claims lower $U_v$ at least by $\beta\sum_jm_jF_{vj}[\rho_{vj}>0]\,d_{kj}\,dz=\beta T_k(v)\,dz$. The free claims that are not diverted by $k$ are on pairs of $v$ and lower $U_v$ by $\beta(1-S_{vk}-c)\,dz$, $c$ the share diverted by $k$ ($c=0$ if $k$ does not divert).
+(For $k=v$ half the claims at half the cost per vertex give the same.) As $T_v(k)=x_v-\sum_jm_jd_{vj}(1-\Fb_{jk})$,
+\begin{equation}\label{pay}-dU_v\ \ge\ \beta\bigl(1-T_v(k)-c\bigr)dz=\beta(1-x_v)\,dz+\beta\Bigl(\sum_jm_jd_{vj}(1-\Fb_{jk})-c\Bigr)dz.\end{equation}
+Plays not at $v$ only lower $U_v$. Integrate up to a time $s_1$. The first term gives $g(x_v)$, and this is the first claim. In the double sum write $d_{vj}(s)=\int_{s'<s}dd_{vj}(s')$ and exchange the order; keeping only $j\in A$ and only later plays with partners in $B$,
+\begin{equation}\label{net}U_v(s_1)\le g(x_v)+\beta\sum_{w\in A}m_w\int dd_{vw}(s')\bigl[c_w(s')-N_{vw}(s')\bigr],\qquad N_{vw}(s')=\sum_{b\in B}\int_{s'}^{s_1}\bigl(1-F_{wb}(s)\bigr)m_b\,dd_{vb}(s),\end{equation}
+with $c_w(s')$ the share diverted by $w$ in this play (0 if none).
+
+\emph{At $s_1\le t_v$.} Drop $N$. If $w$ diverts while closing, then $v$ is light, so these plays have total length $\le l$ in $z_v$, and $c_w\le\la$. If $w$ is late, then $x_v<\la$ by Lemma \ref{fin}, so the length is $\le\la$, and $c_w\le\si(1-\de)t$. Hence $U_v(t_v)\le(1-x_v)^2+\beta\la(l+\si(1-\de)t)\le U^*$.
+
+\emph{$v$ late, $s_1>t_v$.} All plays in which a partner diverts are before $t_v$ (as just seen, then $x_v<\la$). Take one, at time $s'$, partner $w$. By Lemma \ref{el}(e), $m_b\bigl(d_{vb}(t_v)-d_{vb}(s')\bigr)\ge\frac r\beta m_b\bigl(F_{vb}(s')-F_{vb}(t_v)\bigr)$, and $1-F_{wb}$ does not fall in time. So
+\[N_{vw}(s')\ \ge\ \frac r\beta\sum_{b\in B}m_b\bigl(1-F_{wb}(s')\bigr)\bigl(F_{vb}(s')-F_{vb}(t_v)\bigr).\]
+Use $(1-F_{wb})F_{vb}\ge(1-F_{wb})-(1-F_{vb})$ at $s'$. Here $\sum_Bm_b(1-F_{wb}(s'))\ge\eps_w(s')-\al$; $\sum_Bm_b(1-F_{vb}(s'))\le\frac\beta rx_v(s')$ by Lemma \ref{el}(e); $\sum_Bm_bF_{vb}(t_v)\le U_v(t_v)/r\le U^*/r$ by Lemma \ref{el}(d). So
+\begin{equation}\label{Nb}N_{vw}(s')\ \ge\ \ga\Bigl(\eps_w(s')-\al-\frac{\beta x_v(s')+U^*}r\Bigr).\end{equation}
+If $w$ is closing, $x_v(s')\le l$ and the right side is $\ge\ga(\eps_w-\mu)$; as $N\ge0$, $c_w\le N_{vw}$. If $w$ is late, $x_v(s')<\la$, and $\sum_Bm_bF_{wb}\le U_w(s')/r\le U_w(t_w)/r\le U^*/r$, so $\eps_w\ge1-\al-U^*/r$ and by (K4) $N_{vw}\ge\si(1-\de)t\ge c_w$. So the sum in (\ref{net}) is $\le0$.
+
+Since $U_v\ge0$, a late $v$ has $x_v\le1-\ze$. A type that is not late has $x_v<1-t<1-\ze$, because $\ze\le.0706<t$ for $\beta\le2.01$. (Types of $B$ have $x\le l$.)\end{proof}
+
+\begin{lemma}[late types]\label{late} Let $w$ be late, $\theta=1-x_w$, $q_w=\max_k\Fb_{wk}$, and let $(w,v)$ be open. Then $q_w\le(\theta/t)^a\le\theta/t$ and $T_v(w)\le\de\theta$, so $S_{wv}\le1-(1-\de)\theta$.\end{lemma}
+\begin{proof} \emph{The bound for $q_w$ gives the other one:} by Lemma \ref{fin}, $x_v<\la$, and $\Fb_{kw}=0$ unless $x_k<\la$; for such $k$, $d_{vk}\le D_0$. Hence with Lemmas \ref{el}(d) and \ref{pot}
+\[T_v(w)=\sum_km_kd_{vk}\Fb_{kw}\le D_0\Bigl(\sum_{k\in B}m_kF_{kw}+\al q_w\Bigr)\le D_0\Bigl(\frac{U_w}r+\al q_w\Bigr)\le D_0\theta\Bigl(\frac\theta r+\frac\al t\Bigr)\le\de\theta .\]
+\emph{The bound for $q_w$:} it holds when $w$ becomes late ($q_w\le1$). As long as it holds, $1-S_{wv}\ge(1-\de)\theta>\si(1-\de)\theta$, so in the plays of $w$ exactly the share $\si(1-\de)\theta$ is diverted ($w$ is the higher end, as $x_v<\la$).
+Lowering all largest $\Fb_{wk}$ by $u$ costs at most $m_wu\sum_{k:\Fb_{wk}=q_w}m_k\rho_{wk}\le m_wu\,U_w/q_w\le m_wu\,\theta^2/q_w$. So $-dq_w\ge\beta\si(1-\de)\theta\cdot q_w\theta^{-2}dz\ge\frac a\theta q_w\,dz$, and $dz=-d\theta$: $d\ln q_w\le a\,d\ln\theta$. $S_{wv}$ can jump only down in time ($\Fb$ jumps to 0 when $\rho$ reaches 0), so the two bounds hold on by the usual continuity argument. $a>1$ gives $(\theta/t)^a\le\theta/t$.\end{proof}
+
+\begin{lemma}[density]\label{dens} $d_{kj}\le D_1$ for all pairs.\end{lemma}
+\begin{proof} We bound $-dF_{kj}/dd$ from below in a play $(k,j)$; let $w$ be the higher end.
+Both levels $<\la$: at least $2(1-3\la)$, see Lemma \ref{el}(b). $w$ middle: the other level is $<\la$ by Lemma \ref{fin}, nothing is diverted, $1-S\ge1-(1-t)-\la$: at least $2(t-\la)$.
+$w$ late: $1-S-c_w\ge(1-\si)(1-\de)\theta$ and $\theta\ge tF_{kj}^{1/a}$ by Lemma \ref{late}: at least $2(1-\si)(1-\de)tF_{kj}^{1/a}$. By (K6) the last expression is a lower bound in all three cases. So $d_{kj}\le\int_0^1\frac{dF}{2(1-\si)(1-\de)tF^{1/a}}=D_1$.\end{proof}
+
+\begin{proof}[End of the proof of Theorem \ref{W}] By (K7) the bound $D$ never fails first. Let $(k,j)$ be open and $w$ the higher end. Both levels $<\la$: $S\le2\la$. $w$ middle: $S\le1-t+\la$ (Lemma \ref{fin}). $w$ late: $S\le1-(1-\de)(1-x_w)\le1-(1-\de)\ze$ (Lemmas \ref{late}, \ref{pot}).
+So $\eta=\min(t-\la,1-2\la,(1-\de)\ze)$, $t-\la=1/50$, $1-\de>.85$.\end{proof}
+\begin{proof}[Proof of Corollary \ref{V}] As long as all types outside $A_0$ have level $\le l$, the theorem applies, its proof gives $d\le D_1$, and a type outside $A_0$ gets level only from partners in $A_0$: at most $\al D_1<l$ by (K8). So this never fails first.\end{proof}
+
+\section{A rule without parameters: what is proved about it}
+\textbf{Rule N (``need first'').} In a play $(u,v)$, $x_u\ge x_v$: $v$ gets on the pair $u\times v$ only as many claims as are needed to keep $U_v\le g(x_v)$; all other free claims are spent on pairs of $u$, lowering the largest $\Fb_{uk}$ together. For $u=v$ the same: first the need of $u$ on the pair $u\times u$, then the rest on pairs of $u$. (If $x_u=x_v$, either end may be taken as $u$.)
+\begin{prop}\label{RN} For every $\beta>2$ and \emph{every} schedule, without any restriction on masses, rule N can be carried out and keeps $U_v\le g(x_v)$ for all types. So always $x_v\le1-\ze$, and an open pair with $S_{uv}\ge1-\frac\ze2$ has both levels $\ge\frac\ze2$. Moreover $S_{uv}\le x_uq_v+x_vq_u$, $q_v=\max_k\Fb_{vk}$.\end{prop}
+\begin{proof} Let $dz_u$, $dz_v$ be the growth of the levels. At $v$, forced claims give $\beta T_u(v)dz_v$. If $U_v=g(x_v)$, the need is at most the share $(1-x_v-T_u(v))^+$, and $T_v(u)\le x_v$ gives $1-x_v-T_u(v)\le1-S_{uv}$: there are enough free claims. All free claims are on pairs of $u$, so $-dU_u\ge\beta(1-S_{uv}+T_v(u))dz_u=\beta(1-T_u(v))dz_u\ge\beta(1-x_u)dz_u=-dg(x_u)$.
+For $u=v$ there are half as many claims, but a claim inside $u\times u$ serves two vertices, so the need of $u$ is met on $u\times u$ exactly as that of $v$ above. Other plays only lower $U$. $U\ge0$ gives $x\le1-\ze$. Finally $T_u(v)\le x_uq_v$ and $T_u(v)\le x_u$.
+If, say, $x_v<\ze/2$, then $S_{uv}\le1-\ze+x_v<1-\ze/2$.\end{proof}
+\begin{remark} In the continuous model it makes no difference whether the lower end $v$ claims ``what brings $U_v$ back to $g(x_v)$'' or ``at most the share $(1-x_v-T_u(v))^+$ of the play, and nothing if $U_v<g(x_v)$'', because $U_v>g(x_v)$ never occurs.
+With small errors it does: in the first form a star of tiny mass spends all its claims on repaying old errors at $v$. The searches show that only the second form survives (see \texttt{NOTES.md}).\end{remark}
+This does \emph{not} prove that rule N keeps $S<1$: nothing here excludes an open pair with two levels near $1/2$. The searches in \texttt{NOTES.md} found no such state.
+\end{document}

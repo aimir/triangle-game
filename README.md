@@ -23,6 +23,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `excess/`, `hedge/`, `realgame/`, `vertexgame/` | More realistic models: a plan that beats the simple rule, repaired rules, one lemma about the real game, a failed idea. See items 11 to 14 |
 | `transfer2/` | A conditional theorem: what one would have to prove to get √2. See item 15 |
 | `smallcase/` | The smallest hard cases of the model, with proofs and searches. See item 16 |
+| `allplays/` | Rules against all plays in the model: one theorem, one unproved candidate rule. See item 17 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -78,6 +79,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     on one bulk, with any sizes, if Breaker knows which set is the bulk and the stars are never joined to each other; (b) Maker first plays inside a set of any size and then builds small stars; (c) any play at all, as long as
     at least 92.5% of the vertices are treated alike and no edge is played among them. Case (c) includes the two simultaneous stars that beat the earlier rule. Large special sets are open: the rule of (c) itself fails when they have mass .8.
     Written by one AI agent and re-derived by a second one, not checked by a person.
+17. **All plays in the model, up to a point** (`allplays/`). In the model Breaker is proved to be safe for every q²/n > 2, against every way of playing, until Maker has joined a fraction 1e-5 of the vertices to
+    q/100 others each. Breaker is told nothing and nothing has to be treated alike; the price is that the fraction is tiny. After that point nothing is proved. A rule without parameters ("need first": the vertex
+    of lower degree gets only what keeps it as closed as in a single star, the rest protects the other vertex) is proved to keep every degree below q, but not to stop triangles. It has survived all fine-step searches so far, while
+    seven other simple rules lose when several sets are large. Written by one AI agent and re-derived by a second one, not checked by a person.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

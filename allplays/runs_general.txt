@@ -1,0 +1,28 @@
+== all plays, all masses: rules that fail (the last two: 4030 = levelling without need, 5020 = need-first with a closing phase)
+# QUIET=1 gs 2.005 4 6 1 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 1 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 18613 restarts 5 best S 1.3109; h 1.3109 h/2 1.3109 h/4 1.3109 h/8 1.3109 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 20 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 20 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 536 restarts 1 best S 1.5007; h 1.5007 h/2 1.5020 h/4 1.5007 h/8 1.5001 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 421 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 421 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 120 restarts 1 best S 1.5004; h 1.5033 h/2 1.5006 h/4 1.5004 h/8 1.5004 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 423 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 423 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 120 restarts 1 best S 1.5004; h 1.5033 h/2 1.5006 h/4 1.5004 h/8 1.5004 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 3010 .005 1 25 .003 .5 0
+beta 2.0050 K 4 P 6 rule 3010 par 0.50 phi 0.00 mmin 0.0030 seed 1: evals 849 restarts 1 best S 1.5000; h 1.5000 h/2 1.5000 h/4 1.5000 h/8 1.5000 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 3020 .005 1 25 .003 .5 0
+beta 2.0050 K 4 P 6 rule 3020 par 0.50 phi 0.00 mmin 0.0030 seed 1: evals 3781 restarts 3 best S 1.3310; h 1.3310 h/2 1.3411 h/4 1.3425 h/8 1.3450 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 4001 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 4001 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 40235 restarts 18 best S 1.3005; h 1.3005 h/2 1.4605 h/4 1.4605 h/8 1.4605 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 4004 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 4004 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 139214 restarts 60 best S 1.2538; h 1.2558 h/2 1.2538 h/4 1.2541 h/8 1.2543 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 4030 .005 1 25 .003 1 0
+beta 2.0050 K 4 P 6 rule 4030 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 70 restarts 1 best S 1.4764; h 1.4778 h/2 1.4778 h/4 1.4764 h/8 1.4770 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 5020 .005 1 25 .003 .4 0
+beta 2.0050 K 4 P 6 rule 5020 par 0.40 phi 0.00 mmin 0.0030 seed 1: evals 184762 restarts 92 best S 1.1519; h 1.1519 h/2 1.5002 h/4 1.5003 h/8 1.5003 (star 0.9501)
+== rule N (need-first, code 4020), same settings, then larger ones
+# QUIET=1 gs 2.005 4 6 4020 .005 1 60 .003 1 0
+beta 2.0050 K 4 P 6 rule 4020 par 1.00 phi 0.00 mmin 0.0030 seed 1: evals 449868 restarts 264 best S 0.9370; h 0.9370 h/2 0.9374 h/4 0.9376 h/8 0.9331 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 4020 .005 2 60 .003 1 0
+beta 2.0050 K 4 P 6 rule 4020 par 1.00 phi 0.00 mmin 0.0030 seed 2: evals 419655 restarts 241 best S 0.9419; h 0.9434 h/2 0.9428 h/4 0.9419 h/8 0.9292 (star 0.9501)
+# QUIET=1 gs 2.005 5 8 4020 .0025 7 240 .002 1 0
+beta 2.0050 K 5 P 8 rule 4020 par 1.00 phi 0.00 mmin 0.0020 seed 7: evals 462123 restarts 311 best S 0.9485; h 0.9485 h/2 0.9504 h/4 0.9485 h/8 0.9429 (star 0.9501)

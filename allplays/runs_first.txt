@@ -1,0 +1,25 @@
+== first long batch (same programs, before the options KEY and CAP were added). 4020 = rule N, 4030 = levelling without need (control), 1 = pure (control)
+# QUIET=1 gs 2.005 4 6 4030 .005 1 60 .01 1 0
+beta 2.0050 K 4 P 6 rule 4030 par 1.00 phi 0.00 mmin 0.0100 seed 1: evals 70 restarts 1 best S 1.4764; h 1.4778 h/2 1.4778 h/4 1.4764 h/8 1.4770 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 1 .005 1 60 .01 1 0
+beta 2.0050 K 4 P 6 rule 1 par 1.00 phi 0.00 mmin 0.0100 seed 1: evals 26733 restarts 11 best S 1.3014; h 1.3019 h/2 1.3014 h/4 1.3018 h/8 1.3015 (star 0.9501)
+# QUIET=1 gs 2.005 4 6 4020 .005 2 240 .01 1 0
+beta 2.0050 K 4 P 6 rule 4020 par 1.00 phi 0.00 mmin 0.0100 seed 2: evals 1601550 restarts 900 best S 0.9264; h 0.9336 h/2 0.9288 h/4 0.9264 h/8 0.9168 (star 0.9501)
+# QUIET=1 gs 2.005 6 9 4020 .005 3 300 .002 1 0
+beta 2.0050 K 6 P 9 rule 4020 par 1.00 phi 0.00 mmin 0.0020 seed 3: evals 705237 restarts 388 best S 0.9526; h 1.2846 h/2 0.9678 h/4 0.9526 h/8 0.9407 (star 0.9501)
+# QUIET=1 gs 2.005 3 6 4020 .0025 4 240 .0005 1 0
+beta 2.0050 K 3 P 6 rule 4020 par 1.00 phi 0.00 mmin 0.0005 seed 4: evals 1488258 restarts 1201 best S 0.9431; h 0.9431 h/2 0.9438 h/4 0.9447 h/8 0.9318 (star 0.9501)
+# QUIET=1 gs 2.02 5 8 4020 .005 5 300 .001 1 0
+beta 2.0200 K 5 P 8 rule 4020 par 1.00 phi 0.00 mmin 0.0010 seed 5: evals 1011291 restarts 574 best S 0.9029; h 0.9067 h/2 0.9067 h/4 0.9029 h/8 0.8961 (star 0.9005)
+# QUIET=1 hs 2.005 3 6 2 1 .005 1 60 1 0 .1 .001
+beta 2.0050 hosts 3 blocks 6 small 2 rule 1 par 1.00 phi 0.00 hostmass 0.100 tiny 0.0010 seed 1: evals 4977 restarts 2 best S 1.3011; h 1.3015 h/2 1.3014 h/4 1.3011 h/8 1.2998 (star 0.9501)
+# QUIET=1 hs 2.005 3 6 2 4030 .005 1 60 1 0 .1 .001
+beta 2.0050 hosts 3 blocks 6 small 2 rule 4030 par 1.00 phi 0.00 hostmass 0.100 tiny 0.0010 seed 1: evals 11 restarts 1 best S 1.4377; h 1.4377 h/2 1.4381 h/4 1.4386 h/8 1.4387 (star 0.9501)
+# QUIET=1 hs 2.005 3 6 2 4020 .005 2 240 1 0 .1 .001
+beta 2.0050 hosts 3 blocks 6 small 2 rule 4020 par 1.00 phi 0.00 hostmass 0.100 tiny 0.0010 seed 2: evals 47630 restarts 24 best S 0.9520; h 0.9710 h/2 0.9635 h/4 0.9520 h/8 0.9449 (star 0.9501)
+# QUIET=1 hs 2.005 5 8 2 4020 .005 3 300 1 0 .3 .001
+beta 2.0050 hosts 5 blocks 8 small 2 rule 4020 par 1.00 phi 0.00 hostmass 0.300 tiny 0.0010 seed 3: evals 26393 restarts 16 best S 0.9486; h 0.9604 h/2 0.9502 h/4 0.9486 h/8 0.9435 (star 0.9501)
+# QUIET=1 hs 2.005 4 5 3 4020 .005 4 300 1 0 .6 .0005
+beta 2.0050 hosts 4 blocks 5 small 3 rule 4020 par 1.00 phi 0.00 hostmass 0.600 tiny 0.0005 seed 4: evals 32097 restarts 16 best S 0.9520; h 0.9542 h/2 0.9527 h/4 0.9520 h/8 0.9447 (star 0.9501)
+# QUIET=1 hs 2.02 5 8 2 4020 .005 5 300 1 0 .2 .0005
+beta 2.0200 hosts 5 blocks 8 small 2 rule 4020 par 1.00 phi 0.00 hostmass 0.200 tiny 0.0005 seed 5: evals 16196 restarts 6 best S 0.9003; h 0.9058 h/2 0.9011 h/4 0.9003 h/8 0.8985 (star 0.9005)
