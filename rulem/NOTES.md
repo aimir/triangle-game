@@ -68,6 +68,19 @@ Rules M and L, which give both ends a share all the time, keep S at .71 on the p
 
 HEURISTIC, algebra that may help: if q_u <= min(1, 2(1-x_u)) held for all types, then S_uv <= x_u q_v + x_v q_u <= 1 for all pairs, since 2(x+y-2xy) = 1-(1-2x)(1-2y). The constant 2 cannot be larger. The inequality itself is false for all rules tried (see above), so x has to be replaced by something that counts only partners that are still open.
 
+## Long searches against rule L (added by the second AI agent)
+
+Two runs of `gen` of 45 minutes each at beta 2.02 (NM=1 OBJ=1 RF=.25, Kmax 14; L(.2) seed 101, L(.1) seed 102; 10 restarts each, about 5 million evaluations). No win. NUMERICAL. Ratio (1 = Maker wins) and S of the best plan at different steps (`long/steps.cpp`, plans in `long/`):
+
+| step | L(.2) ratio | S | L(.1) ratio | S |
+|---|---|---|---|---|
+| .02 | .60 | .82 | .83 | .94 |
+| .01 | .64 | .84 | .71 | .90 |
+| .0025 | .45 | .75 | .59 | .87 |
+| .000625 | .48 | .76 | .41 | .78 |
+
+So the search, which looks at three coarse steps, mostly found plans that use the coarse steps. In the limit of small steps they are not better than the older plan for L(.2) (ratio .58, S .82). The values for L(.1) have not settled. For later searches: take the objective at a step of .0025 or less, although this is about 16 times slower.
+
 ## Next obstacle
 
 Two effects must be handled by one rule. (a) Passive level is not free: a type that gets level p passively and then acts as a star needs claims early (Prop. 5); needs do this. (b) Claims at a large set A are wasted if a tiny u is played on it (Prop. 4); then u must be served, not A. Rule top fails at both, rule N at (b). L and M serve both ends and are not beaten. For them there is no known quantity of a single vertex that stays bounded: q_u can be 1 at level 1/2, so a proof has to use where u's level came from (T_u(v) through partners with small q).
