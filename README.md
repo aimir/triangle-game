@@ -1,11 +1,18 @@
-# Maker–Breaker triangle game: upper bounds without banking
+# Maker–Breaker triangle game: the sharp constant √2, without banking
 
-**Result.** Breaker (q edges per turn, no banking) prevents a triangle on K_n once q ≥ (1.452 + o(1))·√n.
-The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. The exact constant is still open.
+**Result.** The sharp constant is √2: q*(n) = (√2 + o(1))·√n. Breaker (q edges per turn, no banking) prevents a triangle on K_n
+once q ≥ (√2 + ε)·√n and n is large. This matches the lower bound of Chvátal and Erdős (1978); the best published upper bound was √(8/3) ≈ 1.633.
+Full proof: `paper/sqrt2.pdf` (26 pages, one step by computer).
+
+**How far to trust this.** The proof was written by AI agents and refereed several times by AI agents that had not written it (see items 35 to 37).
+**No person has checked it yet.** Before it is announced anywhere, an expert should read it.
+
+The rest of this file is a log in the order of the work. Older items call √2 open; items 35 to 37 are the current state.
 
 | File | What it is |
 |---|---|
-| `paper/theorem3.pdf` (`.tex`) | Best result: the constant 1.452. Builds on the strategy and lemmas of theorem 2 |
+| `paper/sqrt2.pdf` (`.tex`) | **The complete proof of the sharp constant √2** |
+| `paper/theorem3.pdf` (`.tex`) | Earlier result with a different method: the constant 1.452. Builds on the strategy and lemmas of theorem 2 |
 | `cert3/` | Computer-checked part of theorem 3: `certify table.txt 8 0 3 2` and `refcheck table.txt 10` (seconds, compile with `g++ -O2`), and `verify.py` |
 | `paper/theorem2.pdf` (`.tex`) | The strategy, all lemmas, and the constant 1.462, with full proof |
 | `paper/theorem1.pdf` (`.tex`) | Simpler version with a closed-form constant, √(1+√2) ≈ 1.5538 |
@@ -39,9 +46,9 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `calib/` | Claims that copy Maker's plays on all large sets at once, and a plan for the step from the group model to the real board. See item 34 |
 | `calibcheck/` | Second reading of `calib/`, and attacks on the plan for the real board. See item 34 |
 | `s1check/` | Independent referee report on `pairrule/s1.pdf`, with a second verifier that uses rigorous rounding. See item 35 |
-| `paper/sqrt2.pdf` (`.tex`) | Draft of the complete proof of the sharp constant √2 (group model and transfer in one text). See item 37 |
 | `board/` | Proof of the step from the group model to the real board. See item 36 |
 | `boardcheck1/`, `boardcheck2/` | Independent referee reports on `board/board.pdf`, with test programs |
+| `fullcheck1/`, `fullcheck2/` | Independent referee reports on the complete paper (with a third program for the computer step), and on Part II by the blind method. See item 37 |
 | `hcheck/` | Independent referee of the reduction in `link3/`, and tests of its hypothesis. See item 25 |
 | `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
@@ -155,11 +162,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 
 35. **The pair rule wins the group model for every β > 2** (`pairrule/s1.tex`, computer-assisted proof by one AI agent, checked line by line by two others; no person has checked it). This is the statement that the attempts in items 20 to 33 were missing. In the model with groups of vertices, Breaker answers all threats and spends the rest of his claims on pairs like the one just played. Then the number of threats at any pair stays below q by a fixed fraction, for every Maker plan and any number of groups, as soon as β > 2. The fraction depends only on β and goes to 0 as β goes to 2, as it must.
     The proof assumes the claimed safety margin up to some moment and shows that it cannot fail at that moment. The margin itself limits how often Maker can hit the same pairs again, and this makes repeated hits cost him enough, at a rate that does not depend on β. Two corner cases are done by hand. For the rest, the question is reduced to functions of two variables, and a program checks 99 cases with a list of numbers that is part of the proof (`s1all.cpp`, `s1cert_all.txt`, about 15 seconds). The program uses ordinary floating point with a safety allowance. An independent referee (`s1check/`) re-derived every step without finding a gap and confirmed all 99 cases with a separate program that rounds rigorously.
-    **This is not yet √2 in the real game.** In the group model Breaker knows the groups in advance. The step from there to the real board is the plan in `calib/NOTES.md` (item 34), which is not proved.
+    In the group model Breaker knows the groups in advance. The step from there to the real board is item 36.
 
 36. **From the group model to the real board** (`board/board.pdf`, written by one AI agent, read line by line by a second one). Theorem: if Breaker's pair rule wins the group model for a value β, then q*(n) ≤ (√β + o(1))·√n in the real game. Two independent AI referees (`boardcheck1/` for the strategy and the tests, `boardcheck2/` for the limit and the comparison) re-derived every step. They found no fatal error. One inequality was wrong at a single index and harmless, a few sentences were too loose; all of this is repaired in the text. No person has checked it.
     Idea: Breaker chooses his free claims so that they imitate Maker's own graph on all large sets of vertices (item 34). For large n the game then looks like the group model, except that Breaker does at least as well as there. A small part of his claims is kept for repairs: pairs of two vertices that are both played very fast, vertices where the imitation has failed, and pairs that suddenly become dangerous. The comparison with the model gives Breaker a small fixed profit in every step, and this profit pays for all errors, however many groups there are.
-37. **Both parts together: q*(n) = (√2 + o(1))·√n** (`paper/sqrt2.pdf`, 26 pages, draft). Items 35 and 36 in one text, with an introduction. **The whole text is being refereed once more by AI agents that have not seen it before; until that is done, treat it as a candidate proof.** No person has checked it.
+37. **Both parts together: q*(n) = (√2 + o(1))·√n** (`paper/sqrt2.pdf`, 26 pages). Items 35 and 36 in one text, with an introduction. Two more AI referees checked it without seeing the earlier reports. One went through the complete paper (`fullcheck1/`; verdict: proved, after one formal repair, which is made). The other saw only the statements of Part II, proved each one alone, and then compared with the printed proofs (`fullcheck2/`; all statements confirmed, one wrong sentence in a proof, repaired). The computer step was confirmed by three programs written independently of each other: `pairrule/s1all.cpp`, `s1check/verify.cpp` (rigorous rounding) and `fullcheck1/check3.cpp`. To repeat it: `g++ -O2 -o v s1check/verify.cpp && ./v pairrule/s1cert_all.txt` (about 11 seconds). The proof gives no usable bound for how large n must be. No person has checked it.
 
-**Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
-have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).
+**Status of the proofs.** All proofs here were written and refereed by AI agents; every gap that the referees found in the √2 proof was small and is repaired. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

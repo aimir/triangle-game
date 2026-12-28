@@ -29,7 +29,7 @@ By monotonicity (extra claims never hurt Breaker) it is enough to treat $\hat q=
 \[\beta'=\theta^2\beta,\qquad q=\lfloor\sqrt{\beta'n}\rfloor,\qquad\beta_n=q^2/n\to\beta'.\]
 For large $n$ Breaker has at least $(1+\rho)q$ claims per turn. Further constants:
 \[C_0=\frac{3}{\beta'\eta},\qquad T_0=\frac{2}{\eta\beta'},\qquad\Lambda=\frac5{\eta\beta'},\qquad T_1=T_0+\Lambda+1 .\]
-$C$ denotes constants that depend only on $\beta,\eta,\rho,\theta$. Slow sequences: $j=j_n=\lceil\ln\ln n\rceil$. Moreover $\ell=\lceil n^{1/10}\rceil$, $\Theta=\ln^5n$. Statements are for large $n$.
+$C$ denotes constants that depend only on $\beta,\eta,\rho,\theta$. Slow sequences: $j=j_n=\lceil\ln\ln n\rceil$. Moreover $\ell=\lceil n^{1/10}\rceil$, $\Theta=\ln^5n$. Statements are for large $n$; this means extremely large, because constants are compared with $\ln\ln n$.
 
 Turns are numbered $0,1,2,\dots$; an index $t$ means the state at the start of turn $t$. $N_t(x)$, $O_t(x)$ are the sets of Maker neighbours and of open partners of $x$. For an open pair $xy$
 \[S_t(x,y)=\frac1q\big(|N_t(x)\cap O_t(y)|+|N_t(y)\cap O_t(x)|\big).\]
@@ -69,7 +69,7 @@ Summing \eqref{one} over the $j$ classes gives \eqref{C1}, with $23$ in place of
 
 This is Theorem 3 of \texttt{calib/calib.tex} with classes; the proof is repeated for completeness.
 
-\emph{Use.} All tests of this paper are put into one family $\F$. A test may contain parameters that are only known later (``after the fact''): then $\F$ contains the tests for all values of the parameters, and $\ln(1/w_F)$ is the logarithm of their number (plus $O(\ln n)$ for the kinds of tests). All tests are used only before $t^*$; for $t\ge t^*$ put $F_t=0$. Two cases occur.
+\emph{Use.} All tests of this paper are put into one family $\F$. A test may contain parameters that are only known later (``after the fact''): then $\F$ contains the tests for all values of the parameters, and $\ln(1/w_F)$ is the logarithm of their number (plus $O(\ln n)$ for the kinds of tests). All tests are used only before $t^*$; for $t\ge t^*$ put $F_t=0$. A test must have values in $[-1,1]$ for every history. Where a formula below does not guarantee this, the test is the formula cut off at $\pm1$ (which does not increase its movement). There is no circle: Theorem \ref{cal} holds for the cut-off tests in every game, and \eqref{C1} after turn $t$ uses only the turns up to $t$. The tests in the proof of Lemma \ref{sets} are indicator functions with $V_F=0$ and need no cut-off. Lemma \ref{load} uses only Lemma \ref{sets} and induction on the turn. By the degree bound of Lemma \ref{sets}(a) the cut-off then never takes effect before $t^*$, and the bounds for $V_F$ of the later tests follow from Lemma \ref{load}. Two cases occur.
 
 (B) \emph{Bulk tests}: $A_F\le n^2$ always holds, because there are at most $n^2/2$ free claims and $\sum f_t$ is the same number. If $\ln(1/w_F)\le Cn\ln n$ and $V_F\le Cnq/\ln^2n$, then $\mathrm{err}_F\le Cn^2/j=o(n^2)$.
 
@@ -83,7 +83,7 @@ The $s_w$ are the \emph{checkpoints}. In turn $t<t^*$, after Maker's play $e_t=a
 \item[(1)] He claims all threats ($qS_t(a,b)$ claims).
 \item[(2)] He makes $f_t=q(1-S_t(a,b))$ free claims by the rule of Theorem \ref{cal}.
 \item[(3)] \emph{Fast pairs.} For a checkpoint $s_w\le t<s_{w+2}$ let $\sigma^w_v$ be $\frac1q$ times the number of plays at $v$ in the turns $s_w,\dots,t$. A pair $vz$ is \emph{$w$-fast} if $\min(\sigma^w_v,\sigma^w_z)\ge\sigma_n$ and $\max(\sigma^w_v,\sigma^w_z)\ge\theta_n$. For $v=a$ and $v=b$ and each of the (at most two) $w$ he claims $\lceil\rho q/20\rceil$ open $w$-fast pairs at $v$ (all, if there are fewer).
-\item[(4)] \emph{Large $S$.} For $v=a,b$ he claims, among the open pairs $vy$ with present value $S\ge1-\frac34\eta$, the $\lceil\rho q/20\rceil$ ones with the largest $S$ (all, if there are fewer).
+\item[(4)] \emph{Large $S$.} For $v=a,b$ he claims, among the open pairs $vy$ with present value $S\ge1-\frac34\eta$ (computed with Maker's graph after his move and with the pairs that are open after steps (1)--(3)), the $\lceil\rho q/20\rceil$ ones with the largest $S$ (all, if there are fewer).
 \item[(5)] \emph{Killing.} Let $s_w\le t<s_{w+1}$. He claims $\lceil\rho q/8\rceil$ open pairs at vertices that were flagged at $s_w$ (all, if there are fewer). Flags are defined in Section \ref{secbulk}.
 \item[(6)] \emph{Loads.} The load $P(x)$ is the set of $y$ such that $xy$ was closed since the last service of $x$. Breaker serves vertices in the order of decreasing $|P(x)|$ (loads at the start of step (6)), only those with $|P(x)|\ge\ell$. He stops before the first vertex with which the sum of the loads served in this turn would exceed $\Gamma=\rho q\ln^3n/16$ (he does not skip it to serve smaller loads). To \emph{serve} $x$ means: claim all open pairs $xk$ with $|N_{t+1}(k)\cap P(x)|\ge\Theta$, and set $P(x)=\emptyset$. Pairs closed in step (6) are put into the loads after the step.
 \end{itemize}
@@ -228,7 +228,7 @@ Functions on $V$ or $V^2$ are regarded as step functions on $[0,1]$ or $[0,1]^2$
 
 \emph{Limit objects.} For a pair $xy$ closed before $t^*$ let $\delta_{xy}$ be the unit mass at $(c^x(xy),c^y(xy))\in K$. Let $P_n(x,y)=\delta_{xy}$ (and $0$ for pairs that are not closed), $D_n(x,y)=g(xy)\delta_{xy}$ for free claims, $E_n(x,y)=\delta_{xy}$ for free claims, $A_n(x,y)=\delta_{xy}$ if $xy$ was closed by a play at $x$, $B_n(x,y)=\delta_{xy}$ if $xy$ was closed by a play at $y$; otherwise these measures are $0$. So $E_n+A_n+B_n\le P_n$ and $D_n\le C_0E_n$. Apply Lemma \ref{compact} to the integrals of all $\varphi_i$ against these measures and to the functions $\frac{\tau_x(b_i)}{2T_0}$, $\frac{c_x(t^*)}{T_1}$. For almost every $(x,y)$ the limits of the integrals define positive functionals on $C(K)$, so there are measures $P_{xy},D_{xy},E_{xy},A_{xy},B_{xy}$ on $K$ with
 \[E_{xy}+A_{xy}+B_{xy}\le P_{xy},\quad P_{xy}(K)\le1,\quad D_{xy}\le C_0P_{xy},\]
-and exchanging $x$ and $y$ exchanges the coordinates of $K$ and the roles of $A$ and $B$. The functions $\tau_x$ converge for almost every $x$; $\tau_x^n(b')-\tau^n_x(b)\le b'-b+\frac1{nq}$ for $b<b'$, because the clock grows by at least $\frac1{nq}$ per turn. So the convergence is uniform in $b$, and the limit $\tau_x$ is nondecreasing and $1$-Lipschitz. Let $\sigma^*=\lim\frac{t^*}{nq}$, $e_x=\lim c_x(t^*)$. Then $\tau_x$ maps $[0,e_x]$ onto $[0,\sigma^*]$, $\tau_x=\sigma^*$ on $[e_x,T_1]$, and $P_{xy}$ lives on $[0,e_x]\times[0,e_y]$.
+and exchanging $x$ and $y$ exchanges the coordinates of $K$ and the roles of $A$ and $B$. After passing to a further subsequence the functions $\tau_x$ converge for almost every $x$; $\tau_x^n(b')-\tau^n_x(b)\le b'-b+\frac1{nq}$ for $b<b'$, because the clock grows by at least $\frac1{nq}$ per turn. So the convergence is uniform in $b$, and the limit $\tau_x$ is nondecreasing and $1$-Lipschitz. Let $\sigma^*=\lim\frac{t^*}{nq}$, $e_x=\lim c_x(t^*)$. Then $\tau_x$ maps $[0,e_x]$ onto $[0,\sigma^*]$, $\tau_x=\sigma^*$ on $[e_x,T_1]$, and $P_{xy}$ lives on $[0,e_x]\times[0,e_y]$.
 
 \begin{lemma}\label{limprop} For almost all $x$, resp.\ $(x,y)$:
 \begin{itemize}
