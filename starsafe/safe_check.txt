@@ -1,0 +1,12 @@
+beta 2.02 eta 0 eps 0.001 theta 0.95 P clone of 0: max excess/eps -0.0475
+beta 2.02 eta 0 eps 0.001 theta 0.95 P clone of 2: max excess/eps -0.9825
+beta 2.02 eta 0 eps 0.001 theta 0.95 P clone of 4: max excess/eps -999.4770
+beta 2.02 eta 0 eps 0.001 theta 0.95 P clone of 6: max excess/eps -999.9693
+beta 2.02 eta 0.001 eps 0.0005 theta 0.95 P0 clone of 0: max excess/eps -0.0475
+beta 2.02 eta 0.001 eps 0.0005 theta 0.95 P0 clone of 2: max excess/eps -0.9800
+beta 2.02 eta 0.001 eps 0.0005 theta 0.95 P0 clone of 4: max excess/eps -1997.3613
+beta 2.02 eta 0.001 eps 0.0005 theta 0.95 P0 clone of 6: max excess/eps -1997.9540
+beta 2.02 eta 0 eps 0.001 theta 1.2 P clone of 0: max excess/eps 29.9775
+beta 2.02 eta 0 eps 0.001 theta 1.2 P clone of 2: max excess/eps -0.9825
+beta 2.02 eta 0 eps 0.001 theta 1.2 P clone of 4: max excess/eps -999.4770
+beta 2.02 eta 0 eps 0.001 theta 1.2 P clone of 6: max excess/eps -999.9613

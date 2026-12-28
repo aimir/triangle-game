@@ -1,0 +1,20 @@
+beta 2.02 m 0.03 empty board -0.01;pair max D -0.0093 at x f h D s 0.015 0.000 1.000 -0.009 1.000;greedy max D 0.0588 at x f h D s 0.122 0.851 0.888 0.059 0.000;
+beta 2.02 m 0.12 empty board -0.01;pair max D -0.0113 at x f h D s 0.001 0.989 1.000 -0.011 1.000;greedy max D 0.0346 at x f h D s 0.244 0.746 0.788 0.035 0.000;
+beta 2.05 m 0.03 empty board -0.025;pair max D -0.0252 at x f h D s 0.015 0.000 1.000 -0.025 1.000;greedy max D 0.0444 at x f h D s 0.121 0.872 0.887 0.044 0.000;
+beta 2.05 m 0.12 empty board -0.025;pair max D -0.0264 at x f h D s 0.001 0.989 1.000 -0.026 1.000;greedy max D 0.0198 at x f h D s 0.242 0.753 0.786 0.020 0.000;
+beta 2.1 m 0.03 empty board -0.05;pair max D -0.0494 at x f h D s 0.015 0.000 1.000 -0.049 1.000;greedy max D 0.0203 at x f h D s 0.120 0.883 0.886 0.020 0.000;
+beta 2.1 m 0.12 empty board -0.05;pair max D -0.0514 at x f h D s 0.001 0.988 1.000 -0.051 1.000;greedy max D -0.0048 at x f h D s 0.239 0.766 0.783 -0.005 0.0;
+beta 2.15 m 0.03 empty board -0.075;pair max D -0.0751 at x f h D s 0.014 0.000 1.000 -0.075 1.000;greedy max D -0.0038 at x f h D s 0.119 0.895 0.884 -0.004 0.0;
+beta 2.15 m 0.12 empty board -0.075;pair max D -0.0764 at x f h D s 0.001 0.988 1.000 -0.076 1.000;greedy max D -0.0295 at x f h D s 0.237 0.782 0.779 -0.030 0.0;
+
+scan over m in .01 .02 .03 .04 .05 .06 .08 .12, 600 steps
+beta 2.0 greedy: best D 0.0705 at m 0.04
+beta 2.02 greedy: best D 0.0608 at m 0.04
+beta 2.05 greedy: best D 0.0463 at m 0.04
+beta 2.1 greedy: best D 0.0221 at m 0.04
+beta 2.12 greedy: best D 0.0125 at m 0.04
+beta 2.14 greedy: best D 0.0028 at m 0.04
+beta 2.15 greedy: best D -0.0021 at m 0.04
+beta 2.16 greedy: best D -0.0069 at m 0.04
+beta 2.18 greedy: best D -0.0166 at m 0.04
+beta 2.2 greedy: best D -0.0263 at m 0.04

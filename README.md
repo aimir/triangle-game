@@ -29,6 +29,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `rulen/` | Proof that the "need first" rule loses in the model, and tests of a replacement. See item 20 |
 | `link3/` | **The reduction:** a rule that wins a finite model without n gives the bound in the real game. See item 23 |
 | `credit/` | **Better reduction:** a finite model that gives Breaker credit for forced claims, and still implies the bound in the real game. See item 26 |
+| `starsafe/` | Why safety against every single star is not enough as a rule for Breaker. See item 27 |
 | `hcheck/` | Independent referee of the reduction in `link3/`, and tests of its hypothesis. See item 25 |
 | `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
@@ -122,6 +123,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 26. **A better finite model** (`credit/`). The model of item 23 gives Breaker no credit for the pairs he is forced to claim, and known rules become much worse in it. The new model gives this credit in his budget: a forced claim costs him one claim, but it also closes a pair at both of its ends. Proved: a winning rule
     in the new model for a value β still gives q*(n) ≤ (√β + o(1))·√n in the real game. Also proved: the criterion behind the bound 1.462 is a winning rule there, so nothing of that bound is lost (in the model of item 23 only 1.709 was reached). No new bound follows yet. Credit cannot simply be given everywhere:
     if the number of threats at a pair is also counted with credit, there are positions in which Maker has more threats on the board than the model says, at a constant share of all vertices. √2 now needs a rule for this model for every β > 2.
+27. **Safety against single stars is not enough** (`starsafe/`). A natural plan for √2: Breaker always keeps a position in which no single star can win. Proved in the model: this plan fails for every β ≥ 2. There is a position that is safe against every single star, and one play after which some star wins,
+    whatever Breaker claims. The play helps two stars at once, but Breaker is paid only once. **This is not evidence against √2:** Breaker must have played badly to get into that position, and the same thing happens for large β, where Breaker is known to win. So a winning rule must also control what the two ends of an open pair need together.
+    Also numerical: the rule "always answer the most dangerous star" loses for β up to about 2.14, because it never closes the pair that is being played, while the rule "claim only on the played pair" loses because it looks at nothing else. A half-and-half mix was not beaten at β = 2.05, but the values had not settled as the steps got finer.
+    The proof was written by one AI agent and re-derived by a second one, who corrected an error in a side result. No person has checked it.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

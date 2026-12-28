@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=2.3cm}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}[lemma]{Theorem}\newtheorem{prop}[lemma]{Proposition}\newtheorem{cor}[lemma]{Corollary}\theoremstyle{definition}\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Fb}{\bar F}\newcommand{\ze}{\zeta}\newcommand{\eps}{\varepsilon}\newcommand{\ka}{\kappa}\newcommand{\si}{\sigma}
+\title{Star-safe positions are not a viable set, for any $\beta\ge2$}\author{}\date{}
+\begin{document}\maketitle
+\noindent Status: everything called Lemma, Proposition or Theorem is proved by hand here by one AI agent and was re-derived by a second one, who corrected Proposition \ref{select}; no person has checked it. It concerns the continuous models P and P0 only. \textbf{Statement (Q) stays open, and nothing here refutes it} (Section \ref{logic}).
+
+\section{Models, stars}
+Types $i$ have masses $m_i$, $\sum m_i=1$, Maker density $d_{ij}$, $F_{ij}\in[0,1]$ is the share of pairs that survived free claims, $K_{ij}=\sum_km_kd_{ik}d_{kj}$, $x_i=\sum_km_kd_{ik}$ (level).
+\emph{Model P:} $\rho_{ij}=(1-\beta K_{ij})^+$, $\Fb_{ij}=F_{ij}1[\rho_{ij}>0]$. \emph{Model P0:} $\rho_{ij}=1$, $\Fb=F$.
+$T_i(j)=\sum_km_kd_{ik}\Fb_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $U_i=\sum_km_kF_{ik}\rho_{ik}$. A pair is open if $\Fb_{ij}>0$, otherwise closed. A play of an open pair $(i,j)$ by $dd$ gives Breaker at most $\beta(1-S_{ij})m_im_j\,dd$ free claims (half if $i=j$); lowering $F_{ab}$ by $\delta$ costs
+$m_am_b\rho_{ab}\delta$ (half if $a=b$). Maker wins when $S>1$ at an open pair. $\ze=\sqrt{1-2/\beta}$, $g(x)=1-\beta x+\frac\beta2x^2$.
+
+\textbf{Tiny star.} Let $u$ be a type. A clone $u'$ of $u$ is a type of mass $0$ with the same rows $d_{uk},F_{uk}$. Maker plays only pairs $(u',k)$; the other data do not change. $X_k$ is the part of the level of $u'$ that lies on $k$ ($X_k=m_kd_{uk}$ at the start), $\varphi_k=F_{u'k}$.
+A play of $k$ by $dt$ raises $X_k$ by $dt$ and gives Breaker claims of total amount $\beta(1-S_{u'k})dt$ at $u'$; lowering $\varphi_l$ by $\delta$ costs $m_l\rho_{u'l}\delta$. Here
+\[S_{u'k}=\sum_lX_l\Fb_{lk}+\sum_lm_ld_{kl}\bar\varphi_l,\qquad K_{u'l}=\sum_kX_kd_{kl}.\]
+\textbf{Safe positions.} Let $0\le\eta<1$. A position is \emph{$\eta$-safe} if for each type $u$ Breaker can answer every tiny star from a clone of $u$ so that $S_{u'k}\le1-\eta$ at all open pairs $(u',k)$ at all times. (A fresh vertex is a clone of a type that was not played yet.) So $0$-safe is ``star-safe''.
+The empty board is $\eta$-safe if $\eta\le\ze$. A set $V$ of positions is \emph{viable} if from each position in $V$ every play can be answered so that all positions during the play are in $V$.
+
+\section{The order of the leaves does not matter in P}
+\begin{lemma}\label{order} In P, let $u'$ be a star as above in which Breaker uses all his claims. Let $X^0$, $U^0$ be the loads and the value of $\sum_lm_l\rho_{u'l}\varphi_l$ at the start, $|X|=\sum_lX_l$. Whatever the order of the plays,
+\[\sum_lm_l\rho_{u'l}\varphi_l=U(X):=U^0-\beta\Bigl(|X|-|X^0|-\tfrac12\bigl(X^\top\Fb X-X^{0\top}\Fb X^0\bigr)\Bigr).\]\end{lemma}
+\begin{proof} In a play of $k$ by $dt$ the free claims lower the left side by $\beta(1-S_{u'k})dt$. The factors $\rho_{u'l}>0$ fall by $\beta d_{kl}dt$, which lowers it by $\beta\sum_lm_ld_{kl}\bar\varphi_l\,dt$. The sum is $\beta(1-\sum_lX_l\Fb_{lk})dt$, and $\sum_lX_l\Fb_{lk}dX_k$ is the differential of $\frac12X^\top\Fb X$.\end{proof}
+\begin{prop}\label{select} In P, let $\varphi(X)\in[0,1]^{\text{types}}$ be a function of the loads $X\ge X^0$ that is non-increasing in every coordinate, piecewise $C^1$, with $\varphi(X^0)=F_{u\cdot}$, $\rho_l(X)=(1-\beta\sum_kX_kd_{kl})^+$ and $A(X)=\sum_lm_l\rho_l(X)\varphi_l(X)$. If
+\begin{align*}&\text{(a$'$)}\quad A(X)-U(X)\ \text{ does not decrease in any play of an open pair},\\ &\text{(b)}\quad \sum_lX_l\Fb_{lk}+\sum_lm_ld_{kl}\bar\varphi_l(X)\le1-\eta\ \text{ for all $X\ge X^0$ and all $k$ with }\varphi_k(X)\rho_k(X)>0,\end{align*}
+then every star from a clone of $u$ can be held to $S\le1-\eta$. Conversely, if the star can be held, then for every $X$ that Maker can reach there is a vector $\varphi\in[0,1]^{\text{types}}$ with (b) and
+\[\text{(a)}\quad \sum_lm_l\rho_l(X)\varphi_l\ \ge\ U(X).\]\end{prop}
+\begin{proof} First part. Breaker keeps $\varphi_{u'l}=\varphi_l(X)$, and does not use the claims that are left over. In a play of $k$ by $dX_k$ this costs $\sum_lm_l\rho_l(-d\varphi_l)=-dA-\beta\sum_lm_ld_{kl}\bar\varphi_l\,dX_k$, and he receives
+$\beta(1-\sum_lX_l\Fb_{lk}-\sum_lm_ld_{kl}\bar\varphi_l)dX_k=-dU-\beta\sum_lm_ld_{kl}\bar\varphi_l\,dX_k$. The difference is $d(A-U)\ge0$, so the claims of each play suffice, and (b) gives the bound.
+Second part: take the actual $\varphi$; (a) holds by the proof of Lemma \ref{order} (unused claims only raise the left side), (b) is the assumption.\end{proof}
+\noindent\emph{Note.} (a) for all $X$ is not enough in the first part. It compares only the sums of all claims up to $X$, but claims of one play cannot be saved for a later one. (An earlier version had this mistake.) With one common value for all $\varphi_l$ it is enough:
+
+\begin{cor}[levelling]\label{level} In P let $u$ be a type with $X^0=0$, $F_{u\cdot}=1$. Put \[c(X)=\min\Bigl(1,\ \min_k\frac{1-\eta-(X\Fb)_k}{x_k}\Bigr),\] where a quotient with $x_k=0$ is $+\infty$ if its numerator is $\ge0$ and $-\infty$ if not. If $c(X)\sum_lm_l\rho_l(X)\ge1-\beta(|X|-\frac12X^\top\Fb X)$ for all $X$ with $c(X)>0$, and $1-\beta(|X|-\frac12X^\top\Fb X)\le0$ where $c(X)\le0$, then the stars from $u$ can be held to $1-\eta$.\end{cor}
+\begin{proof} Breaker uses all claims and lowers all $\varphi_l$ together, so that they have one common value $c^*$. By Lemma \ref{order} $c^*\sum_lm_l\rho_l(X)=U(X)=1-\beta(|X|-\frac12X^\top\Fb X)$ as long as $c^*>0$. If $c(X)>0$ and $\sum_lm_l\rho_l>0$, the assumption gives $c^*\le c(X)$, so $S_{u'k}\le\sum_lX_l\Fb_{lk}+c^*x_k\le1-\eta$ for all $k$. In the other cases $c^*=0$ or all $\rho_l=0$, and no pair of $u'$ is open.\end{proof}
+
+\section{Theorem: a corner where two stars share one budget}
+\begin{theorem}\label{main} For every $\beta\ge2$ there is $\eta_0(\beta)>0$, bounded away from $0$ for bounded $\beta$, such that for every $0\le\eta\le\eta_0$ the set of $\eta$-safe positions is not viable, in P and in P0. More exactly: there is an $\eta$-safe position $\mathcal P$, which occurs in a game from the empty board (for suitable claims of Breaker), and a play of one pair of types such that after the play the position is not $\eta$-safe, whatever Breaker has claimed during the play.
+In P with $2\le\beta\le2.05$, $\mathcal P$ satisfies in addition $U_i\le g(x_i)$ for all types $i$.\end{theorem}
+Fix $\beta\ge2$, $m_0=\frac1{32}$, $\theta=\frac{19}{20}$, $s=\frac25$. $\eps>0$ will be small and
+\[\nu=\eta+\eps,\quad\ka=\sqrt\nu,\quad\mu=\ka\eps,\quad w=\theta\beta\nu\eps,\quad x=\tfrac12(1-\nu).\]
+All statements hold if $\ka$ is small enough depending on $\beta$ only (this defines $\eta_0$; then $\eps$ is small too, as $\eps\le\ka^2$). $O(\cdot)$ has constants that depend on $\beta$ only. Note $w/\mu=\theta\beta\ka$ and $\mu/\eps=\ka$: so $w\ll\mu\ll\eps$.
+
+\paragraph{The position $\mathcal P$.} Types $K,Q$ of mass $\mu$; $W_1,W_2$ of mass $w$; $L,M,N_1,N_2$ of mass $m_0$; $D_1,D_2$ share the rest equally. Each of $K,Q,W_1,W_2$ is a star of level $x$ on its own set, and there are no other Maker edges except in $D_1\times D_2$:
+\[d_{KL}=d_{QM}=d_{W_1N_1}=d_{W_2N_2}=x/m_0 .\]
+Open pairs, all with $F=1$:
+\[K Q,\ KW_1,\ KW_2,\ QW_1,\ QW_2,\qquad KM,\ KN_1,\ QL,\ QN_2,\qquad LW_1,\ MW_2 .\]
+All other pairs are closed, also pairs inside a type. No open pair has a common neighbour, so $\rho=1$ on all of them. The position does not change if one exchanges $K,L,W_1,N_1$ with $Q,M,W_2,N_2$. We have
+\[S_{KQ}=x\Fb_{LQ}+x\Fb_{MK}=1-\nu,\quad S_{KW_1}=x\Fb_{LW_1}+x\Fb_{N_1K}=1-\nu,\quad S_{QW_2}=1-\nu,\quad S_{KW_2}=S_{QW_1}=0 .\]
+
+\begin{lemma}\label{reach} $\mathcal P$ occurs in a game from the empty board, in P and in P0, with $S<1$ at all plays. In P with $2\le\beta\le2.05$, $U_i\le g(x_i)$ for all types.\end{lemma}
+\begin{proof} Let $m=\frac12(1-4m_0-2\mu-2w)$ be the mass of $D_1$; $m\ge.437$ for small $\eps$.
+\emph{Play 1:} $D_1\times D_2$; let $z$ be the level of $D_1$ and $D_2$. As long as $F_{D_1D_1}=F_{D_2D_2}=1$, $S=2z$ and the claims up to level $z$ are $\beta m(z-z^2)$. Breaker closes all pairs that have an end outside $D=D_1\cup D_2$ and shall be closed in $\mathcal P$, except $KL,QM,W_1N_1,W_2N_2$.
+Their mass is at most $C_0=.125\cdot.875+\frac{.125^2}2+O(\mu)\le.1173$. This is done at a level $z_1$ with $\beta m(z_1-z_1^2)\le C_0$, so $z_1-z_1^2\le.1343$, $z_1\le.1602$. Then he lowers $F_{D_1D_1}$ and $F_{D_2D_2}$ together. A play by $dz$ gives $\beta m(1-S)dz$ claims, and lowering both by $\delta$ costs at most $m^2\delta$.
+So as long as $S\le\frac12$ we have $F:=F_{D_1D_1}=F_{D_2D_2}\le1-B(z-z_1)$ with $B=\frac\beta{2m}\ge2.285$. $Bz_1\le\frac{C_0}{2m^2(1-z_1)}\le.3658$, thus $S=2z\Fb\le2z(1+Bz_1-Bz)\le\frac{(1+Bz_1)^2}{2B}\le.41<\frac12$. So $S\le\frac12$ holds throughout, and $F=0$ is reached at a level $z_2\le z_1+\frac1B\le.598$.
+\emph{Plays 2 to 5:} $K\times L$, $Q\times M$, $W_1\times N_1$, $W_2\times N_2$ until the first type has level $x$. $S_{KL}=x_K\Fb_{LL}+x_L\Fb_{KK}=0$, and so on, as $LL$ and $KK$ are closed. The claims, at most $\beta(2\mu+2w)$, are made in $D_1\times D_2$ (which stays open for small $\eps$).
+\emph{Play 6:} $D_1\times D_2$ again, $S=0$. Breaker closes $KL,QM,W_1N_1,W_2N_2$ (cost $O(\mu)$) and then $D_1\times D_2$, at a level at most $z_2+\frac m\beta+O(\mu)\le.598+.2188+O(\mu)\le.82$.
+Now the position is $\mathcal P$.
+\emph{Last claim.} $U_{D_i}=0$ and $g(.82)=1-.4838\beta>0$ for $\beta\le2.05$, and $g$ is decreasing on $[0,1]$. $U_K=U_Q\le2m_0+\mu+2w<.07$, $U_{W_i}\le m_0+2\mu$, and $g(x)\ge g(\frac12)=1-\frac38\beta\ge.23$. The other types have $U\le\mu+w$ and level $O(\mu)$.\end{proof}
+
+\begin{lemma}\label{safe} $\mathcal P$ is $\eta$-safe, in P and in P0.\end{lemma}
+\begin{proof} We use only free claims, $\rho\le1$ and $\bar\varphi\le\varphi\le1$, so P0 is included; pairs that close by force only help. Clones of $D_i$ have no open pair. By symmetry there are four cases. ``Pair rule'' means that the claims of a play are made on the pair just played.
+
+\emph{Clone $K'$.} Its open partners are $Q,W_1,W_2,M,N_1$. Let $a,b_1,b_2,p,r$ be its new loads on them. From the list of open pairs
+\[S_{K'Q}\le1-\nu+b_1+b_2,\quad S_{K'W_1}\le1-\nu+a,\quad S_{K'W_2}=a+p,\quad S_{K'M}\le b_2+x_M,\quad S_{K'N_1}\le x_{N_1},\]
+with $x_M,x_{N_1}=O(\mu)$ the levels of $M,N_1$. (For example $T_{K'}(Q)=x\Fb_{LQ}+b_1\Fb_{W_1Q}+b_2\Fb_{W_2Q}$, as $QQ$, $MQ$, $N_1Q$ are closed, and $T_Q(K')=x\bar\varphi_M$.)
+Rule: pair rule, except that in plays of $Q$ Breaker closes $W_1$ first, then $W_2$, then $Q$.
+Consider the time while $a\le.1$, $b_2\le.1$. Plays of $M$ give at least $.8\beta$ claims per unit of $p$, so $p\le\frac{m_0}{.8\beta}<.02$. Plays of $W_2$ give at least $.88\beta$ per unit, so $b_2\le\si:=\frac w{.88\beta}=\frac{\theta\nu\eps}{.88}$.
+\emph{Phase A: $W_1$ is open.} Put $G=(\nu-a)(\nu-\si-b_1)$. We show $a<\eps$ and $b_1<\eps-\si$; then $S\le1-\eta$ at all pairs. Up to a first violation both factors of $G$ are $\ge0$, plays of $Q$ give at least $\beta(\nu-b_1-\si)da$ claims and plays of $W_1$ at least $\beta(\nu-a)db_1$, all on $K'W_1$, so together at least $-\beta\,dG$. As $W_1$ is open, less than $w$ has been claimed there, so
+$G>\nu(\nu-\si)-\theta\nu\eps$. If $a=\eps$, then $G\le(\nu-\eps)(\nu-\si)$, so $\eps(\nu-\si)<\theta\nu\eps$, i.e.\ $(1-\theta)\nu<\si$; this is false for small $\eps$. If $b_1=\eps-\si$, then $G\le(\nu-\eps)\nu$, so $\eps-\si<\theta\eps$, i.e.\ $1-\theta<\frac{\theta\nu}{.88}$; this is false for small $\nu$.
+\emph{Phase B: $W_1$ is closed, $W_2$ open.} At the end of phase A, $G\ge\nu(\nu-\si-\theta\eps)$ and $\nu-a\le\nu$, so $b_1\le\theta\eps$, and $b_1$ does not grow any more. Then $S_{K'Q}\le1-\nu+\theta\eps+\si<1-\eta-\frac\eps{25}$ for small $\nu$. Plays of $Q$ give at least $\beta(\eta+\frac\eps{25})da$ claims, now on $K'W_2$. So $W_2$ is closed before $a$ has grown by $\frac{w}{\beta(\eta+\eps/25)}\le25\theta\eps$, and $a\le26\eps\le.1$, $b_2\le\si$ stay true. $S_{K'W_2}\le.12$.
+\emph{Phase C: both are closed.} $b_1,b_2$ are constant, so $S_{K'Q}$ stays below $1-\eta$ for all $a$, and $S_{K'M},S_{K'N_1}=O(\ka)$.
+
+\emph{Clone $W_1'$}, partners $K,Q,L$, new loads $\alpha,\gamma,\lambda$: $S_{W_1'K}\le1-\nu+\gamma$, $S_{W_1'Q}=\alpha+\lambda$, $S_{W_1'L}\le\gamma+O(\mu)$. Pair rule. As long as $\alpha\le.1$, $\gamma\le\frac\eps2$: $\lambda\le\frac{m_0}{.9\beta}<.02$; $\gamma\le\frac\mu{.88\beta}<\frac\eps2$ for small $\ka$; plays of $K$ give at least $\beta(\nu-\frac\eps2)\ge\frac{\beta\nu}2$ per unit, so $\alpha\le\frac{2\mu}{\beta\nu}\le\frac{2\eps}{\beta\ka}\le\ka$. So these bounds persist, and $S\le1-\eta$.
+
+\emph{Clone $L'$}, partners $Q,W_1$, new loads $q,b$, level $x_L=O(\mu)$ on $K$: $S_{L'Q}\le x_L+b$, $S_{L'W_1}\le x_L+q$. Pair rule: $q\le\frac{2\mu}\beta$, $b\le\frac{2w}\beta$ and $S=O(\mu)$.
+\emph{Clone $N_1'$}, only partner $K$: $S_{N_1'K}=x_{N_1}\Fb_{W_1K}=O(w)$ for all times, as $KK$ is closed.\end{proof}
+
+\begin{lemma}\label{no} In $\mathcal P$ let Maker play $K\times Q$ until $K$ and $Q$ have the level $s\eps$ on each other. Whatever Breaker claims in this play, afterwards the position is not $\eta$-safe, in P and in P0.\end{lemma}
+\begin{proof} \emph{The claims in the play.} Let $a$ be the level of $K$ on $Q$, $0\le a\le s\eps$; it is the level of $Q$ on $K$ too. $KK$ and $QQ$ are closed, so during the play $S_{KQ}=x\Fb_{LQ}+x\Fb_{MK}$. For $LQ$ and $MK$ we have $1\ge\rho\ge1-\beta\frac{xa}{m_0}\ge\frac12$; all other open pairs keep $\rho=1$. Let $C$ be the total of all free claims. Then $1-S_{KQ}\le\nu+x\frac{2C}{m_0\mu}$, and
+$C\le\beta\mu\int_0^{s\eps}(1-S_{KQ})da\le\beta\mu\nu s\eps+\frac{\beta s\eps}{m_0}C$. With $E:=\beta\mu\nu\eps$ this gives
+\begin{equation}\label{C} C\le(1+O(\eps))\,s\,E .\end{equation}
+So the pair $KQ$ never closes, since $\frac{C}{\mu^2}=O(\frac{\nu\eps}\mu)=O(\ka)$, and the play can be carried out.
+Let $F$ be the shares after the play. The changes of the pairs with a large type are small:
+\begin{equation}\label{slow}1-F_{LQ},\,1-F_{MK},\,1-F_{N_1K},\,1-F_{N_2Q}\le\tfrac{2C}{m_0\mu}=O(\nu\eps),\quad1-F_{LW_1},\,1-F_{MW_2}\le\tfrac C{m_0w}=O(\ka\eps).\end{equation}
+Put $f_1=F_{QW_1}$, $h_1=F_{KW_1}$, $f_2=F_{KW_2}$, $h_2=F_{QW_2}$. As $\mu w=\theta E$, (\ref{C}) gives
+\begin{equation}\label{bud}\theta\bigl[(1-f_1)+(1-h_1)+(1-f_2)+(1-h_2)\bigr]\le s+O(\eps).\end{equation}
+In particular $f_1,f_2\ge\frac12$.
+
+\emph{The star from $K$.} A clone $K'$ of $K$ plays $Q$ only; let $t$ be the new load, and at a moment of his choice Maker looks at the pair $K'W_1$. Then $S_{K'Q}=x\Fb_{LQ}+x\bar\varphi_M\le1-\nu$ and
+\[S_{K'W_1}=x F_{LW_1}+(s\eps+t)f_1+x\bar\varphi_{N_1}.\]
+Let $c(t)$ be the claims at $K'$ up to $t\le2\eps$. $K'M$ has $\rho\ge\frac12$, so $1-S_{K'Q}\le\nu+O(\nu\eps)+O(c(t))$, and $c(t)\le(1+O(\eps))\beta\nu t$. So $1-\varphi_{N_1}=O(\nu\eps)$, and by (\ref{slow})
+\[S_{K'W_1}\ge1-\nu+(s\eps+t)f_1-O(\ka\eps).\]
+This is $>1-\eta$ for $t>t^*:=\eps\bigl(\frac1{f_1}-s\bigr)+O(\ka\eps)$, and $t^*\le1.7\eps$. The pair $K'Q$ is open up to this time, since closing it costs $\mu F_{KQ}\ge\frac\mu2$ and $c(t)=O(\nu\eps)=O(\ka\mu)$. If the position is $\eta$-safe, Breaker must therefore have closed $K'W_1$ at the time $t^*$. This costs $wh_1$ (no common neighbours, $\rho=1$). So $wh_1\le(1+O(\eps))\beta\nu t^*$, that is $\theta h_1\le\frac1{f_1}-s+O(\ka)$.
+
+\emph{The star from $Q$} gives in the same way (symmetry) $\theta h_2\le\frac1{f_2}-s+O(\ka)$.
+
+\emph{Contradiction.} Let $f\in(0,1]$, $h\in[0,1]$, $\theta h\le\frac1f-s+\delta$ with $\delta\geq 0$. Then $\theta[(1-f)+(1-h)]\ge\theta-\frac\theta{\theta+s}-O(\delta)$: if $f\le f_0:=\frac1{\theta+s}$, the first term alone is $\ge\theta(1-f_0)$. If $f>f_0$, the left side is at least $\theta(1-f)+\theta-\frac1f+s-\delta$; this is increasing in $f$ on $(0,1]$, since its derivative $\frac1{f^2}-\theta$ is positive, and at $f_0$ it equals $\theta(1-f_0)-\delta$.
+Applied to $(f_1,h_1)$ and $(f_2,h_2)$, (\ref{bud}) gives $2\theta\bigl(1-\frac1{\theta+s}\bigr)\le s+O(\ka)$. But for $\theta=.95$, $s=.4$ the left side is $1.9\cdot\frac{.35}{1.35}=.4925\ldots>.4$. For small $\ka$ this is a contradiction.\end{proof}
+Lemmas \ref{reach}, \ref{safe}, \ref{no} prove Theorem \ref{main}. The mechanism: each of the two stars has just enough claims to close its own dangerous pair ($KW_1$, resp.\ $QW_2$). The play $K\times Q$ is both stars at once, but Breaker gets the claims only once. Claims on $KQ$ would serve both, but this pair is much more expensive ($\mu\gg w$).
+\begin{remark} The worst level is $s=\frac\theta2$, and with it the argument needs $\theta>\frac89$: $2\theta(1-\frac1{\theta+s})\le s$ for all $s\ge0$ iff $s^2-\theta s+2\theta(1-\theta)\ge0$ for all $s$ iff $\theta\le\frac89$. So for $\theta\le\frac89$ this one play gives no contradiction. Longer plans at such a corner were not studied.\end{remark}
+
+\begin{remark}[winning condition without credit] Let $\mathrm P_c$ be the following version of P, made after the model $\mathcal L^c$ of \texttt{credit/credit.tex}: the budget $\beta(1-S_{ij})$ and the costs $\rho_{ab}$ are those of P, but Maker wins, and $\eta$-safety is measured, with a number $S^c$ between $S$ and the sum $\sum_km_kd_{ik}F_{kj}+\sum_km_kd_{jk}F_{ki}$, which counts also pairs with $\rho=0$. Theorem \ref{main} holds for $\mathrm P_c$ with the same proof. Lemma \ref{reach}: the closures are made by free claims as in P0, and Breaker has at least the claims of P0 at no higher costs. Lemma \ref{safe}: all bounds for $S$ use only $F,\varphi\le1$ and that the closed pairs of $\mathcal P$ have $F=0$. Lemma \ref{no}: all pairs that occur have $\rho\ge\frac12$, so $S^c=S$ there. This remark is about $\mathrm P_c$, not about $\mathcal L^c$ with its labels and parameters.\end{remark}
+
+\section{What this means for (Q)}\label{logic}
+(Q) asks whether the empty board lies in \emph{some} viable set of positions with $S\le1$ at open pairs. Such a set consists of star-safe positions (split off a part of mass $\delta$ of a type, let it play a star, and let $\delta\to0$), but it may be much smaller than the set of all of them. Theorem \ref{main} shows that it must be smaller. It does not say that the empty board is outside: $\mathcal P$ was reached with the help of Breaker, who let $S_{KQ}$, $S_{KW_1}$, $S_{QW_2}$ come close to $1$ while all these pairs were completely open.
+That non-viability is no evidence against (Q) can be seen from large $\beta$:
+\begin{prop} In P Breaker wins for $\beta>\frac83$, but the set of star-safe positions is not viable for any $\beta\ge2$.\end{prop}
+\begin{proof} Breaker makes all free claims of a play on the pair just played. In a play $(u,v)$, $dx_u=m_vdd$, the free claims lower $U_u$ by $\beta(1-S_{uv})dx_u$ and the forced ones (pairs $(u,k)$, $d_{vk}>0$) by at least $\beta T_v(u)dx_u$, together by at least $\beta(1-T_u(v))dx_u\ge\beta(1-x_u)dx_u$; this holds for $u=v$ too. So $0\le U_u\le g(x_u)$, $x_u\le1-\ze$ at all plays, and $S_{uv}\le x_u+x_v\le2(1-\ze)<1$ as $\ze>\frac12$. The second part is Theorem \ref{main}.\end{proof}
+What is excluded by Theorem \ref{main}: a proof of (Q) that uses only ``no tiny star can pass $1-\eta$'' (for any fixed small $\eta\geq 0$), alone or together with the needs $U_i\le g(x_i)$ of rules M and L, as its invariant. An invariant must also control how much two ends of an open pair need \emph{together}.
+
+\paragraph{Numerical addition (not a proof).} The rule ``always make the claims that keep the smallest star slack as large as possible'' loses P for $\beta$ near 2 already after one play. Let $A$ have mass $m=.03$, $\beta=2.05$, and let Maker play $A\times A$ until $A$ has level $.121$. The rule spends most claims on $A\times R$, $R$ the rest, and arrives at $F_{AR}=.887$ (integration in 500 to 6000 steps). Then a tiny star from $A$ into $R$ wins: Breaker needs $.97\cdot.887=.860$ claims and gets $\frac\beta2(1-.121\cdot.887)^2=.817$ before $S=1$. If the claims are made on $A\times A$ instead, the pair closes at the level $m/\beta$ and no slack is lost. The reason is the same as in the theorem: a play inside $A$ pays for one end only.
+\end{document}
