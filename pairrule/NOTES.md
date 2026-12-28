@@ -1,5 +1,10 @@
 # The pair rule with credit, and a pair criterion for the board
 
+**NEWEST RESULT: s1.tex.** In the group model the pair rule keeps every pair below S = 1, for every beta > 2, all masses and all Maker plans: 1 - S_ab >= eta(zeta) > 0 with zeta = sqrt(1-2/beta).
+PROVED, computer-assisted, written by one AI agent; a second one checked every step of the text by hand, read the checking program against the text and ran it (VERIFIED, 99 squares, 46.8 million cells). It does not use the inequality (T). Not interval arithmetic. No person has checked it.
+This settles the points marked OPEN below only for the statement "S stays below 1" in the group model; (T) itself stays false near beta = 2, and nothing is claimed for the board.
+Files: s1.tex/.pdf (proof), s1all.cpp + s1cert_all.txt (certificate for all beta > 2), s1check.cpp + s1cert_z04.txt (smaller one, beta >= 2.0033), S1_NOTES.md (history), gen/ (how the certificate was found; not needed for the proof).
+
 **CORRECTION (second version).** The inequality (T) is FALSE in the model of Section 3 for 2 < beta < 2.0516. PROVED in pair.tex, Theorem 1 (written by an AI agent, every proof in pair.tex re-derived by a second one). The violations are tiny, far below the resolution of the search in Section 3, which had reported 0.0000.
 (T) with an error delta < beta/2 - 1 (the form that Section 1 needs) also fails for the pair rule when beta is close enough to 2: NUMERICAL, violation 7.83e-5 at beta 2.0001, where only 5e-5 is allowed (plan_viol_20005.txt, two independent programs agree). An earlier version of this correction said that the examples stay below the allowed error; that is true for beta >= 2.0005, but not nearer to 2.
 So (T) for all pairs cannot give sqrt 2 with this rule. What is still possible, and enough for a win, because S grows continuously: (T) only at pairs with S >= s0, for a fixed s0 < 1. Then inequality (3) of pair.tex is the missing step. OPEN; NUMERICAL support in PROOF_NOTES.md.

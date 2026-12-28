@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\pen}{\mathrm{pen}}
+\title{The pair rule keeps every pair below $S=1$, for every $\beta>2$}
+\author{}\date{}
+\begin{document}\maketitle\sloppy
+
+\section{Model and result}
+We use the model of \texttt{pair.tex}. There are finitely many groups with masses $m_k>0$, $\sum m_k=1$; $\br{u}=\sum_km_ku_k$, $\br{u,v}=\sum_km_ku_kv_k$. $D$ and $H$ are symmetric matrices, $D=0$, $H=1$ at the start, with rows $D_a,H_a$. Put
+$$x_a=\br{D_a},\quad w_a=\br{H_a},\quad S_{ab}=\br{D_a,H_b}+\br{D_b,H_a},\quad(D^2)_{ab}=\br{D_a,D_b}.$$
+At each time Maker chooses a pair $ab$ with $H_{ab}>0$ ($a=b$ is allowed), and $D_{ab}$ grows at unit speed. Forced claims: every $H_{kl}$ gets the factor $\exp(-\beta\dd(D^2)_{kl})$. Free claims: in addition $H_{ab}$ falls at the rate $\beta(1-S_{ab})^+$ until it is $0$. This is the pair rule, without any change. Let $\zeta=\sqrt{1-2/\beta}$.
+
+For a pair $ab$ (at a given time) let
+$$e_{ab}=\max\big(\min(x_a,x_b),\,1-\max(x_a,x_b)\big).$$
+Let $\eta:[0,1]\to[0,1)$ be the piecewise linear function with $\eta(0)=0$ and
+$$\eta(.01)=.0036,\quad \eta(.05)=.0235,\quad \eta(.1)=.05,\quad\eta(.15)=.07,\quad \eta(e)=.085\ \text{ for }e\ge.2 .$$
+It is nondecreasing, $\lambda_0e\le\eta(e)<e$ for $0<e\le.2$ with $\lambda_0=.36$, and $\eta(e)=\lambda_0e$ for $e\le.01$.
+
+\begin{theorem}[PROVED, computer-assisted]\label{main}
+Let $\beta>2$. For all masses, all plans of Maker, all pairs $a,b$ ($a=b$ allowed) and all times
+$$1-S_{ab}\ \ge\ \eta(e_{ab})\ \ge\ \eta(\zeta)>0 .$$
+\end{theorem}
+So no pair ever reaches $S=1$, and for fixed $\beta$ all pairs stay below $1-\eta(\zeta)$; for $\zeta\le.01$ this is $1-.36\,\zeta$. The proof is computer assisted: Proposition \ref{cert} rests on a finite certificate (file \texttt{s1cert\_all.txt}) checked by the program \texttt{s1all.cpp}; what is checked is stated in Section \ref{seccert}. All other statements are proved here by hand (Lemma \ref{axis} uses in addition a check of one explicit function of three variables). Statements that are only numerical are marked so. The program works in floating point arithmetic with an allowance for rounding, not in interval arithmetic. The theorem is about the group model only; nothing is claimed here about the game on a finite board.
+
+\section{Normalisation}
+Let $\lambda=2/\beta<1$, $m'=\lambda m$, $D'=D/\lambda$. Then $\br\cdot$ of a product with one factor $D$ does not change, so $x_a$ and $S_{ab}$ are the same; the free claims per $\dd D'$ have the rate $\beta\lambda(1-S)=2(1-S)$, and $\beta(D^2)=\beta\lambda (D'^2)'=2(D'^2)'$. So we get the same process with $\beta=2$ and total mass $2/\beta$. We add a group $O$ of mass $1-2/\beta=\zeta^2$ that Maker never plays: $D_O=0$ and $H_{kO}=1$ for ever, and nothing else changes. \emph{From now on $\beta=2$, $\sum m_k=1$, and there is an untouched group $O$ of mass $\zeta^2>0$.}
+
+\section{One row}
+Let $T_0$ be a time such that all $S_{kl}\le1$ up to $T_0$. Fix a group $a$. We parametrise its plays up to $T_0$ by the level $t=x_a\in[0,x_a(T_0)]$ (when $a$ plays with $k$, $\dd t=m_k\dd D_{ak}$); $k(t)$ is the partner. At the time of the play let
+$$A_t=\br{D_a,H_k},\quad C_t=\br{D_k,H_a},\quad\rho_t=1-S_{ak}=1-A_t-C_t\ge0,\qquad d_t=t-A_t .$$
+As $H\le1$, $0\le A_t\le t$. From now on $p=D_a$, $f=H_a$ mean the values at $T_0$, and $x_a=x_a(T_0)$. While $a$ plays with $k$ at level $t$, row $a$ changes as follows: $H_{ak}$ loses by free claims $2\rho_t\dd t/m_k$, and every $H_{aj}$ loses by the forced claims at least $2D_{kj}H_{aj}\dd t$ (the part $m_k\dd D_{ak}\,D_{kj}$ of $\dd(D^2)_{aj}$). We write
+$$1-f_j=r_j+c_j+\epsilon_j,\qquad c_j=\int 2D_{k(t)j}H_{aj}\dd t,$$
+where $r_j$ are the free closings, $c_j$ the own forced closings, and $\epsilon_j\ge0$ is the rest.
+Let $u_j=\int2D_{k(t)j}\dd t$, all taken at the time of the play. The following are immediate:
+\begin{gather}
+p_j=\int\frac{\dd r_j}{2\rho_t},\quad \br{c}=\int2C_t\dd t,\quad \br{f}+\br{\epsilon}+2\int d_t\dd t=(1-x_a)^2,\label{row1}\\
+H_{aj}\le(1-r_j)e^{-u_j}\ \text{at all times},\qquad c_j\le1-e^{-u_j}\label{row2}
+\end{gather}
+(in the first inequality of (\ref{row2}) $r_j,u_j$ are the values at that time).
+For the third equation in (\ref{row1}): $\br{r+c}=\int(2\rho_t+2C_t)\dd t=\int2(1-t+d_t)\dd t$. The equations for $r,c$ also hold when $\dd t$ is restricted to a subset of the plays. Because of the group $O$, $(1-x_a)^2\ge\br f\ge\zeta^2$, so
+\begin{equation}x_a\le1-\zeta<1.\label{star}\end{equation}
+Finally $H_{kl}\le\exp(-2(D^2)_{kl})$ at all times, because $H_{kl}$ starts at $1$.
+
+\section{What the hypothesis gives}
+Suppose from now on that
+\begin{equation}1-S_{kl}\ge\eta(e_{kl})\quad\text{for all pairs }kl\text{ and all times up to }T_0.\tag{H}\end{equation}
+\begin{lemma}\label{rho}In (\ref{row1}) $\rho_t\ge\eta(\min(t,1-t))$.\end{lemma}
+\begin{proof}Let $x$ be the level of the partner. If $x\le t$ then $e=\max(x,1-t)\ge1-t$; if $x>t$ then $e=\max(t,1-x)\ge t$.\end{proof}
+For $0<\rho_1\le.085$ let $L=1/(2\rho_1)$ and
+$$\nu=\nu(\rho_1)=\frac1{\rho_1}\int_0^{\rho_1}2\,\eta^{-1}(y)\dd y\ \le\ \rho_1/\lambda_0,\qquad\kappa=\kappa(\rho_1)=\rho_1(1-e^{-1/\rho_1}).$$
+\begin{lemma}\label{dense}For every group $k$ and every time up to $T_0$: $\br{(D_k-L)^+}\le\nu$.\end{lemma}
+\begin{proof}Consider the plays of $k$, parametrised by its level $t$. $H_{kj}$ loses at least $2\rho\dd D_{kj}$ by free claims in the plays of $kj$, so $\int2\rho\dd D_{kj}\le1$, and
+$$D_{kj}-L\le\int\Big(1-\frac\rho{\rho_1}\Big)\dd D_{kj}\le\int\Big(1-\frac{\rho}{\rho_1}\Big)^+\dd D_{kj}.$$
+Hence $\br{(D_k-L)^+}\le\int(1-\rho_t/\rho_1)^+\dd t=\rho_1^{-1}\int_0^{\rho_1}|\{t:\rho_t\le y\}|\dd y$. If $\rho_t\le y<\rho_1$, Lemma \ref{rho} gives $\min(t,1-t)\le\eta^{-1}(y)$, and the measure of such $t$ is at most $2\eta^{-1}(y)$.\end{proof}
+Split the hits of row $a$: $u=u^T+u^N$, $u^T_j=\int2\min(D_{k(t)j},L)\dd t$, $u^N_j=\int2(D_{k(t)j}-L)^+\dd t$.
+\begin{lemma}\label{pay}$\br{u^N}\le2\nu x_a$ (and $\le2\nu|I|$ if only the plays $t\in I$ are counted), and $\int d_t\dd t\ge\frac\kappa4\br{(u^T)^2}$.\end{lemma}
+\begin{proof}The first part is Lemma \ref{dense}. For the second, $m_jD_{aj}(t)$ is the measure of $\{s<t:k(s)=j\}$, so
+$$d_t=\int_0^t(1-H_{k(t)k(s)})\dd s\ge\int_0^t(1-e^{-\theta_{st}})\dd s,\qquad\theta_{st}=2\br{D^T_{k(s)}(s),D^T_{k(t)}(t)},$$
+where $D^T=\min(D,L)$ and the arguments $s,t$ denote the times of the plays ($D$ does not decrease). Here $\theta_{st}\le2L\,x_{k(t)}\le1/\rho_1$. As $1-e^{-\theta}$ is concave, $1-e^{-\theta}\ge\kappa\theta$ on $[0,1/\rho_1]$. So $\int d_t\dd t\ge\frac\kappa2\int\!\!\int\theta_{st}\dd s\dd t=\kappa\br{(\int D^T_{k(t)}\dd t)^2}=\frac\kappa4\br{(u^T)^2}$, the double integral being over $[0,x_a]^2$.\end{proof}
+The constant $\kappa$ does not depend on $\beta$. This is the point of the hypothesis (H).
+\begin{lemma}[coupling]\label{coup}Let $b$ be a second group, $q=D_b$, $g=H_b$ at $T_0$. For every set $I$ of plays of $a$
+$$\sum_jm_jq_j\int_I2D_{k(t)j}\dd t\le\int_I\ln\frac1{g_{k(t)}}\dd t .$$\end{lemma}
+\begin{proof}$2\br{q,D_{k(t)}(t)}\le2(D^2)_{bk(t)}(T_0)\le\ln(1/H_{bk(t)}(T_0))$.\end{proof}
+
+\section{Near the axes}
+Fix a pair $a,b$ with $x_a\ge x_b$ at $T_0$ and write $\delta=1-x_a>0$, $\varepsilon=x_b$, $e=e_{ab}=\max(\varepsilon,\delta)$. Let $r',c',d'_s,\rho'_s,A'_s,C'_s,c(s)$ be the quantities of row $b$ (level $s$, partner $c(s)$). With $P=\br{p,1-g}$ and $s_b=\br{q,f}=\int_0^{\varepsilon}f_{c(s)}\dd s$
+\begin{equation}1-S_{ab}=\delta+P-s_b .\label{def}\end{equation}
+\begin{lemma}\label{axis}If \textup{(H)} holds up to $T_0$ and $0<e\le1/256$, then $1-S_{ab}>\lambda_0e=\eta(e)$ at $T_0$.\end{lemma}
+\begin{proof}
+If $\varepsilon<(1-\lambda_0)\delta$, then $e=\delta$ and $1-S_{ab}\ge\delta-\varepsilon>\lambda_0\delta$. So let $\varepsilon\ge(1-\lambda_0)\delta$. Put $\Delta=2\int d_t\dd t$ (row $a$); by (\ref{row1}) $\br{f+\epsilon}=\delta^2-\Delta$.
+
+\emph{Bound for $s_b$.} $\br{r',f}=\int2\rho'_sf_{c(s)}\dd s\le\br f\le\delta^2-\Delta$. By Lemma \ref{rho} $\rho'_s\ge\lambda_0s$, and $\int_0^\varepsilon s f_{c(s)}\dd s\ge s_b^2/2$ since $0\le f\le1$. So $s_b\le\sqrt{(\delta^2-\Delta)/\lambda_0}$ and
+$$N:=\varepsilon-s_b=\int(1-f_{c(s)})\dd s\ \ge\ N_0:=\Big(\varepsilon-\sqrt{(\delta^2-\Delta)/\lambda_0}\Big)^+ .$$
+
+\emph{Bound for $P$.} $p_j\ge r_j/2$ because $\rho\le1$. Let $n=r'+c'\le1-g\le1$. With $r=1-f-\epsilon-c$
+$$P\ge\tfrac12\br{r,n}\ge\tfrac12\br n-\tfrac12(\delta^2-\Delta)-\tfrac12\br{c,n},\qquad\br n=\int2(1-A'_s)\dd s\ge2\varepsilon-\varepsilon^2 .$$
+Write $n=\int n_s\dd s$, $\br{n_s}=2(1-A_s')\le2$, and split $n=n^N+n^F$, $n^N=\int(1-f_{c(s)})n_s\dd s$, $n^F=\int f_{c(s)}n_s\dd s$.
+
+\emph{The part $n^N$.} $\br{n^N}\le2N$ and $n^N\le1$. By (\ref{row2}), Jensen's inequality for the concave function $1-e^{-u}$, and because $W(1-e^{-X/W})$ increases with $W$,
+$$\br{c,n^N}\le2N\big(1-e^{-X/(2N)}\big),\qquad X=\br{u,n^N}\le2\nu+\sqrt{\br{(u^T)^2}\,\br{n^N}}\le2\nu+\sqrt{\tfrac{2\Delta}\kappa\cdot2N},$$
+by Lemma \ref{pay}. So $N-\frac12\br{c,n^N}\ge N\exp(-\nu/N-\sqrt{\Delta/(\kappa N)})$. This increases with $N$.
+
+\emph{The part $n^F$.} $n^F_j=f_jr'_j+c^F_j$ with $c^F_j=\int f_{c(s)}2D_{c(s)j}H_{bj}\dd s$. First, $\br{c,fr'}\le\br f\le\delta^2-\Delta$. Second, let $v_j=\int f_{c(s)}2D_{c(s)j}\dd s$. Then $H_{bj}\le e^{-v_j}$ at the time of each play (with $v_j$ of that time), so $c^F\le w:=1-e^{-v}$, and as $v=-\ln(1-w)\ge w+w^2/2$,
+$$\tfrac12\br{w^2}\le\br{v-w}\le\br{v-c^F}=\int2f_{c(s)}(x_{c(s)}-C'_s)\dd s\le\int2f_{c(s)}(\rho'_s+A'_s)\dd s\le\delta^2+\varepsilon^2=:B .$$
+As $c\le1-e^{-u}\le u^T+\min(1,u^N)$ and $\min(1,u^N)^2\le u^N$, Lemma \ref{pay} (for a second value $\rho_1'$ with $\nu',\kappa'$) gives
+$$\br{c,c^F}\le\sqrt{\br{(u^T)^2}\,2B}+\sqrt{\br{u^N}\,2B}\le\sqrt{4\Delta B/\kappa'}+\sqrt{4\nu'B}.$$
+
+\emph{Together.} From (\ref{def}), for all $\rho_1,\rho_1'\in(0,.085]$,
+\begin{equation}1-S_{ab}\ge\delta-\tfrac{\varepsilon^2}2-(\delta^2-\Delta)+N_0\exp\Big(-\frac\nu{N_0}-\sqrt{\frac{\Delta}{\kappa N_0}}\Big)-\sqrt{\frac{\Delta B}{\kappa'}}-\sqrt{\nu'B}\label{ax}\end{equation}
+(the exponential term is $0$ if $N_0=0$). Put $\delta=de$, $\varepsilon=be$, $\max(d,b)=1$, $\Delta=\theta d^2e^2$, $\theta\in[0,1]$, $\rho_1=Ke$, $\rho'_1=K'e$, and use $\nu\le\rho_1/\lambda_0$. The right side of (\ref{ax}) divided by $e$ is at least
+\begin{align*}
+d&-e\Big(\tfrac{b^2}2+d^2(1-\theta)\Big)+n\exp\Big(-\frac K{\lambda_0n}-d\sqrt{\frac{\theta}{\bar Kn}}\Big)\\
+&-d\sqrt{\frac{(b^2+d^2)\theta e}{\bar K'}}-\sqrt{\frac{K'(b^2+d^2)e}{\lambda_0}},\qquad n=\Big(b-d\sqrt{\tfrac{1-\theta}{\lambda_0}}\Big)^+,
+\end{align*}
+with $\bar K=(1-10^{-4})K$, $\bar K'=(1-10^{-4})K'$. For fixed $K,K'$ this decreases in $e$, so $e=1/256$ is the worst case. On a box $[d_1,d_2]\times[b_1,b_2]\times[\theta_1,\theta_2]$ a lower bound is obtained by taking $d_1$ in the first term and otherwise the worst end of each interval. The program does this for $400\times400$ boxes on each of the two pieces $b=1,\ 0\le d\le1$ and $d=1,\ 1-\lambda_0\le b\le1$, with the best $K,K'$ from a list; the smallest value is $.391>.36=\lambda_0$.
+\end{proof}
+\begin{remark}The heart of the matter: a play of $b$ with a partner $c$ that $a$ keeps open ($f_c$ near $1$) must be very dense, so almost all its closings are hits on vertices still open to $b$; they are spread over many vertices, where $D_a\ge\frac12$, and cost $P$ as much as $s_b$ gains.\end{remark}
+
+\begin{lemma}\label{both}If \textup{(H)} holds up to $T_0$, let $\Phi(\delta)$ be the number $\mu$ with $4\int_0^{\mu/2}\eta(s)\dd s=\delta^2$ ($\eta(s)=.085$ also for $s>1$). Then $S_{ab}\le\Phi(1-x_a)+\Phi(1-x_b)$ for all $a,b$.\end{lemma}
+\begin{proof}As above $\int2\rho'_sf_{c(s)}\dd s=\br{r',f}\le\br f\le(1-x_a)^2$ and $\rho'_s\ge\eta(\min(s,1-s))$, $0\le f\le1$, $\int f_{c(s)}\dd s=s_b$. The left side is smallest if $f_{c(s)}=1$ on the levels $s<s_b/2$ and $s>1-s_b/2$ and $0$ elsewhere. So $4\int_0^{s_b/2}\eta\le(1-x_a)^2$, that is $s_b\le\Phi(1-x_a)$. In the same way $s_a=\br{p,g}\le\Phi(1-x_b)$.\end{proof}
+
+\section{The dual bound}
+Fix $a,b$, $T_0$ with (H) up to $T_0$. Rows $a$ and $b$ are treated alike; quantities of row $b$ get a prime or are called $q,g$ (for $p,f$).
+
+\emph{Classes.} Let $1=\phi_{-1}>\phi_0>\dots>\phi_{m-2}>\phi_{m-1}=0$. Class $i$ is the interval $[\phi_i,\phi_{i-1}]$. The plays of $a$ with partner $k$ are put into the class of $g_k$, the plays of $b$ with $c$ into the class of $f_c$ (borders arbitrary). Let $u^i,c^i$ be the hits and own forced closings by plays of class $i$.
+
+\emph{Multipliers.} For row $a$: real $\eta_a,\sigma_a$ and nonnegative $\omega,\ell^N,\alpha_i,\ell_i$ $(0\le i<m)$, $\gamma_i$ $(0\le i<m-1)$; put $\gamma_{m-1}=0$. For row $b$ another such set, with primes. For each group $j$ let $M_j$ be the sum of $p_jg_j+q_jf_j$, of
+\begin{align*}
+&\int\Big[-\eta_a-\sigma_at+2\omega(t-A_t)-2C_t\alpha_i+2\ell_i+2\nu\ell^N+\gamma_i\ln\tfrac1{g_j}\Big]\dd D_{aj}\\
+&\quad+\sum_i\big(\alpha_ic_j^i-\ell_iu_j^i-\gamma_iq_ju^i_j\big)-\tfrac\kappa2\omega(u^T_j)^2-\ell^Nu^N_j
+\end{align*}
+(the integral is over the plays of $aj$, $i$ is the class of $g_j$), and of the same expression for row $b$ (with $q,p,f$ for $p,q,g$).
+\begin{lemma}\label{dual}$\displaystyle S_{ab}\le\sum_jm_jM_j+\eta_ax_a+\tfrac12\sigma_ax_a^2+\eta_bx_b+\tfrac12\sigma_bx_b^2 .$\end{lemma}
+\begin{proof}$\sum_jm_j\dd D_{aj}$ over all $j$ is $\dd t$ on $[0,x_a]$. So $\sum m_jM_j-S_{ab}$ is, for row $a$, $-\eta_ax_a-\frac12\sigma_ax_a^2$ plus
+\begin{gather*}
+\omega\Big(2\!\int\! d_t\dd t-\tfrac\kappa2\br{(u^T)^2}\Big)+\ell^N(2\nu x_a-\br{u^N})+\sum_i\alpha_i\Big(\br{c^i}-\int_i2C_t\dd t\Big)\\+\sum_i\ell_i\Big(2|i|-\br{u^i}\Big)+\sum_i\gamma_i\Big(\int_i\ln\tfrac1{g_{k(t)}}\dd t-\br{q,u^i}\Big),
+\end{gather*}
+where $\int_i$ is over the plays of class $i$ and $|i|$ is their measure. These terms are $\ge0$ by Lemma \ref{pay}, (\ref{row1}), $\br{D_k}=x_k\le1$ and Lemma \ref{coup}. (In the class $m-1$, $\gamma=0$, so $g_k=0$ makes no problem.)\end{proof}
+So if $y_0\ge0$ and $M_j\le y_0$ for all $j$, then $S_{ab}\le y_0+$ the terms with $x_a,x_b$.
+
+\subsection*{The largest possible $M_j$}
+We drop the index $j$ and bound $M$ over all histories of one vertex, using only: (\ref{row1}), (\ref{row2}), $0\le A\le t\le x_a$, $\eta(\min(t,1-t))\le\rho\le1-A$, $C=1-A-\rho$, and the classes. Let
+\begin{gather*}
+h_i=\ell_i+q\gamma_i,\quad\varphi_a(z;q)=\max_i(\alpha_iz-h_i),\quad\pen_a(U)=\min_{0\le y\le U}\big(\tfrac\kappa2\omega y^2+\ell^N(U-y)\big),\\
+G_a(q;U)=\int_0^U\!\varphi_a(e^{-v};q)\dd v-\pen_a(U),\qquad T_i(z)=z+\gamma_i\ln(1/z)\ \ (T_{m-1}(z)=z),\\
+K_i(t,A,\rho)=-\eta_a-\sigma_at+2\omega(t-A)-2(1-A-\rho)\alpha_i+2\ell_i+2\nu\ell^N .
+\end{gather*}
+\emph{Corners.} Let $E$ be the finite set of points $(t,A,\rho)$: $(0,0,1),(x_a,0,1),(x_a,x_a,1-x_a)$ and $(t,A,\eta(\min(t,1-t)))$ with $A\in\{0,t\}$ and $t\in\{0,x_a\}$ or $t<x_a$ one of $e_i,1-e_i$, where $e_i$ are the knots of $\eta$. The set of admissible $(t,A,\rho)$ is a union of polytopes, on each of which $\eta(\min(t,1-t))$ is linear; each of its points is a convex combination of points of $E$.
+\begin{lemma}\label{ext}Suppose the condition
+\begin{equation}K_i(t,A,\rho)+T_i(z)\le0\quad\text{for }(t,A,\rho)\in E\text{ with }\rho=0,\text{ all }i,\ z\in\{\phi_i,\phi_{i-1}\}\label{rec}\end{equation}
+(for $i=m-1$: $z\in\{0,\phi_{m-2}\}$) and the same for row $b$. Then $M$ is at most the supremum of the following numbers ($U,V\ge0$).
+\begin{enumerate}
+\item[(0)] $G_a(0;U)+G_b(0;V)$.
+\item[(1)] $G_a(0;U)+G_b(p;V)+p\,[T_i(g)+K_i(t,A,\rho)]$ with $p=e^{-U}/(2\rho)$, $(t,A,\rho)\in E$, $\rho>0$, where $g$ lies in class $i$ and either $g=e^{-V}$, or $g\le e^{-V}$ is a border of class $i$; and the same with $a,b$ exchanged.
+\item[(2)] $G_a(q;U)+G_b(p;V)+p\,[T_i(g)+K_i(t,A,\rho)]+q\,[T'_{i'}(f)+K'_{i'}(t',A',\rho')]$ with $f,g\in\{0,\phi_0,\dots,\phi_{m-2}\}$, $g$ in class $i$, $f$ in class $i'$, $p=(e^{-U}-f)/(2\rho)\ge0$, $q=(e^{-V}-g)/(2\rho')\ge0$ and corners with $\rho,\rho'>0$.
+\end{enumerate}\end{lemma}
+\begin{proof}
+Fix the history of row $b$ and, for row $a$, the total number $U$ of own hits, and the class of each hit and whether it belongs to $u^T$ or $u^N$. Let $v\in[0,U]$ count the hits. The rest of the history of row $a$ is: free closings $\dd r$ at certain $v$ with certain $(t,A,\rho)$, and other closings. With $\dd r=e^{-v}\dd R$ the height is $H\le e^{-v}(1-R(v))$; other closings can be moved to the end, which only raises the terms $\alpha_ic^i$. So let $H=e^{-v}(1-R(v))$ and let $\epsilon\ge0$ be closed at the end: $f=e^{-U}(1-R(U))-\epsilon$.
+
+\emph{Corners.} Write each closing point as a convex combination of points of $E$; as $K_i$, $\rho$ and $1$ are affine, we can replace $\dd p=\dd r/(2\rho)$ by a measure on $E$ with the same $\int\rho\dd p$, $\int K_i\dd p$ and $\int\dd p$. Mass of $\dd p$ on a corner with $\rho=0$ does not close anything; by (\ref{rec}) (note that $T_i$ is convex on the class) and since the only other dependence on $p$ is through $-\gamma'_ip\,u'^i\le0$, we can drop it.
+
+\emph{One closing.} For given $B=e^{-U}R(U)+\epsilon$, that is given $f$, $M$ is an affine function of $(\dd R,\epsilon)$ [the $c^i$, $p$ and $\int K_i\dd p$ are]. So it is at most its value at a point where only $\epsilon$, or only one atom of $\dd R$ at one $v$ with one corner, is present. For such a type (with fixed $v$ and corner) $M$ is a convex function of $B$ (affine terms and $q\gamma'\ln(1/f)$), and $B$ runs over an interval given by $B\ge0$ and the class of $f$. So its maximum is at $B=0$ or with $f$ at a border of its class. So either row $a$ has no free closing ($p=0$) and $f=e^{-U}$ or a smaller border value; or it has one free closing, and $f$ is a border of its class. If $q=0$, then $f$ does not matter, $M$ is affine in $B$ on $[0,e^{-U}]$, and in the second case $f=0$.
+
+\emph{No hits after the closing.} Let the closing go from height $z+r$ to $z$. The terms of row $a$ apart from $p$ and $f$ are at most $\int_f^1\varphi_a(y;q)\frac{\dd y}y-\int_z^{z+r}\varphi_a(y;q)\frac{\dd y}y-\pen_a(U)$ with $U=\ln\frac1{z+r}+\ln\frac zf$. As $\varphi_a(y;q)/y=\max_i(\alpha_i-h_i/y)$ does not decrease in $y$, and $U$ and $\pen_a$ do not decrease, for fixed $r$ and $f$ the best value is $z=f$. (If $f=0$: after the closing $H=0$ and further hits only cost.) So all hits come first, their terms are at most $G_a(q;U)$, and $r=e^{-U}-f$.
+
+Now fix this history of row $a$ and do the same for row $b$. The result is (0), (1) or (2). In (1) row $b$ has $q=0$ and $g=e^{-V}$ or a border.
+\end{proof}
+
+\section{The certificate}\label{seccert}
+\begin{proposition}\label{cert}Suppose \textup{(H)} holds up to $T_0$, and $e_{ab}>1/256$ at $T_0$. Then $1-S_{ab}>\eta(e_{ab})$ at $T_0$.\end{proposition}
+\begin{proof}
+Let $x_a\ge x_b$. The square $[0,1]^2$ of $(x_a,x_b)$ is divided by a quadtree. A square $[a_1,a_2]\times[b_1,b_2]$ needs no work if $b_1\ge a_2$ (then $x_b\geq x_a$; equality only on the border, which belongs to a neighbour), or if $e\le1/256$ on all of it, or if $1-a_2-b_2>\eta(\max(b_2,1-a_1))$ (as $S_{ab}\le x_a+x_b$), or if $\Phi(1-a_1)+\Phi(1-b_1)<1-\eta(\max(b_2,1-a_1))$ (Lemma \ref{both}). For each other leaf of the tree the file \texttt{s1cert\_all.txt} contains $\rho_1\in(0,.085]$, class borders and multipliers as in the last section, given as decimal numbers. The program \texttt{s1all.cpp} checks:
+\begin{enumerate}
+\item the signs of the multipliers and (\ref{rec}), with $x_a=\bar a$, $x_b=b_2$, where $\bar a=a_2$ or (a flag in the file) $\bar a=1$; smaller $x_a,x_b$ give smaller sets of admissible $(t,A,\rho)$, so the bound of Lemma \ref{ext} for $(\bar a,b_2)$ holds on the whole square;
+\item with $Y_a(x)=\eta_ax+\frac12\sigma_ax^2$ and $Y$ the larger one of $\max_{x_a}Y_a+\max_{x_b}(Y_b+\eta(x_b))$ and $\max_{x_a}(Y_a(x_a)+\eta(1-x_a))+\max_{x_b}Y_b$ (maxima of piecewise quadratic functions over the sides of the square), that $y_0:=1-Y-3\cdot10^{-7}-(\text{tail})\ge0$;
+\item that all numbers (0), (1), (2) of Lemma \ref{ext} are at most $y_0$ for $0\le U,V\le32$.
+\end{enumerate}
+As $\eta(e_{ab})=\max(\eta(x_b),\eta(1-x_a))$, Lemmas \ref{dual} and \ref{ext} then give $S_{ab}+\eta(e_{ab})<1$.
+
+\emph{Item 3.} For each of the finitely many combinations of borders, classes and corners the number is a function $F(U,V)$ on a rectangle. $\int_0^U\varphi_a(e^{-v};q)\dd v$ is computed exactly from the upper envelope of the lines $\alpha_iz-h_i$. On a rectangle $R$ the program uses
+$$F\le F(\text{centre})+\tfrac12|\Delta U|\max_R|\partial_UF|+\tfrac12|\Delta V|\max_R|\partial_VF|$$
+and divides $R$ until the right side is $\le y_0$. The derivatives are
+\begin{align*}
+\partial_UF&=\varphi_a(e^{-U};q)-\pen_a'(U)-\frac{e^{-U}}{2\rho}\Big([T_i(g)+K_i]-\int_0^V\gamma'_{i(v)}\dd v\Big)
+\end{align*}
+and similarly $\partial_VF$, where $i(v)$ is the index of the maximal line in $\varphi_b(e^{-v};p)$. They are enclosed with the following monotonicities: $\varphi_a(z;q)$ increases in $z$ and decreases in $q$; $\pen_a'$ increases; $\int_0^V\gamma'_{i(v)}\dd v=-\partial_pG_b(p;V)$ increases in $V$ and decreases in $p$ (convexity of $G_b$ in $p$); $p$ and $q$ decrease in $U$ and $V$.
+
+\emph{Tail.} For $U>32$ the terms with $\varphi_a$ grow by at most $\max\alpha_i\,e^{-32}$ and $p\le e^{-32}/(2\min\rho)$; the program subtracts from $y_0$ the bound
+$$e^{-32}\big(2\max\alpha+(\max|K|+1+52\max\gamma)/\min\rho\big)$$ for the change of $F$ when $U$ or $V$ are cut at $32$.
+
+\emph{Rounding.} The program uses ordinary double precision, not interval arithmetic; it allows $10^{-7}$ in each comparison of item 1 and $3\cdot10^{-7}$ in $y_0$. That the rounding errors are smaller is not proved line by line. It is supported by a run of the same program in 80-bit arithmetic (section on the numbers).
+
+The program ends with \texttt{VERIFIED}; see the numbers below.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Work in the normalised model. $D,H$ and so all $S_{kl}$ and $e_{kl}$ are continuous in time. At time $0$ all $S_{kl}=0$ and $\eta<1$. Suppose (H) fails at some time, and let $T_0$ be the supremum of the times up to which it holds. By continuity (H) holds up to and including $T_0$. There are only finitely many pairs, so there is a pair $ab$ for which $1-S_{ab}<\eta(e_{ab})$ at times arbitrarily close to $T_0$ after $T_0$, hence $1-S_{ab}\le\eta(e_{ab})$ at $T_0$. By (\ref{star}) $e_{ab}\ge1-\max(x_a,x_b)\ge\zeta>0$. If $e_{ab}\le1/256$ this contradicts Lemma \ref{axis}, if $e_{ab}>1/256$ it contradicts Proposition \ref{cert}. So (H) holds for ever. As $\eta$ does not decrease and $e_{ab}\ge\zeta$, the theorem follows. \qed
+
+\section{Numbers of the check}
+Output of \texttt{s1all s1cert\_all.txt}: Lemma \ref{axis}: smallest value $.39101$ (needed: more than $.36$). Tree: 99 leaves with a certificate, sides between $1/4$ and $1/512$; $4.7\cdot10^7$ rectangles in item 3; \texttt{VERIFIED} (about 15 seconds). The hardest region is near $x_a,x_b\approx.7$--$.75$; there $S_{ab}\le.915$ is needed and the best bound of the linear program is about $.905$ (NUMERICAL). The check was repeated (a) with ten times larger allowances for rounding, a longer range of $U,V$ and other compiler options, (b) in 80-bit arithmetic: also \texttt{VERIFIED}, with the same subdivision in every square, and no $y_0$ changed by more than $5\cdot10^{-10}$. As a control, the claim was made too strong on purpose: with $y_0$ lowered by $.0005$, $.002$, $.01$ the program rejects $6$, $32$, $95$ of the $99$ squares.
+
+\emph{Tests, not part of the proof (NUMERICAL).}
+(i) A second program, written from the definition of $M_j$, produced $4.9\cdot10^6$ random and optimised histories of one vertex, on average $5\cdot10^4$ for each of the 99 squares: always $M<y_0$; the largest value of $M-y_0$ was $-.00027$. In $6\cdot10^4$ random points $(x_a,x_b)$ each was covered by a leaf or by one of the rules for skipping.
+
+(ii) Simulated plans (random and structured) at the steps $.01$, $.0025$, $.0005$ (about 27000, 11800 and 2900 plans): Lemma \ref{pay}, (\ref{ax}) and Lemma \ref{dual} hold without exception (at the coarser step $.02$ Lemma \ref{dual} was once violated by $.002$); $M_j\le y_0$ is violated by at most $.0093$, $.0018$, $.00006$ (relative to $1+y_0$), so the violations vanish with the step. Lemma \ref{dense} is practically not tested by this: in these plans almost no $D_{kj}$ exceeds $L$, and the left side was at most $.005\,\nu$.
+
+(iii) The smallest $(1-S_{ab})/\eta(e_{ab})$ found is $1.96$. A star that is not yet complete ($x_a=.9$, $b$ untouched) already gives $.1/\eta(.1)=2$. The largest $S_{ab}$ found with $x_b>.02$ is $.90$. The search is weak: at all three steps the optimised plans did not even reach the values of the random ones. So nothing is known about how sharp $\eta$ is.
+
+\begin{remark}
+A second, much smaller certificate (\texttt{s1cert\_z04.txt}, program \texttt{s1check.cpp}, 8 squares) uses instead of (H) only the constant hypothesis $S\le1-z$ with $z=.04$: then $D_{kj}\le1/(2z)$, $\theta_{st}\le(1-z)/z$, and the same dual argument (without $u^N$) shows $S_{ab}\le1-z$ for ever if $\zeta\ge z$, that is for $\beta\ge2/(1-z^2)\approx2.00321$. So for these $\beta$ the conclusion $S_{ab}\le.96<1$ does not depend on the big certificate, on Lemma \ref{dense} or on Lemma \ref{axis}; it does use the same reduction, Lemma \ref{ext}. (The corner $x_a>1-z-.0148$ is done by hand there: with $\delta=1-z-x_a$, $S_{ab}=1-z$ would give $2\int d_t\le\delta^2$, $P\le\delta^2/(2z)$, but also $2P\ge e^{-1}(2\delta-\delta^2-2\delta^2/\kappa)-2z\delta-\delta^2$.)
+\end{remark}
+\end{document}
