@@ -1,5 +1,8 @@
 # The pair rule with credit, and a pair criterion for the board
 
+**CORRECTION.** The exact inequality (T) without error is FALSE in the model of Section 3 for beta close to 2 (by a second-order formula, for beta < about 2.05). The violations found so far are tiny (at most 5e-5), far below the resolution of the search in Section 3, which had reported 0.0000. Details in PROOF_NOTES.md; the first example (beta 2.0002, two tiny stars on two tiny sets that are joined to one large set; violation 5.4e-9) was replayed with independent code: 5.5e-9 at step .0005.
+What this changes: (T) with an error delta n (Section 1) is not refuted for fixed beta > 2 by these examples, since they stay below (beta-2)/2. But delta has to go to 0 as beta -> 2, and how large the violations can get there is OPEN. So (T) may be the wrong inequality for sqrt 2 itself. The rule of Section 3 has still not been beaten: that S stays at most the single-star value is NUMERICAL as before.
+
 Labels: PROVED (argument given here, checked by its author only), NUMERICAL, OPEN. Written by an AI agent. Nothing here proves sqrt 2.
 Units: beta = q^2/n, h(s) = s - s^2/2. O(a) = vertices y with ay unclaimed, N(a) = Maker neighbours of a.
 
@@ -21,7 +24,7 @@ Proof. If S <= max(x_a,x_b), use (i). If S >= max(x_a,x_b), a play at a changes 
 ## 3. The pair rule in the model with fixed groups
 Groups with masses m_i, Maker densities D_ij, H_ij = share of pairs that are still open. A play of ab by dD closes, by threats, H_kb at the rate beta m_a D_ak H_kb and H_ka at the rate beta m_b D_bk H_ka. The other beta (1-S_ab) dD claims all go to the pair ab (S = DH + HD).
 * PROVED: w_a = sum m_k H_ak <= 1 - beta h(x_a) for every group. A play of ab by dD closes in the row of a: beta m_b dD (1 - S_ab + Q_ba) = beta m_b dD (1 - Q_ab), and Q_ab = sum m_k D_ak H_kb <= x_a. All other effects only close more.
-* NUMERICAL: (T) in the form W_ab <= 1 - beta h(S_ab), for all pairs of groups. search.cpp looks for the largest violation (OBJ=1 open pairs, OBJ=2 all pairs): about 1.8 million plans with up to 6 groups at beta 2.02 and 2.2. What is found at step .01 is at most .0092 and is 0.0000 at step .0005; equality only at untouched pairs.
+* NUMERICAL, only up to about 1e-4 (see the correction above; the exact form is false near beta 2): (T) in the form W_ab <= 1 - beta h(S_ab), for all pairs of groups. search.cpp looks for the largest violation (OBJ=1 open pairs, OBJ=2 all pairs): about 1.8 million plans with up to 6 groups at beta 2.02 and 2.2. What is found at step .01 is at most .0092 and is 0.0000 at step .0005; equality only at untouched pairs.
 * NUMERICAL: largest S found at an open pair: .8996 at beta 2.02 (up to 9 groups) and .9491 at beta 2.004. A single star forces .9005 and .9553. The winning condition of ../credit (forced claims not counted in S) gives the same values.
 * Controls: beta 1.9 is lost (S > 1), as it must be. Without any credit (MODE 2) the same search beats the rule at beta 2.02 after 2114 plans.
 * plan_hand.txt: a plan made to break (ii) (two tiny stars on vertices that are loaded on a common set). Slack .0275 is left at the pair of the two stars.
