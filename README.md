@@ -28,6 +28,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `link/` | Real game: first theorems at √2 for restricted Makers, and why a model rule does not carry over directly. See item 19 |
 | `rulen/` | Proof that the "need first" rule loses in the model, and tests of a replacement. See item 20 |
 | `link3/` | **The reduction:** a rule that wins a finite model without n gives the bound in the real game. See item 23 |
+| `credit/` | **Better reduction:** a finite model that gives Breaker credit for forced claims, and still implies the bound in the real game. See item 26 |
 | `hcheck/` | Independent referee of the reduction in `link3/`, and tests of its hypothesis. See item 25 |
 | `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
@@ -118,6 +119,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 25. **Second opinion on the reduction** (`hcheck/`). A separate AI agent tried to break the proof of item 23 and found no gap (three remarks on wording). It then looked for a Maker win in the finite model for q²/n slightly above 2. None was found and none is excluded.
     The dangerous feature is the missing credit for forced claims. Proved for very small plays only: at q²/n = 2 the lost credit is always smaller than what Breaker gains from the pairs he has closed. For large plays there is a new exact star test with two sets of vertices, in which the star may go through
     all sets in any order: Breaker's margin was never below that of the empty board in 75 single plays and 7 longer searches. The same search beats a weak rule in seconds, so it can find wins, but it knows only two sets.
+26. **A better finite model** (`credit/`). The model of item 23 gives Breaker no credit for the pairs he is forced to claim, and known rules become much worse in it. The new model gives this credit in his budget: a forced claim costs him one claim, but it also closes a pair at both of its ends. Proved: a winning rule
+    in the new model for a value β still gives q*(n) ≤ (√β + o(1))·√n in the real game. Also proved: the criterion behind the bound 1.462 is a winning rule there, so nothing of that bound is lost (in the model of item 23 only 1.709 was reached). No new bound follows yet. Credit cannot simply be given everywhere:
+    if the number of threats at a pair is also counted with credit, there are positions in which Maker has more threats on the board than the model says, at a constant share of all vertices. √2 now needs a rule for this model for every β > 2.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

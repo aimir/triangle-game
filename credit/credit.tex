@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{definition}{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}\newcommand{\thr}{\mathrm{th}}\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\La}{\Lambda}\newcommand{\om}{\omega}\newcommand{\LL}{\mathcal L}\newcommand{\LC}{\mathcal L^{c}}\newcommand{\Dt}{\widetilde D}\newcommand{\wt}{\widetilde w}
+\title{A transfer theorem for the triangle game\\ with credit for threats that are paid}\author{Working draft}\date{}
+\begin{document}\maketitle
+Maker claims one edge of $K_n$ per turn, then Breaker at most $q$; Maker wants a triangle; $q^*(n)$ is the least $q$ with which Breaker prevents it. [L3] is \texttt{link3/link3.tex}, [Lab] is \texttt{labels/labels.tex}, [P2] is \texttt{paper/theorem2.tex}. We use the notation of [L3], Sections 1 and 2.
+
+\paragraph{The question.} In the model $\LL$ of [L3] the sum $S_{ij}$ also counts pairs $kj$ that have a common Maker neighbour ($\rho_{kj}=0$) and are therefore closed. $S$ is used twice in $\LL$: \emph{(1)} as a bound for the number of threats at a pair (the winning condition $S\le1$), \emph{(2)} as the part of the budget that the threats use up. The question was whether [L3], Theorem 1, remains true with
+\[S'_{ij}=\sum_{k:\rho_{kj}>0}m_kd_{ik}F_{kj}+\sum_{k:\rho_{ki}>0}m_kd_{jk}F_{ki}\]
+in both places.
+
+\paragraph{The answer.} In place (1) the credit is not real. Maker can remove from the sum exactly those pairs that are already closed (Section \ref{example}). In place (2) credit is real, if it is given for the threats that Breaker really has to pay. Section \ref{model} defines a model $\LC$ with this kind of credit, free of $n$. Theorem \ref{main} says: \emph{if Breaker has a winning rule in $\LC$ for $\beta$, then $q^*(n)\le(\sqrt\beta+o(1))\sqrt n$.} Theorem \ref{crit} says that $\LC$ gives back the bound $1.462$ of [P2], which $\LL$ is not known to give (the best rule known for $\LL$ has $\beta=2.92$).
+
+%%SECTION 1
+\section{The model with credit for paid threats}\label{model}
+\paragraph{Parameters.} As in $\LL$: $\beta>0$; $\La\ge1$; $\tau,\delta,\chi\in(0,1)$ with $\La\delta\le\chi^2$; integers $B\ge1$, $D\ge0$; $\xi=\tau e^{-\La}$.
+
+\paragraph{Position.} Cells $I$, masses $m_i$ with $\sum m_i=1$, densities $d_{ij}$, labels $\la_i\in\{1,\dots,B\}$, numbers $p_i(j)$, and $F_{ij}=p_i(j)p_j(i)$, $K_{ij}$, $\rho_{ij}=(1-\beta K_{ij})^+$, $x_i$, time, windows, gains, blocked and \emph{playable} pairs as in $\LL$. New are:
+\begin{itemize}
+\item \emph{Colours.} In each step each of the two ends of the played pair gets a colour from $\{1,\dots,B\}$. $d_i^c(j)$ is the sum of $h$ over the steps with the pair $ij$ in which the end $i$ got the colour $c$. So $d_{ij}=\sum_cd_i^c(j)$.
+\item \emph{Credit numbers} $r_{ij}=r_{ji}\in[0,1]$ $(i\ne j)$, at the start $1$. They never grow. The open mass is now
+\[w_i(R)=\sum_{j\ne i,\ \la_j\in R}m_jF_{ij}r_{ij},\qquad w_i=w_i(\{1,\dots,B\}).\]
+\item \emph{Accounts} $P_i$, $C_i\ge0$, at the start $0$: $P_i$ is the mass of the paid threats at $i$, and $C_i$ is the sum of all decreases of $w_i$ that were caused by lowering numbers $r_{ij}$.
+\end{itemize}
+The number of threats is bounded by
+\begin{equation}\label{Sdef}S_{ij}=T_{ij}+T_{ji},\qquad T_{ij}=\sum_c\min\Big\{\sum_{k\ne j}m_kd_i^c(k)F_{kj},\ \sum_{k\ne j,\ \rho_{kj}>0}m_kd_i^c(k)\Big\}.\end{equation}
+$T_{ij}$ belongs to the threats $kj$ with $k$ a neighbour of $i$. There is no factor $1[\rho>0]$ in the first sum. With one colour and without the second sum $S_{ij}$ is the $S$ of $\LL$.
+
+\paragraph{A step.}
+\begin{enumerate}
+\item Maker chooses a playable pair $ij$ and $h>0$ with $m_ih,m_jh\le\delta$ such that $x_i,x_j\le\La$ after $d_{ij}$ has been raised by $h$. He also names the \emph{paid threats}: numbers $t_k,t'_k\in[0,1]$ $(k\ne i,j)$ such that, with the values before the step,
+\begin{align}\label{paid}&t_k=0\text{ if }\rho_{kj}=0,\qquad \sum_km_kd_i^c(k)t_k\le\sum_km_kd_i^c(k)F_{kj}\ \text{ for every colour }c,\\
+&t'_k=0\text{ if }\rho_{ki}=0,\qquad\sum_km_kd_j^c(k)t'_k\le\sum_km_kd_j^c(k)F_{ki}\ \text{ for every colour }c.\notag\end{align}
+Put $b_j=\sum_km_kd_{ik}t_k$, $b_i=\sum_km_kd_{jk}t'_k$. ($b_j$ counts threats at $j$.) By \eqref{paid} $b_i+b_j\le S_{ij}$. The accounts are raised:
+\begin{equation}\label{acc}P_j\text{ by }\beta m_ih\,b_j,\qquad P_i\text{ by }\beta m_jh\,b_i,\qquad P_k\text{ by }\beta m_im_jh(d_{ik}t_k+d_{jk}t'_k)\ \ (k\ne i,j),\end{equation}
+but only for those cells $x$ which had $w_x>\tau$ before the step. $d$, $K$, $\rho$ are brought up to date. Maker lowers numbers $r_{xy}$ as he likes, but such that afterwards
+\begin{equation}\label{K}P_x-C_x\le\tau\qquad\text{for all cells }x.\end{equation}
+\item Let $f=\beta(1-b_i-b_j)^+m_im_jh$. Breaker gives colours to the two ends of the step, and he makes at most $B$ row claims $(x,R,s)$ with $\sum s\le f$ as in $\LL$: one after the other, for all $j\ne x$ with $\la_j\in R$,
+\[p_x(j)\ \text{ is multiplied by }\ \exp\Big(-\frac s{m_x(w_x(R)+\tau)}\Big).\]
+In the whole game the sum of the $s$ over all claims at $x$ must not exceed $Bm_x$.
+\item Orders as in $\LL$: at most $D$ changes of the label for each cell, carried out by Maker within the time $\delta$, for each cell in the given order.
+\end{enumerate}
+\textbf{Breaker wins} if after every step $S_{ij}\le1$ for every playable pair.
+\begin{definition}[$(H^c)_\beta$] For every $\La\ge1$ there are $\tau,\delta,\chi,B,D$ as above such that for every finite $I$ and all masses Breaker has a winning rule in $\LC$. (A rule is a function of the whole history, including the $t$, $r$ and the accounts.)\end{definition}
+\begin{theorem}\label{main} If $(H^c)_\beta$ holds, then $q^*(n)\le(\sqrt\beta+o(1))\sqrt n$.\end{theorem}
+
+\paragraph{What the credit is.} A threat $kj$ is an open pair that Breaker must claim now. It costs him claims once, and it lowers the open mass of both $k$ and $j$. This is what \eqref{acc} and \eqref{K} say. If Maker plays into a cluster whose pairs to $j$ are all closed, nothing is paid, and Breaker keeps the whole budget $\beta m_im_jh$; in $\LL$ he got only $\beta(1-S)m_im_jh$. Maker decides how much is paid, but he cannot make Breaker pay without lowering the open masses. He may lower more than he must; he may do it at other pairs $xy$ than those of the threats.
+\begin{proposition}\label{compare} Let $\LL_1$ be $\LL$ with $w_i(R)=\sum_{\la_j\in R}m_jF_{ij}$, that is, without the factor $\rho_{ij}$ in the open mass. If Breaker has a winning rule in $\LL_1$ with parameters $\tau,\delta,\chi,B,D$, he has one in $\LC$ with the same parameters.\end{proposition}
+\begin{proof} Breaker uses one colour and runs $\LL_1$ on the side with the same steps, orders and numbers $p$. When the rule of $\LL_1$ makes the claim $(x,R,s)$, he makes the claim $(x,R,s')$ with $s'=s\,(w_x(R)+\tau)/(w^1_x(R)+\tau)$, where $w^1$ is the open mass of $\LL_1$. Since $r\le1$, $s'\le s$, and $p$ changes in the same way. The number $S$ of $\LC$ is at most the one of $\LL_1$, and $b_i+b_j\le S_{ij}$, so the budget in $\LC$ is at least the one in $\LL_1$.\end{proof}
+The rule of [L3], Proposition 11, is of this kind, because its proof uses only $w_i\le a_i$. So $(H^c)_\beta$ holds for $\beta>4$. A much better value follows in Section \ref{test}.
+
+%%SECTION 2
+\section{Breaker's strategy}\label{strat}
+Let $(H^c)_\beta$ hold and $\beta'>\beta$. As in [L3] it is enough to give a randomised strategy with $q'=\lceil\sqrt{\beta'n}\rceil$ claims per turn that wins with positive probability against every fixed deterministic Maker, for all large $n$.
+
+\paragraph{Constants.} In this order: $q=\sqrt{\beta n}$; $\ka=\min(\frac18,\frac17(\sqrt{\beta'/\beta}-1))$; $C_0=\frac1{\ka\beta}+1$; $\La=\max(\frac5\ka,\frac{25}{\ka\beta},C_0,1)$; then $\tau,\delta,\chi,B,D$ from $(H^c)_\beta$ for this $\La$; then
+\[\eps=\frac\ka{24B},\qquad\eps_0=\frac\tau4,\qquad\om=\frac{4\ln n}{\eps_0n},\qquad P=\lceil n^{3/8}\rceil,\qquad P'=\lceil\ln^2n\rceil;\]
+then $K$, $K_X$ (Lemmas \ref{few}, \ref{special}), $k_n=\lceil K\ln^2n\rceil$, $k_X=\lceil K_X\sqrt n\ln n\rceil$; at last $n$, which is large in terms of everything else. $C_1,C_2,\dots$ and the constants in $O(\cdot)$, $o(\cdot)$ do not depend on $n$. (Compared with [L3], $\eps$ and $\eps_0$ have other values.)
+
+\paragraph{Board.} $N(v)$, $d_v$, $U_v$, $G_v$ as in [L3]: Maker neighbours of $v$; their number; the $y$ with $vy$ open; the $y\ne v$ without common Maker neighbour with $v$. In every turn Breaker claims all threats at once, so
+\begin{equation}\label{inv}\text{after the threats of a turn have been claimed, }U_v\subset G_v\text{ for all }v.\end{equation}
+$V_l$ is the set of the vertices with label $l$.
+
+\paragraph{The model on the side.} Breaker plays $\LC$ with $I=V$, $m_v=\frac1n$ and his winning rule. Maker's edge $uv$ is the step $uv$ with $h=\sqrt{n/\beta}$. As in [L3], $\frac hn=\frac1q$, $x_v=\frac{d_v}q$, $\rho_{uv}=1[u\in G_v]$. The rule gives a colour to each end of the edge; $N^c(u)$ is the set of the $w\in N(u)$ for which the end $u$ of the edge $uw$ got the colour $c$. A row claim $(x,R,s)$ is translated into $\hat s=n^2s$. Since $\beta h=q$,
+\begin{equation}\label{budget}\textstyle\sum\hat s\le n^2f=(1-b_u-b_v)\,q\ \text{ in a turn,}\qquad\sum\hat s\le Bn\ \text{ over all claims at one $x$ in the game,}\end{equation}
+and the factor in a claim is $\exp(-\hat s/N)$ with $N=n(w_x(R)+\tau)$, where $n\,w_x(R)=\sum_{y\ne x,\la_y\in R}F_{xy}r_{xy}$.
+
+\emph{Orders} form a queue; the oldest is carried out at the end of each turn whose number is a multiple of $P$ (allowed, see [L3]).
+
+\emph{Paid threats.} Let Maker claim $uv$. The threats are the pairs $wv$ with $w\in N(u)\cap U_v$ and $wu$ with $w\in N(v)\cap U_u$. For each colour $c$ let $T_v^c$ be a subset of $N^c(u)\cap U_v$ with $\min\big(|N^c(u)\cap U_v|,\lfloor\sum_{w\in N^c(u)}F_{wv}\rfloor\big)$ elements (by a fixed rule), $T_v=\bigcup_cT_v^c$, and $T_u$ in the same way with $u,v$ exchanged. We put $t_w=1[w\in T_v]$, $t'_w=1[w\in T_u]$ and call the pairs $wv$ $(w\in T_v)$ and $wu$ $(w\in T_u)$ the \emph{paid} threats of the turn. So $b_v=\frac1q|T_v|$, $b_u=\frac1q|T_u|$. \eqref{paid} holds, because $w\in U_v$ implies $\rho_{wv}=1$ by \eqref{inv}. By \eqref{acc} \emph{each paid threat $xy$ raises $nP_x$ and $nP_y$ by $1$} (as long as $w_x>\tau$, $w_y>\tau$): for the ends $\beta\frac hn=\frac qn$, and for the others $\beta\frac h{n^2}\cdot h=\frac1n$.
+
+\paragraph{Special vertices and credit numbers.} A \emph{checkpoint} is a moment in each turn defined below; checkpoint $0$ is the start. $X$ is a set of \emph{special} vertices, at the start empty, which grows at checkpoints only. The other vertices are \emph{normal}. The numbers $r$ are determined by three rules.
+\begin{itemize}
+\item[(r1)] If $x,y$ are normal, $r_{xy}=1[y\in G_x]$. (When $x$ and $y$ get their first common Maker neighbour, $r_{xy}$ is lowered to $0$.)
+\item[(r2)] If $x$ is special and $y$ is normal, $r_{xy}$ changes only by the \emph{credit at $x$}: Let $a_l$ be the number of paid threats $xy$ of the turn with $y\in V_l\setminus X$, and $\Sigma_x(l)=\sum_{y\in V_l\setminus X}F_{xy}r_{xy}$. For each $l$ the numbers $r_{xy}$, $y\in V_l\setminus X$, are multiplied by one common factor, such that $\Sigma_x(l)$ falls by $\min(a_l,\Sigma_x(l))$. The rest $\sum_l(a_l-\Sigma_x(l))^+$ is credited in the same way with the other labels, in the order $1,2,\dots$, until it is used up or all $\Sigma_x(l)$ are $0$.
+\item[(r3)] If $x,y$ are special, $r_{xy}$ does not change.
+\end{itemize}
+When a vertex becomes special, no $r$ changes at this moment. All this is done directly after the threats of the turn have been claimed, with the values of $F$ at the start of the turn. The $r_{xy}$ are symmetric and never grow.
+
+For every vertex $x$ and label $l$ let
+\begin{equation}\label{Dx}D_x(l)=|(U_x\cap V_l)\setminus X|-\Sigma_x(l),\qquad A_x=\sum_lD_x(l)^+ .\end{equation}
+At a checkpoint a normal vertex $x$ becomes special if $A_x>\eps_0n$ or $n(P_x-C_x)>\eps_0n$ (computed with the old set $X$).
+
+\paragraph{Random claims, marked and exceptional pairs.} Random claims for a row claim $(x,R,\hat s)$: as in [L3], $k=\lceil\hat s\rceil$ claims $xy$ one after the other, $y$ uniform in $U_x(R)=\{y\in U_x:\la_y\in R\}$; after each of them the $p_x(y)$, $\la_y\in R$, are multiplied by $1-\theta=\exp(-\frac{\hat s}{kN})$, with $N$ from the beginning of the row claim. \emph{Marked} pairs: as in [L3] ($F_{xy}$ becomes smaller than $\tau$ while $xy$ is open). For $c'>0$ the ordered pair $(u,v)$ is \emph{$c'$-exceptional} at a checkpoint if $uv$ is open and for some colour $c$ and some $R\subset\{1,\dots,B\}$
+\[|\{w\in N^c(u)\cap U_v:\la_w\in R\}|>\sum_{w\in N^c(u),\ \la_w\in R}F_{wv}+c'q .\]
+Neither $r$ nor $\rho$ occurs here.
+
+\paragraph{Potential of the special rows.} If at the end of turn $t_0$ an order is carried out and thereby $A_x$ changes by $c_x$ (so $|c_x|\le2$), then $z_x=(1-j/P')c_x$ at checkpoint $t_0+j$, $0\le j\le P'$; $z_x=0$ if there was no order in the last $P'$ turns. $c_x$ is computed for all $x$, with the set $X$ before the checkpoint. For $x\in X$ let
+\[\Dt_x=A_x-|X|-z_x,\qquad g_x=e^{\om\Dt_x}.\]
+
+\paragraph{A turn.} Maker claims an open pair $uv$. Numbers without a time refer to the start of the turn.
+\begin{enumerate}
+\item Breaker claims all threats. $T_u,T_v$, the accounts and the numbers $r$ are brought up to date.
+\item He makes the random claims for the row claims of the model.
+\item For each row claim $(x,R,\hat s)$ he claims the $\lceil\ka\hat s\rceil$ open marked pairs at $x$ that have been marked for longest (all, if there are fewer).
+\item He claims $\lceil\ka q\rceil$ open pairs $uy$ at $u$ (all, if there are fewer), first those for which $y$ now has a gain of at least $\frac\chi2$. The same at $v$.
+\item \emph{Special rows.} Let $M=\max_{x\in X}g_x$ at the last checkpoint. If $M\ge n$, let $x^*$ be a vertex with $g_{x^*}=M$ and $l^*$ a label for which $D_{x^*}(l)$ was largest at that checkpoint. He claims $\lceil\ka q\rceil$ open pairs $x^*y$ with $y\in V_{l^*}\setminus X$.
+\item If the number of the turn is a multiple of $P$, the oldest order is carried out. Now is the \emph{checkpoint}: new special vertices are added to $X$, $z$ is brought up to date.
+\item He claims all open pairs $uy$ for which $(u,y)$ is $\eps$-exceptional at this checkpoint, and all open $vy$ for which $(v,y)$ is, but at most $2k_n$ pairs.
+\item \emph{Queue.} He claims $\lceil\ka q\rceil$ open pairs $xy$ for which $(x,y)$ or $(y,x)$ has been $\eps$-exceptional at some checkpoint so far, the oldest ones first (all, if there are fewer).
+\end{enumerate}
+\paragraph{Stopping.} The strategy stops at the start of turn $t+1$ if one of the following holds (numbers of checkpoint $t$, after $X$ has been brought up to date; ``open'' refers to the start of turn $t+1$).
+\begin{itemize}
+\item[(S1)] $F_{uv}<\xi$ for some open pair $uv$.
+\item[(S2)] Some $(u,v)$ with $uv$ open is $3\eps$-exceptional.
+\item[(S3)] $A_x>3\eps_0n$ for some $x$.
+\item[(S4)] $|X|\ge k_X$, or for some $u$ there are at least $k_n$ vertices $v$ such that $(u,v)$ has been $\eps$-exceptional at some checkpoint so far.
+\end{itemize}
+If several hold at the same time, (S4) counts as the reason if it is among them. After stopping nothing changes. As in [L3], the claims after a checkpoint only remove open pairs, so ``not exceptional'' and the upper bounds for $D_x(l)$, $A_x$ remain true up to the start of the next turn.
+
+[L3], Lemma 2 (no open pair is blocked) holds with the same proof: it uses only step 4, the windows and the constants $\ka,\beta,\La,\delta,\chi$, which are the same.
+
+\begin{lemma}\label{turn} Suppose the strategy has not stopped at the start of a turn. Then Maker's step is allowed in $\LC$ (in particular \eqref{K} holds after it), the turn needs at most $q'$ claims, and in step 2 always
+\begin{equation}\label{valid}|U_x(R)|\le N=n(w_x(R)+\tau)\end{equation}
+when the claims for $(x,R,\hat s)$ begin. So $\theta\le1/|U_x(R)|$ in each random claim with $U_x(R)\ne\emptyset$. Between two consecutive checkpoints every $A_x$ and every $nP_x$ changes by at most $C_1q$, if $X$ is not changed.\end{lemma}
+\begin{proof} \emph{The step.} $uv$ is open, so $\rho_{uv}=1$ by \eqref{inv}, $F_{uv}\ge\xi$ as (S1) does not hold, and $uv$ is not blocked. As in [L3], Lemma 3, step 4 gives $d_u,d_v\le C_0q$ after Maker's move, so levels are at most $C_0\le\La$. Hence $uv$ is playable, $S_{uv}\le1$, and $b_u+b_v\le S_{uv}\le1$.
+
+\emph{Changes.} In a turn $|(U_x\cap V_l)\setminus X|$ changes by at most $q'+2$. $n\,w_x$ falls through (r1) by at most the number of $y$ that get a first common neighbour with $x$, which is at most $C_0q$ (for $x=u$ these $y$ are in $N(v)$, for $x\in N(u)$ only $y=v$, and so on), and through credit at special vertices by at most the number of paid threats, which is at most $2C_0q$, plus $|X|$ (one for each special $y$); the last term is not needed if $x$ is special, and for normal $x$ the pairs $xy$ with $y\in X$ do not occur in $A_x$. A row claim at $x$ lowers $\Sigma_x(l)$, $l\in R$, together by at most $\sum_{\la_y\in R}F_{xy}r_{xy}(1-e^{-\hat s/N})\le nw_x(R)\frac{\hat s}N\le\hat s$, a row claim at another vertex by at most $1$. An order changes $A_x$ by at most $2$. $nP_x$ grows by at most the number of paid threats. This proves the last statement.
+
+\emph{The accounts.} If $w_x\le\tau$ before the step, $P_x$ is not raised and \eqref{K} remains true. Let $w_x>\tau$. If $x$ is normal, then $n(P_x-C_x)\le\eps_0n$ at the last checkpoint, and after the step it is at most $\eps_0n+C_1q\le\tau n$. If $x$ is special, let $t_x$ be the checkpoint at which it became special. Then $n(P_x-C_x)\le\eps_0n+C_1q$ at $t_x$, because $x$ was normal at the checkpoint before. In each later turn with $w_x>\tau$ the paid threats $xy$ with $y\notin X$ are credited completely: their number is at most $2C_0q$, and $\sum_l\Sigma_x(l)\ge nw_x-|X|\ge\tau n-k_X>2C_0q$. Each paid threat $xy$ with $y\in X$ raises $nP_x$ by $1$ without credit; each pair can be a paid threat only once, because it is claimed then. So always $n(P_x-C_x)\le\eps_0n+C_1q+k_X\le\tau n$.
+
+\emph{Number of claims.} As (S2) does not hold for all colours $c$ and $R=\{1,\dots,B\}$, $|N^c(u)\cap U_v|\le|T^c_v|+3\eps q+1$, and the same with $u,v$ exchanged. So there are at most $(b_u+b_v)q+2B(3\eps q+1)=(b_u+b_v)q+\frac\ka4q+2B$ threats. Step 2 needs at most $(1-b_u-b_v)q+B$ claims by \eqref{budget}, step 3 $\ka q+B$, step 4 $2\ka q+2$, step 5 $\ka q+1$, step 7 $2k_n$, step 8 $\ka q+1$. The sum is at most $(1+\frac\ka4+5\ka)q+o(q)<(1+7\ka)q\le q'$. (If step 7 would need more than $2k_n$ claims, (S4) holds at the start of the next turn.)
+
+\emph{\eqref{valid}.} $X$ does not change between the last checkpoint and step 2. By not (S3) and the bound for the changes,
+\[|U_x(R)|\le|X|+\sum_{l\in R}\big(\Sigma_x(l)+D_x(l)^+\big)\le n\,w_x(R)+k_X+3\eps_0n+C_1q\le n(w_x(R)+\tau)\]
+for large $n$, since $3\eps_0=\frac34\tau$. During the $k$ claims $|U_x(R)|$ does not grow, and $1-\theta\ge1-\frac1N$.\end{proof}
+So Theorem \ref{main} follows if with probability $1-o(1)$ the strategy never stops: then all threats are claimed in every turn, and by \eqref{inv} Maker never gets a triangle.
+
+%%SECTION 3
+\section{What random claims do}\label{prob}
+A fixed deterministic Maker plays against the strategy. We consider the play until the strategy stops, so \eqref{valid} holds for all random claims. One thing is different from [L3]: \emph{here the labels, the numbers $p$, $F$, $r$ and the row claims are not functions of Maker's edges}, because the rule sees $b$, and $b$ depends on which pairs are open. In the union bounds these numbers are therefore encoded.
+
+[L3], Lemma 4 (weights) is used word for word: \emph{the product of the weights $1+s_e\vartheta$ is a supermartingale, if $s_e$ grows only in random claims that may hit $e$, there at most by the factor $(1-\frac1m)^{-1}$, and always $s_e\le1$; claimed pairs have weight $1$; each weight may be frozen at a time that is determined by the past.} Its proof needs only that all decisions except the random ends are determined by the past. [L3], Lemma 5(b),(c) are also used word for word, for the same reason. In place of Lemma 5(a) we need a version in which each pair has its own time.
+
+\begin{lemma}\label{own} Let $E_1,\dots,E_k$ be disjoint sets of pairs, $|E_i|\le a$, $\Delta>0$. For each $e\in\bigcup E_i$ let $\sigma_e\in(0,1]$ and a checkpoint $t_e$ be given. The probability that for every $i$ there are at least $\sum_{e\in E_i}\sigma_e+\Delta$ pairs $e\in E_i$ which are open at checkpoint $t_e$ and have $F_e(t_e)\le\sigma_e$, is at most $e^{-2k\Delta^2/a}$.\end{lemma}
+\begin{proof} Let $b=4\Delta/a$, $\vartheta=e^b-1$, and let $e$ have the weight $1+\min(1,\sigma_e/F_e)\vartheta$ as long as it is open, and $1$ after it has been claimed; at checkpoint $t_e$ the weight is frozen. For open $e=xy$ the number $F_e$ falls exactly in the random claims $(x,R)$ with $y\in U_x(R)$ or $(y,R)$ with $x\in U_y(R)$, by the factor $1-\theta\ge1-\frac1m$. So the product is a supermartingale. By Hoeffding's inequality $1+\sigma(e^b-1)\le e^{b\sigma+b^2/8}$ it is at the start at most $\exp\big(\sum_i(b\sum_{E_i}\sigma_e+\frac{b^2a}8)\big)$. All weights are at least $1$, and a pair which is open at $t_e$ with $F_e(t_e)\le\sigma_e$ has the weight $e^b$ from then on. So in the event of the lemma the product is at the end at least $\exp\big(\sum_ib(\sum_{E_i}\sigma_e+\Delta)\big)$. Markov's inequality gives $\exp(k(\frac{b^2a}8-b\Delta))=e^{-2k\Delta^2/a}$.\end{proof}
+
+\paragraph{Encoding of $F$.} For a vertex $x$ and a label $l$ let $L_x(l,t)$ be the sum of $\hat s/N$ over the row claims $(x,R,\hat s)$ with $l\in R$ up to checkpoint $t$. By \eqref{budget} $L_x(l,t)\le B/\tau$. Let $\zeta>0$ be a constant. The \emph{record} of a vertex $x$ consists of its labels with the times of their changes, and for each $l$ of the times at which $L_x(l,\cdot)$ reaches the multiples of $\zeta$. These are $O(1)$ times and labels; so there are $n^{O(1)}$ possible records of a vertex. As in [L3], proof of Lemma 7, the records of $x$ and $y$ determine for every checkpoint $t$ a number $\sigma_{xy}(t)\in(0,1]$ with
+\begin{equation}\label{code}F_{xy}(t)\le\sigma_{xy}(t)\le e^{4(D+1)\zeta}F_{xy}(t).\end{equation}
+($-\ln p_x(y)$ is a sum of at most $D+1$ differences $L_x(l,t'')-L_x(l,t')$, where $t',t''$ are times from the record of $y$; replace $L$ by $\zeta\lfloor L/\zeta\rfloor$.) For a given $\eta'>0$ one can choose $\zeta$ such that $\sigma\le F+\eta'$.
+
+\begin{lemma}[few special vertices]\label{special} If $K_X$ is large enough, then with probability $1-o(1)$ always $|X|<k_X=\lceil K_X\sqrt n\ln n\rceil$.\end{lemma}
+\begin{proof} Suppose $|X|\ge k_X$ at some checkpoint. Let $x_1,\dots,x_{k_X}$ be the first special vertices, ordered by the checkpoints $t_1\le t_2\le\dots$ at which they became special, and $Z=\{x_1,\dots,x_{k_X}\}$. The set $X$ with which the conditions for $x_i$ were computed consists of vertices that became special before $t_i$, so it is a subset of $Z$. For at least $k=\lceil k_X/2\rceil$ indices $i$ the same one of the following two cases holds. Keep only these indices.
+
+\emph{Case 1: $A_{x_i}>\eps_0n$ at $t_i$.} Let $\mathcal R_i$ be the set of the labels $l$ with $D_{x_i}(l)>0$ at $t_i$, and
+\[E_i=\{x_iy:\ y\in G_{x_i},\ \la_y\in\mathcal R_i,\ y\notin Z\}\quad\text{at checkpoint }t_i,\qquad t_e=t_i\ (e\in E_i).\]
+Up to this moment $x_i$ and all $y\notin Z$ were normal, so $r_{x_iy}=1$ for $x_iy\in E_i$ by (r1). Since $U_{x_i}\subset G_{x_i}$, the number of open pairs in $E_i$ is at least
+\[\sum_{l\in\mathcal R_i}\big(\Sigma_{x_i}(l)+D_{x_i}(l)\big)-|Z|\ge\sum_{e\in E_i}F_e(t_e)+\eps_0n-k_X .\]
+
+\emph{Case 2: $n(P_{x_i}-C_{x_i})>\eps_0n$ at $t_i$.} Let $E_i$ be the set of the pairs $x_iy$, $y\notin Z$, for which $x_i$ and $y$ got their first common Maker neighbour in a turn $j\le t_i$, and let $t_e=j-1$. In turn $j$ both ends were normal, and $r_e$ fell from $1$ to $0$. So $nC_{x_i}\ge\sum_{e\in E_i}F_e(t_e)$. (After checkpoint $j-1$ $F$ does not change before the credit in turn $j$.) On the other hand $nP_{x_i}$ is at most the number of the pairs $x_iy$ that were paid threats up to turn $t_i$. Such a pair was open at the start of its turn $j$ and got a common neighbour in this turn, the first one by \eqref{inv}. So for $y\notin Z$ it belongs to $E_i$ and was open at checkpoint $t_e=j-1$. Hence the number of the $e\in E_i$ that were open at $t_e$ is at least $nP_{x_i}-k_X\ge\sum_{E_i}F_e(t_e)+\eps_0n-k_X$.
+
+In both cases the $E_i$ are disjoint, because every pair in $E_i$ has only one end in $Z$. $|E_i|\le n$. Take $\sigma_e=\sigma_e(t_e)$ from \eqref{code} with $\eta'=\frac{\eps_0}4$. For large $n$ the event of Lemma \ref{own} occurs with $\Delta=\frac{\eps_0}2n$, $a=n$. For given $E_i,t_e,\sigma_e$ its probability is at most $e^{-k\eps_0^2n/2}$.
+
+\emph{Number of families.} The families $E_i,t_e,\sigma_e$ are determined by: Maker's edges in their order; the case, the vertices of $Z$ and the chosen indices; the $t_i$ and $\mathcal R_i$; the records of all $n$ vertices. All degrees are at most $C_0q$, so there are at most $\frac12C_0qn+1$ turns and at most $e^{2C_0qn\ln n}$ sequences of edges. The rest has $e^{O((n+k_X)\ln n)}$ possibilities. Since $q=\sqrt{\beta n}$, the sum of the probabilities is at most $\exp\big(3C_0\sqrt\beta\,n^{3/2}\ln n-\frac{K_X}4\eps_0^2n^{3/2}\ln n\big)$, and this tends to $0$ if $K_X\eps_0^2>12C_0\sqrt\beta$.\end{proof}
+
+\begin{lemma}[few exceptional partners]\label{few} If $K$ is large enough, then with probability $1-o(1)$ for every $u$ there are less than $k_n=\lceil K\ln^2n\rceil$ vertices $v$ such that $(u,v)$ is $\eps$-exceptional at some checkpoint.\end{lemma}
+\begin{proof} As for [L3], Lemma 7, but simpler. Suppose that $(u,v_i)$ is $\eps$-exceptional at $t_i$, $t_1\le\dots\le t_k$, $k=k_n$, with the colour $c_i$ and the set $R_i$. Let $Q_i=\{w\in N^{c_i}(u):\la_w\in R_i\}$ at $t_i$, $E_i=\{wv_i:w\in Q_i\}$, $t_e=t_i$ for $e\in E_i$. $|E_i|\le C_0q$. The $E_i$ are disjoint: if $wv_i=w'v_j$ with $i<j$, then $w=v_j\in N(u)$ at $t_i$, but $uv_j$ is open at $t_j\ge t_i$, a contradiction. With $\sigma_e=\sigma_e(t_i)$ from \eqref{code}, $\eta'=\frac\eps{2C_0}$, at least $\sum_{E_i}\sigma_e+\frac\eps2q$ pairs of $E_i$ are open at $t_i$. By Lemma \ref{own} the probability for a given family is at most $e^{-k\eps^2q/(2C_0)}$. The family is determined by $u$; the $v_i,t_i,c_i,R_i$; the set $N(u)$ at $t_k$ with the times and the colours of its edges at the end $u$; and the records of the at most $C_0q+k$ vertices of $N(u)\cup\{v_1,\dots,v_k\}$. These are $e^{K_1(q+k)\ln n}$ families, where $K_1$ does not depend on $K$ and $n$. As $k\ge K\ln^2n$, the sum over all families and all $u$ tends to $0$.\end{proof}
+
+%%SECTION 4
+\section{The strategy does not stop}\label{proof}
+\begin{lemma}\label{low} With probability $1-o(1)$ {\rm(S1)} never occurs.\end{lemma}
+\begin{proof} [L3], Lemma 8, with [L3], Lemma 5(c). The proof is unchanged: it uses only step 3, $N\ge\tau n$ and $\ka\La\ge5$.\end{proof}
+
+\begin{lemma}\label{noexc} With probability $1-o(1)$ {\rm(S2)} is never the first reason for stopping.\end{lemma}
+\begin{proof} The proof of [L3], Lemma 9, with the following changes.
+\begin{itemize}
+\item[(i)] Inequality (6) there is stated for all colours $c$ and for the sets $A=\{w\in N^c_s(u):\la_s(w)\in R\}$. This gives $B$ times as many events, each with probability at most $e^{-\eps^2q/(2C_0)}$. Lemma 5(b) allows $A$ and $\sigma$ that are determined by the past of $s$. It was not used there that the numbers $\varphi$ are functions of Maker's edges: the union is over the finitely many rounded functions $\sigma$.
+\item[(ii)] ``$c'$-exceptional'' contains the colour. In the part ``Growth'' the set $Y$ is $N^c_s(u)=N^c_t(u)$ for the colour $c$ for which $(u,v)$ is $3\eps$-exceptional at checkpoint $t$. The colour of an edge never changes.
+\item[(iii)] The sum of all $\hat s$ in a turn is at most $(1-b_u-b_v)q\le q$. This is all that is used about the row claims.
+\end{itemize}
+The numbers $r$ do not occur in the definition of ``exceptional'' and not in the proof.\end{proof}
+
+\begin{lemma}[row bound]\label{rowb} With probability $1-o(1)$ {\rm(S3)} is never the first reason for stopping.\end{lemma}
+\begin{proof} Let $X_t$ be the set $X$ after checkpoint $t$ and $\Phi_t=\sum_{x\in X_t}g_x$ at checkpoint $t$. We show: if the strategy has not stopped at the start of turn $t$, then
+\begin{equation}\label{drift}\EE\big[\Phi_t-2n^4|X_t|\ \big|\ \text{past of checkpoint }t-1\big]\le\Phi_{t-1}-2n^4|X_{t-1}|+n .\end{equation}
+After stopping nothing changes. There are at most $n^2$ turns, so $\EE\Phi_t\le2n^5+n^3\le n^6$ for all $t$, and by Markov's inequality with probability at least $1-\frac1n$ always $\Phi_t\le n^9$. Then for all $x\in X$ we have $\Dt_x\le\frac{9\ln n}\om=\frac94\eps_0n$ and, as long as (S4) does not hold, $A_x\le\Dt_x+|X|+2<3\eps_0n$. For a normal $x$ we have $A_x\le\eps_0n+k_X$. (The condition was tested with the old set $X$; a new special vertex raises $A_x$ by at most $1$.) So (S3) does not hold.
+
+\emph{Proof of \eqref{drift}.} Let $X=X_{t-1}$, let $g_x$ be the values at checkpoint $t-1$, $M=\max_{x\in X}g_x$ ($M=0$ if $X=\emptyset$), and let $\Delta_x$ $(x\in X)$ be the change of $\Dt_x$ from checkpoint $t-1$ to $t$, computed with the old set $X$ also at checkpoint $t$. We estimate $\EE\sum_Xg_x\Delta_x$. Let $x\in X$ and $u_x(l)=|(U_x\cap V_l)\setminus X|$, so $D_x(l)=u_x(l)-\Sigma_x(l)$.
+
+\emph{(A) Maker's edge, the threats and the credit do not raise $A_x$.} Let $u_l,\Sigma_l,D_l$ be the values before the step, $u'_l,\Sigma'_l,D'_l$ after it. The $a_l$ paid threats $xy$, $y\in V_l\setminus X$, were open and are claimed, so $u'_l\le u_l-a_l$. By (r2) $\Sigma'_l=\Sigma_l-\min(a_l,\Sigma_l)-e_l$, where the $e_l\ge0$ are the parts of the rest, $\sum_le_l\le\sum_l(a_l-\Sigma_l)^+$. Nothing else changes $r_{xy}$ $(y\notin X)$, because $x$ is special. Let $H$ be the set of the labels with $a_l>\Sigma_l$. For $l\in H$ we have $\Sigma'_l=0$, $e_l=0$, $u_l\ge a_l>\Sigma_l$, so
+\[D_l^+=u_l-\Sigma_l,\qquad D'^+_l=u'_l\le u_l-a_l=D_l^+-(a_l-\Sigma_l).\]
+For $l\notin H$ we have $D'_l\le D_l+e_l$, so $D'^+_l\le D_l^++e_l$. The sum over $l$ gives $A'_x\le A_x$.
+
+\emph{(B) Row claims.} Let $(y,R,\hat s)$ be one of them, $\varphi=1-e^{-\hat s/N}$. First let $x\ne y$. If $y\in X$, $A_x$ does not change. If $y\notin X$, only $\Sigma_x(\la_y)$ can fall, by at most $\varphi\le\frac{\hat s}{\tau n}$, and so $A_x$ grows by at most this. All row claims of the turn together contribute to $\sum g_x\Delta_x$ in this way at most $M|X|\frac q{\tau n}=O(M\ln n)$.
+
+Now let $x=y$. Let $m=|U_x(R)|\le N$, $k=\lceil\hat s\rceil$, and for $l\in R$ let $J_l=(U_x\cap V_l)\setminus X$ and $h_l$ the number of claims that hit $J_l$. The claims hit a uniformly random set of $\min(k,m)$ elements of $U_x(R)$. So $\EE h_l=|J_l|\min(1,\frac km)\ge\varphi|J_l|$, since $\frac km\ge\frac{\hat s}N\ge\varphi$. The variance of $h_l$ (hypergeometric distribution) is at most $\EE h_l\le k$. $\Sigma_x(l)$ falls by exactly $\varphi\Sigma_x(l)$. So the new value is $D'_l=D_l-h_l+\varphi\Sigma_l$ with $\EE D'_l\le(1-\varphi)D_l$, and
+\[\EE D'^+_l\le(\EE D'_l)^++\EE|h_l-\EE h_l|\le D_l^++\sqrt k .\]
+Here $\EE$ is given the past of the row claim. There are at most $B$ row claims with at most $B$ labels in a turn, and $k\le q+1$. So this contributes at most $B^2\sqrt{q+1}\,M=o(Mq)$.
+
+\emph{(C) The other claims} (steps 7, 8 of turn $t-1$, steps 3--5 of turn $t$) only lower the numbers $u_x(l)$ and never raise $A_x$. Let $M\ge n$. Then $\Dt_{x^*}\ge\frac{\ln n}\om=\frac{\eps_0}4n$ at checkpoint $t-1$, so $D_{x^*}(l^*)\ge\frac1BA_{x^*}\ge\frac{\eps_0}{4B}n-2$. Until step 5 of turn $t$ this changes only by $O(q)$, so $D_{x^*}(l^*)$ remains larger than $\ka q+1$. Hence there are enough open pairs for step 5, and step 5 lowers $A_{x^*}$ by $\lceil\ka q\rceil$. This contributes at most $-\ka qM$.
+
+\emph{(D) Orders.} When an order is carried out, $A_x-z_x$ does not change. In each of the next $P'$ turns $-z_x$ grows by at most $\frac2{P'}$. ($P'<P$, so there is at most one such order.) This contributes at most $2Mk_X/P'=O(M\sqrt n/\ln n)=o(Mq)$.
+
+\emph{Sum.} If $M\ge n$, then $\EE\sum g_x\Delta_x\le-\frac\ka2qM$ for large $n$. If $M<n$, it is at most $o(Mq)\le nq$.
+
+\emph{Second order.} $|\om\Delta_x|\le1$ for large $n$ by Lemma \ref{turn}. So $e^{\om\Delta}\le1+\om\Delta+\om^2\Delta^2$. Let $b_x$ be the number of pairs at $x$ that were claimed between the two checkpoints. For $x\in X$ different from $u$, $v$ and the vertices of the row claims, $u_x(l)$ changes in the sum over $l$ by at most $b_x+1$ because of claims, $\Sigma_x(l)$ by at most $b_x$ because of credit and by at most $\frac q{\tau n}\le1$ because of row claims; an order and $z_x$ change $\Dt_x$ by at most $4$. So $|\Delta_x|\le2b_x+6$. For the at most $B+2$ exceptions $|\Delta_x|=O(q)$. As $\sum_xb_x=O(q)$, we get $\sum_X\Delta_x^2=O(q^2+|X|)=O(n)$. Hence
+\[\EE\sum_{x\in X}g_xe^{\om\Delta_x}\le\Phi_{t-1}+\om\,\EE\sum_Xg_x\Delta_x+O(\om^2nM).\]
+If $M\ge n$, the last two terms are at most $\om M(-\frac\ka2q+O(\ln n))<0$. If $M<n$, they are $O(\om nq+\om^2n^2)=O(\sqrt n\ln n)<n$.
+
+\emph{New special vertices.} Let the set $Y$ be added to $X$ at checkpoint $t$. For $x\in X$ and also for $x\in Y$ the replacement of $X$ by $X\cup Y$ raises $A_x$ by at most $|Y|$ (a removed $y\in V_l$ raises $D_x(l)$ by at most $1$) and $|X|$ by $|Y|$, so $A_x-|X|$ does not grow. For $x\in Y$ we had $A_x\le\eps_0n+k_X$ at checkpoint $t-1$, because $x$ was normal, so with Lemma \ref{turn} $\Dt_x\le\eps_0n+k_X+C_1q+2$ at checkpoint $t$. As $\om(k_X+C_1q+2)\to0$ and $\om\eps_0n=4\ln n$, $g_x\le2n^4$. So $Y$ adds at most $2n^4|Y|$ to $\Phi$. This proves \eqref{drift}.\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}] By Lemmas \ref{special} and \ref{few}, (S4) occurs with probability $o(1)$. By Lemmas \ref{low}, \ref{noexc} and \ref{rowb} the same holds for (S1), (S2), (S3) as the first reason for stopping. So with probability $1-o(1)$ the strategy never stops. Then by Lemma \ref{turn} all threats are claimed at once in every turn with at most $q'$ claims, and Maker gets no triangle. So $q^*(n)\le\lceil\sqrt{\beta'n}\rceil$ for all $\beta'>\beta$ and all large $n$.\end{proof}
+\begin{remark}(1) \emph{What replaces the critical step of {\rm[L3]}.} In [L3], Lemma 10, part (A), the excess of the booked over the real number of threats had to pay for the damage in the heavy rows; this needed ``irregular'' pairs, a counter, and $\lceil(qS-\thr)^+\rceil$ further claims in step 5. Here the model books only real threats, and the special rows are credited exactly these. So (A) is a statement without error terms. (2) As in [L3], only $I=V$, equal masses, steps with $m_ih=\frac1q$ and schedules in which no pair is played twice are used. Also only $t_k\in\{0,1\}$ is used, and Maker's lowering of $r$ is of the form (r1)--(r3).\end{remark}
+
+%%SECTION 5
+\section{A test: the criterion of \texttt{paper/theorem2.tex} gives $(H^c)_\beta$}\label{test}
+\paragraph{Condition (V$'_\beta$).} There are $X>0$ and $C^1$ functions $N:[0,X]\to(0,1]$, $W:[0,X]\to[0,1]$ with $N(0)=W(0)=1$, $W(X)=0$, $N'\le0$ and $E:=-W'>0$ on $[0,X]$, such that with $p=-N'/N$, $q=pW$ and $T(M,M')=N(M')M+N(M)M'$ for all $M,M'\in[0,X]$: $T<1$,
+\begin{align}
+N(M')q(M)+N(M)q(M')+\beta T&\le\beta,\tag{V1}\\
+N(M')E(M)+N(M)q(M')+\beta N(M')M&\le\beta.\tag{V$2'$}
+\end{align}
+(In condition (V$_\beta$) of [Lab], which is made for $\LL$, there is $\beta T$ in place of $\beta N(M')M$ in (V$2'$). Here and in the next proof $q$ is this function and not the number $\sqrt{\beta n}$.)
+
+\begin{theorem}\label{crit} If {\rm(V$'_{\beta_0}$)} holds, then $(H^c)_\beta$ holds for every $\beta>\beta_0$, with one colour.\end{theorem}
+\begin{corollary}\label{c146} Let $\beta_0,X,\rho,e,g,W,r,N$ be as in the criterion of {\rm[P2]} (with the conditions $N(b)e(a)+N(a)r(b)<1$ {\rm(A)} and $N(b)(a+r(a))+N(a)(b+r(b))<1$ {\rm(B)} on $[0,X]^2$). Then {\rm(V$'_{\beta_0}$)} holds. So $(H^c)_\beta$ holds for all $\beta>40000000/18725949=2.136\ldots$, and Theorem \ref{main} gives $q^*(n)\le(1.462+o(1))\sqrt n$.\end{corollary}
+\begin{proof} In [P2] $W=1-\beta_0\int g$, $g(a)=e(a)-a>0$, $N=\exp(-\beta_0\int\rho)$, $r=\rho W$, $W(X)=0$. So $E=\beta_0g>0$, $p=\beta_0\rho$, $q=\beta_0r$. (V$2'$) for $\beta_0$ is $\beta_0$ times $N(b)(e(a)-a)+N(a)r(b)+N(b)a\le1$, which is (A). (V1) is $\beta_0$ times $N(b)r(a)+N(a)r(b)+N(b)a+N(a)b\le1$, which is (B), and since $r\ge0$ and (B) is strict, $T<1$. The functions with $\beta_0=40000000/18725949$ and $X=0.99$ are those of [P2], Corollary 2, where (A) and (B) are verified by exact computation.\end{proof}
+So nothing of [P2] is lost by the passage to $\LC$. We have not examined whether the better bound $1.452$ of \texttt{paper/theorem3.tex} can also be obtained in $\LC$.
+
+\begin{proof}[Proof of Theorem \ref{crit}] The plan is that of [Lab], Theorem \texttt{finite}. The open mass is replaced by a number that also counts paid threats.
+
+\emph{0. Constants.} Let $\beta>\beta_0$, $0<\ka\le1$ with $(1+\ka)\beta_0<\beta$, and $c=\min(1-T)>0$. We replace $W,E,q$ by $(1+\ka)W,(1+\ka)E,(1+\ka)q$. Now $W(0)=1+\ka\le2$, $W(X)=0$, $q=pW$. With $8\eta=(\beta-(1+\ka)\beta_0)c$ (and $\eta\le1$)
+\begin{equation}\label{marg}\begin{aligned}N(M')q(M)+N(M)q(M')&\le(1+\ka)\beta_0(1-T)\le\beta(1-T)-8\eta,\\ N(M')E(M)+N(M)q(M')&\le(1+\ka)\beta_0(1-N(M')M)\le\beta(1-N(M')M)-8\eta .\end{aligned}\end{equation}
+$\La$ is given. $C,C_0,C_1$ depend only on $\beta,N,W,\ka,\eta,\La$; $C_0=1+\max E$. Let $\eps>0$ be small in terms of these constants,
+\[\varsigma_1=\frac\eta{4\beta},\quad\sigma=\frac\eta{4\beta C_1\eps},\quad\chi=\eps^3,\quad\tau=\eps^{16},\quad D=\lceil(3+X)/\eps\rceil ;\]
+$L\le C\eps^{-2}$ is the number of labels in use, $B\ge\max(L,4,\beta\La)$. Last, $\delta$ is small in terms of all these numbers, and $\La\delta\le\chi^2$. $\omega(\delta)$ is a common modulus of continuity of $E$ and $p$, and $\varsigma=2\sqrt\tau+\beta\delta/\tau$.
+
+\emph{1. Bookkeeping.} In a step with the pair $ij$ let $\mu=m_im_jh$. The \emph{load} of $i$ is $\mu/m_i=m_jh\le\delta$. $M_i$ grows by $N(M_j)\mu/m_i$ and $M_j$ by $N(M_i)\mu/m_j$ (values before the step), at the start $M=0$. Let $y_i=N(M_i)$, $E_i=E(M_i)$, $q_i=q(M_i)$, and
+\[\wt_i=w_i+C_i-P_i,\qquad e_i=\wt_i-W(M_i)+\ka .\]
+\emph{When Maker lowers numbers $r$, $\wt_i$ does not change.} It changes only by the claims, which lower $w_i$, and by the paid threats, which raise $P_i$. So $\wt_i$ never grows. By \eqref{K}
+\begin{equation}\label{wtw}w_i\le\wt_i+\tau,\qquad\wt_i\ge-\tau .\end{equation}
+At the start $e_i=w_i-1\le0$. $e_i$ grows only in steps at $i$, by at most $(y_jE_i+\omega(\delta))\mu/m_i\le C_0\mu/m_i$. In some steps an end will be \emph{forgiven}; $z_i$ is the sum of the loads of $i$ in these steps, $e^\circ_i=e_i-C_0z_i$. In part 7 we show $z_i\le\eps$. By induction we show at all times for all $i,k$
+\[\text{(I1) }p_i(k)\le N(M_i);\quad\text{(I2) }\Phi:=\sum_km_k\psi(e^\circ_k)\le1,\ \psi(e)=e^{\sigma e};\quad\text{(I3) }e^\circ_i\le\tfrac\ka8+2C_1\eps .\]
+(I3) gives $e_i\le\frac\ka4$, so $W(M_i)\ge\wt_i+\frac34\ka\ge\frac\ka2$. So $M_i$ stays below $X$ by a constant and does not pass $X$ in the next step.
+
+\emph{(I1) bounds $S$ and $b$.} $M_i$ is the sum of $m_kh\,N(M_k)$ over the steps at $i$ (partner $k$, value before the step), and later $p_k(j)\le N(M_k)$ is at most this value of $N(M_k)$. So $\sum_km_kd_{ik}F_{kj}\le y_jM_i$. Hence $S_{ij}\le y_jM_i+y_iM_j=T(M_i,M_j)\le1-c$ for all $i\ne j$, and Breaker wins. By \eqref{paid} also
+\begin{equation}\label{bb}b_j\le y_jM_i,\qquad b_i\le y_iM_j .\end{equation}
+
+\emph{2. Effect of a claim.} Let a claim $(x,R,s)$ belong to a step with an end $x$, $s\le\beta\mu$. Its exponent is $t=\frac s{m_x(w_x(R)+\tau)}\le\frac{\beta\delta}\tau$. As $F$ and $r$ are symmetric,
+\begin{equation}\label{eff}\sum_{k:\la_k\in R}m_k\cdot(\text{fall of }w_k)=m_x\cdot(\text{fall of }w_x)=m_xw_x(R)(1-e^{-t})\le s,\end{equation}
+and this is at least $(1-\varsigma)s$ if $w_x(R)\ge\frac12\sqrt\tau$. Each $w_k$, $k\ne x$, falls by at most $t$. The falls of $\wt$ are the same.
+
+\emph{3. Hedges and the rest.} Consider a step with the pair $ij$. $M,y$ are the values before the step. \emph{The numbers $w$ are taken after Maker's part of the step}, that is, after he has lowered numbers $r$. Breaker makes the \emph{hedges} $s_i=(y_jq_i+\eta)\mu$ at $i$ and $s_j=(y_iq_j+\eta)\mu$ at $j$, each on all labels. Let $g=f-s_i-s_j-\eta\mu$, $f=\beta(1-b_i-b_j)\mu$. By \eqref{bb} and \eqref{marg}
+\[g\ge\big(\beta(1-T)-y_jq_i-y_iq_j-3\eta\big)\mu\ge5\eta\mu,\]
+\begin{equation}\label{g}s_i+g+\beta b_i\mu=\beta(1-b_j)\mu-s_j-\eta\mu\ge\big(\beta(1-y_jM_i)-y_iq_j-2\eta\big)\mu\ge(y_jE_i+6\eta)\mu,\end{equation}
+and the same with $i,j$ exchanged. Here the credit enters: the threats at $j$ cost budget, the threats at $i$ do too, but they also lower $\wt_i$. There will be one more claim of size $g$ and perhaps one of size $\eta\mu$. So there are at most $4$ claims in a step with a sum of at most $f$, and all claims at $x$ in the game have at most the sum $\beta x_xm_x\le Bm_x$.
+
+\emph{(I1).} By \eqref{wtw} and (I3) $w_i+\tau\le\wt_i+2\tau\le W(M_i)\le2$. So the hedge at $i$ multiplies all $p_i(k)$ by at most $\exp(-\frac{y_jq_i+\eta}{W(M_i)}\frac\mu{m_i})\le\exp(-(p(M_i)+\frac\eta2)\frac{y_j\mu}{m_i})$. This is at most the factor by which $N(M_i)$ changes, if $\omega(\delta)\le\frac\eta2$.
+
+\emph{Served cells.} The end $i$ is \emph{finished} if $w_i<\sqrt\tau$ after Maker's part of the step. Then this remains so for ever. If $i$ is not finished, then $w_i\ge\sqrt\tau>\tau$ also before the step, so by \eqref{acc} $P_i$ was raised by $\beta m_jhb_i=\beta b_i\mu/m_i$. $i$ is \emph{served} if the claim of size $g$ is made at $i$, either on all labels, or on $\{\la_j\}$ when $w_i(\la_j)\ge\sqrt\tau$. (The hedges change $w$ by factors $1-O(\delta/\tau)$, so $w_i(\la_j)\ge\frac12\sqrt\tau$ also at the time of this claim.) If $i$ is not finished and is served, then by \eqref{eff}, \eqref{g} $e_i$ changes by at most
+\[\Big(y_jE_i+\omega(\delta)-(1-\varsigma)\frac{s_i+g}\mu-\beta b_i\Big)\frac\mu{m_i}\le\big(y_jE_i+\omega(\delta)-(1-\varsigma)(y_jE_i+6\eta)\big)\frac\mu{m_i}<0 .\]
+
+\emph{4. Labels.} For each cell Breaker keeps a reference value of $(\wt_i,M_i)$, at the start the present value. When after a step $\wt_i$ or $M_i$ differs from the reference by $\eps$ or more, the reference is set to the present value. The label is the pair of integer parts of the reference value divided by $\eps$, and a change of the reference gives an order. As $\wt_i$ falls from at most $1$ to at least $-\tau$ and $M_i$ grows from $0$ to at most $X$, there are at most $D$ orders for a cell. The \emph{label period} of $i$ is the time since the last order for $i$ was carried out (or since the start). $\la_i$ is always the visible label (orders carried out).
+
+(A) \emph{For each $k$ there is a moment $t_k$, not earlier than just before a step that ended at most $\delta$ ago, at which $(\wt_k,M_k)$ differs from $\eps\la_k$ by at most $2\eps$ in both coordinates.} If no order for $k$ is waiting, take the moment after the last step. Otherwise take the moment just before the step after which the oldest waiting order was given.
+
+(B) \emph{The cells $k$ for which $\wt_k$ has fallen by at least $\eps$ since $t_k$ have together at most the mass $C\delta/\eps$.} In a step $\sum_km_k\cdot(\text{fall of }\wt_k)$ is at most $2f\le2\beta\mu$ from claims by \eqref{eff}. From paid threats it is by \eqref{acc} at most
+\[\beta m_jm_ih\,b_j+\beta m_im_jh\,b_i+\sum_km_k\beta m_im_jh(d_{ik}t_k+d_{jk}t'_k)=2\beta(b_i+b_j)\mu\le2\beta\mu .\]
+The sum of the $\mu$ since the earliest $t_k$ is at most $3\delta$.
+
+Call a cell \emph{slow} if its gain is at most $\chi$, otherwise \emph{fast}. Two fast cells form a blocked pair: the gain does not grow when a new window starts, so if both are fast now, both had a gain above $\chi$ after the last step. So at least one end of a playable pair is slow.
+
+(C) \emph{If $j$ is slow, $\la_k=\la_j$ and $e^\circ_k<e^\circ_j-C_1\eps$, then $\wt_k$ has fallen by at least $\eps$ since $t_k$.} The states $(\wt,M)$ of $k$ at $t_k$ and of $j$ at $t_j$ differ by at most $4\eps$ in both coordinates. Since $t_j$ the load of $j$ is at most $\chi+\delta$, because the step that ended at most $\delta$ ago ended after the start of the previous window. So $e_j$ is now at most $e_j(t_j)+C_0(\chi+\delta)$, while $e_k\ge e_k(t_k)-(\text{fall of }\wt_k)$. $e$ and $e^\circ$ differ by at most $C_0\eps$. This proves (C) for a suitable $C_1$.
+
+\emph{Moments.} In (B), (C) and in part 5 the numbers $\wt,M,e,e^\circ$ and ``slow'' refer to the time just before the present step, and $w_i(\la_j)$ to the time after Maker's part of the step (part 3).
+
+\emph{5. Good claims.} Let $i,j$ be unfinished. The claim of size $g$ at $i$ on $\{\la_j\}$ is \emph{good} if $w_i(\la_j)\ge\sqrt\tau$ and the cells $k$ with $\la_k=\la_j$, $e^\circ_k<e^\circ_j-C_1\eps$ contribute at most $\varsigma_1w_i(\la_j)$ to $w_i(\la_j)$. The same with $i,j$ exchanged.
+
+(D) \emph{In a step with a good claim, in which nobody is forgiven, $\Phi$ does not grow.} Let the claim be made at $i$. $e_i$ falls (part 3), and $e_k$, $k\ne i,j$, does not grow. The growth of $e_j$, before the claim of size $g$ is counted, is at most $a/m_j$ with
+\[a=\max\big(0,\ (y_iE_j+\omega(\delta))\mu-(1-\varsigma)s_j-\beta b_j\mu\big)\le g-5\eta\mu\]
+by \eqref{g} with $i,j$ exchanged, for small $\omega(\delta),\varsigma$; note $w_j\ge\sqrt\tau$. This part adds at most $a\,\psi'(e^\circ_j)e^{\sigma C_0\delta}$ to $\Phi$. By \eqref{eff} the claim of size $g$ lowers the $w_k$ of the cells with $\la_k=\la_j$ and $e_k^\circ\ge e_j^\circ-C_1\eps$ such that the sum of $m_k\cdot$(fall) is at least $(1-2\varsigma)(1-\varsigma_1)g$. All falls of $\wt$ in the step are at most $C\delta/\tau$ (from paid threats at most $\beta m_jh\,b_j$, $\beta m_im_jhd_{ik}\le\beta\delta x_k$, and so on). So $\Phi$ falls by at least $(1-2\varsigma)(1-\varsigma_1)g\,\psi'(e_j^\circ)e^{-\sigma(C_1\eps+C\delta/\tau)}$. Since $g\le\beta\mu$, $\beta\varsigma_1=\beta\sigma C_1\eps=\frac\eta4$, and the other errors tend to $0$ with $\eps$ and $\delta$, the sum of both parts is at most $\psi'(e^\circ_j)\mu(-5\eta+\frac\eta4+\frac\eta4+\eta)<0$.
+
+(E) \emph{If the claim at $i$ on $\{\la_j\}$ is not good and $j$ is slow, then $w_i(\la_j)<\sqrt\tau$.} Otherwise the cells in (C) contribute at most $C\delta/\eps\le\varsigma_1\sqrt\tau\le\varsigma_1w_i(\la_j)$ by (B) and (C).
+
+(F) \emph{If $e^\circ_j\ge\frac\ka8+C_1\eps$, then the claim at $i$ on $\{\la_j\}$ is not good.} By (I2) the cells with $e_k^\circ\ge\frac\ka8$ have at most the mass $e^{-\sigma\ka/8}$. If the claim were good, then $\sqrt\tau\le w_i(\la_j)\le(1-\varsigma_1)^{-1}e^{-\sigma\ka/8}$. As $\sigma$ is a constant times $\frac1\eps$ and $\sqrt\tau=\eps^8$, this is false for small $\eps$.
+
+\emph{6. The rule for the claim of size $g$.}
+\begin{itemize}\item[(a)] If an end is finished, it is forgiven. If the other end is not finished, it is served on all labels.
+\item[(b)] If both ends are unfinished and there is a good claim, a good claim is made.
+\item[(c)] If both are unfinished and there is no good claim, one end $v$ is served on all labels, the other end $u$ is forgiven and also makes a claim of size $\eta\mu$ on $\{\la_v\}$. The choice:
+(c1) if both are slow, $u$ is the end whose label period started later (if at the same moment, the one with the larger number in a fixed numbering of the cells);
+(c2) if one end $i$ is slow and the other end $j$ is fast, and we are in window $r$: $u=i$ if the label period of $i$ started in window $r-1$ or $r$, otherwise $u=j$.\end{itemize}
+\emph{Conclusion.} (I2): in (a) and (c) no $e^\circ_k$ grows, since for a forgiven end $C_0z$ grows at least as fast as $e$, and for a served end $e$ falls. For (b) see (D). (I3): $e^\circ_i$ can grow only in case (b), if the claim is made at $j$ on $\{\la_i\}$. Then by (F) $e_i^\circ<\frac\ka8+C_1\eps$, and it grows by at most $C_0\delta\le C_1\eps$. It remains to show that always $z_u\le\eps$.
+
+\emph{7. Forgiven loads.} Let $\theta=\frac{2\sqrt\tau}\eta\ln\frac1\xi+\delta$, $\ln\frac1\xi=\La+\ln\frac1\tau$. (R) \emph{If in each step of a family of steps at $u$ there is a claim of size at least $\eta\mu$ at $u$ on a set $R$ with $w_u(R)\le\sqrt\tau$, and the partner in each step of the family belonged to $R$ at all earlier steps of the family, then the load of $u$ in the family is at most $\theta$.} Each such claim multiplies $p_u(k)$, $\la_k\in R$, by at most $\exp(-\frac\eta{2\sqrt\tau}\cdot\text{load})$, and $F_{uk}\ge\xi$ for the last partner $k$ before the last step, because the pair was playable.
+
+In (a): from the moment on at which $u$ is finished, each hedge at $u$ is such a claim, where $R$ is the set of all labels. So the load is at most $\theta$.
+
+In (c1): $v$ is slow, and the claim at $u$ on $\{\la_v\}$ is not good, so $w_u(\la_v)<\sqrt\tau$ by (E). Fix a label period of $u$ and a label $l$, and take the steps of this kind in this period with $\la_v=l$. The label period of the partner $v$ started not later than that of $u$. So $v$ had the label $l$ in all earlier steps of the family, and (R) gives at most $\theta$. Together at most $(D+1)L\theta$.
+
+In (c2) with $u=i$ slow: for a fixed label period of $i$ this happens only in the window in which the period started and in the next one. In each window the load of $i$ in steps before which $i$ is slow is at most $\chi+\delta$. Together at most $2(D+1)(\chi+\delta)$.
+
+In (c2) with $u=j$ fast: $v=i$ is slow, so $w_j(\la_i)<\sqrt\tau$ by (E). Fix a window $r$ and a label $l$. All partners in the steps of this kind in window $r$ with $\la_i=l$ have had the label $l$ since before window $r-1$. By (R) the load of $j$ is at most $\theta$. $j$ is fast in at most $\frac{2\La}\chi+1$ windows, since each part of the load counts for the gain in at most two windows. Together at most $(\frac{2\La}\chi+1)L\theta$.
+
+So $z_u\le\big(1+(D+1)L+(\frac{2\La}\chi+1)L\big)\theta+2(D+1)(\chi+\delta)$. With $L\le C\eps^{-2}$, $D\le C\eps^{-1}$, $\chi=\eps^3$, $\sqrt\tau=\eps^8$ and $\delta$ small enough this is at most $C\eps^{-5}\eps^8(\La+16\ln\frac1\eps)+C\eps^2\le\eps$ for small $\eps$.\end{proof}
+
+%%SECTION 6
+\section{Why the credit is not real in the winning condition}\label{example}
+Here $F_{xy}\in[0,1]$ are any numbers attached to the pairs that never grow; $\rho_{xy}=1$ if $x,y$ have no common Maker neighbour, otherwise $0$. For $v\notin N(u)$ let
+\[Z_{uv}=\sum_{w\in N(u)}F_{wv},\qquad Z'_{uv}=\sum_{w\in N(u),\ \rho_{wv}=1}F_{wv},\qquad\thr_{uv}=|N(u)\cap U_v| .\]
+$Z'$ is what $S'$ books for the threats at $v$, $Z$ is what $S$ books, $\thr_{uv}$ is the truth.
+\begin{proposition}\label{late} Let $c,\gamma\in(0,1]$, $0<x\le\frac c{8\beta}$ be constants, $q'\le2q$, and let $n$ be large. Suppose that at the start of turn $s$ there are disjoint sets $W,\mathcal V$ with $|W|=\lceil xq\rceil$, $|\mathcal V|\ge cn$, such that for all $v\in\mathcal V$, $w\in W$
+\begin{itemize}\item[(i)] $F_{wv}\le1-\gamma$ and $|W\cap U_v|\ge\gamma|W|$; (ii) if $wv$ is Breaker's, then $w,v$ have a common Maker neighbour; $wv$ is not Maker's.\end{itemize}
+Suppose that $u\notin W\cup\mathcal V$ has no Maker neighbour and that Maker plays in the turns $s,\dots,s+|W|-1$ exactly the pairs $uw$, $w\in W$. Then, whatever Breaker does with his $q'$ claims in these turns, afterwards for at least $\frac c2n$ vertices $v$ the pair $uv$ is open and
+\[\thr_{uv}\ge Z'_{uv}+\tfrac{\gamma^2}2|W| .\]\end{proposition}
+\begin{proof} Let $o_v=|W\cap U_v|$ at the start of turn $s$, and $c_v$ the number of pairs $wv$, $w\in W$, claimed in the $|W|$ turns. Afterwards $N(u)=W$ and $\thr_{uv}\ge o_v-c_v$. By (ii) and since $\rho$ and $F$ never grow, only the pairs that were open at the start of turn $s$ contribute to $Z'_{uv}$, so $Z'_{uv}\le(1-\gamma)o_v$. So the inequality holds if $c_v\le\frac\gamma2o_v$, because then $\thr_{uv}-Z'_{uv}\ge\frac\gamma2o_v$. Breaker makes at most $|W|q'\le2(xq+1)q\le\frac c4n+2q$ claims, since $q^2=\beta n$. So $uv$ is claimed for at most $\frac c4n+2q$ vertices $v$. The inequality $c_v>\frac\gamma2o_v\ge\frac{\gamma^2}2|W|$ holds for at most $|W|q'/(\frac{\gamma^2}2|W|)\le4q/\gamma^2$ vertices $v$. For large $n$ at least $\frac c2n$ vertices of $\mathcal V$ remain.\end{proof}
+(The upper bound for $x$ is needed only because Breaker might spend all his claims at $u$. The strategies of [L3] and of Section \ref{strat} close only $O(k_n)+2\lceil\ka q\rceil$ pairs at $u$ on purpose in a turn at $u$, and then $x$ may be larger by a constant factor.)
+\paragraph{How Maker removes the closed pairs.} Condition (ii) is reached without any threat between $W$ and $\mathcal V$: \emph{if $w\in W$, $v\in\mathcal V$, $wv$ is Breaker's, and $z$ is a vertex with $N(z)\cap W=\{w\}$, $zv$ open, then the edge $zv$ makes no threat between $W$ and $v$, and it removes $F_{wv}$ from all sums $Z'_{uv}$ with $w\in N(u)$, but nothing from $\thr_{uv}$.} This is clear, because the threats at $v$ caused by $zv$ are the pairs $w'v$ with $w'\in N(z)\cap U_v$. If, for example, $F_{wv}=\varphi$ on $W\times\mathcal V$ and Breaker's claims have closed the share $1-\varphi$ of these pairs at random, then before this the truth and $Z$ are both $\varphi|W|$; afterwards the truth and $Z$ are the same, but $Z'=\varphi^2|W|$. So in such a position the condition $S'\le1$ is compatible with about $q/\varphi$ threats. One edge can do this for many $w$ at once: if $N(z)\cap W=W\setminus U_v$, then $zv$ changes $Z'_{uv}$ by $\sum_{w\in W\setminus U_v}F_{wv}$, a constant times $q$, for all $u$ with $N(u)\supset W$ in one turn, and forces nothing in $W\times\{v\}$.
+
+\paragraph{What this shows and what not.} The proof in [L3] needs that for each $u$ only $O(\ln^2n)$ partners $v$ have more real than booked threats ([L3], Lemma 7), because Breaker closes them one by one. In the situation of Proposition \ref{late} there are $\frac c2n$ such partners after $O(\sqrt n)$ turns, and no choice of claims at $u$ in these turns helps. So [L3], Theorem 1, cannot be proved for $S'$ in this way, and $S'\le1$ is not a sufficient condition for a turn. \emph{Heuristic}: the preparation costs a constant share of all Maker's edges: about $(1-\varphi)|W|$ at each $v\in\mathcal V$, and $\Theta(n)$ vertices $z$, since degrees are $O(q)$. A Breaker who chooses his claims from the numbers of the model does not see it. \emph{Open}: a Breaker who recognises $W$ in time can close $u\times W$ in one turn. We have not excluded that a more clever strategy makes the theorem true with $S'$ in both places. (If $q^*(n)=(\sqrt2+o(1))\sqrt n$, it is true for trivial reasons.)
+
+\paragraph{Weaker forms of the credit in the winning condition.} Proposition \ref{late} also applies to the following versions of $S'$. (a) \emph{Credit only for pairs that got a common neighbour at least some time ago}: the preparation (ii) may lie as far back as Maker likes; only the last $|W|=O(\sqrt n)$ turns are fast. (b) \emph{Exceptions for a small mass of cells}: the set of the bad $v$ has the mass $\frac c2$, and it belongs to one single $u$. For another $u$ and another $W$ it may be another set. (c) \emph{A margin}, that is $S'\le1-\eta$: this helps only against deviations below $\eta q$, so with a fixed $\eta$ it is a loss of a constant factor in $\beta$. For these reasons the credit was moved from the winning condition to the budget.
+
+\paragraph{The correct intermediate number.} For the quantity in \eqref{Sdef} we have $S'_{ij}\le S^c_{ij}\le S_{ij}$, where $S^c$ is the number \eqref{Sdef} and $S'$, $S$ are the sums with and without credit: for each colour $\sum m_kd^c_i(k)F_{kj}1[\rho_{kj}>0]$ is at most both terms of the minimum, and the first term is the one of $S$. In the situation of Proposition \ref{late} $S^c$ books $\min(\varphi|W|,\,|W\cap U_v|+o(q))/q$ for the threats at $v$. This is the truth. $\LC$ uses $S^c$ in the winning condition and the paid threats in the budget.
+
+%%SECTION 7
+\section{Status and weakest points}
+\textbf{Proved here:} Theorem \ref{main}; Proposition \ref{compare}; Theorem \ref{crit} and Corollary \ref{c146}, the latter with the numerical table of [P2]; Proposition \ref{late}. \textbf{Not proved:} a transfer theorem with $S'$ in the winning condition; anything about $\beta<2.136$. No bound for $q^*(n)$ below the known ones follows. The proofs were written by one AI agent and checked step by step by a second one, who found no gap; no person has checked them.
+
+A referee should look first at the following places.
+\begin{enumerate}
+\item \emph{Rule {\rm(r2)} and Lemma \ref{turn}, ``The accounts''.} Condition \eqref{K} must hold in every step for every vertex, also when a vertex becomes special, and the credit must not be larger than what the open mass can bear ($w_x>\tau$ is used).
+\item \emph{Lemma \ref{special}, case 2.} The pairs of a row are examined at different times $t_e$, with the value $F_e(t_e)$ at the time at which the pair got its first common neighbour. Lemma \ref{own} is made for this.
+\item \emph{The union bounds.} The rule of $\LC$ may look at the paid threats, so its decisions depend on the random claims. Lemmas \ref{special} and \ref{few} therefore sum over records of the vertices. One needs that a record has $O(\ln n)$ bits.
+\item \emph{Lemma \ref{rowb}, parts {\rm(A)} and {\rm(B)}}: the inequality $A'_x\le A_x$ with the rest $e_l$, and the error $\sqrt k$ from the positive parts.
+\item \emph{Proof of Theorem \ref{crit}, \eqref{g} and part 5{\rm(D)}}: the terms $\beta b_i\mu$ are used once for each end, although each paid threat is paid only once from the budget. This is right, because a threat at $i$ lowers $\wt_i$ by the full amount, and $f$ contains $-\beta b_i\mu$ once.
+\item \emph{Strength of $(H^c)_\beta$.} In $\LC$ Maker may lower $r$ at pairs that are not those of the threats. In the translation he does so only for the few special vertices, and there evenly over a label class. So $(H^c)_\beta$ asks more of Breaker than the proof needs. We have not used this.
+\end{enumerate}
+\end{document}

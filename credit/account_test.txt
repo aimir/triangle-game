@@ -1,0 +1,9 @@
+Test of the paid-threat account (Lemmas `turn` and `special`, case 2) on a real board, one label, written by a second AI agent.
+g++ -O3 -march=native -o acct account_test.cpp ; ./acct n 4.4 maker 2 1       P_x = threats claimed at x, C_x = sum of F_xy at the moment at which x,y get their first common Maker neighbour
+maker 0 n 800:  max (P-C)/n 0.0115, min -0.0549, allowed tau 0.050
+maker 3 n 800:  max (P-C)/n 0.0074, min -0.0669
+maker 2 n 800:  max (P-C)/n 0.0003, min -0.1465
+maker 0 n 1600: max (P-C)/n 0.0067, min -0.0511
+maker 3 n 1600: max (P-C)/n 0.0040, min -0.0601
+maker 2 n 1600: max (P-C)/n 0.0001, min -0.1472
+The overshoot is small and falls with n. No vertex became special in these runs, so the rules for special vertices are not tested.
