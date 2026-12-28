@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\om}{\omega}\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}
+\title{Calibrated claims: Breaker can copy Maker's plays on all large sets at once}
+\author{written by an AI agent; not checked by a person}\date{}
+\begin{document}\maketitle
+
+\section{What this is for}
+In the group model of \texttt{pairrule/pair.tex} the vertices are divided into groups, and the pair rule answers a play between the groups $A$ and $B$ with free claims spread over all open pairs between $A$ and $B$. On the real board nobody tells Breaker the groups. Two vertices that look alike now may be treated differently by Maker later (``late splitting''), and then the claims made now may turn out to lie in the wrong place. The theorem below says that this cannot happen on large sets: there is a rule for the free claims such that, at every time and for \emph{all} pairs of vertex sets $X,Y$, also those that become visible only later, the number of free claims between $X$ and $Y$ is close to the number that the pair rule would have made there. The sets do not have to be known. The set $Y$ may have any size, and $X$ needs only a large constant times $q$ vertices.
+
+\section{Setting}
+The board is $E=E(K_n)$. In turn $t$ Maker plays an open pair $e_t$ (open: neither played nor claimed). Breaker first makes some claims by other rules (answers to threats, for example). Then he makes $f_t\le q$ \emph{free claims} by the rule described here; $f_t$ is a whole number that may depend on the history up to this moment. If at most $f_t$ open pairs are left, he claims them all and the game is over; we only look at the turns before that.
+
+Every turn also gets a weight $\om_t\in[0,1]$, which may depend on the history up to Maker's play $e_t$ and on $f_t$. (Main example: $\om_t=1$. Another one: $\om_t=\eta q/f_t$ if $f_t\ge\eta q$, so that every play counts the same.)
+
+For a function $F:E\to[-2,2]$ let, with sums over the turns so far,
+\[Z_F=\sum_t\om_t\Big(\sum_{c\ \text{free claim in turn }t}F(c)-f_tF(e_t)\Big),\qquad A_F=\sum_t\om_t\Big(\sum_{c}|F(c)|+f_t|F(e_t)|\Big).\]
+So $Z_F$ compares the free claims with the plays, if each play counts as many times as there were free claims in its turn.
+
+\begin{theorem}\label{main} Let $\F$ be a finite set of functions $F:E\to[-2,2]$ with $-F\in\F$ for $F\in\F$, and $w_F=w_{-F}>0$ with $\sum_Fw_F\le1$. Let $0<c\le\frac1{23}$. Breaker has a rule for the free claims such that after every turn, whatever Maker does and whatever the other claims are,
+\begin{equation}\label{bound}|Z_F|\le\frac qc\ln\frac2{w_F}+23c\,A_F\qquad\text{for all }F\in\F.\end{equation}\end{theorem}
+\begin{proof} Put $\ka=c/q$ and $\gamma=23c\le1$. Before turn $t$ let
+\[\la_F=w_F\exp(\ka Z_F-\gamma\ka A_F),\qquad\Phi_t=\sum_F\la_F,\qquad G_t(e)=\sum_F\ka\la_FF(e)\quad(e\in E),\]
+and let $m_t$ be the minimum of $G_t$ over the pairs that are open before turn $t$. \emph{Rule:} the free claims of turn $t$ are $f_t$ open pairs on which $G_t$ is smallest.
+
+Let $v$ be the largest value of $G_t$ on the free claims of the turn (if $f_t=0$, let $v=m_t$). The claimed pairs and $e_t$ were open before the turn, so $v\ge m_t$ and $G_t(e_t)\ge m_t$. Hence
+\begin{equation}\label{first}\sum_cG_t(c)-f_tG_t(e_t)\le f_t(v-m_t).\end{equation}
+By the rule, all pairs that are open after the turn have $G_t\ge v$ (if $f_t=0$: $\ge m_t$). So
+\begin{equation}\label{mm}m_{t+1}\ge v-\delta_t,\qquad\delta_t=\max_{e\in E}|G_{t+1}(e)-G_t(e)|.\end{equation}
+
+Let $\Delta_F$, $a_F$ be the changes of $Z_F$, $A_F$ in the turn. Then $|\Delta_F|\le a_F\le4q$, and $\la_F$ is multiplied by $e^u$ with $u=\ka\Delta_F-\gamma\ka a_F$. We have $|u|\le2\ka a_F\le8c<1$, so $e^u\le1+u+u^2$ and $|e^u-1|\le\frac74|u|$. Here $u^2\le4\ka^2a_F^2\le16\ka^2qa_F$. Therefore
+\[\Phi_{t+1}-\Phi_t\le\sum_F\ka\la_F\Delta_F+\sum_F\ka\la_Fa_F(16\ka q-\gamma),\qquad
+\delta_t\le\sum_F2\ka\la_F\cdot\tfrac74\cdot2\ka a_F=7\ka\sum_F\ka\la_Fa_F.\]
+The first sum is $\om_t$ times the left side of \eqref{first}. As $v-m_t\ge0$ and $\om_tf_t\le q$, it is at most $q(v-m_t)\le q(m_{t+1}-m_t)+q\delta_t$. Together
+\[\Phi_{t+1}-\Phi_t\le q(m_{t+1}-m_t)+\sum_F\ka\la_Fa_F(16\ka q+7\ka q-\gamma)=q(m_{t+1}-m_t),\]
+because $23\ka q=23c=\gamma$. At the start all $Z_F,A_F$ are $0$, and $w_F=w_{-F}$, so $G=0$ and $m=0$. We get $\Phi_t\le\Phi_0+qm_t$ for all $t$. Moreover $m_t\le\max|G_t|\le2\ka\Phi_t$. So $\Phi_t(1-2c)\le\Phi_0\le1$ and $\Phi_t\le2$. Every single term is at most $2$, which is $\ka Z_F\le\ln\frac2{w_F}+\gamma\ka A_F$. With $-F$ we get \eqref{bound}.\end{proof}
+
+\begin{remark}\label{classes} (1) The rule uses exponentially many functions; this is no problem for a strategy. (2) The sets that define $F$ are fixed in the family, but since the family may contain \emph{all} sets, the bound holds for sets that are chosen after the fact. (3) \emph{Classes of turns.} Let every turn get a class out of a finite set, depending on the history up to the moment before the free claims. If Breaker keeps for each class its own $Z_F$, $A_F$, and uses in a turn the function $G$ of its class, \eqref{bound} holds for each class separately. Indeed, in turns of other classes $G$ does not change and the set of open pairs only shrinks, so $m$ does not fall. (4) \emph{Functions that change with time.} If $F$ is replaced by $F_t$, known before turn $t$, then $\delta_t$ gets the additional term $\max_e\sum_F\ka\la_F|F_{t+1}(e)-F_t(e)|$, where the maximum need only be taken over pairs that are still open.\end{remark}
+
+\section{Consequences}
+Let $\mathrm{cl}(X,Y)$ be the weighted number of free claims $xy$ and $\mathrm{due}(X,Y)$ the sum of $\om_tf_t$ over the plays $e_t=xy$, both counted over ordered pairs $(x,y)\in X\times Y$. For one vertex $x$ write $\mathrm{cl}(x,Y)$. We assume that Maker's degrees are at most $\Lambda q$, and $q^2=\beta n$.
+
+\begin{corollary}[Rows, after the fact]\label{rows} For all $\eps>0$, $M$, $\Lambda$, $\beta$ there is $K$ such that Breaker can play as follows if $n$ is large. At every time and for every partition $V=Y_1\cup\dots\cup Y_M$, all but at most $Kq$ vertices $x$ satisfy
+\[\sum_{i=1}^M|\mathrm{cl}(x,Y_i)-\mathrm{due}(x,Y_i)|\le\eps n.\]
+\end{corollary}
+\begin{proof} For a set $X$ of $k\ge Kq$ vertices, a partition and signs $\sigma_{x,i}=\pm1$ $(x\in X)$ let $F(xy)=1_X(x)\sigma_{x,i(y)}+1_X(y)\sigma_{y,i(x)}$, where $i(y)$ is the number of the part of $y$. Then $Z_F=\sum_{x\in X}\sum_i\sigma_{x,i}(\mathrm{cl}(x,Y_i)-\mathrm{due}(x,Y_i))$. For given $k$ there are at most $n^kM^n2^{kM}$ such functions; give each of them the weight $w_F=\frac1{2n}(n^kM^n2^{kM})^{-1}$. $A_F\le2kn+2k\Lambda q\cdot q=2kn(1+\Lambda\beta)$. By \eqref{bound}
+\[|Z_F|\le\frac qc\big(n\ln M+k(M+\ln n)+\ln4n\big)+46c(1+\Lambda\beta)kn .\]
+Take $c=\min(\frac1{23},\frac\eps{200(1+\Lambda\beta)})$. The second term is at most $\frac\eps4kn$. The first one is at most $\frac\eps4kn$ if $k\ge Kq$ with $K=\frac{8\ln M+1}{c\,\eps}$ and $n$ is large (as $q\ln n=o(n)$). So $|Z_F|<\eps kn$. If more than $Kq$ vertices $x$ violated the claim at some time, take $X$ as a set of $\lceil Kq\rceil$ of them and the signs of the differences; then $Z_F>\eps kn$, a contradiction.\end{proof}
+
+\begin{corollary}[All pairs of sets, relative error]\label{sets} Let $0<c\le\frac1{50}$. Breaker can play such that at every time for all $X,Y\subset V$ with $|X|,|Y|\ge1$
+\[|\mathrm{cl}(X,Y)-\mathrm{due}(X,Y)|\le25c\,\big(\mathrm{cl}(X,Y)+\mathrm{due}(X,Y)\big)+\frac{2q}c\Big(|X|\ln\frac{en}{|X|}+|Y|\ln\frac{en}{|Y|}+3\ln n\Big).\]
+In particular $\mathrm{due}(X,Y)\le(1+100c)|X||Y|+\frac{5q}c\big(|X|\ln\frac{en}{|X|}+|Y|\ln\frac{en}{|Y|}+3\ln n\big)$ if $\om_t\leq1$ and $X\cap Y=\emptyset$.\end{corollary}
+\begin{proof} $F(xy)=1_X(x)1_Y(y)+1_X(y)1_Y(x)$, weight $\frac1{4n^2}\binom n{|X|}^{-1}\binom n{|Y|}^{-1}$. $Z_F$ and $A_F$ are the difference and the sum of $\mathrm{cl}$ and $\mathrm{due}$. Use $\binom nk\le(\frac{en}k)^k$ and \eqref{bound}. For the second statement: $\mathrm{cl}(X,Y)\le|X||Y|$, and solve for $\mathrm{due}$ (with $\frac{1+25c}{1-25c}\le1+100c$ and $\frac1{1-25c}\le2$).\end{proof}
+
+\begin{corollary}[Few paths of length two]\label{codeg} Suppose that in every turn $f_t\ge\eta q$ and $\om_t=1$. For a set $N$ of at most $\Lambda q$ vertices, and $\Theta>0$, let $Y$ be a set of vertices outside $N$ each of which has at least $\Theta$ Maker neighbours in $N$. Under the rule of Corollary~\ref{sets}, $\frac{|Y|}n\le C\exp(-\Theta\eta/C)$ for large $n$ and all $\Theta\le\ln\ln n$, where $C$ depends only on $c$ and $\Lambda$. In particular this holds for the neighbourhood $N=N(a)$ of every vertex $a$.\end{corollary}
+\begin{proof} $\mathrm{due}(N,Y)\ge\eta q\cdot\Theta|Y|$. If $|Y|\ge n/\ln n$ (otherwise there is nothing to prove for suitable $C$), Corollary~\ref{sets} gives $\eta q\Theta|Y|\le3\Lambda q|Y|+\frac{5q}c\big(|Y|\ln\frac{en}{|Y|}+o(|Y|)\big)$, so $\eta\Theta\le3\Lambda+\frac5c\ln\frac{en}{|Y|}+o(1)$.\end{proof}
+\end{document}
