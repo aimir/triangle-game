@@ -15,7 +15,7 @@
 \subsection{The game and the result}
 Two players, Maker and Breaker, play on the edges of the complete graph $K_n$. In each turn Maker claims one unclaimed edge, and then Breaker claims up to $q$ unclaimed edges. Claims that are not used cannot be saved for later. Maker wins if he owns all three edges of a triangle. Let $q^*(n)$ be the smallest $q$ for which Breaker can prevent this.
 
-Chv\'atal and Erd\H os \cite{CE} introduced this game in 1978 and proved that Maker wins if $q<\sqrt{2n+2}-\frac52$, while Breaker wins if $q\ge2\sqrt n$. The upper bound was improved to $(2-\frac1{24})\sqrt n$ by Balogh and Samotij \cite{BS} and to $(\sqrt{8/3}+o(1))\sqrt n$ by Glazik and Srivastav \cite{GS}. Balogh and Samotij gave reasons to believe that $\sqrt2$ is the right constant. We show that this is so.
+Chv\'atal and Erd\H os \cite{CE} introduced this game in 1978 and proved $\sqrt{2n-2}-\frac32\le q^*(n)\le2\sqrt n$. (In \cite{CE} Breaker moves first, and the lower bound reads $\sqrt{2n+2}-\frac52$; see \cite{LNR} for this form.) The upper bound was improved to $(2-\frac1{24})\sqrt n$ by Balogh and Samotij \cite{BS} and to $(\sqrt{8/3}+o(1))\sqrt n$ by Glazik and Srivastav \cite{GS}. Balogh and Samotij gave reasons to believe that $\sqrt2$ is the right constant. L\"uderssen, Nie\ss en and Rathke \cite{LNR} proved that it is, if Breaker may save unused claims for later turns; for the game without saving they call the exact value a longstanding open problem. We show that the constant is $\sqrt2$ in the original game, too.
 
 \begin{theorem}\label{T}$q^*(n)=(\sqrt2+o(1))\sqrt n$.\end{theorem}
 
@@ -616,5 +616,6 @@ So for large $n$ no open pair ever has $S\ge1-\frac\eta2$. Then $f_t\ge1$ in eve
 \bibitem{CE} V. Chv\'atal, P. Erd\H os, Biased positional games, Annals of Discrete Mathematics 2 (1978), 221--229.
 \bibitem{BS} J. Balogh, W. Samotij, On the Chv\'atal--Erd\H os triangle game, Electronic Journal of Combinatorics 18 (2011), P72.
 \bibitem{GS} C. Glazik, A. Srivastav, A new bound for the Maker--Breaker triangle game, European Journal of Combinatorics 104 (2022), 103536; arXiv:1812.01382.
+\bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
 \end{thebibliography}
 \end{document}
