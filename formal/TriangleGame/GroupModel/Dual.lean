@@ -8,7 +8,7 @@ between the analysis and the certificate: it gives for every vertex `j` two numb
 weighted sum is controlled from below (Lemma "dual" of the paper), and which are bounded from above by
 two static quantities:
 
-* `WB R κ N w q W`: `W` bounds the gain from the own hits, when an open share of `1` is priced at `w`;
+* `WB R κ N w q W` (`N` is the set of the classes in use): `W` bounds the gain from the own hits, when an open share of `1` is priced at `w`;
 * `SB R ν x i w s`: `s` bounds the gain per play of the vertex itself, when closings are priced at `w`.
 
 This replaces Lemma "ext" of the paper (the enumeration of extreme histories).
@@ -20,47 +20,47 @@ open Set Filter Topology
 
 set_option linter.unusedSectionVars false
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {C : Type*}
 
 /-- The multipliers of one row: `e, s, w, n` are `η_a, σ_a, ω, ℓ^N` of the paper, and `al, el, ga` are
-`α_i, ℓ_i, γ_i`. -/
-structure Mult where
+`α_i, ℓ_i, γ_i`; the classes `i` are the elements of the type `C`. -/
+structure Mult (C : Type*) where
   e : ℝ
   s : ℝ
   w : ℝ
   n : ℝ
-  al : ℕ → ℝ
-  el : ℕ → ℝ
-  ga : ℕ → ℝ
+  al : C → ℝ
+  el : C → ℝ
+  ga : C → ℝ
 
 /-- `K_i(t, A, ρ)` of the paper. -/
-def Mult.K (R : Mult) (ν : ℝ) (i : ℕ) (t A ρ : ℝ) : ℝ :=
+def Mult.K (R : Mult C) (ν : ℝ) (i : C) (t A ρ : ℝ) : ℝ :=
   -R.e - R.s * t + 2 * R.w * (t - A) - 2 * (1 - A - ρ) * R.al i + 2 * R.el i + 2 * ν * R.n
 
 /-- `W` bounds the gain from the own hits. The function `Ψ` is an upper bound for
 `∫_0^z max_i (α_i - w - (ℓ_i + σ + q γ_i) / y)⁺ dy`. -/
-def WB (R : Mult) (κ : ℝ) (N : ℕ) (w q W : ℝ) : Prop :=
+def WB (R : Mult C) (κ : ℝ) (N : Set C) (w q W : ℝ) : Prop :=
   ∃ σ c : ℝ, ∃ Ψ ψ : ℝ → ℝ, 0 ≤ σ ∧ σ ≤ R.n ∧ (∀ u, 0 ≤ u → σ * u - κ / 2 * R.w * u ^ 2 ≤ c) ∧
     (∀ z, 0 < z → HasDerivAt Ψ (ψ z) z) ∧ (∀ y z, 0 < y → y ≤ z → ψ y ≤ ψ z) ∧
     (∀ z, 0 < z → 0 ≤ ψ z) ∧ (∀ z, 0 < z → 0 ≤ Ψ z) ∧
-    (∀ i < N, ∀ z, 0 < z → (R.al i - w) * z - (R.el i + σ + q * R.ga i) ≤ ψ z * z) ∧
+    (∀ i ∈ N, ∀ z, 0 < z → z ≤ 1 → (R.al i - w) * z - (R.el i + σ + q * R.ga i) ≤ ψ z * z) ∧
     w + c + Ψ 1 ≤ W
 
 /-- `s` bounds the gain per play of the vertex, over all admissible `(t, A, ρ)`. -/
-def SB (R : Mult) (ν x : ℝ) (i : ℕ) (w s : ℝ) : Prop :=
+def SB (R : Mult C) (ν x : ℝ) (i : C) (w s : ℝ) : Prop :=
   ∀ t A ρ, 0 ≤ t → t ≤ x → 0 ≤ A → A ≤ t → rlow t ≤ ρ → ρ ≤ 1 - A → R.K ν i t A ρ ≤ s + 2 * ρ * w
 
 /-- The signs that the multipliers must have. -/
-structure Mult.Ok (R : Mult) (N : ℕ) : Prop where
+structure Mult.Ok (R : Mult C) (N : Set C) : Prop where
   w : 0 ≤ R.w
   n : 0 ≤ R.n
-  al : ∀ i < N, 0 ≤ R.al i
-  el : ∀ i < N, 0 ≤ R.el i
-  ga : ∀ i < N, 0 ≤ R.ga i
+  al : ∀ i ∈ N, 0 ≤ R.al i
+  el : ∀ i ∈ N, 0 ≤ R.el i
+  ga : ∀ i ∈ N, 0 ≤ R.ga i
 
 section Integrands
 
-variable (m : ι → ℝ) (D H : ℝ → ι → ι → ℝ) (a : ι) (R : Mult) (cl : ι → ℕ) (j : ι)
+variable (m : ι → ℝ) (D H : ℝ → ι → ι → ℝ) (a : ι) (R : Mult C) (cl : ι → C) (j : ι)
 
 /-- Gain from the plays of `aj`. -/
 def pG (ν : ℝ) (lg : ι → ℝ) (p : ι × ι) (t : ℝ) : ℝ :=
@@ -89,7 +89,7 @@ namespace Core
 
 variable {m : ι → ℝ} {T : ℝ} {plan : ℝ → ι × ι} {D H : ℝ → ι → ι → ℝ}
 
-theorem exists_all (h : Core m T plan D H) (a : ι) (R : Mult) (cl : ι → ℕ) (ν : ℝ) (lg : ι → ℝ)
+theorem exists_all (h : Core m T plan D H) (a : ι) (R : Mult C) (cl : ι → C) (ν : ℝ) (lg : ι → ℝ)
     (j : ι) :
     (∃ P, IsAcc m T plan D H (pG m D H a R cl j ν lg) P) ∧
     (∃ J, IsAcc m T plan D H (jG m D H a R cl j) J) ∧
@@ -114,8 +114,8 @@ theorem exists_all (h : Core m T plan D H) (a : ι) (R : Mult) (cl : ι → ℕ)
     fun_prop
   · exact h.part_cont p a fun l ↦ by have := c1 l j; fun_prop
 
-theorem gG_nonneg (h : Core m T plan D H) (a : ι) {R : Mult} {N : ℕ} (hR : R.Ok N) {cl : ι → ℕ}
-    (hcl : ∀ l, cl l < N) (j : ι) {G : ℝ → ℝ} (hG : IsAcc m T plan D H (gG m D a R cl j) G)
+theorem gG_nonneg (h : Core m T plan D H) (a : ι) {R : Mult C} {N : Set C} (hR : R.Ok N) {cl : ι → C}
+    (hcl : ∀ l, cl l ∈ N) (j : ι) {G : ℝ → ℝ} (hG : IsAcc m T plan D H (gG m D a R cl j) G)
     {t : ℝ} (ht : t ∈ Icc 0 T) : 0 ≤ G t := by
   have := h.mono le_rfl ht.1 ht.2 hG.2.1 fun v _ hv g ↦ ⟨_, hG.2.2 v hv g,
     h.part_nonneg _ a fun l _ ↦ mul_nonneg
@@ -123,7 +123,7 @@ theorem gG_nonneg (h : Core m T plan D H) (a : ι) {R : Mult} {N : ℕ} (hR : R.
   rwa [hG.1] at this
 
 /-- Gain per play of the vertex. -/
-theorem static_P (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult} {cl : ι → ℕ}
+theorem static_P (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult C} {cl : ι → C}
     {ν x : ℝ} {lg : ι → ℝ} (j : ι) {P r : ℝ → ℝ} (hP : IsAcc m T plan D H (pG m D H a R cl j ν lg) P)
     (hr : IsAcc m T plan D H (rG m D H a j) r) (hx : level m (D T) a ≤ x)
     {w s : ℝ} (hs : SB R ν x (cl j) w s) :
@@ -197,8 +197,8 @@ theorem static_pos (h : Core m T plan D H) (hH : Hyp m T D H) (a j : ι) {c r U 
   linarith
 
 /-- Gain from the own hits. -/
-theorem static_J (h : Core m T plan D H) (hH : Hyp m T D H) (a j : ι) {R : Mult} {N : ℕ}
-    (hR : R.Ok N) {cl : ι → ℕ} (hcl : ∀ l, cl l < N) {L κ : ℝ} (hL : 0 ≤ L)
+theorem static_J (h : Core m T plan D H) (hH : Hyp m T D H) (a j : ι) {R : Mult C} {N : Set C}
+    (hR : R.Ok N) {cl : ι → C} (hcl : ∀ l, cl l ∈ N) {L κ : ℝ} (hL : 0 ≤ L)
     {J G c r U uT uN : ℝ → ℝ}
     (hJ : IsAcc m T plan D H (jG m D H a R cl j) J) (hG : IsAcc m T plan D H (gG m D a R cl j) G)
     (hc : IsAcc m T plan D H (cG m D H a j) c) (hr : IsAcc m T plan D H (rG m D H a j) r)
@@ -249,7 +249,7 @@ theorem static_J (h : Core m T plan D H) (hH : Hyp m T D H) (a j : ι) {R : Mult
         have := hR.el _ (hcl l)
         have := mul_nonneg hq (hR.ga _ (hcl l))
         linarith
-      · have h1 := hline _ (hcl l) _ h0
+      · have h1 := hline _ (hcl l) _ h0 (h.H_le_one hv' a j)
         have h2 := h.static_H a j hc hr hv'
         have h3 := h.r_nonneg hH a j hr hv'
         have h4 := mul_le_mul_of_nonneg_right (hmono _ (1 - c v) h0 (by linarith)) h0.le
@@ -262,8 +262,8 @@ theorem static_J (h : Core m T plan D H) (hH : Hyp m T D H) (a j : ι) {R : Mult
   linarith
 
 /-- The dual inequality (Lemma "dual" of the paper) for the row `a`. -/
-theorem dual_sum (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult} {N : ℕ}
-    (hR : R.Ok N) {cl : ι → ℕ} (hcl : ∀ l, cl l < N) {r₁ ν κ L : ℝ} (hr₁ : 0 < r₁)
+theorem dual_sum (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult C} {N : Set C}
+    (hR : R.Ok N) {cl : ι → C} (hcl : ∀ l, cl l ∈ N) {r₁ ν κ L : ℝ} (hr₁ : 0 < r₁)
     (hν : Nfun r₁ 1 ≤ ν) (hκ0 : 0 ≤ κ) (hκ : κ ≤ r₁ * (1 - Real.exp (-(1 / r₁))))
     (hL : L = 1 / (2 * r₁)) {q lg : ι → ℝ}
     (hcoup : ∀ l, ∀ t ∈ Icc 0 T,
@@ -368,8 +368,8 @@ theorem dual_sum (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult} 
   linarith
 
 /-- **Interface for one row.** -/
-theorem row_bound (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult} {N : ℕ}
-    (hR : R.Ok N) {cl : ι → ℕ} (hcl : ∀ l, cl l < N) {r₁ ν κ x : ℝ} (hr₁ : 0 < r₁)
+theorem row_bound (h : Core m T plan D H) (hH : Hyp m T D H) (a : ι) {R : Mult C} {N : Set C}
+    (hR : R.Ok N) {cl : ι → C} (hcl : ∀ l, cl l ∈ N) {r₁ ν κ x : ℝ} (hr₁ : 0 < r₁)
     (hν : Nfun r₁ 1 ≤ ν) (hκ0 : 0 ≤ κ) (hκ : κ ≤ r₁ * (1 - Real.exp (-(1 / r₁))))
     (hx : level m (D T) a ≤ x) {q lg : ι → ℝ}
     (hcoup : ∀ l, ∀ t ∈ Icc 0 T, R.ga (cl l) * (2 * dot m (D t l) q) ≤ R.ga (cl l) * lg l) :
