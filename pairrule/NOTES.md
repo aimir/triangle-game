@@ -39,3 +39,6 @@ A direct try: weights that grow fast with the violation of (T), and Breaker clai
 HEURISTIC danger: vertices k in many small clusters, each cluster joined to its own small set J. If b has closed J, a play of a at another k of the same cluster forces claims into J, which is worthless for the pair ab. Breaker must notice such clusters and close them early. There are enough claims for that; a rule that does it, with proof, is what is missing.
 
 Usage: g++ -O3 -march=native -o search search.cpp; OBJ=1 ./search beta mode seconds seed groups out.txt; replay: OBJ=2 ./search beta mode 0 plan.txt
+
+## Note on blind.cpp (added later)
+blind.cpp uses midpoint steps. If a half step closes a small pair completely, the pair can stay open just above the threshold for ever, which can give false wins for Maker at coarse steps. Found in ../blindtest/NOTES.md. Wins reported from blind.cpp at a coarse step need a replay at fine steps or with ../blindtest/.
