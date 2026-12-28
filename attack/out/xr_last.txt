@@ -1,0 +1,1 @@
+beta 2.02 trunk XR x 0.25 y 0.08 star steps 28 trunk steps 4 closing level 0.5262 (factor 1.03): value 0.9000 bound 0.9000 87s

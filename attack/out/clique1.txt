@@ -1,0 +1,7 @@
+beta 2.02 x 0.05 star step 0.0525 trunk steps 4: closing level tuned: value 0.8648 bound 0.8648 (dl 0.002), one step late: 0.9229   hand value 0.8975, tiny star 0.9005
+beta 2.02 x 0.10 star step 0.0525 trunk steps 4: closing level tuned: value 0.8371 bound 0.8371 (dl 0.002), one step late: 0.9009   hand value 0.8889, tiny star 0.9005
+beta 2.02 x 0.20 star step 0.0525 trunk steps 4: closing level tuned: value 0.8342 bound 0.8342 (dl 0.002), one step late: 0.9052   hand value 0.8596, tiny star 0.9005
+beta 2.02 x 0.05 star step 0.0263 trunk steps 4: closing level tuned: value 0.8910 bound 0.8910 (dl 0.002), one step late: 0.9231   hand value 0.8975, tiny star 0.9005
+beta 2.02 x 0.10 star step 0.0263 trunk steps 4: closing level tuned: value 0.8633 bound 0.8633 (dl 0.002), one step late: 0.9272   hand value 0.8889, tiny star 0.9005
+beta 2.02 x 0.20 star step 0.0263 trunk steps 4: closing level tuned: value 0.8489 bound 0.8489 (dl 0.002), one step late: 0.9064   hand value 0.8596, tiny star 0.9005
+beta 2.02 x 0.05 star step 0.0263 trunk steps 8: closing level tuned: value 0.8910 bound 0.8910 (dl 0.002), one step late: 0.8939   hand value 0.8975, tiny star 0.9005

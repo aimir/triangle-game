@@ -1,0 +1,12 @@
+beta 2.02 trunk XR x 0.15 y 0.08 star steps 28 trunk steps 4 closing level 0.6135 (factor 1.045): value 0.9018 bound 0.9000 55s
+beta 2.02 trunk XR x 0.15 y 0.08 star steps 28 trunk steps 4 closing level 0.6047 (factor 1.03): value 0.9000 bound 0.9000 55s
+beta 2.02 trunk XR x 0.25 y 0.08 star steps 28 trunk steps 4 closing level 0.5339 (factor 1.045): value 4.0386 bound 0.9000 80s
+beta 2.02 trunk XR x 0.25 y 0.08 star steps 28 trunk steps 4 closing level 0.5262 (factor 1.03): value 2.7884 bound 0.9000 80s
+beta 2.02 trunk XR x 0.40 y 0.08 star steps 28 trunk steps 4 closing level 0.4143 (factor 1.045): value 0.9000 bound 0.9000 73s
+beta 2.02 trunk XR x 0.15 y 0.15 star steps 28 trunk steps 4 closing level 0.5181 (factor 1.045): value 0.9000 bound 0.9000 50s
+beta 2.02 trunk XR x 0.25 y 0.15 star steps 28 trunk steps 4 closing level 0.4441 (factor 1.045): value 0.9000 bound 0.9000 48s
+beta 2.02 trunk XR x 0.40 y 0.15 star steps 28 trunk steps 4 closing level 0.3330 (factor 1.045): value 0.9043 bound 0.9000 45s
+beta 2.02 trunk XR x 0.40 y 0.15 star steps 28 trunk steps 4 closing level 0.3283 (factor 1.03): value 0.9008 bound 0.9000 34s
+beta 2.02 trunk XR x 0.15 y 0.03 star steps 28 trunk steps 4 closing level 0.7076 (factor 1.045): value 0.9000 bound 0.9000 64s
+beta 2.02 trunk XR x 0.25 y 0.03 star steps 28 trunk steps 4 closing level 0.6213 (factor 1.045): value 0.9000 bound 0.9000 77s
+beta 2.02 trunk XR x 0.40 y 0.03 star steps 28 trunk steps 4 closing level 0.4919 (factor 1.045): value 0.9000 bound 0.9000 60s

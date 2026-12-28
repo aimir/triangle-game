@@ -1,0 +1,6 @@
+beta 2 seed 102 K 4+2 mu0 0.02 l0 0.1 h 0.1 any M0 0.1 sp 0: start 1 value | masses [0.064, 0.628, 0.272, 0.036, 0.0, 0.0]
+  value(bound) at steps h,h/2,h/4: 0.7673(0.7673) 0.7708(0.7693) 0.7728(0.7728)  exact star 1.0000
+  branch known in advance (h/2): largest value 0.7708 over 3 branches
+beta 2.005 seed 103 K 5+1 mu0 0.01 l0 0.1 h 0.1 any M0 0.15 sp 0: start 2 v | masses [0.01, 0.049, 0.151, 0.016, 0.774, 0.0]
+  value(bound) at steps h,h/2,h/4: 0.7091(0.7091) 0.7090(0.7090) 0.7090(0.7087)  exact star 0.9501
+  branch known in advance (h/2): largest value 0.7023 over 3 branches

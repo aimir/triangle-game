@@ -1,0 +1,8 @@
+masses 0.50 0.25 0.25 steps x1: treelp 0.1726, ptree 0.1714
+masses 0.50 0.25 0.25 steps x2: treelp 0.1718, ptree 0.1713
+masses 0.30 0.10 0.60 steps x1: treelp 0.1247, ptree 0.1230
+masses 0.30 0.10 0.60 steps x2: treelp 0.1234, ptree 0.1226
+masses 0.30 0.30 0.40 steps x1: treelp 0.1127, ptree 0.1111
+masses 0.30 0.30 0.40 steps x2: treelp 0.1118, ptree 0.1110
+masses 0.10 0.10 0.80 steps x1: treelp 0.4446, ptree 0.4431
+masses 0.10 0.10 0.80 steps x2: treelp 0.4504, ptree 0.4497

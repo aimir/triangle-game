@@ -1,0 +1,5 @@
+beta 2.02 trunk XY x 0.39 y 0.56 star steps 14 trunk steps 6 closing level 0.4709 (factor 1.06): value 0.9028 bound 0.9000 106s
+beta 2.02 trunk XY x 0.39 y 0.56 star steps 14 trunk steps 6 closing level 0.4455 (factor 1.003): value 0.9000 bound 0.9000 124s
+beta 2.02 trunk XY x 0.25 y 0.25 star steps 14 trunk steps 6 closing level 0.1534 (factor 1.06): value 0.9000 bound 0.9000 30s
+beta 2.02 trunk XY x 0.08 y 0.40 star steps 14 trunk steps 6 closing level 0.2434 (factor 1.06): value 0.9000 bound 0.9000 52s
+beta 2.02 trunk XY x 0.15 y 0.60 star steps 14 trunk steps 6 closing level 0.4177 (factor 1.06): value 0.9000 bound 0.9000 68s

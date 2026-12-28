@@ -1,0 +1,8 @@
+beta 2.02 trunk XY x 0.03 y 0.03: value 0.9000 bound 0.9000 closing level 0.0171 44s 
+beta 2.02 trunk XY x 0.03 y 0.08: value 0.9000 bound 0.9000 closing level 0.95 43s 
+beta 2.02 trunk XY x 0.03 y 0.15: value 0.9000 bound 0.9000 closing level 0.95 34s 
+beta 2.02 trunk XY x 0.03 y 0.25: value 0.9000 bound 0.9000 closing level 0.95 19s 
+beta 2.02 trunk XY x 0.03 y 0.40: value 0.9000 bound 0.9000 closing level 0.95 17s 
+beta 2.02 trunk XY x 0.08 y 0.03: value 0.9000 bound 0.9000 closing level 0.95 36s 
+beta 2.02 trunk XY x 0.08 y 0.08: value 0.9000 bound 0.9000 closing level 0.0416 17s 
+beta 2.02 trunk XY x 0.08 y 0.15: value 0.9000 bound 0.9000 closing level 0.95 53s 

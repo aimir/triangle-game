@@ -1,0 +1,15 @@
+beta 2.02 trunk XX x 0.03 y 0.03: value 0.9000 bound 0.9000 closing level 0.0171 46s 
+beta 2.02 trunk XX x 0.03 y 0.08: value 0.9000 bound 0.9000 closing level 0.015 7s 
+beta 2.02 trunk XX x 0.03 y 0.15: value 0.9000 bound 0.9000 closing level 0.015 21s 
+beta 2.02 trunk XX x 0.08 y 0.03: value 0.9000 bound 0.9000 closing level 0.04 22s 
+beta 2.02 trunk XX x 0.08 y 0.08: value 0.9000 bound 0.9000 closing level 0.04 9s 
+beta 2.02 trunk XX x 0.08 y 0.15: value 0.9000 bound 0.9000 closing level 0.04 7s 
+beta 2.02 trunk XX x 0.15 y 0.03: value 0.9000 bound 0.9000 closing level 0.075 18s 
+beta 2.02 trunk XX x 0.15 y 0.08: value 0.9000 bound 0.9000 closing level 0.075 12s 
+beta 2.02 trunk XX x 0.15 y 0.15: value 0.9001 bound 0.9000 closing level 0.075 9s 
+beta 2.02 trunk XX x 0.25 y 0.03: value 0.9000 bound 0.9000 closing level 0.125 8s 
+beta 2.02 trunk XX x 0.25 y 0.08: value 0.9000 bound 0.9000 closing level 0.125 5s 
+beta 2.02 trunk XX x 0.25 y 0.15: value 0.9000 bound 0.9000 closing level 0.125 5s 
+beta 2.02 trunk XX x 0.40 y 0.03: value 0.9000 bound 0.9000 closing level 0.2 6s 
+beta 2.02 trunk XX x 0.40 y 0.08: value 0.9000 bound 0.9000 closing level 0.2 2s 
+beta 2.02 trunk XX x 0.40 y 0.15: value 0.9000 bound 0.9000 closing level 0.2079 6s 

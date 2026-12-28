@@ -24,6 +24,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `transfer2/` | A conditional theorem: what one would have to prove to get √2. See item 15 |
 | `smallcase/` | The smallest hard cases of the model, with proofs and searches. See item 16 |
 | `allplays/` | Rules against all plays in the model: one theorem, one unproved candidate rule. See item 17 |
+| `attack/` | Searches for a Maker win against every Breaker answer, with controls. See item 18 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -83,6 +84,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     q/100 others each. Breaker is told nothing and nothing has to be treated alike; the price is that the fraction is tiny. After that point nothing is proved. A rule without parameters ("need first": the vertex
     of lower degree gets only what keeps it as closed as in a single star, the rest protects the other vertex) is proved to keep every degree below q, but not to stop triangles. It has survived all fine-step searches so far, while
     seven other simple rules lose when several sets are large. Written by one AI agent and re-derived by a second one, not checked by a person.
+18. **Looking for a Maker win against every answer** (`attack/`). Undecided. In the model, at q²/n = 2.02, Maker makes one large play in small steps and may launch any of nine star attacks after each step; Breaker does not know which.
+    For all 55 choices of the set sizes tried there is a Breaker answer that does as well as against a single star. That is numerical, for three large sets, one value of q²/n and one step size. The deterministic game of item 15 lets Maker
+    make one vertex look more closed than it is; Breaker can bound the real threats there, so this is a gap in the argument and not a known Maker win, but it is not repaired yet.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

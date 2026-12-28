@@ -1,0 +1,6 @@
+beta 2.02 trunk XY x 0.03 y 0.08: value 0.9000 bound 0.9000 closing level 0.0409 0s 
+beta 2.02 trunk XY x 0.08 y 0.03: value 0.9000 bound 0.9000 closing level 0.0409 0s 
+beta 2.02 trunk XY x 0.08 y 0.40: value 9.0000 bound 9.0000 closing level None 3s MAKER CANDIDATE
+beta 2.02 trunk XY x 0.15 y 0.25: value 0.9029 bound 0.9029 closing level 0.1397 3s MAKER CANDIDATE
+beta 2.02 trunk XY x 0.25 y 0.15: value 0.9029 bound 0.9029 closing level 0.1397 4s MAKER CANDIDATE
+beta 2.02 trunk XY x 0.40 y 0.08: value 9.0000 bound 9.0000 closing level None 3s MAKER CANDIDATE

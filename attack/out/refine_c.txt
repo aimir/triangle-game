@@ -1,0 +1,6 @@
+beta 2.005 seed 104 K 4 res 0 hs 0.02 hm 0.1 mu0 0.02: start 1 base 0.9432 | masses [0.161, 0.55, 0.154, 0.135, 0.0]
+  value(bound) at steps h,h/2,h/4: 0.9489(0.9489) 0.9489(0.9489) 0.9489(0.9489)  exact star 0.9501
+  branch known in advance (h/2): largest value 0.9489 over 7 branches
+beta 2.005 seed 204 K 3 res 1 hs 0.02 hm 0.1 mu0 0.02: start 5 base 0.9436 | masses [0.271, 0.152, 0.577, 0.0]
+  value(bound) at steps h,h/2,h/4: 0.9488(0.9488) 0.9490(0.9490) 0.9490(0.9490)  exact star 0.9501
+  branch known in advance (h/2): largest value 0.9490 over 2 branches

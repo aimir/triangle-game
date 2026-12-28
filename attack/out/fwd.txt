@@ -1,0 +1,15 @@
+beta 2.02 first tree, line 1 largest S at an open played pair, two step sizes 1.0004 1.0002
+beta 2.02 first tree, line 3 largest S at an open played pair, two step sizes 0.6655 0.6669
+beta 2.02 first tree, line 4 largest S at an open played pair, two step sizes 0.7509 0.7514
+beta 2.02 first tree, line 2 largest S at an open played pair, two step sizes 0.6655 0.6669
+beta 2.1 first tree, line 1 largest S at an open played pair, two step sizes 1.0004 1.0002
+beta 2.1 first tree, line 3 largest S at an open played pair, two step sizes 0.6655 0.6669
+beta 2.1 first tree, line 4 largest S at an open played pair, two step sizes 0.7285 0.7288
+beta 2.1 first tree, line 2 largest S at an open played pair, two step sizes 0.6655 0.6669
+beta 2.3 first tree, line 1 largest S at an open played pair, two step sizes 0.7776 0.7801
+beta 2.3 first tree, line 3 largest S at an open played pair, two step sizes 0.5799 0.5824
+beta 2.3 first tree, line 4 largest S at an open played pair, two step sizes 0.5961 0.5972
+beta 2.3 first tree, line 2 largest S at an open played pair, two step sizes 0.5799 0.5824
+tiny star beta 1.95 1.0005 exact 1.0000
+tiny star beta 2.02 0.8980 exact 0.9005
+tiny star beta 2.05 0.8420 exact 0.8438

@@ -57,6 +57,10 @@ In the rows without a real failure the values stay below or go down to 1 - zeta 
 
 A second AI agent re-derived both tex files step by step and found no gap; no person has checked them. It also ran `constants.py` on finer grids (up to 400/2000/12000 cells, all conditions hold), recomputed (C6), (C7) with its own sampling (needed D = 1.651, assumed 1.7), and ran new random searches at beta = 2.005: rule G at mass .075 gives .939 at the finest step, FF at star mass .665 .918, D' .59, and the control "own bulk pairs only" at star mass .5 fails with 1.135.
 
+## Correction
+
+`treelp.py` treats everything after a closed pair as void, so Breaker can cancel later attacks by closing a cheap pair early. Maker could often still launch them. The values of `treelp.py` quoted above (.15 to .55, and .18 for the schedule on which rule G fails) are therefore too kind to Breaker. See `../attack/NOTES.md`, Section 2. The theorems and the forward simulations do not use this program.
+
 ## Gaps, stated plainly
 
 * Theorems 1 and 2 of `stars.tex` assume more than their headings say: the star sets are fixed from the start and are never joined to each other. So Maker may not take a new star centre out of the part of the bulk that he has already played on (such a centre would start with density to the older stars). For total special mass <= .075 `smallactive.tex` does cover this.

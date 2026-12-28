@@ -1,0 +1,14 @@
+beta 2.02 z 0.1 |A| 0.15 l 0.15: special v 0.6524 (bound 0.6524), ordinary v 0.4513
+beta 2.02 z 0.1 |A| 0.15 l 0.40: special v 0.3952 (bound 0.3952), ordinary v 0.3952
+beta 2.02 z 0.3 |A| 0.15 l 0.15: special v 0.5541 (bound 0.5541), ordinary v 0.4006
+beta 2.02 z 0.3 |A| 0.15 l 0.40: special v 0.3952 (bound 0.3952), ordinary v 0.3952
+beta 2.02 z 0.6 |A| 0.15 l 0.15: special v 0.5000 (bound 0.5000), ordinary v 0.5000
+beta 2.02 z 0.6 |A| 0.15 l 0.40: special v 0.5000 (bound 0.5000), ordinary v 0.5000
+largest value 0.6524, exact star 0.9005
+beta 2.02 z 0.1 |A| 0.40 l 0.15: special v 0.2360 (bound 0.2360), ordinary v 0.1268
+beta 2.02 z 0.1 |A| 0.40 l 0.40: special v 0.2373 (bound 0.2373), ordinary v 0.1214
+beta 2.02 z 0.3 |A| 0.40 l 0.15: special v 0.2354 (bound 0.2354), ordinary v 0.2000
+beta 2.02 z 0.3 |A| 0.40 l 0.40: special v 0.2373 (bound 0.2373), ordinary v 0.2000
+beta 2.02 z 0.6 |A| 0.40 l 0.15: special v 0.5000 (bound 0.5000), ordinary v 0.5000
+beta 2.02 z 0.6 |A| 0.40 l 0.40: special v 0.5000 (bound 0.5000), ordinary v 0.5000
+largest value 0.5000, exact star 0.9005
