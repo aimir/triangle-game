@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\br}[1]{\langle #1\rangle}\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}\newcommand{\one}{\mathbf 1}\newcommand{\tD}{\tilde D}
+\newcommand{\cP}{\mathcal P}\newcommand{\bh}{\bar h}\newcommand{\sm}{\mu}
+\newcommand{\mt}[2]{#1~\textup{[\texttt{#2}]}}
+\allowdisplaybreaks
+\title{The board without a limit\\[1mm]\large A finite version of Part II}
+\author{written by AI agents}\date{}
+\begin{document}\maketitle\sloppy
+
+\section{What this text is about}
+The \emph{main text} is the draft \texttt{simplify/v2/sqrt2.tex}. Its Part II carries the inequality of Part I (Theorem 2 there, label \texttt{A:main}) over to the board. For this it lets $n\to\infty$: Breaker's free claims become a limit of dense graphs, a row becomes a family of measures on pairs of clocks, and for the critical vertex $x^*$ one takes conditional expectations. This is short on paper, but it needs a lot of machinery: compactness of kernels in the cut norm, measures that depend on a parameter, disintegration, a common path for two clocks that may jump.
+
+Here we show that the limit is not needed. We stay on one board with a fixed large $n$, cut the clocks into finitely many cells, and cut the vertex set into finitely many classes on which all densities are nearly constant. The averages over the classes satisfy the conditions (R1)--(R4) of Part I up to small errors. In a last step the errors are removed, and Theorem 2 of the main text is used \emph{exactly as it is stated there}, for a finite probability space and for rows with finitely many plays.
+
+Three ideas make this work.
+\begin{itemize}
+\item \emph{The pair inequality is proved on the board} (Section \ref{s:pair}). The limit proof of (R3) and (R4) follows two vertices along a common path of their clocks. Instead we use the weight $\exp(\beta Q_t(x,y))$ itself inside a test, where $Q_t(x,y)$ is the density of the common neighbours of $x$ and $y$. Then the pairs that are closed by threats cancel the growth of the weights, turn by turn. Jumps of the clocks do no harm.
+\item \emph{Breaker knows the classes} (Section \ref{s:cls}). The classes are formed at each checkpoint from the position at this time. So the extra tests for single vertices need only the finitely many classes as test sets. The countable list of cylinder functions, the $\sigma$-algebra of the kinds and Bernstein's theorem are not needed.
+\item \emph{Approximate rows can be repaired} (Section \ref{s:rep}). We use a number $\beta'$ with $2<\beta'<\beta$ in Part I. The free claims that this leaves over pay for all errors.
+\end{itemize}
+
+\noindent\textbf{What stays and what goes.} The numbers are those of the PDF of the main text (commit \texttt{5147fca}); the labels are those of its source.
+\begin{center}\small\begin{tabular}{p{8.2cm}|p{6.6cm}}
+in the main text&here\\\hline
+Sections 6--9: critical time, calibration (Theorem 9 [\texttt{B:cal}]), strategy, Lemmas 10--12&stay; slow sequences become constants\\
+Lemma 13 [\texttt{B:rep}]&stays, with weights added (Lemma \ref{l:rep})\\
+Lemma 14 [\texttt{B:bulk}]&stays, without the third balance $\Delta^B$\\
+cylinder functions, shapes; Lemma 15 [\texttt{B:flag}]&replaced by Lemma \ref{l:flag}\\
+Lemma 16 [\texttt{B:last}]&stays with simpler tests, plus one more part (Lemma \ref{l:last})\\
+Section 12, the limit: Lemmas 17--19&not needed\\
+Lemma 20 [\texttt{B:Sup}]&stays (Lemma \ref{l:sup})\\
+Section 13, the marked row: Lemma 21&not needed\\
+Lemma 22 [\texttt{B:pair}]&replaced by Proposition \ref{p:pair}\\
+Proposition 23 [\texttt{B:rows}]&replaced by Propositions \ref{p:sys} and \ref{p:rep}\\
+Section 15, conclusion&stays, shorter (Section \ref{s:end})
+\end{tabular}\end{center}
+
+\noindent\textbf{Status.} This is a draft by the AI agent that works on the formal verification of the proof. A sketch of it was examined by a second AI agent that tried to find an error. It found the idea correct and asked for several repairs, which are made here. The present text, with all details, has not been checked by anybody but its author. No person has checked it, and nothing of it has been formalized. The parts of the main text that are quoted here are taken as they stand.
+
+\section{Setting and constants}\label{s:set}
+We use the notation of Sections 6--10 of the main text. We repeat what is needed often.
+
+$V$ is the vertex set, $|V|=n$, $\beta>2$, $\rho\in(0,1)$, $q=\lceil\sqrt{\beta n}\,\rceil$, $\beta_n=q^2/n\ge\beta$, $\beta_n\to\beta$. In each turn Maker plays one open pair, then Breaker claims at most $(1+\rho)q$ open pairs; so at most $3q$ pairs are closed per turn. $N_t(x)$, $O_t(x)$ are the sets of Maker neighbours and of open partners of $x$ at the start of turn $t$, $\la_t(x)=|N_t(x)|/q$, and
+\[S_t(x,y)=\tfrac1q\big(|N_t(x)\cap O_t(y)|+|N_t(y)\cap O_t(x)|\big)\]
+for an open pair $xy$. In turn $t$, after Maker's play $e_t$, Breaker claims all threats, then he makes $f_t=q(1-S_t(e_t))$ \emph{free} claims, and at most $\rho q$ other ones. A free claim $xy$ of turn $T$ has the weight $g(xy)=g_T=n/(qf_T)$. If Maker plays $xk$, the pairs $xy$ with $y\in N_t(k)\cap O_t(x)$ are threats; we say that they are closed \emph{by a play at $x$}.
+
+$\tD_t(x,y)=g(xy)$ if $xy$ is a free claim of a turn $<t$, and $0$ otherwise. The clock of $x$ is $c_x(t)=\frac t{nq}+\frac{|N_t(x)|}q+\frac{n-1-|O_t(x)|}n$. If $xy$ is closed in turn $T$, then $c^x(xy)=c_x(T)$. The strip bound says that for every $x$ at most $(b-a)n+3q$ pairs $xy$ are closed with $a<c^x(xy)\le b$. (Pairs $x=y$ change averages by $O(\frac1n)$; we do not mention them.)
+
+\medskip\noindent\textbf{A change of $\zeta$.} Let
+\[\beta'=1+\tfrac\beta2\in(2,\beta),\qquad\kappa=\frac\beta{\beta'}-1>0,\qquad\zeta=\sqrt{1-2/\beta'} .\]
+In the main text $\zeta=\sqrt{1-2/\beta}$. With our smaller $\zeta$ we take $\delta=\delta(\zeta)$ from Theorem 2, $\bh(x)=h(\min(x,1-\frac\zeta2))$, $\eta=\min(\frac3{32},\frac\zeta8)$, $C_0=\frac1{\eta\beta}$, $\Lambda=2C_0$, $T_1=3C_0+2$ by the formulas of the main text. The arguments of Section 6 there hold for every $\zeta\in(0,1)$. So we have again: $t^*$ is the first time at which some open pair has $Z_t=S_t+\max(\bh(\la_t(x)),\bh(\la_t(y)))\ge1-\frac\delta2$ (or the end of the game), and before $t^*$ all open pairs satisfy
+\begin{equation}\label{hyp}1-S_t(x,y)\ \ge\ \max\big(\bh(\la_t(x)),\bh(\la_t(y)),\eta\big),\end{equation}
+so that $g\le C_0$. By Lemma 10 [\texttt{B:sets}] there are at most $C_0nq$ turns before $t^*$, $|N_t(x)|\le\Lambda q$, and all clocks are at most $T_1$.
+
+\medskip\noindent\textbf{Constants.} We choose numbers one after the other. Each may depend on the ones before it, and none of them depends on $n$:
+\begin{gather*}R\ \text{(cells per unit of the clock)},\quad\gamma\ \text{(quality of the classes)},\quad M\ \text{(number of classes)},\\\xi\ \text{(flags)},\quad\nu\ \text{(length of a window)} .\end{gather*}
+$C$ denotes constants that depend only on $\beta$ and $\rho$. We write $o(1)$ for a quantity that is bounded by a function of $n$ and these constants which tends to $0$ for $n\to\infty$; it does not depend on the course of the game. As in the main text $\eps_n\to0$ depends only on $n,\beta,\rho$, not on $R,\gamma,M,\xi,\nu$, and may be enlarged finitely many times.
+
+\medskip\noindent\textbf{Cells.} Let $b_i=\frac iR$ for $0\le i\le N:=\lceil T_1R\rceil$, $I_1=[0,b_1]$ and $I_i=(b_{i-1},b_i]$ for $i\ge2$. For a time $s\le t^*$ and $x,y\in V$ let
+\begin{itemize}
+\item $D^{ij}_s(x,y)=g(xy)$ if $xy$ is a free claim of a turn $<s$ with $c^x(xy)\in I_i$ and $c^y(xy)\in I_j$, and $0$ otherwise;
+\item $H^i_s(x,y)=0$ if $xy$ was closed in a turn $<s$ with $c^x(xy)\le b_i$, and $1$ otherwise;
+\item $\tau^s_x(b)=\frac1{nq}\max\{t\le s:c_x(t)\le b\}$, the time at which the clock of $x$ passes $b$.
+\end{itemize}
+So the first index belongs to the clock of the first vertex, and $D^{ij}_s(x,y)=D^{ji}_s(y,x)$. For $s=t^*$ we omit the index $s$. Let $D^{\le i}=\sum_{i'\le i}\sum_jD^{i'j}$, $D^{\le0}=0$, $H^0=1$.
+
+\medskip\noindent\textbf{Strategy.} Steps (1)--(6) are those of Section 8 of the main text, with constants in place of the slow sequences: the checkpoints are $s_w=\lceil w\,\nu nq\rceil$, and in the definition of a fast pair we use $\theta=\nu^{1/4}$ and $\sigma=\nu^{1/3}$. Only the definition of a flag changes (Section \ref{s:flag}). Theorem 9 (calibration), Lemma 10, Lemma 11 (loads) and Lemmas 13, 14 do not depend on these numbers. Lemma 12 (fast partners) holds with $\nu,\theta,\sigma$ in place of $\delta_n,\theta_n,\sigma_n$ if $\nu$ is small and $n$ is large: its proof uses only that the number $C\nu^{2/3}q$ of full plays satisfies $C\nu^{2/3}q+3\le\min(\sigma,\theta)q=\nu^{1/3}q$.
+
+We shall use Lemma 11(b) in this form: if $xk$ is open after turn $t$, then the sets $N_t(k)\cap O_t(x)$ and $N_{t+1}(k)\cap O_{t+1}(x)$ differ in at most $6q/\ln^2n$ elements. (Use it for $Y$ the set of the elements that are lost, and for $Y$ the set of the new ones.)
+
+\section{Maker's neighbourhoods, with weights}\label{s:nbh}
+Lemma 13 [\texttt{B:rep}] says: for fixed $x$ and $Y$ and for almost all $k$, the set $N_t(k)$, seen inside $O_{t'}(x)\cap Y$, has the size that $\tD_t(k,\cdot)$ predicts. In the next section the elements $y$ have weights that grow with the time. The proof of Lemma 13 gives this, too, because only the times matter at which $y$ enters and leaves the set.
+\begin{lemma}\label{l:rep} For each $y\in V$ let $r_y$ be a time and $\varphi_y$ a nondecreasing function of the time with values in $[0,1]$. They may depend on the whole course of the game. Then
+\[\sum_{k\in V}\ \max_{t,t'\le t^*}\Big|\frac1q\sum_{\substack{y\in N_t(k)\\t'<r_y}}\varphi_y(t')-\frac1n\sum_{y:\,t'<r_y}\tD_t(k,y)\,\varphi_y(t')\Big|\ \le\ \eps_nn .\]\end{lemma}
+Lemma 13 is the case where $\varphi_y$ is constant, $1$ on $Y$ and $0$ outside, and $r_y=1+{}$the turn in which $xy$ is closed; then $t'<r_y$ means $y\in O_{t'}(x)$.
+\begin{proof} First let $\varphi_y(t')=\one[a_y\le t']$ with times $a_y$, and $Y_{t'}=\{y:a_y\le t'<r_y\}$. For every $k$ let $(t_k,t_k')$ be a pair of times at which the maximum is attained, and $\epsilon_k=\pm1$ the sign of the difference there. Test, for $k\ne y$:
+\[F_t(\{k,y\})=\tfrac12\big(\epsilon_k\one[t<t_k]\one[y\in Y_{t_k'}]+\epsilon_y\one[t<t_y]\one[k\in Y_{t'_y}]\big).\]
+The parameters are the numbers $a_y,r_y,t_y,t_y',\epsilon_y$ for all $y$. There are at most $n^{Cn}$ values, and $V_F\le2n$. So this is a bulk test, and (11) [\texttt{B:C2}] of Theorem 9, divided by $n$, is the claim.
+
+In general $\varphi_y(t')=\int_0^1\one[\varphi_y(t')>u]\dd u$, and for each $u$ we have $\varphi_y(t')>u$ if and only if $t'\ge a_y(u)$ for some time $a_y(u)$. Use the first case for each $u$ and integrate; the maximum of an integral is at most the integral of the maxima.\end{proof}
+
+\section{A pair is closed by its common neighbours}\label{s:pair}
+For $x,y\in V$ let
+\[Q_t(x,y)=\frac1n\sum_{z\in V}\tD_t(x,z)\tD_t(y,z)\ \in[0,C_0^2],\qquad W_t(x,y)=\exp(\beta_nQ_t(x,y))\in[1,e^B],\]
+where $B=2\beta C_0^2$ (and $n$ is so large that $\beta_n\le2\beta$).
+In the group picture every common neighbour closes the pair at a constant rate, and an open pair has survived all of them. So one expects that the share of the open pairs is at most $\exp(-\beta Q)$. The next proposition says this for all large sets of pairs. The times $t_x$ allow us to stop the clock of every $x$ separately.
+\begin{proposition}\label{p:pair} For all $X,Y\subset V$ and all times $t_x\le t^*$ $(x\in X)$
+\[\sum_{x\in X}\ \sum_{y\in Y\cap O_{t_x}(x)}W_{t_x}(x,y)\ \le\ |X||Y|+\eps_nn^2 .\]\end{proposition}
+\begin{proof} For $T\le t^*$ let $\Phi_T$ be the sum of $W_{T_x}(x,y)$ over all $x\in X$, $y\in Y\cap O_{T_x}(x)$, where $T_x=\min(T,t_x)$. Then $\Phi_0\le|X||Y|$, since $Q_0=0$, and the left side is $\Phi_{t^*}$. Let us see how $\Phi$ changes in turn $t$. All sums over $(x,y)$ are over $x\in X$, $y\in Y$ with $t<t_x$.
+\begin{equation}\label{p1}\Phi_{t+1}-\Phi_t=-\sum_{xy\text{ closed in turn }t}W_t(x,y)+\sum_{y\in O_{t+1}(x)}\big(W_{t+1}(x,y)-W_t(x,y)\big).\end{equation}
+In the first sum we keep only the threats. In the second sum let $u_t(x)\le q$ be the number of free claims at $x$ in turn $t$; $\sum_xu_t(x)\le2q$. The growth of $Q$ is
+\[\Delta Q(x,y)=\frac1n\sum_z\big(\Delta(x,z)\,\tD_t(y,z)+\tD_t(x,z)\,\Delta(y,z)+\Delta(x,z)\Delta(y,z)\big),\qquad\Delta=\tD_{t+1}-\tD_t .\]
+It is at most $\frac Cn(u_t(x)+u_t(y))$. So $\sum_{x,y}\Delta Q(x,y)^2\le\frac C{n^2}\cdot n\sum_xu_t(x)^2\le\frac{Cq^2}n\le C$, and the third product contributes to $\sum_{x,y}\Delta Q$ at most $\frac{C_0^2}n\sum_zu_t(z)^2\le C$. As $W_{t+1}\le W_t(1+\beta_n\Delta Q+C\Delta Q^2)$, the second sum in \eqref{p1} is at most
+\[\frac{\beta_ng_t}n\sum_{\{x,k\}\text{ free claim of turn }t}\big(a'_t(x,k)+a'_t(k,x)+b'_t(x,k)+b'_t(k,x)\big)+C,\]
+where
+\begin{align*}
+a'_t(x,k)&=\one[x\in X,\,t<t_x]\sum_{y\in Y\cap O_t(x)}\tD_t(k,y)W_t(x,y),\\
+b'_t(x,k)&=\one[x\in Y]\sum_{y\in X\cap O_t(x),\,t<t_y}\tD_t(k,y)W_t(x,y).
+\end{align*}
+Here $a'$ belongs to the claims at the first vertex of the pair, and $b'$ to those at the second one. All turns together give the error $C\cdot C_0nq=o(n^2)$.
+
+Now we look at the threats. If Maker plays $\{x,k\}$, he creates the threats $xy$ with $y\in N_t(k)\cap O_t(x)$ and the threats $ky$ with $y\in N_t(x)\cap O_t(k)$. So the first sum in \eqref{p1} is at least $a_t(x,k)+a_t(k,x)+b_t(x,k)+b_t(k,x)$ with
+\begin{align*}
+a_t(x,k)&=\one[x\in X,\,t<t_x]\sum_{y\in Y\cap O_t(x)\cap N_t(k)}W_t(x,y),\\
+b_t(x,k)&=\one[x\in Y]\sum_{y\in X\cap O_t(x)\cap N_t(k),\,t<t_y}W_t(x,y).
+\end{align*}
+Test:
+\[F_t(\{x,k\})=\frac1{4\Lambda qe^B}\big(a_t(x,k)+a_t(k,x)+b_t(x,k)+b_t(k,x)\big),\]
+cut off at $1$; since $|N_t(k)|\le\Lambda q$, the cut-off never takes effect before $t^*$. It is known before turn $t$, up to the parameters $X,Y,(t_x)$, which have at most $n^{Cn}$ values. Its movement on the pairs that stay open is small enough for a bulk test, $V_F\le Cnq/\ln^2n$:
+\begin{itemize}
+\item the indicators $\one[t<t_x]$ change at most $n$ times, and each time $F$ changes by at most $1$;
+\item the sets $N_t(k)\cap O_t(x)$ change by at most $6q/\ln^2n$ elements per turn (Lemma 11(b)), so they change $F$ by at most $C/\ln^2n$ per turn;
+\item $Q_t(x,y)$ grows by at most $Cq/n$ per turn, so the weights change $F$ by at most $Cq/n$ per turn, together $C\cdot C_0nq\cdot\frac qn\le Cn$.
+\end{itemize}
+Thus (11) [\texttt{B:C2}], multiplied with $4\Lambda qe^B\cdot\frac qn\le C$, gives for the plays $e_t=\{x_t,k_t\}$
+\begin{multline*}\sum_{t}\big(a_t(x_t,k_t)+a_t(k_t,x_t)+b_t(x_t,k_t)+b_t(k_t,x_t)\big)\\\ge\ \frac qn\sum_{\{x,k\}\text{ free}}g_T\big(a_T(x,k)+a_T(k,x)+b_T(x,k)+b_T(k,x)\big)-o(n^2),\end{multline*}
+where $T$ is the turn of the claim. Finally we use Lemma \ref{l:rep} for each fixed $x$, with $\varphi_y(t)=e^{-B}W_t(x,y)$ on $Y$ (for $a$) or on $X$ (for $b$) and $0$ elsewhere. This is nondecreasing in $t$. The time $r_y$ is $1+{}$the turn in which $xy$ is closed, for $b$ the minimum of this and $t_y$. With $t'=t$ we get
+\[\sum_{k}\max_t\Big|\frac1qa_t(x,k)-\frac1na_t'(x,k)\Big|\le e^B\eps_nn,\qquad\text{and the same for }b .\]
+So on the right side we may write $\frac qng_T\cdot\frac qna'_T=\frac{\beta_ng_T}na'_T$ for $\frac qng_Ta_T$, and the same for $b$. Every pair $xk$ is claimed at most once, so the error is at most $\frac qnC_0\cdot q\cdot\sum_xe^B\eps_nn\le C\eps_nn^2$. Now the threats and the growth of the weights cancel, and $\Phi_{t^*}\le\Phi_0+C\eps_nn^2+o(n^2)$. All these errors depend only on $n,\beta,\rho$.\end{proof}
+
+\section{Classes of vertices}\label{s:cls}
+For $W:V^2\to\mathbb R$ let $\|W\|_\square=\max_{X,Y\subset V}\frac1{n^2}\big|\sum_{x\in X,y\in Y}W(x,y)\big|$. Then $\frac1{n^2}|\sum u(x)W(x,y)v(y)|\le4\|W\|_\square$ for all $u,v:V\to[-1,1]$. For a partition $\cP$ of $V$ let $W_\cP(x,y)$ be the average of $W$ over $K\times L$, where $K,L$ are the classes of $x,y$.
+\begin{lemma}[Frieze--Kannan]\label{l:fk} Let $W_1,\dots,W_m:V^2\to[0,1]$, let $\cP_0$ be a partition into at most $M_0$ classes, and $\gamma>0$. There is a refinement $\cP$ of $\cP_0$ with at most $M_04^{m/\gamma^2}$ classes and $\|W_a-(W_a)_\cP\|_\square\le\gamma$ for all $a$.\end{lemma}
+\begin{proof} Start with $\cP=\cP_0$. If the inequality fails for some $a$, there are $X,Y$ with $\frac1{n^2}|\sum_{X\times Y}(W_a-(W_a)_\cP)|>\gamma$. Divide every class by $X$ and by $Y$; this gives $\cP'$. The function $\one_{X\times Y}$ is constant on products of classes of $\cP'$. With the norm $\|U\|_2^2=\frac1{n^2}\sum U^2$ we have $\|(W_a)_{\cP'}\|_2^2-\|(W_a)_\cP\|_2^2=\|(W_a)_{\cP'}-(W_a)_\cP\|_2^2>\gamma^2$ by the Cauchy--Schwarz inequality. The sum of $\|(W_a)_\cP\|_2^2$ over all $a$ never decreases, and it is at most $m$. So there are less than $m/\gamma^2$ steps.\end{proof}
+
+\emph{The partition of a checkpoint.} At a checkpoint $s$ let $\cP_0$ be the partition into the sets on which all numbers $\lfloor\tau^s_x(b_i)/\gamma\rfloor$, $1\le i\le N$, are constant; as $\tau\le C_0$, there are at most $(C_0/\gamma+1)^N$ of them. Let $\cP_s$ be the partition of Lemma \ref{l:fk} for the kernels $D^{ij}_s/C_0$ and $H^i_s$ $(1\le i,j\le N)$, chosen by a fixed rule. It has at most $M=M(R,\gamma)$ classes. \emph{At time $s$ Breaker knows $\cP_s$.} This is all that he needs to know about the kinds of vertices.
+
+We shall use the partition of a checkpoint a little later. Let $s^0$ be a checkpoint with $s^0\le t^*\le s^0+2\nu nq+2$, and $\cP=\cP_{s^0}$. In the turns $s^0,\dots,t^*-1$ at most $3q(2\nu nq+2)$ pairs are closed. For $y\in V$ let
+\[\omega_y=\tfrac1n\,\#\{\text{pairs at $y$ closed in the turns }s^0,\dots,t^*-1\},\qquad\text{so }\ \tfrac1n\sum_y\omega_y\le C\nu+o(1).\]
+\begin{lemma}\label{l:avg} Let $W,W'$ be any of the kernels $D^{ij}/C_0$, $D^{\le i}/C_0$, $H^i$ (at time $t^*$), and $v:V\to[-1,1]$. There is $C_R$, depending only on $\beta,\rho,R$, such that with $\gamma_1=C_R(\gamma+\nu)+o(1)$:
+\begin{itemize}
+\item[(a)] $\frac1n\sum_x\big|\frac1n\sum_k(W-W_\cP)(x,k)v(k)\big|\le\gamma_1$, and the same with $(k,x)$ in place of $(x,k)$;
+\item[(b)] $\frac1{n^2}\sum_{x,y}\big|\frac1n\sum_k\big(W(x,k)W'(y,k)-W_\cP(x,k)W'_\cP(y,k)\big)\big|\le2\gamma_1$, and the same with $W'(k,y)$ in place of $W'(y,k)$;
+\item[(c)] $|\tau_x(b_i)-\tau_{x'}(b_i)|\le\gamma+2\nu+o(1)$ for all $i$, if $x,x'$ are in the same class.
+\end{itemize}\end{lemma}
+\begin{proof} The kernels for $s^0$ and for $t^*$ differ only at the pairs closed in between, so $\frac1{n^2}\sum|W-W_{s^0}|\le C\nu+o(1)$, also for the averages over the classes. $D^{\le i}$ is a sum of at most $N^2$ kernels $D^{i'j}$. So $\|W-W_\cP\|_\square\le N^2\gamma+C_R\nu+o(1)$. This gives (a): put a sign $u(x)$ in place of the absolute value. (b) $WW'-W_\cP W'_\cP=(W-W_\cP)W'+W_\cP(W'-W'_\cP)$. In the first term use (a) for each fixed $y$, with $v=W'(y,\cdot)$; in the second one use (a) for each fixed $x$. (c) $\tau^{s^0}_x(b)=\min(\tau_x(b),\frac{s^0}{nq})$ differs from $\tau_x(b)$ by at most $2\nu+o(1)$.\end{proof}
+Note that the errors in (a) and (b) are errors \emph{in total}, for all classes together. They say nothing about one single class, because $\frac1M$ is much smaller than $\gamma$. We have to keep this in mind until the end.
+
+\section{Single vertices}\label{s:flag}
+The propositions so far are about large sets of vertices. The critical vertex $x^*$ is a single one. As in the main text there are two remedies. Vertices with a bad row are flagged at the checkpoints and killed. And in the last two windows, for which no new checkpoint helps, there are tests for each single row.
+
+\emph{Flags.} At a checkpoint $s$ let $R_x(s)$ be the maximum of the following numbers, for all $J\in\cP_s$ and all $i,j\le N$:
+\begin{itemize}
+\item[(F1)] $\frac1n\sum_y\max_{t\le s}\big|\frac1q|N_t(x)\cap O_t(y)|-\frac1n\sum_{k\in O_t(y)}\tD_t(x,k)\big|$;
+\item[(F2)] $-\Delta^F_x(\one_J;I_i,I_j)$ and $-\Delta^A_x(\one_J;I_i)$, the two balances of Section 10 of the main text at time $s$;
+\item[(F3)] $\max_{t\le s}\frac1n\Big(\sum_{y\in J\cap O_t(x)}W_t(x,y)-|J|\Big)$.
+\end{itemize}
+The vertex $x$ is \emph{flagged} at $s$ if $R_x(s)>\xi$.
+\begin{lemma}\label{l:flag} For large $n$ every vertex that is flagged at a checkpoint $s_w$ has no open pair at time $s_{w+1}$ (if $s_{w+1}\le t^*$).\end{lemma}
+\begin{proof} (F1): by Lemma 13 for each $y$, the sum over all $x$ is at most $\eps_nn$. (F2): for fixed $J,i,j$ use Lemma 14 [\texttt{B:bulk}] with $\psi=\one_J$ and $u$ the indicator of the $x$ with a negative balance. (F3): for fixed $J$ let $X$ be the set of the $x$ for which the number is larger than $\xi$, and $t_x\le s$ the time of the maximum. Proposition \ref{p:pair} with $Y=J$ gives $|X|\xi n\le\eps_nn^2$. These statements hold for all sets and all times, so it does no harm that $J$ depends on the course of the game. Together there are at most $C_{R}M\eps_nn/\xi$ flagged vertices. For large $n$ this is at most $\frac{\rho\beta}{20}\nu n$, since all numbers except $\eps_n$ are constants. The rest is as in Lemma 15 [\texttt{B:flag}]: these vertices have at most $\frac{\rho\beta}{20}\nu n^2$ pairs, and step (5) claims $\frac{\rho q}8$ of them per turn.\end{proof}
+
+\emph{The last two windows.} From now on let $x$ be a vertex that has an open pair at time $t^*$. Let $s_w<t^*\le s_{w+1}$, $s^0=s_{\max(w-1,0)}$ and $\cP=\cP_{s^0}$. By Lemma \ref{l:flag} $x$ is not flagged at $s^0$. As in the main text we freeze the data of the partners at $s^0$. For $s^0\le t\le t^*$ let
+\begin{gather*}S^{fr}_t(x,y)=\tfrac1q\big(|N_t(x)\cap O_{s^0}(y)|+|N_{s^0}(y)\cap O^u_t(x)|\big),\\W^{fr}_t(x,y)=\exp\Big(\frac{\beta_n}n\sum_z\tD_t(x,z)\tD_{s^0}(y,z)\Big),\end{gather*}
+where $O^u_t(x)\supseteq O_t(x)$ is the set of Lemma 11(c).
+\begin{lemma}\label{l:last} For all $J\in\cP$ and $i\le N$, where the sums in (b), (c) are only over closings in turns $s^0\le T<t^*$:
+\begin{itemize}
+\item[(a)] for all $y\in V$, $s^0\le t\le t^*$: $\frac1q|(N_t(x)\setminus N_{s^0}(x))\cap O_{s^0}(y)|\le\frac1n\sum_{k\in O_{s^0}(y)}(\tD_t-\tD_{s^0})(x,k)+o(1)$;
+\item[(b)] $\displaystyle\frac1n\sum_{\substack{y\in J:\,xy\text{ free}\\c^x\in I_i}}\Big(1-\beta_ng(xy)\max\big(1-S^{fr}_T(x,y),\,\bh(\la_T(x)),\,\eta\big)\Big)\ \ge\ -C\nu^{1/4}-o(1)$;
+\item[(c)] $\displaystyle\frac1n\#\{y\in J:xy\text{ closed by a play at }x,\,c^x\in I_i\}\ \ge\ \frac{\beta_n}{n^2}\sum_{\substack{k:\ xk\text{ free}\\c^x\in I_i}}g(xk)\sum_{y\in J\cap O_T(x)}\tD_{s^0}(k,y)-o(1)$;
+\item[(d)] for \emph{all} $t\le t^*$: $\displaystyle\ \frac1n\sum_{y\in J\cap O_t(x)}W_t(x,y)\ \le\ \frac{|J|}n+\xi+\frac Cn\sum_{y\in J}\omega_y+o(1)$.
+\end{itemize}\end{lemma}
+\begin{proof} (a)--(c) are Lemma 16 [\texttt{B:last}] with $\psi=\one_J$. The set $J$ is known at $s^0$, and there are at most $n^{C}$ tests. The proof is unchanged. The only new thing is the number $\eta$ in the maximum in (b). It may be added, because $1-S_t(x,k)\ge\eta$ by \eqref{hyp}, just as for $\bh(\la_t(x))$. The error in (b) is $C(\theta+\sigma)+o(1)$ with $\theta=\nu^{1/4}$, $\sigma=\nu^{1/3}$.
+
+(d) For $t\le s^0$ this is (F3). For later times we need one more row test, for each checkpoint $s^0$, each $x$ and each number of a class $J\in\cP_{s^0}$. It vanishes outside the turns $s^0\le t<s^0+2\nu nq+2$, and
+\[F^5_t(xk)=\frac1{\Lambda qe^B}\sum_{y\in J\cap O^u_t(x)\cap N_{s^0}(k)}W^{fr}_t(x,y).\]
+\emph{Movement on pairs that stay open.} By Lemma 11(c) the set $O^u_t(x)$ changes at most $\frac n\ell$ times, each time by less than $\Theta$ elements of $N_{s^0}(k)$. If there are $u_t$ free claims at $x$ in turn $t$, the exponent of $W_t^{fr}$ grows by at most $Cu_t/n$. All free claims at $x$ together are at most $n$. So $V_F\le C+\frac{n\Theta}{\ell q}\le n^{0.42}$, and this is a row test with $\mathrm{err}_F=o(n)$.
+
+Let $\Phi_t=\sum_{y\in J\cap O_t(x)}W_t^{fr}(x,y)$ for $s^0\le t\le t^*$. We follow $\Phi$ as in Proposition \ref{p:pair}, but only with the plays and claims at $x$. In a turn in which $xk$ is played, the pairs $xy$ with $y\in J\cap O_t(x)\cap N_{s^0}(k)$ are closed. We may write $O^u_t(x)$ for $O_t(x)$; by Lemma 11(c) this costs at most $\Lambda q\cdot\frac{2q}{\ln^2n}e^B=o(n)$ for all plays at $x$ together. So by (11) [\texttt{B:C2}] for $F^5$ the closings lower $\Phi$, up to the time $t$, at least by
+\begin{multline*}\frac qn\sum_{\substack{k:\ xk\text{ free}\\s^0\le T<t}}g(xk)\sum_{y\in J\cap O_T(x)\cap N_{s^0}(k)}W^{fr}_T(x,y)-o(n)\\\ge\ \frac{\beta_n}n\sum_{\substack{k:\ xk\text{ free}\\s^0\le T<t}}g(xk)\sum_{y\in J\cap O_T(x)}\tD_{s^0}(k,y)W^{fr}_T(x,y)-o(n).\end{multline*}
+The second step is Lemma \ref{l:rep} with the two times $s^0$ and $T$ and with $\varphi_y(t')=e^{-B}W^{fr}_{t'}(x,y)$ for $y\in J$ (put $\varphi_y(t')=e^{-B}$ for $t'<s^0$; the function is nondecreasing). On the other side a free claim $xk$ of turn $T$ raises the exponent of $W^{fr}(x,y)$ by $\frac{\beta_n}ng(xk)\tD_{s^0}(y,k)$. The terms of second order are at most $\sum_tCn(u_t/n)^2\le Cq=o(n)$. So the free claims raise $\Phi$ at most by the same expression, up to $o(n)$. Hence $\Phi_t\le\Phi_{s^0}+o(n)$, and $\Phi_{s^0}=\sum_{y\in J\cap O_{s^0}(x)}W_{s^0}(x,y)\le|J|+\xi n$ by (F3). Finally $\frac1n\sum_z\tD_t(x,z)(\tD_t-\tD_{s^0})(y,z)\le C_0^2\omega_y$, so $W_t(x,y)\le W_t^{fr}(x,y)+C\omega_y$.\end{proof}
+So Maker's plays at the partners $y$ in the last two windows need no test. They close more pairs, which is good for us, and they add at most $C\nu$ to the common neighbours on average.
+
+For $x,y\in V$ and $i,j\le N$ let
+\[S^\circ(x,y;i,j)=\frac1n\sum_k\big(D^{\le i}(x,k)H^j(y,k)+D^{\le j}(y,k)H^i(x,k)\big).\]
+If $c_x(t)\in I_i$ and $c_y(t)\in I_j$, the strip bound gives
+\begin{equation}\label{cellS}\Big|\frac1n\sum_{k\in O_t(y)}\tD_t(x,k)-\frac1n\sum_kD^{\le i}(x,k)H^j(y,k)\Big|\le\frac CR+o(1).\end{equation}
+Together with Lemma 13, used for both parts of $S_t(x,y)$, we get: there are $d^\circ(x,y)\ge0$ with $\frac1{n^2}\sum_{x,y}d^\circ(x,y)\le o(1)$ and
+\begin{equation}\label{Srep}\big|S_t(x,y)-S^\circ(x,y;i,j)\big|\ \le\ \frac CR+d^\circ(x,y)\qquad\text{if $xy$ is open at time $t\le t^*$, }c_x(t)\in I_i,\ c_y(t)\in I_j .\end{equation}
+For a single vertex we have an upper bound for $S$:
+\begin{lemma}\label{l:sup} Let $x$ be as in Lemma \ref{l:last}. There are $e_y\ge0$ with $\frac1n\sum_ye_y\le\xi+C\nu+o(1)$ such that for all $y$ and all $t\le t^*$ for which $xy$ is open, $S_t(x,y)\le S^\circ(x,y;i,j)+\frac CR+e_y$, where $c_x(t)\in I_i$, $c_y(t)\in I_j$. For $s^0\le t\le t^*$ the same holds with $S_t^{fr}(x,y)$ on the left.\end{lemma}
+\begin{proof} This is Lemma 20 [\texttt{B:Sup}], with \eqref{cellS} at the end. The part $\frac1q|N_t(y)\cap O_t(x)|$ is treated with Lemma 13. The part $\frac1q|N_t(x)\cap O_t(y)|$ is treated with (F1) for $t\le s^0$, and with (F1) at $s^0$ and Lemma \ref{l:last}(a) for $t\ge s^0$; then one replaces $O_{s^0}(y)$ by $O_t(y)$, which costs at most $C_0\omega_y$.\end{proof}
+
+\section{Averages over classes}\label{s:sys}
+Now we collect everything in a finite table of numbers. The indices $a$ of its rows are the classes and one more symbol $*$ for the row of $x^*$. With $m_K=|K|/n$ let
+\begin{equation}\label{avg}\begin{aligned}
+D^{ij}(A,K),\ H^i(A,K)&=\text{averages of $D^{ij}$, $H^i$ over }A\times K,&\tau^i_A&=\min_{x\in A}\tau_x(b_i),\\
+D^{ij}(*,K),\ H^i(*,K)&=\text{averages of $D^{ij}(x^*,y)$, $H^i(x^*,y)$ over }y\in K,&\tau^i_*&=\tau_{x^*}(b_i).
+\end{aligned}\end{equation}
+The next definition lists what we use about these numbers.
+\begin{definition}\label{d:sys} A \emph{system} with the parameters $R$ and $\sm$ consists of a finite set $\cP$ with masses $m_K>0$, $\sum m_K=1$, and of numbers $D^{ij}(a,K)\ge0$, $H^i(a,K)\in[0,1]$, $\tau^i_a\ge0$ for $a\in\cP\cup\{*\}$, $K\in\cP$, $1\le i,j\le N$ ($H^0=1$, $D^{\le0}=0$, $\tau_a^0=0$). Let
+\begin{gather*}
+S(a,K;i,j)=\sum_Zm_Z\big(D^{\le i}(a,Z)H^j(K,Z)+D^{\le j}(K,Z)H^i(a,Z)\big),\\
+\la^i(a)=\sum_Km_KD^{\le i}(a,K),\qquad U^i(a,K)=\sum_{L,j}m_LD^{ij}(a,L)D^{\le j-1}(L,K),\\
+\rho^{ij}(a,K)=\max\big(1-S(a,K;i,j),\ \bh(\la^i(a)),\ \eta\big).
+\end{gather*}
+We call the cells $i$ of $a$ and $j$ of $K$ \emph{compatible} if $\tau_a^{i-1}\le\tau^j_K+\frac1R$ and $\tau_K^{j-1}\le\tau_a^i+\frac1R$; this means that both clocks can be in these cells at the same time. We require:
+\begin{itemize}
+\item[(S1)] $D^{\le N}(a,K)\le C_0$, $\ H^i(a,K)$ is nonincreasing in $i$, and in one cell little happens: $\sum_Km_K(D^{\le i}-D^{\le i-1})(a,K)$ and $\sum_Km_K(H^{i-1}-H^{i})(a,K)$ are at most $\frac CR$.
+\item[(S2)] $0\le\tau_a^i-\tau_a^{i-1}\le\frac2R$. If $D^{ij}(a,K)>0$, then the cells $i$ of $a$ and $j$ of $K$ are compatible.
+\item[(S3)] For all $i$
+\[H^i(a,K)\le1-\beta\sum_{i'\le i}\sum_j\rho^{i'j}(a,K)D^{i'j}(a,K)-\beta\sum_{i'\le i}H^{i'}(a,K)\,U^{i'}(a,K)+e(a,K).\]
+\item[(S4)] For all $i$ and all $j\ge0$ with $\tau^j_K\le\tau_a^i+\frac5R$
+\[H^i(a,K)\le\exp\Big(-\beta\sum_Zm_ZD^{\le i}(a,Z)D^{\le j}(K,Z)\Big)+e'(a,i,K).\]
+\item[(S5)] The numbers $e(a,K),e'(a,i,K)\ge0$ in \textup{(S3), (S4)} are small on average. With
+\[\hat e(a)=\sum_Km_Ke(a,K)+\max_i\sum_Km_Ke'(a,i,K)\]
+we have $\hat e(*)\le\sm$ and $\sum_Am_A\hat e(A)\le\sm$.
+\end{itemize}\end{definition}
+(S3) is (R2) with the plays sorted into cells: the first sum are the free claims, the second one the hits. (S4) will give (R3) and (R4).
+\begin{proposition}\label{p:sys} Let $x^*$ be a vertex with an open pair at time $t^*$, and $s^0,\cP$ as in Section \ref{s:flag}. If $\gamma+2\nu\le\frac1{2R}$ and $n$ is large, the numbers \eqref{avg} form a system with
+\[\sm\ \le\ \frac CR+C_R\,\gamma+C_M\big(\xi+\nu^{1/4}\big)+o(1),\]
+where $C_R$ depends only on $\beta,\rho,R$ and $C_M$ only on $\beta,\rho,R,M$.\end{proposition}
+\begin{proof} (S1) is the strip bound, and $\tD\le C_0$.
+
+(S2) The clock grows by at least $\frac1{nq}$ per turn. So $\tau_x(b_i)-\tau_x(b_{i-1})\le\frac1R+\frac1{nq}$ for every $x$, and the same is true for the minima. If $xy$ is claimed in turn $T$ with $c_x(T)\in I_i$, $c_y(T)\in I_j$, then
+\begin{equation}\label{comp}\tau_x(b_{i-1})\le\tfrac T{nq}\le\tau_x(b_i),\qquad\tau_y(b_{j-1})\le\tfrac T{nq}\le\tau_y(b_j).\end{equation}
+By Lemma \ref{l:avg}(c) $\tau_x(b_i)$ differs from the minimum over the class by at most $\frac1R$. So the cells are compatible.
+
+\emph{(S3) for a class $A$.} For $x\in A$, $y\in K$ the pair is closed with $c^x\le b_i$ at least if it is a free claim, or closed by a play at $x$, with $c^x\in I_{i'}$ for some $i'\le i$. So $1-H^i(A,K)$ is at least the share of these pairs.
+
+\emph{Free claims.} Use Lemma 14 [\texttt{B:bulk}] for $\Delta^F$ with $u=\one_A$, $\psi=\one_K$, at the time $t^*$, for the cells $I_{i'},I_j$. The number of these free claims is at least $\beta_n\sum g(xy)(1-S_T(x,y))-\eps_nn^2$, where the sum is over the same claims. By \eqref{hyp} we may write $\max(1-S_T(x,y),\bh(\la_T(x)),\eta)$ for $1-S_T(x,y)$. Now we replace $S_T(x,y)$ by $S^\circ(x,y;i',j)$ with \eqref{Srep}, then $S^\circ(x,y;i',j)$ by $S(A,K;i',j)$ with Lemma \ref{l:avg}(b). By \mt{(17)}{B:lev} $\la_T(x)=\frac1n\sum_k\tD_T(x,k)+o(1)$, and this differs from $\la^{i'}(A)$ by at most $\frac CR+o(1)$ and the error of Lemma \ref{l:avg}(a) with $v=1$. The result is
+\[\frac1{n^2}\#\{\ldots\}\ \ge\ \beta\,m_Am_K\,\rho^{i'j}(A,K)D^{i'j}(A,K)-(\text{error}),\]
+since $\sum g(xy)$ over these claims is $|A||K|D^{i'j}(A,K)$. The errors, summed over all $A,K$ and all $i',j$, are at most $\frac CR+C_R\gamma_1+M^2N^2\eps_n+o(1)$. For the first term note that it enters with the factor $\sum_{i',j}D^{i'j}(A,K)\le C_0$, not once for each cell.
+
+\emph{Hits.} Use Lemma 14 for $\Delta^A$ with $u=\one_A$, $\psi=\one_K$. The number of pairs $(x,y)\in A\times K$ closed by a play at $x$ with $c^x\in I_{i'}$ is at least
+\[\frac{\beta_n}n\sum_{x\in A}\ \sum_{\substack{k:\ xk\text{ free}\\c^x(xk)\in I_{i'}}}g(xk)\sum_{y\in K\cap O_T(x)}\tD_T(k,y)-\eps_nn^2 .\]
+If $c^k(xk)\in I_j$, then $\tD_T(k,y)\ge D^{\le j-1}(k,y)$, because the claims at $k$ with a smaller clock were made before. And $\one[y\in O_T(x)]\ge H^{i'}(x,y)$, because $c_x(T)\le b_{i'}$. So this is at least $\frac{\beta}{n}\sum_{x\in A,y\in K}H^{i'}(x,y)\sum_{j}\sum_kD^{i'j}(x,k)D^{\le j-1}(k,y)-\eps_nn^2$. By Lemma \ref{l:avg}(b) we may replace $\frac1n\sum_kD^{i'j}(x,k)D^{\le j-1}(k,y)$ by the number $\sum_Lm_LD^{i'j}(A,L)D^{\le j-1}(L,K)$; the sum of these numbers over $j$ is $U^{i'}(A,K)$. After this the average of $H^{i'}(x,y)$ is exactly $H^{i'}(A,K)$. This is (S3), with $\sum_{A,K}m_Am_Ke(A,K)\le\frac CR+C_R\gamma_1+o(1)$.
+
+\emph{(S3) for $*$.} We divide the claims and closings at $x^*$ into those before $s^0$ and those from $s^0$ on.
+
+\emph{Free claims.} Before $s^0$ use (F2): $\Delta^F_{x^*}(\one_K;I_{i'},I_j)\ge-\xi$. From $s^0$ on use Lemma \ref{l:last}(b). In both parts Lemma \ref{l:sup} allows us to replace $S_T$ or $S_T^{fr}$ by $S^\circ(x^*,y;i',j)+\frac CR+e_y$; this makes $1-S$ only smaller. By Lemma \ref{l:avg}(a), with $v=D^{\le i'}(x^*,\cdot)/C_0$ and with $v=H^{i'}(x^*,\cdot)$, the function $y\mapsto S^\circ(x^*,y;i',j)$ differs from $S(*,K_y;i',j)$, where $K_y$ is the class of $y$, by at most $C\gamma_1$ on average over $y$. The levels are treated as before. The errors, multiplied with $m_K$ and summed over $K,i',j$, are at most $\frac CR+C_R\gamma_1+C(\xi+\nu)+MN^2(\xi+C\nu^{1/4})+o(1)$.
+
+\emph{Hits.} Before $s^0$ use (F2) for $\Delta^A$, and from $s^0$ on Lemma \ref{l:last}(c). There $\tD_{s^0}(k,y)$ is at least $D^{\le j-1}(k,y)$, except for the claims at $k$ after $s^0$; this costs at most $C\frac1n\sum_k\omega_k\le C\nu+o(1)$. As before we get the lower bound
+\[\frac\beta{n^2}\sum_{y\in K}H^{i'}(x^*,y)\sum_j\sum_kD^{i'j}(x^*,k)D^{\le j-1}(k,y)-(\text{error}).\]
+By Lemma \ref{l:avg}(a) with $v=D^{i'j}(x^*,\cdot)/C_0$ we may replace $\frac1n\sum_kD^{i'j}(x^*,k)D^{\le j-1}(k,y)$ by $\sum_Lm_LD^{i'j}(*,L)D^{\le j-1}(L,K)$, with an error that is at most $C\gamma_1$ on average over all $y\in V$.
+
+\emph{(S4).} Let $a$ be a class $A$ or $*$; in the second case put $A=\{x^*\}$. For $x\in A$ let $t_x=nq\,\tau_x(b_i)$; this is the last time $t\le t^*$ with $c_x(t)\le b_i$. If $H^i(x,y)=1$, then $xy$ was not closed in a turn $<t_x$, so $y\in O_{t_x}(x)$. By Proposition \ref{p:pair} for $X=A$, $Y=K$ (if $a=A$), and by Lemma \ref{l:last}(d) (if $a=*$),
+\begin{equation}\label{s4}\frac1{|A||K|}\sum_{x\in A}\sum_{y\in K}H^i(x,y)W_{t_x}(x,y)\ \le\ 1+\text{error},\end{equation}
+where the errors, multiplied with $m_Am_K$ or with $m_K$ and added up, are at most $M^2\eps_n$, resp.\ $M\xi+C\nu+o(1)$. Let $j$ be as in (S4), and compare $Q_{t_x}(x,y)$ with $Q^\circ(x,y)=\frac1n\sum_zD^{\le i}(x,z)D^{\le j}(y,z)$. In $D^{\le i}(x,z)$ there are at most the claims of turn $t_x$ in addition; they do not matter. In $D^{\le j}(y,z)$ there may be claims that were made at $y$ later than $t_x$. But they were made before the clock of $y$ passed $b_j$, so at a time that is at most
+\[nq\,\tau_y(b_j)\ \le\ nq\big(\tau_K^j+\tfrac1R\big)\ \le\ nq\big(\tau_a^i+\tfrac6R\big)\ \le\ t_x+\tfrac{6nq}R .\]
+In any $\frac{6nq}R+1$ turns at most $3q(\frac{6nq}R+1)$ pairs are closed. So for each fixed $x$, the number of pairs at $y$ that are closed in this time, divided by $n$, is at most $\frac CR+o(1)$ on average over $y\in V$. Therefore $Q_{t_x}(x,y)\ge Q^\circ(x,y)-\omega'(x,y)$, where for every $x$ the average of $\omega'(x,y)$ over $y\in V$ is at most $\frac CR+o(1)$, and $\omega'$ does not depend on $j$. By Lemma \ref{l:avg}, $Q^\circ(x,y)$ differs from the number $Q_{aK}=\sum_Zm_ZD^{\le i}(a,Z)D^{\le j}(K,Z)$ by at most $C\gamma_1$ on average, for classes by (b), for $*$ by (a). Finally $W_{t_x}(x,y)\ge e^{\beta Q_{aK}}\big(1-\beta(Q_{aK}-Q_{t_x}(x,y))^+\big)$. Put this into \eqref{s4} and divide by $e^{\beta Q_{aK}}\ge1$. The result is (S4), where $e'(a,i,K)$ is the sum of the following: the error in \eqref{s4}; $\beta$ times the average of $\omega'$ over $A\times K$; and $\beta$ times the average of $|Q^\circ-Q_{aK}|$ over $A\times K$, added over all $j\le N$.
+
+\emph{(S5).} The part of $e'(a,i,K)$ from $\omega'$ satisfies $\sum_Km_K(\ldots)\le\frac CR+o(1)$ for every single $a$ and $i$. The other parts are small in total, even if we add them over all $i,j\le N$. So the maximum over $i$ does no harm.\end{proof}
+
+\section{From approximate rows to rows}\label{s:rep}
+Theorem 2 of the main text needs rows that satisfy (R1)--(R4) exactly. We get them from a system as follows. In Part I we use $\beta'$ in place of $\beta$. Then the row theorem asks Breaker for fewer free claims than he has really made, by the factor $1/(1+\kappa)$. This surplus is proportional to the number of free claims, and by $\rho\ge\eta$ it is at least $\kappa\eta$ times the density of the plays. So it pays for all errors that are small at the partner in question. The few partners with large errors are taken out of the row.
+
+A second remark is important for (R3) and (R4). \emph{The last state of a row may be lowered.} If $(D_a^x,H_a^x)$ is the last state of a row and $0\le f\le H_a^x$, then $(D_a^x,f)$ is the last state of a row, too. Indeed (R2) is an upper bound for $H_a^x$, and the value of $H_a$ at the single level $x$ does not enter the integrals. So whenever (R3) or (R4) asks for a smaller $G_t$, $f$ or $f'$, we can simply make it smaller. We pay for this only through the numbers $A_t$ and $S$, and only the average of the change matters.
+\begin{proposition}\label{p:rep} There are $R_0$ and $\sm_0>0$, depending only on $\beta$ and $\rho$, with the following property. Take a system with $R\ge R_0$ and $\sm\le\sm_0$, a $J\in\cP$ with $\hat e(J)\le\sqrt\sm$, and compatible cells $i$ of $*$ and $i'$ of $J$. Then
+\[S(*,J;i,i')+\max\big(\bh(\la^i(*)),\bh(\la^{i'}(J))\big)\ \le\ 1-\tfrac78\delta .\]\end{proposition}
+\begin{proof} \emph{Bad partners.} Let $\sm_2=\sm^{1/4}$ and $\sm_3=(2+\frac2\kappa)\sm_2$. We call $a\in\cP\cup\{*\}$ \emph{good} if $\hat e(a)\le\sqrt\sm$. The bad classes have a total mass of at most $\sqrt\sm$. For a good $a$ let $B_a\subset\cP$ consist of the bad classes and of the $K$ with $e(a,K)>\sm_2$. The mass of $B_a$ is at most $\sqrt\sm+\sqrt\sm/\sm_2\le2\sm_2$.
+
+\emph{The space.} Let $\Omega=\cP\cup\{o\}$, where $K\in\cP$ has the mass $\frac2{\beta'}m_K$ and $o$ has the mass $1-\frac2{\beta'}=\zeta^2$. For good $a$ and $K\in\cP\setminus B_a$ put
+\[\mathbf D^{ij}(a,K)=\tfrac{\beta'}2D^{ij}(a,K),\qquad\mathbf H^i(a,K)=\big(H^i(a,K)-\sm_3\big)^+ .\]
+For $K\in B_a$ let both be $0$, also $\mathbf H^0$. At $o$ let $\mathbf D^{ij}(a,o)=0$ and $\mathbf H^i(a,o)=1$. As before $\mathbf D^{\le i}=\sum_{i'\le i}\sum_j\mathbf D^{i'j}$. Then $\br{\mathbf D^{\le i}(a,\cdot)}=\sum_{K\notin B_a}m_KD^{\le i}(a,K)$ lies between $\la^i(a)-2C_0\sm_2$ and $\la^i(a)$.
+
+\emph{The plays.} Let $a$ be good and $0\le i_0\le N$. The plays of the row $a$ up to the cell $i_0$ come in blocks. For each triple $(K;i,j)$ with $i\le i_0$, $K\notin B_a$ and $D^{ij}(a,K)>0$ there is one block; it is an interval of levels of the length $m_KD^{ij}(a,K)$. The blocks are ordered by $i$, and in any fixed way inside one $i$. For a level $t$ in the block $(K;i,j)$ let
+\begin{gather*}k(t)=K,\qquad E_t=\mathbf D^{\le j-1}(K,\cdot),\qquad H_a^t=\mathbf H^i(a,\cdot),\\
+G_t(Z)=\min\Big(\mathbf H^j(K,Z),\ \min\big\{\exp(-2\br{E_s,E_t}):\ s<t,\ k(s)=Z\big\}\Big).\end{gather*}
+$D_a^t$ is defined by (R1). At the end of the last block with $i\le i_0$ it is $\mathbf D^{\le i_0}(a,\cdot)$. Up to finitely many levels $t$, which do not matter, everything is piecewise constant or linear in $t$. For the last state we allow every function $f$ with $0\le f\le\mathbf H^{i_0}(a,\cdot)$ and $f(o)=1$.
+
+\emph{All changes are small.} Let $a$ be good and let $t$ be in the block $(K;i,j)$. Then $K$ is good. We claim
+\begin{equation}\label{chg}A_t+C_t=\br{D_a^t,G_t}+\br{E_t,H_a^t}\ \ge\ S(a,K;i,j)-\sm_4,\qquad\sm_4:=C\big(\tfrac1R+\sqrt\sm+\sm_2+\sm_3\big).\end{equation}
+In the second sum we compare $m_ZD^{\le j-1}(K,Z)\one[Z\notin B_K]\,\mathbf H^i(a,Z)$ with $m_ZD^{\le j}(K,Z)H^i(a,Z)$. By (S1) the difference is at most $\frac CR+C_0(2\sm_2+2\sm_2+\sm_3)$. In the first sum $D_a^t\ge\mathbf D^{\le i-1}(a,\cdot)$, which costs $\frac CR+2C_0\sm_2$, and we have to compare $G_t(Z)$ with $H^j(K,Z)$. The step from $H$ to $\mathbf H$ costs $\sm_3$, or $1$ if $Z\in B_K$. Now let $Z=L$ be the partner of an earlier play $s<t$ in the block $(L;i_1,l)$, $i_1\le i$. Then by (S2) for the two blocks
+\begin{equation}\label{order}\tau_L^{l-1}\ \le\ \tau_a^{i_1}+\tfrac1R\ \le\ \tau_a^{i}+\tfrac1R\ \le\ \tau_a^{i-1}+\tfrac3R\ \le\ \tau_K^{j}+\tfrac4R .\end{equation}
+So we may use (S4) for the cells $j$ of $K$ and $l-1$ of $L$:
+\[\exp(-2\br{E_s,E_t})\ \ge\ \exp\Big(-\beta'\sum_Zm_ZD^{\le l-1}(L,Z)D^{\le j-1}(K,Z)\Big)\ \ge\ H^j(K,L)-e'(K,j,L).\]
+As $K$ is good, $\sum_Lm_Le'(K,j,L)\le\sqrt\sm$. So $G_t$ is smaller than $H^j(K,\cdot)$ by at most $\sm_3+2\sm_2+\sqrt\sm$ on average, and $D^{\le i}(a,\cdot)\le C_0$. This proves \eqref{chg}. In \eqref{order} it plays no role in which order the plays inside one cell $i$ come.
+
+\emph{(R2).} Let $\rho^\circ_t=\max(1-A_t-C_t,\bh(t))$. In the block $(K;i,j)$ the level $t$ differs from $\la^i(a)$ by at most $\sm_4$, and $\bh$ is Lipschitz. So by \eqref{chg} and $\rho^{ij}\ge\eta$
+\[\rho^\circ_t\ \le\ \rho^{ij}(a,K)+\sm_4\ \le\ \big(1+\tfrac{\sm_4}\eta\big)\rho^{ij}(a,K)\ \le\ \big(1+\tfrac\kappa2\big)\rho^{ij}(a,K),\]
+if $R_0$ is large and $\sm_0$ is small. We show for every $K\in\Omega$ and every level $t$ in the cell $i$
+\begin{equation}\label{r2}\mathbf H^i(a,K)\ \le\ 1-r^t(K)-F^t(K),\end{equation}
+where $r^t$ is the density of the free claims in (R2) with $\rho^\circ$ in place of $\rho$, and $F^t=\int_0^t2E_sH_a^s\dd s$. At $o$ and for $K\in B_a$ this is clear, since there $r^t=0$, and $F^t(o)=0$, $F^t(K)=0$ for $K\in B_a$. Let $K\notin B_a$, and let
+\[r'=\beta'\sum_{i'\le i}\sum_j\rho^{i'j}(a,K)D^{i'j}(a,K),\qquad F'=\beta'\sum_{i'\le i}H^{i'}(a,K)\,U^{i'}(a,K).\]
+Since $K$ has the mass $\frac2{\beta'}m_K$ in $\Omega$, we have $r^t(K)\le(1+\frac\kappa2)r'$, and $F^t(K)\le F'$. As $\beta=(1+\kappa)\beta'$, (S3) says $H^i(a,K)\le1-(1+\kappa)(r'+F')+\sm_2$.
+\begin{itemize}
+\item If $\mathbf H^i(a,K)>0$, it is $H^i(a,K)-\sm_3\le1-(1+\frac\kappa2)r'-F'+\sm_2-\sm_3$, and \eqref{r2} follows, since $\sm_3\ge\sm_2$.
+\item If $\mathbf H^i(a,K)=0$ and $r'\ge\frac{2\sm_2}\kappa$, use $H^i(a,K)\ge0$: $\ (1+\frac\kappa2)r'+F'\le1+\sm_2-\frac\kappa2r'\le1$.
+\item If $\mathbf H^i(a,K)=0$ and $r'<\frac{2\sm_2}\kappa$, let $i_1<i$ be the last cell with $\mathbf H^{i_1}(a,K)>0$. After this cell $F^t(K)$ does not grow any more. So by (S3) for $i_1$, $F^t(K)\le1+\sm_2-H^{i_1}(a,K)\le1+\sm_2-\sm_3$. (If there is no such $i_1$, $F^t(K)=0$.) And $r^t(K)\le(1+\frac\kappa2)\frac{2\sm_2}\kappa=(1+\frac2\kappa)\sm_2$. The sum is at most $1$, because $\sm_3=(2+\frac2\kappa)\sm_2$.
+\end{itemize}
+
+\emph{Levels.} Take the mean of \eqref{r2}, use $\rho^\circ_s+C_s\ge1-A_s\ge1-s$ (this is Fact 1 of Part I): $\br{H_a^t}\le1-\int_0^t2(1-s)\dd s=(1-t)^2$. On the other side $\br{H_a^t}\ge\zeta^2$ because of the point $o$. The levels run through an interval that starts at $0$. So all of them are at most $1-\zeta$. There $\bh=h$, so $\rho^\circ_t$ is the number $\rho_t$ of (R2). Thus for every good $a$, every $i_0$ and every $f$ as above we have a sequence of plays with (R1) and (R2).
+
+\emph{(R3).} For a level $t$ in the block $(K;i,j)$ of the row $a$, $(E_t,G_t)$ is the last state of the row of the good class $K$ up to the cell $j-1$, because $G_t\le\mathbf H^j(K,\cdot)\le\mathbf H^{j-1}(K,\cdot)$ and $G_t(o)=1$. (For $j=1$ this is a row of level $0$.) The inequality in (R3) holds by the definition of $G_t$. So we have rows with (R1)--(R3).
+
+\emph{(R4).} Consider the row of $*$ up to the cell $i$ and the row of $J$ up to the cell $i'$. For their last states we take
+\begin{align*}
+f'(Z)&=\min\Big(\mathbf H^{i'}(J,Z),\ \min\{\exp(-2\br{p',E_t}):k(t)=Z\}\Big),&p'&=\mathbf D^{\le i'}(J,\cdot),\\
+f(Z)&=\min\Big(\mathbf H^{i}(*,Z),\ \min\{\exp(-2\br{p,E'_t}):k'(t)=Z\}\Big),&p&=\mathbf D^{\le i}(*,\cdot).
+\end{align*}
+Then (R4) is true by definition. As in \eqref{order} we get, because $i$ and $i'$ are compatible, for a block $(L;i_1,l)$ of $*$ with $i_1\le i$, and for a block $(L;i_1,l)$ of $J$ with $i_1\le i'$,
+\[\tau_L^{l-1}\le\tau_*^{i-1}+\tfrac3R\le\tau_J^{i'}+\tfrac4R\qquad\text{and}\qquad\tau_L^{l-1}\le\tau_J^{i'-1}+\tfrac3R\le\tau_*^{i}+\tfrac4R .\]
+So (S4) shows as above that $f'$ and $f$ are smaller than $H^{i'}(J,\cdot)$ and $H^i(*,\cdot)$ by at most $\sm_3+2\sm_2+\sqrt\sm$ on average. Hence $\br{p,f'}+\br{p',f}\ge S(*,J;i,i')-\sm_4$. The levels of the two rows differ from $\la^i(*)$ and $\la^{i'}(J)$ by at most $2C_0\sm_2$, and $\br f,\br{f'}\ge\zeta^2$. Theorem 2 gives $\br{p,f'}+\br{p',f}+\max(\ldots)\le1-\delta$, and the claim follows if $C\sm_4\le\frac\delta8$.\end{proof}
+Theorem 2 is used here only for a finite space $\Omega$ and for rows with finitely many blocks of plays, in which $k(t),E_t,G_t,H_a^t$ are constant. Random partners do not occur.
+
+\section{Conclusion}\label{s:end}
+We show: \emph{for large $n$ no open pair ever has $Z\ge1-\frac\delta2$.} Then the main theorem follows as in the last two paragraphs of Section 15 of the main text.
+
+Suppose that $t^*$ is a time at which some open pair has $Z\ge1-\frac\delta2$. As in Section 15 of the main text there is a vertex $x^*$ with an open pair at time $t^*$ and a set $Y^*$ of at least $\frac{\delta\rho}{160}n$ vertices $y$, and for each of them a time $t(y)<t^*$ at which $x^*y$ was open with
+\begin{equation}\label{big}Z_{t(y)}(x^*,y)\ \ge\ 1-\tfrac34\delta-\tfrac2q .\end{equation}
+Here step (4) of the strategy is used: whenever $x^*$ is played while $Z$ is large for one pair at $x^*$, Breaker claims many other pairs $x^*y$ with a large $Z$.
+
+Let $\cP$ and the system be as in Proposition \ref{p:sys} for this $x^*$. For $y\in Y^*$ let $J_y$ be its class, and let $i$, $i'$ be the cells of $c_{x^*}(t(y))$ and $c_y(t(y))$; both depend on $y$. As in \eqref{comp}, with $T=t(y)$, they are compatible. We have
+\[Z_{t(y)}(x^*,y)\ \le\ S(*,J_y;i,i')+\max\big(\bh(\la^i(*)),\bh(\la^{i'}(J_y))\big)+\tfrac CR+d_y ,\]
+where $\frac1n\sum_yd_y\le C_R(\gamma+\nu)+C(\xi+\nu)+o(1)$. For $S$ this is Lemma \ref{l:sup} and then Lemma \ref{l:avg}(a), as in the proof of (S3) for $*$. For the levels it is \mt{(17)}{B:lev}, the strip bound and Lemma \ref{l:avg}(a) with $v=1$. The errors of Lemma \ref{l:avg} are added over all $i,i'\le N$, so it does no harm that $i$ and $i'$ depend on $y$.
+
+Let $\sm\le\sm_0$ be a number that is small compared with $\delta^2\rho^2$; we fix it below. We choose the constants one after the other: $R$ so large that $R\ge R_0$ and $\frac CR\le\frac\sm4$; then $\gamma\le\frac1{4R}$ so small that $C_R\gamma\le\frac\sm4$; this gives $M$; then $\xi$ and $\nu$ so small that Lemma 12 holds, $\nu\le\frac1{8R}$ and $C_M(\xi+\nu^{1/4})\le\frac\sm4$; and then $n$ large. By Proposition \ref{p:sys} we have a system with the parameter $\sm$. Now we look for \emph{one} vertex $y\in Y^*$ whose class $J_y$ is good, that is $\hat e(J_y)\le\sqrt\sm$, and for which $d_y\le\frac\delta{32}$. All but $\sqrt\sm\,n$ vertices satisfy the first condition, and all but $\frac{32}\delta\sm n$ vertices the second one. If $\sqrt\sm+\frac{32}\delta\sm<\frac{\delta\rho}{160}$, there is such a $y$ in $Y^*$. For this $y$ Proposition \ref{p:rep} gives
+\[Z_{t(y)}(x^*,y)\ \le\ 1-\tfrac78\delta+\tfrac CR+\tfrac\delta{32}\ <\ 1-\tfrac34\delta-\tfrac2q ,\]
+if $\sm\le\frac\delta{32}$ and $n$ is large. This contradicts \eqref{big}.\qed
+
+\section{What should be checked, and what this means for a formal proof}
+Whoever checks this text should look first at the points where it does something that the main text does not do.
+\begin{enumerate}
+\item Proposition \ref{p:pair}: the test $F$, its movement, and the cancellation. In particular the indicator $\one[t<t_y]$ stands inside the sum in $b_t$, and all errors are sums over $n^2$ pairs and $C_0nq$ turns.
+\item Lemma \ref{l:last}(d), the same for one vertex: only the claims at $x$ are followed after $s^0$.
+\item The difference between errors in total and errors for one class. They are total in Lemma \ref{l:avg} and in (S5), and they are used for one class only after Markov's inequality, in Proposition \ref{p:rep} and in the conclusion.
+\item The remark that the last state of a row may be lowered, together with \eqref{order}. This replaces the statement that two clocks almost never jump at the same time.
+\item The order of the constants $R,\gamma,M,\xi,\nu,n$, and that $\beta'$, not $\beta$, defines $\zeta$, $\delta$, $\eta$ and thus Breaker's strategy.
+\end{enumerate}
+For a formal proof the finite version has two advantages. It uses no measure theory on families of kernels: apart from Theorem 2 everything is about finite sums, and the only theorem from outside is Lemma \ref{l:fk}, whose proof has a few lines. And Theorem 2 is needed only for finite $\Omega$ and finitely many plays. Its cost is a chain of constants that must be chosen in the right order.
+\end{document}

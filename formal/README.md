@@ -7,6 +7,10 @@ the edges of `K_n` in which Maker wants a triangle and Breaker claims `q` edges 
 proved in Lean yet. For that, Part II is missing, which carries the result of Part I over to the
 board, and so is the lower bound of Chvátal and Erdős.
 
+`part2/finite.pdf` is a draft of a version of Part II (of the shorter proof `simplify/v2/sqrt2.tex`) that
+works on one board with a fixed large `n` and takes no limit. It is meant to be easier to formalize. No
+part of it is in Lean yet.
+
 ## What Theorem A says
 
 Part I replaces the board by a model with finitely many groups of vertices. While Maker plays edges
