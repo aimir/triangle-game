@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=2.3cm}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}{Theorem}\newtheorem{prop}{Proposition}\newtheorem{cor}{Corollary}\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\Fb}{\bar F}\newcommand{\ze}{\zeta}\newcommand{\eps}{\varepsilon}
+\title{Model P: rule N loses for every $2\le\beta<16/7$}\author{}\date{}
+\begin{document}\maketitle
+\noindent Status: everything called Theorem, Lemma or Proposition is proved by hand here; no person has checked it. It concerns model P and one Breaker rule. It says nothing against model P being a Breaker win with another rule.
+
+\section{Notation}
+As in \texttt{../allplays/small\_heavy.tex}: types with masses $m_i$, $\sum m_i=1$, Maker density $d_{ij}$, $F_{ij}$ the share of pairs that survived free claims, $K_{ij}=\sum_km_kd_{ik}d_{kj}$, $\rho_{ij}=(1-\beta K_{ij})^+$, open share $F_{ij}\rho_{ij}$, $\Fb_{ij}=F_{ij}1[\rho_{ij}>0]$, $T_i(j)=\sum_km_kd_{ik}\Fb_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $U_v=\sum_km_kF_{vk}\rho_{vk}$, level $x_v=\sum_km_kd_{vk}$. A play of an open pair $(i,j)$ by $dd$ gives $\beta(1-S_{ij})^+m_im_jdd$ free claims (half if $i=j$); lowering $F_{ab}$ by $\delta$ costs $m_am_b\rho_{ab}\delta$ (half if $a=b$). Maker wins when $S>1$ at an open pair.
+$\ze=\sqrt{1-2/\beta}$, $g(x)=1-\beta x+\frac\beta2x^2=\frac\beta2((1-x)^2-\ze^2)$, which is decreasing on $[0,1]$.
+
+\textbf{Rule N.} In a play $(u,v)$ with $x_u\ge x_v$ the lower end $v$ gets on the pair $u\times v$ only the claims needed to keep $U_v\le g(x_v)$. All other free claims lower the largest $\Fb_{uk}$ of the higher end $u$, all largest ones together (``levelling at $u$''). For $u=v$: first the need on $u\times u$, then levelling at $u$.
+
+Known (Proposition 1 there): as long as $S\le1$ at the plays, $U_v\le g(x_v)$ for all $v$. Three obvious facts are used all the time.
+\begin{itemize}\itemsep1pt
+\item[(a)] The need of $v$ is $0$ while $U_v<g(x_v)$. So claims for a need of $v$ are made only at times with $U_v\ge g(x_v)$.
+\item[(b)] In a play in which $w$ is not an end or is the lower end, only the pair with the partner can change among the numbers $F_{wk}$, apart from levelling at the other end. A type $X$ that was never played has $\rho_{Xk}=1$ for all $k$, and $F_{uX}$ changes only by levelling at $u$. As $F_{uX}=1$ at the start and levelling lowers all largest values together, \emph{$F_{uX}=q_u:=\max_kF_{uk}$ at all times}.
+\item[(c)] So levelling at $u$ by $\delta$ costs at least $m_um_X\delta$.
+\end{itemize}
+
+\section{The theorem}
+\begin{theorem}\label{T} Let $2\le\beta<16/7$. For every $s<2-2\sqrt2\,\ze$ Maker has a schedule of five plays against rule N after which some open pair has $S\ge s$. As $2-2\sqrt2\,\ze>1$, rule N loses. For $\beta\to2$ the reachable $S$ tends to $2$.\end{theorem}
+\begin{cor} No bound of the form $S_{uv}\le1-\kappa(1-\max(x_u,x_v))$ with $\kappa>0$, and no bound $S\le1$, holds for rule N, for any $\beta\in[2,16/7)$.\end{cor}
+
+\textbf{The schedule.} Fix $\frac12<y_2<y_1<y<1-\sqrt2\,\ze$ (possible, as $\ze^2<\frac18$). Types: $R$ (mass $r$), $C$ (mass $c$), $\Phi$ (mass $\varphi$, never played), $A=A_1\cup A_2$ (mass $a$, two equal halves), $u,v$ (mass $\mu$ each). Put $r_0=\frac\beta2(1-y)^2$. The masses are chosen in this order: $r>r_0$ close to $r_0$, then $\varphi$ small, then $a$ small, then $\mu$ small, and $c=1-r-\eps'$ with $\eps'=\varphi+a+2\mu$.
+\begin{enumerate}\itemsep1pt
+\item $R\times C$ until $x_R=y$. \quad 2. $A\times R$ until $x_A=y_1$. \quad 3. $C\times C$ until this pair is closed.
+\setcounter{enumi}{3}\item $u\times A_1$ until $x_u=y_2$. \quad 5. $v\times A_2$ until $x_v=y_2$.
+\end{enumerate}
+We show that every pair stays open while it is played (in 3: until $x_C$ is what it has to be), and that at the end $S_{uv}\ge2y_2(1-\eps)$ with $\eps\to0$ as $\mu\to0$. If $S>1$ occurs earlier at an open pair, Maker has won already; the estimates below do not need $S\le1$ except in play 1, where it is shown.
+
+\textbf{Why it works, in words.} $R$ is a star that ends at a high level with almost all pairs closed. $A$ is raised to the same level by playing on $R$ only. In these plays $A$ is the lower end and has no need, because its pairs to $C$ are closed by force. So rule N spends nothing on $A$, although $A$ is at level $y_1>\frac12$ and still open to all fresh vertices. After $C$ is closed, a fresh $u$ has hardly any open pairs, so it has no need either, and it can be raised on $A_1$ for free, as $v$ on $A_2$. The pairs $u\times A_2$ and $v\times A_1$ are never touched.
+
+\textbf{Inequalities between the constants.} Strict inequalities that hold for $r=r_0$, $\eps'=0$, $c=1-r_0$ hold for $r$ close to $r_0$ and $\eps'$ small. Note $r_0<\frac\beta8<\frac27$, $c>\frac57>\frac\beta4$ in this limit, and $r_0<c$.
+\begin{itemize}\itemsep1pt
+\item[(i)] $g(y)>\frac r2$: because $g(y)=\frac\beta2((1-y)^2-\ze^2)>\frac\beta4(1-y)^2=\frac{r_0}2$. Also $g(y)\le r_0<r$.
+\item[(ii)] $r>r_0$.
+\item[(iii)] $g(y)<c-\frac\beta4$: for $r=r_0$, $\eps'=0$ the difference $c-\frac\beta4-g(y)$ is $\beta(-\frac34+2y-y^2)=\beta(\frac14-(1-y)^2)>0$.
+\item[(iv)] $y/c<1$: because $r_0=\frac\beta2(1-y)^2<\frac\beta4(1-y)<1-y$.
+\item[(v)] With $x_e:=\frac1\beta\bigl(c-\frac{\beta ry^2}c+\frac{2rg(y)}c+2\eps'\bigr)$: $\beta\bigl(\frac{x_e^2}c+\frac{ry^2}{c^2}\bigr)<1$. Indeed $2g(y)\le\beta(1-y)^2<\beta y^2$, so in the limit $x_e<\frac c\beta$ and $\frac{\beta x_e^2}c<\frac c\beta<\frac12$; and $\beta r_0y^2=\frac{\beta^2}2(y(1-y))^2\le\frac{\beta^2}{32}<.164$, $c^2>.51$, so the second term is $<.33$.
+\item[(vi)] $g\bigl(\frac{ry}c+x_e\bigr)>\frac{rg(y)}c+\eps'$. Proof below.
+\end{itemize}
+\emph{Proof of (vi)} for $r=r_0$, $\eps'=0$. Write $g=g(y)$ and $z=\frac{ry}c+x_e=\frac c\beta+\frac{ry(1-y)}c+\frac{2rg}{\beta c}$. (Each term is small: $z<\frac12+\frac1{10}+\frac1{10}<1$.) Then
+$1-\beta z=r\bigl(1-\frac{\beta y(1-y)}c-\frac{2g}c\bigr)$ and $\frac\beta2z^2\ge\frac{c^2}{2\beta}+ry(1-y)$, so
+\[g(z)-\frac{rg}c\ \ge\ r\Bigl[1+y(1-y)\bigl(1-\tfrac\beta c\bigr)-\tfrac{3g}c\Bigr]+\frac{c^2}{2\beta}\ \ge\ \tfrac54r-\frac{Kr}{1-r}+\frac{(1-r)^2}{2\beta}=:f(r),\qquad K=3-\tfrac{7\beta}8 ,\]
+where we used $y(1-y)\le\frac14$, $\beta>c$ and $g\le g(\frac12)=1-\frac{3\beta}8$. Now $f'(r)=\frac54-\frac K{(1-r)^2}-\frac{1-r}\beta$. Here $\frac K{(1-r)^2}+\frac{1-r}\beta$ increases in $r$ (derivative $\ge2K-\frac1\beta>0$, as $K>1$) and is $K+\frac1\beta\ge\frac{23}{16}>\frac54$ at $r=0$. So $f$ decreases and
+$f(r)\ge f(\frac\beta8)=\frac{91\beta^3-200\beta^2-192\beta+512}{128\,\beta(8-\beta)}$. The numerator is $56$ at $\beta=2$ and its derivative $273\beta^2-400\beta-192$ is positive for $\beta\ge2$. \qed
+
+\subsection*{Play 1: $R\times C$}
+Let $z=x_R$ run from $0$ to $y$, so $d_{RC}=z/c$, $x_C=rz/c<z$: $R$ is the higher end. $C$ is only levelled when it is the higher end, so $F_{CC}=1$, $F_{CX}=1$ for $X\in\{A,\Phi,u,v\}$. $K_{RC}=0$ as $d_{RR}=d_{CC}=0$, so $\rho_{RC}=1$. $\beta K_{CC}=\beta rz^2/c^2<1$ by (v). $S_{RC}=z+\frac{rz}c\Fb_{RR}\le\frac{z(c+r)}c\le\frac yc<1$ by (iv).
+
+\emph{$q_R$ stays positive.} Let $P$ be the open mass of all pairs that touch $R$. All free claims, $\beta(1-S)r\,dz$, are on such pairs. Forced claims on such pairs are those on $R\times R$: $\frac12r^2F_{RR}\beta\,dK_{RR}=\beta r\,T_C(R)\,dz$. So $-dP\le\beta r(1-T_R(C))dz=\beta r(1-z)dz$. At the start $P=r(1-\frac r2)$. Hence $P\ge r(g(z)-\frac r2)$. Since $P\le r\,q_R$, always $q_R\ge g(y)-\frac r2>0$ by (i).
+
+\emph{$F_{RC}$.} $F_{RC}$ falls by levelling only when $F_{RC}=q_R$, and by a need of $C$ only when $U_C\ge g(x_C)$. In the second case, from $U_C=c\rho_{CC}+rF_{RC}+\eps'$,
+\[rF_{RC}\ge1-\tfrac{\beta rz}c+\tfrac\beta2\tfrac{r^2z^2}{c^2}-c+\tfrac{\beta rz^2}c-\eps'\ \ge\ r\bigl(1-\tfrac{\beta z(1-z)}c\bigr)\ \ge\ r\bigl(1-\tfrac\beta{4c}\bigr).\]
+As $q_R$ never grows, always $F_{RC}\ge\min(q_R,1-\frac\beta{4c})>0$: the pair stays open.
+
+\emph{At the end} $F_{RC}=q_R=:q$ and $g(y)-\frac r2\le q\le\frac{g(y)}c$. Otherwise $F_{RC}\ge1-\frac\beta{4c}$, and $cF_{RC}\le U_R\le g(y)$ contradicts (iii). The upper bound is $cq\le U_R\le g(y)$.
+
+\subsection*{Play 2: $A\times R$}
+$x=x_A$ runs from $0$ to $y_1$, $d_{AR}=x/r$, $x_R\ge y>x$: $R$ is the higher end. $K_{AR}=0$ and $K_{RC}=0$ still, as $d_{AA}=d_{AC}=d_{RR}=d_{CC}=0$. $K_{AC}=r\frac xr\frac yc=\frac{xy}c$.
+
+All free claims together are at most $\beta ay_1$. By (c) with $X=\Phi$, $q_R$ falls by at most $\beta ay_1/(r\varphi)$, so $q_R\ge\frac q2$ if $a$ is small. $F_{RC}$ is changed only by levelling at $R$ and was equal to $q_R$; so $F_{RC}=q_R$ still.
+
+$F_{RA}$ falls by levelling only when it is $q_R\ge\frac q2$, and by a need of $A$ only when $U_A\ge g(x)$. In the second case $rF_{RA}\ge g(x)-c\bigl(1-\frac{\beta xy}c\bigr)^+-\eps'$. If $\beta xy\le c$ this is $r-\beta(1-y)x+\frac\beta2x^2\ge r-\frac\beta2(1-y)^2=r-r_0>0$. If $\beta xy>c$ it is $g(x)-\eps'\ge g(y)-\eps'>0$. So $F_{RA}$ stays above a positive constant and the pair stays open. $A$ was the lower end only, so at the end $F_{Ak}=1$ for $k\in\{A,C,\Phi,u,v\}$.
+
+\subsection*{Play 3: $C\times C$}
+Let $x=cd_{CC}$, so $x_C=\frac{ry}c+x$. Let $P$ now be the open mass of all pairs that touch $C$. The free claims are on such pairs. A Maker edge inside $C$ forces claims only on pairs that touch $C$. So for $S_{CC}\le1$ exactly $-dP=\frac12\beta c^2dd=\frac12\beta c\,dx$, and for $S_{CC}>1$ it is more. At the start $P\le\frac12c^2(1-\beta\frac{ry^2}{c^2})+cr\frac{g(y)}c+c\eps'=\frac12\beta c\,x_e$. So $C\times C$ closes at some $x_1\le x_e$.
+$\beta K_{CC}=\beta(\frac{x^2}c+\frac{ry^2}{c^2})<1$ up to there by (v), so it closes because $F_{CC}$ reaches $0$, and $F_{CC}$ is a Lipschitz function of $x$.
+
+At $x_1$ we have $U_C\le rF_{RC}+\eps'\le\frac{rg(y)}c+\eps'<g(x_C)$ by (vi) ($g$ is decreasing). By continuity $C$ has no need shortly before $x_1$. So there $F_{CC}$ falls only by levelling, that is, only at times when $F_{CC}=q_C$. As $F_{CC}\to0$, $q_C\to0$. \emph{So all pairs of $C$ are closed at the end of play 3.} Nothing else at $R$, $A$, $\Phi,u,v$ has changed.
+
+\subsection*{Plays 4 and 5}
+$x_u$ runs from $0$ to $y_2<y_1\le x_{A_1}$: $A_1$ is the higher end. At the start $U_u\le rq_R+\eps'\le\frac rcg(y)+\eps'<g(y)<g(y_2)$ if $\eps'$ is small, as $r<c$. $U_u$ does not grow, so $u$ has no need. All free claims, at most $\beta\mu y_2$, level at $A_1$, whose largest value is $F_{A_1\Phi}=1$ at the start. By (c) it falls by at most $\eps:=2\beta\mu y_2/(a\varphi)$. $F_{A_1u}$ and $F_{A_1v}$ were $1$ and change only by this levelling. So they stay $\ge1-\eps$. $K_{uA_1}=0$, as $d_{uR}=0$ and $d_{A_1A_1}=0$. So the pair stays open up to $x_u=y_2$. The same holds for $v\times A_2$, and $F_{A_2u}\ge1-\eps$ afterwards.
+
+At the end $K_{A_1v}=K_{A_2u}=0$, because $d_{A_1A_2}=0$ and $d_{Ru}=d_{Rv}=0$, and $K_{uv}=0$, because $A_1\ne A_2$. $u$ and $v$ were never the higher end, so $F_{uv}=1$. So $(u,v)$ is open and
+\[S_{uv}=x_u\Fb_{A_1v}+x_v\Fb_{A_2u}\ \ge\ 2y_2(1-\eps).\]
+$y_2$ can be chosen as close to $1-\sqrt2\,\ze$ as we like. This proves Theorem \ref{T}. \qed
+
+\begin{remark} The masses $a$ and $\mu$ must be small in the order $\mu\ll a\varphi$, $a\ll r\varphi$. The earlier searches did not allow such small masses. In a graph with $n$ vertices $u$ and $v$ are single vertices, $\mu=1/n$, so for large $n$ nothing speaks against such sizes. The plan needs no knowledge of the order in which Breaker breaks ties: in every play the levels are different, except at the very start of play 1 and in play 3.\end{remark}
+\begin{remark} The plan has two threatening vertices $u,v$ with \emph{disjoint} neighbourhoods. The twin pairs on which earlier searches settled (ratio $.81$) are not the worst case.\end{remark}
+
+\section{What remains true, and a repaired family of rules}
+\begin{prop}\label{adm} Let $\beta>2$. In a play $(u,v)$, $u\ne v$, let $f=1-S_{uv}$ be the free share, and let $n_u,n_v\in[0,f]$ be the needs: $n_w=0$ if $U_w<g(x_w)$, and $n_u=(1-x_u-T_v(u))^+$ if $U_u=g(x_u)$, $n_v=(1-x_v-T_u(v))^+$ if $U_v=g(x_v)$. Split $f=p+l_u+l_v$ with $p$ on the pair, $l_u$ on any open pairs of $u$, $l_v$ on any open pairs of $v$, such that
+\[0\le l_u\le f-n_v,\qquad 0\le l_v\le f-n_u .\]
+For $u=v$ put at least the share $n_u$ on $u\times u$ and the rest anywhere at $u$. Every rule of this kind can be carried out and keeps $U_w\le g(x_w)$ for all types, so all levels stay $\le1-\ze$, as long as $S\le1$.\end{prop}
+\begin{proof} $T_v(u)\le x_v$ gives $n_v\le f$: $1-x_v-T_u(v)\le1-T_v(u)-T_u(v)$. In the same way $n_u\le f$. So $p=f$ is always allowed. The end $v$ gets the share $p+l_v=f-l_u\ge n_v$, and forced claims give the share $T_u(v)$. If $U_v=g(x_v)$, then $-dU_v\ge\beta(n_v+T_u(v))dx_v\ge\beta(1-x_v)dx_v=-dg(x_v)$. The same for $u$. For $u=v$ a claim inside $u\times u$ serves two vertices, as in the proof for rule N. Claims in other plays only lower $U$.\end{proof}
+Rule N is the case $l_v=0$, $l_u=f-n_v$; the pure rule is $l_u=l_v=0$. Rule N loses by Theorem \ref{T}; that the pure rule loses is stated in the earlier notes and is not proved here. \textbf{Rule M$(\pi)$} takes the pair share at least $\pi f$ and gives the rest in equal parts to both ends, as far as the two bounds allow; each end levels its largest $\Fb_{wk}$, all together. (What one end may not take, the other end gets, as far as its own bound allows; what is left goes on the pair.) Numerical results are in \texttt{NOTES.md}. No bound for $S$ is proved for it.
+\begin{lemma}\label{two} (a) For every rule that spends all its free claims on open pairs, as long as $S\le1$ at the plays, the total open mass is $\frac12\sum_{i,j}m_im_jF_{ij}\rho_{ij}=\frac12-\frac\beta2\sum_km_kx_k$. So the average level is at most $1/\beta$.
+(b) Under a rule that puts at least the share $\pi f$ on the played pair, $m_k(1-F_{uk})\ge\pi\beta\int_{(u,k)}f\,dx_u$, the integral over the plays of $u$ with $k$. If $S\le1-\eta$ at these plays, then $d_{uk}\le1/(\pi\beta\eta)$ while the pair is open.\end{lemma}
+\begin{proof} (a) A Maker edge $(i,j)$ forces claims of $\beta T_i(j)+\beta T_j(i)=\beta S_{ij}$ and gives $\beta(1-S_{ij})$ free ones, together $\beta$ per edge. The mass of Maker's edges is $\frac12\sum m_kx_k$. (b) The cost of lowering $F_{uk}$ by $\delta$ is $m_um_k\rho_{uk}\delta\le m_um_k\delta$, and $dx_u=m_kdd$ (for $k=u$ claims and cost are both halved).\end{proof}
+\begin{remark} In the plan of Theorem \ref{T} rule N violates (b) as strongly as possible: $u\times A_1$ is played with $f\approx1$ up to a density of order $1/a$ and stays open.\end{remark}
+\end{document}

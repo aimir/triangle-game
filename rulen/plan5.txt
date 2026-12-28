@@ -1,0 +1,49 @@
+# plan5 2.0001 4050 4000 .95 .94 .93 .0026 .0002 1e-9 1e-16
+beta 2.0001 (1-zeta 0.9929) rule 4050 steps 4000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.950 C 0.002 | F_RA 0.0009 F_RC 0.0009 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.995 | largest S of the play 0.9500 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.940 R 0.950 C 0.002 | F_RA 0.0009 F_RC 0.0009 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.995 | largest S of the play 0.9500 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.940 R 0.950 C 0.499 | F_RA 0.0009 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.501 | largest S of the play 0.9496 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.930 v 0.000 A 0.940 R 0.950 C 0.499 | F_RA 0.0009 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.501 | largest S of the play 0.9300 | S_uv 0.9300, F_uv rho_uv 1.000
+  v x A2 levels u 0.930 v 0.570 A 0.940 R 0.950 C 0.499 | F_RA 0.0009 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.501 | largest S of the play 1.5001 | S_uv 1.5001, F_uv rho_uv 1.000
+# plan5 2.02 4050 1000 .7 .69 .68 .1 .01 .001 1e-7
+beta 2.0200 (1-zeta 0.9005) rule 4050 steps 1000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.700 C 0.079 | F_RA 0.0338 F_RC 0.0338 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.7000 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.690 R 0.707 C 0.079 | F_RA 0.0282 F_RC 0.0282 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.7069 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.690 R 0.707 C 0.477 | F_RA 0.0282 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.515 | largest S of the play 0.7053 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.680 v 0.000 A 0.690 R 0.707 C 0.477 | F_RA 0.0282 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9726 F_vA1 0.9726 F_uA2 1.0000 | rho_CC 0.515 | largest S of the play 0.6614 | S_uv 0.6614, F_uv rho_uv 1.000
+  v x A2 levels u 0.680 v 0.680 A 0.690 R 0.707 C 0.477 | F_RA 0.0282 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9726 F_vA1 0.9726 F_uA2 0.9726 | rho_CC 0.515 | largest S of the play 1.3227 | S_uv 1.3227, F_uv rho_uv 1.000
+# plan5 2.02 4050 16000 .7 .69 .68 .1 .01 .001 1e-7
+beta 2.0200 (1-zeta 0.9005) rule 4050 steps 16000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.700 C 0.079 | F_RA 0.0343 F_RC 0.0343 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.7000 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.690 R 0.707 C 0.079 | F_RA 0.0287 F_RC 0.0287 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.7069 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.690 R 0.707 C 0.476 | F_RA 0.0287 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.515 | largest S of the play 0.7068 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.680 v 0.000 A 0.690 R 0.707 C 0.476 | F_RA 0.0287 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9726 F_vA1 0.9726 F_uA2 1.0000 | rho_CC 0.515 | largest S of the play 0.6614 | S_uv 0.6614, F_uv rho_uv 1.000
+  v x A2 levels u 0.680 v 0.680 A 0.690 R 0.707 C 0.476 | F_RA 0.0287 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9726 F_vA1 0.9726 F_uA2 0.9726 | rho_CC 0.515 | largest S of the play 1.3227 | S_uv 1.3227, F_uv rho_uv 1.000
+# plan5 2.2 4050 1000 .558 .554 .55 .2155 .0003 1e-6 1e-13
+beta 2.2000 (1-zeta 0.6985) rule 4050 steps 1000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.558 C 0.153 | F_RA 0.0085 F_RC 0.0085 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.760 | largest S of the play 0.5593 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.554 R 0.558 C 0.153 | F_RA 0.0029 F_RC 0.0085 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.760 | largest S of the play 0.5627 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.554 R 0.558 C 0.426 | F_RA 0.0029 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.551 | largest S of the play 0.5608 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.550 v 0.000 A 0.554 R 0.558 C 0.426 | F_RA 0.0029 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9992 F_vA1 0.9992 F_uA2 1.0000 | rho_CC 0.551 | largest S of the play 0.5496 | S_uv 0.5496, F_uv rho_uv 1.000
+  v x A2 levels u 0.550 v 0.550 A 0.554 R 0.558 C 0.426 | F_RA 0.0029 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9992 F_vA1 0.9992 F_uA2 0.9992 | rho_CC 0.551 | largest S of the play 1.0991 | S_uv 1.0991, F_uv rho_uv 1.000
+# plan5 2.2 4050 10000 .558 .554 .55 .2155 .0003 1e-6 1e-13
+beta 2.2000 (1-zeta 0.6985) rule 4050 steps 10000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.558 C 0.153 | F_RA 0.0089 F_RC 0.0089 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.760 | largest S of the play 0.5594 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.554 R 0.558 C 0.153 | F_RA 0.0028 F_RC 0.0089 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.760 | largest S of the play 0.5629 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.554 R 0.558 C 0.426 | F_RA 0.0028 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.551 | largest S of the play 0.5627 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.550 v 0.000 A 0.554 R 0.558 C 0.426 | F_RA 0.0028 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.551 | largest S of the play 0.5500 | S_uv 0.5500, F_uv rho_uv 1.000
+  v x A2 levels u 0.550 v 0.550 A 0.554 R 0.558 C 0.426 | F_RA 0.0028 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.551 | largest S of the play 1.1000 | S_uv 1.1000, F_uv rho_uv 1.000
+# plan5 2.02 1 4000 .7 .69 .68 .1 .01 .001 1e-7
+beta 2.0200 (1-zeta 0.9005) rule 1 steps 4000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.700 C 0.079 | F_RA 1.0000 F_RC 0.0222 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.7379 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.166 R 0.702 C 0.079 | F_RA 0.0000 F_RC 0.0222 F_CC 1.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.7017 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.166 R 0.702 C 0.465 | F_RA 0.0000 F_RC 0.0222 F_CC 0.0000 F_CPhi 1.0000 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.536 | largest S of the play 0.7017 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.000 v 0.000 A 0.166 R 0.702 C 0.465 | F_RA 0.0000 F_RC 0.0222 F_CC 0.0000 F_CPhi 1.0000 F_uA1 0.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.536 | largest S of the play 0.7017 | S_uv 0.0003, F_uv rho_uv 1.000
+  v x A2 levels u 0.000 v 0.000 A 0.166 R 0.702 C 0.465 | F_RA 0.0000 F_RC 0.0222 F_CC 0.0000 F_CPhi 1.0000 F_uA1 0.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.536 | largest S of the play 0.7017 | S_uv 0.0007, F_uv rho_uv 1.000
+# plan5 2.02 7040 4000 .7 .69 .68 .1 .01 .001 1e-7
+beta 2.0200 (1-zeta 0.9005) rule 7040 steps 4000
+  R x C  levels u 0.000 v 0.000 A 0.000 R 0.700 C 0.079 | F_RA 0.0899 F_RC 0.0899 F_CC 0.9859 F_CPhi 0.9859 F_uA1 1.0000 F_vA1 1.0000 F_uA2 1.0000 | rho_CC 0.875 | largest S of the play 0.6901 | S_uv 0.0000, F_uv rho_uv 1.000
+  A x R  levels u 0.000 v 0.000 A 0.036 R 0.700 C 0.079 | F_RA 0.0000 F_RC 0.0897 F_CC 0.9859 F_CPhi 0.9859 F_uA1 0.9852 F_vA1 0.9852 F_uA2 0.9852 | rho_CC 0.875 | largest S of the play 0.6905 | S_uv 0.0000, F_uv rho_uv 1.000
+  C x C  levels u 0.000 v 0.000 A 0.036 R 0.700 C 0.478 | F_RA 0.0000 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.9852 F_vA1 0.9852 F_uA2 0.9852 | rho_CC 0.513 | largest S of the play 0.6901 | S_uv 0.0000, F_uv rho_uv 1.000
+  u x A1 levels u 0.001 v 0.000 A 0.036 R 0.700 C 0.478 | F_RA 0.0000 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.0000 F_vA1 0.9852 F_uA2 0.9550 | rho_CC 0.513 | largest S of the play 0.0039 | S_uv 0.0007, F_uv rho_uv 0.955
+  v x A2 levels u 0.001 v 0.001 A 0.036 R 0.700 C 0.478 | F_RA 0.0000 F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_uA1 0.0000 F_vA1 0.9550 F_uA2 0.9550 | rho_CC 0.513 | largest S of the play 0.0039 | S_uv 0.0013, F_uv rho_uv 0.955

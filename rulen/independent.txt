@@ -1,0 +1,12 @@
+# beta 2.02 steps 500
+R x C  levels u 0.000 v 0.000 A1 0.000 A2 0.000 R 0.700 C 0.079 Phi 0.000 | F_RC 0.0332 F_CC 1.0000 F_CPhi 1.0000 F_vA1 1.0000 | S_uv 0.0000 open share 1.000 | worst U-g -5.1e-02
+A x R  levels u 0.000 v 0.000 A1 0.690 A2 0.690 R 0.707 C 0.079 Phi 0.000 | F_RC 0.0276 F_CC 1.0000 F_CPhi 1.0000 F_vA1 1.0000 | S_uv 0.0000 open share 1.000 | worst U-g -5.2e-02
+C x C  levels u 0.000 v 0.000 A1 0.690 A2 0.690 R 0.707 C 0.477 Phi 0.000 | F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_vA1 1.0000 | S_uv 0.0000 open share 1.000 | worst U-g -7.4e-02
+u x A1 levels u 0.680 v 0.000 A1 0.690 A2 0.690 R 0.707 C 0.477 Phi 0.000 | F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_vA1 0.9726 | S_uv 0.6614 open share 1.000 | worst U-g -7.4e-02
+v x A2 levels u 0.680 v 0.680 A1 0.690 A2 0.690 R 0.707 C 0.477 Phi 0.000 | F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_vA1 0.9726 | S_uv 1.3227 open share 1.000 | worst U-g -7.4e-02
+# beta 2.02 steps 2000
+R x C  levels u 0.000 v 0.000 A1 0.000 A2 0.000 R 0.700 C 0.079 Phi 0.000 | F_RC 0.0340 F_CC 1.0000 F_CPhi 1.0000 F_vA1 1.0000 | S_uv 0.0000 open share 1.000 | worst U-g -5.0e-02
+A x R  levels u 0.000 v 0.000 A1 0.690 A2 0.690 R 0.707 C 0.079 Phi 0.000 | F_RC 0.0284 F_CC 1.0000 F_CPhi 1.0000 F_vA1 1.0000 | S_uv 0.0000 open share 1.000 | worst U-g -5.1e-02
+C x C  levels u 0.000 v 0.000 A1 0.690 A2 0.690 R 0.707 C 0.477 Phi 0.000 | F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_vA1 1.0000 | S_uv 0.0000 open share 1.000 | worst U-g -7.4e-02
+u x A1 levels u 0.680 v 0.000 A1 0.690 A2 0.690 R 0.707 C 0.477 Phi 0.000 | F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_vA1 0.9726 | S_uv 0.6614 open share 1.000 | worst U-g -7.4e-02
+v x A2 levels u 0.680 v 0.680 A1 0.690 A2 0.690 R 0.707 C 0.477 Phi 0.000 | F_RC 0.0000 F_CC 0.0000 F_CPhi 0.0000 F_vA1 0.9726 | S_uv 1.3227 open share 1.000 | worst U-g -7.4e-02
