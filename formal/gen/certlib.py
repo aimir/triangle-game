@@ -215,7 +215,8 @@ def leaf_data(L):
     Va1 = quad_bound(ra['eP'] - ra['eN'], ra['sP'] - ra['sN'], a1, a2, 1)
     Vb0 = quad_bound(rb['eP'] - rb['eN'], rb['sP'] - rb['sN'], b1, b2, None)
     Vb1 = quad_bound(rb['eP'] - rb['eN'], rb['sP'] - rb['sN'], b1, b2, 0)
-    d['V'] = (Va0, Va1, Vb0, Vb1)
+    # a few units of 1e-12 are given away, so that the rounding here and in Lean need not agree
+    d['V'] = Va0, Va1, Vb0, Vb1 = Va0 + 5, Va1 + 5, Vb0 + 5, Vb1 + 5
     d['y0'] = U - max(Va0 + Vb1, Va1 + Vb0) - 1
     ln = [lnU(z) if z else 0 for z in L['ph']]
     d['side'] = []
