@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{definition}{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}\newcommand{\thr}{\mathrm{th}}\newcommand{\GG}{\mathcal G}
+\title{From a deterministic label game to the triangle game: a conditional theorem}\author{Working draft}\date{}
+\begin{document}\maketitle
+
+Maker claims one edge of $K_n$ per turn, Breaker $q$ edges, without banking; Maker wants a triangle. $q^*(n)$ is the least $q$ with which Breaker prevents it. [T2] is \texttt{paper/theorem2.tex}, P is the model of \texttt{realgame/pfluid.h}.
+
+\textbf{What is done here.} Section \ref{game} defines a deterministic game $\GG_n$ with perfect information, the \emph{label game}, and a statement $(Q)_\beta$. It says that Breaker wins $\GG_n$ for all large $n$ when $q=\lceil\sqrt{\beta n}\rceil$. Theorem \ref{main} says that $(Q)_\beta$ implies $q^*(n)\le(\sqrt\beta+o(1))\sqrt n$. The proof is complete (Sections \ref{prob}--\ref{clean}). In $\GG_n$ nothing is random, threats are measured by survival probabilities, and exceptional pairs need no attention.
+
+\textbf{What is not done.} $(Q)_\beta$ is not proved for any $\beta$ below the known bounds. The position in $\GG_n$ is described by finitely many numbers, but there is one ``type'' per vertex, so the dimension grows with $n$. Only the number of labels that Breaker may use is small. I do not reduce it to a model with a bounded number of types; Section \ref{rel} says what is in the way.
+
+\section{The label game}\label{game}
+Let $V$ be the vertex set, $|V|=n$. A pair is \emph{open}, Maker's or Breaker's. $N(v)$ is the set of Maker neighbours, $d_v=|N(v)|$, and $U_v$ is the set of $w$ with $vw$ open. For an open pair $uv$ let $\thr(uv)=|N(u)\cap U_v|+|N(v)\cap U_u|$; if Maker claims $uv$, these are the new threats.
+
+\paragraph{Labels and random claims.} Every vertex $v$ carries a label $\lambda(v)$ from a finite set $\Lambda$; all start with the same label. For $R\subset\Lambda$ let $U_x(R)=\{y\in U_x:\lambda(y)\in R\}$. A \emph{random claim} $(x,R)$, where $U_x(R)\ne\emptyset$, is a claim of $xy$ with $y\in U_x(R)$. In the triangle game $y$ will be uniformly random; in the label game Maker chooses it, within limits stated below. A random claim is \emph{credited} if $|U_x(R)|\ge\theta$. For $x\ne z$ let
+\[p_x(z)=\prod\Big(1-\frac1{|U_x(R)|}\Big),\qquad\pi_{xz}=p_x(z)\,p_z(x),\]
+where the product is over all credited claims $(x,R)$ made so far with $\lambda(z)\in R$ at the time of the claim, and $|U_x(R)|$ is taken just before the claim. So $\pi_{xz}$ measures the chance that $xz$ survives the credited claims. The numbers are kept for every pair, also after it has been claimed, and they belong to pairs of vertices and not to pairs of labels: two vertices with the same label may have got it at different times. For an open pair let
+\[S_{uv}=\frac1q\Big(\sum_{w\in N(u)}\pi_{wv}+\sum_{w\in N(v)}\pi_{wu}\Big).\]
+For $\delta>0$ and an open pair $uv$ the \emph{ordered} pair $(u,v)$ is \emph{$\delta$-exceptional} if for some $R\subset\Lambda$
+\[\big|\{w\in N(u)\cap U_v:\lambda(w)\in R\}\big|>\sum_{w\in N(u),\,\lambda(w)\in R}\pi_{wv}+\delta q .\]
+Then $v$ sees more threats from $N(u)$ than the survival probabilities predict.
+
+\paragraph{Parameters.} $n,q$; constants $C_0\ge1$, $\eta,\delta\in(0,1)$, $H\ge0$; the label set $\Lambda$ with $B=|\Lambda|$; $D$ (label changes per vertex), $r$ (label changes per turn), $\theta$.
+
+\paragraph{A turn of $\GG_n$.}
+\begin{enumerate}
+\item Maker claims an open pair $uv$ that is \emph{legal}:
+ \begin{itemize}\item[(L1)] $d_u,d_v<C_0q$; \item[(L2)] $\thr(uv)+h_{uv}\le(1-\frac\eta2)q$, with the price $h_{uv}$ of step 4; \item[(L3)] $(u,v)$ was not $\delta$-exceptional at the end of the last turn in which Maker played at $u$, and $(v,u)$ was not $\delta$-exceptional at the end of the last turn in which he played at $v$ (if there was such a turn).\end{itemize}
+ If there is no legal pair the game is over.
+\item Breaker claims the $\thr(uv)$ threats.
+\item Breaker makes at most $q-\thr(uv)$ further claims, one after the other. Each is either any open pair of his choice (an \emph{aimed} claim) or a random claim $(x,R)$ for which Maker names $y\in U_x(R)$. Before Maker names $y$, Breaker announces functions $g_j:U_x(R)\to[0,1]$, $j\in J$ (\emph{tests}); $\bar g_j$ is the average of $g_j$ over $U_x(R)$.
+\item Breaker changes the labels of at most $r$ vertices; no vertex changes its label more than $D$ times in the whole game. He sets a \emph{price} $h_{uv}\ge0$ for each open pair. (He also does this before the first turn.) In a turn in which Maker plays neither at $u$ nor at $v$ the price $h_{uv}$ must not increase; otherwise it increases by at most $H$.
+\end{enumerate}
+
+\paragraph{Fairness.} Maker loses at once if one of the following fails.
+\begin{itemize}
+\item[(F1)] For every $j\in J$, at all times, $\big|\sum g_j(y)-\sum\bar g_j\big|\le\delta\big(n+\sum\bar g_j\big)$, the sums being over the random claims so far.
+\item[(F2)] For every $u$ there are at most $\delta q$ vertices $v$ such that $(u,v)$ has been $\delta$-exceptional at the end of some turn.
+\item[(F3)] Let $s<t$ be ends of turns, $uv$ open at $t$ and $R\subset\Lambda$. Let $\varphi(\lambda)$ be the product of the factors $1-1/|U_v(R')|$ over the credited claims $(v,R')$ in $(s,t]$ with $\lambda\in R'$. Then the number of $w\in N_s(u)\cap U_v(t)$ with $\lambda_s(w)\in R$ whose label did not change in $(s,t]$ is at most $\sum\varphi(\lambda_s(w))+\delta q$, summed over $w\in N_s(u)\cap U_v(s)$ with $\lambda_s(w)\in R$. (The index $s$ or $t$ gives the time.)
+\end{itemize}
+\textbf{Breaker wins} $\GG_n$ if, at the start and at the end of every turn up to which Maker has been fair,
+\begin{equation}\label{win}S_{uv}+\tfrac1qh_{uv}\le1-\eta\qquad\text{for every open pair }uv .\end{equation}
+
+\begin{definition}[$(Q)_\beta$] For every $C_0$ there are $\eta,\delta\in(0,1)$, $H\ge0$ and sequences $B_n,D_n\ge0$, $r_n\ge1$, $2\le\theta_n\le n$ with
+\begin{equation}\tag{C}r_n\,B_n\,(D_n+1)\,\frac n{\theta_n}\,\frac{\ln n}{\sqrt n}\longrightarrow0\end{equation}
+such that for all large $n$ Breaker has a winning strategy in $\GG_n$ with $q=\lceil\sqrt{\beta n}\rceil$, these parameters and $|J|\le e^{\delta^2n/2}$.\end{definition}
+If $B_n,D_n,r_n$ are bounded, (C) holds with $\theta_n=\lceil\sqrt n\ln^2n\rceil$, which is a vanishing proportion of $n$.
+
+\begin{theorem}\label{main} If $(Q)_\beta$ holds, then $q^*(n)\le(\sqrt\beta+o(1))\sqrt n$. In particular, if $(Q)_\beta$ holds for every $\beta>2$, then $q^*(n)=(\sqrt2+o(1))\sqrt n$.\end{theorem}
+
+\paragraph{Comments on the formulation.}
+(a) \emph{Margin.} It is $\eta$ in \eqref{win} and $\delta$ in the fairness conditions. No continuity of Breaker's rule is assumed. He sees the exact position and may use all of it; only the \emph{targets} of his random claims must be described by few labels.
+(b) \emph{Small masses.} Maker plays single edges in $\GG_n$, so sets of any size, also single vertices, are included. Maker may treat vertices with the same label differently. Breaker's rule cannot know in advance which ones.
+(c) \emph{No budget for cleaning} appears: Breaker has all $q$ claims in $\GG_n$. The cleaning is paid for by the difference between $\beta$ and a slightly larger $\beta'$.
+(d) \emph{Prices.} One may take $h=0$, $H=0$. Prices are useful for a rule that wants to guarantee a number of claims when $uv$ is played; [T2] is of this kind (Section \ref{test}).
+(e) \emph{Tests} replace the law of large numbers. For example, for a vertex $z$ take $g(y)=1$ if $y=z$, restricted to claims $(x,R)$ with $\lambda(x)$ in a given set; then (F1) says that $z$ is hit about as often as it should be, up to $\delta n$. Tests may be omitted. They only restrict Maker.
+(f) $\GG_n$ has bounded length and perfect information. So if Breaker does not win it, Maker does, and a Maker win in $\GG_n$ against every rule would refute $(Q)_\beta$ (not the conjecture).
+
+\section{Two probability estimates}\label{prob}
+In this section and the next, a play of $\GG_n$ is considered in which each $y$ in a random claim $(x,R)$ is uniformly random in $U_x(R)$, with fresh randomness, and every other decision is determined by the past (which may include more than the position of $\GG_n$). ``Time'' counts single claims, so there are at most $n^2$ times. If the play stops, everything is constant from then on.
+
+\begin{lemma}\label{exp} Let $P_1,\dots,P_k$ be disjoint sets of pairs of vertices with $|P_i|\le a$. Let $\sigma_e\in(0,1]$ for $e\in\bigcup P_i$, and $\Delta>0$. Let $E$ be the event that for every $i$ there is a time at which $\pi_e\le\sigma_e$ for all open $e\in P_i$ and at least $\sum_{e\in P_i}\sigma_e+\Delta$ pairs of $P_i$ are open. Then $\PP(E)\le e^{-2k\Delta^2/a}$.\end{lemma}
+\begin{proof} This is Lemma 1 of \texttt{realgame/typed\_concentration.tex} for general sets of pairs. Let $b=4\Delta/a$, $\vartheta=e^b-1$, $s_e=\min(1,\sigma_e/\pi_e)$, and $Z_i=\prod(1+s_e\vartheta)$ over the open $e\in P_i$, frozen from the first time $\tau_i$ at which $\pi_e\le\sigma_e$ for all open $e\in P_i$. We show that $\prod_iZ_i$ is a supermartingale. A claim that is not credited changes no $\pi_e$ and can only remove factors, which are $\ge1$. Label changes have no effect at the moment they are made. Let $(x,R)$ be a credited claim and $m=|U_x(R)|\ge2$. Among the open pairs, $\pi_e$ changes exactly for $e=xz$ with $z\in U_x(R)$, by the factor $1-\frac1m$. Let $F$ be the set of these pairs that lie in some non-frozen $P_i$. For $e\in F$ the new value $s'_e$ satisfies $s'_e(1-\frac1m)\le s_e$. The random $y$ removes at most one factor belonging to $F$, each with probability $\frac1m$, since the $P_i$ are disjoint. With $z_e=s'_e\vartheta/(1+s'_e\vartheta)\in[0,1)$ the conditional expectation of the new product over $F$ is
+\[\prod_F(1+s'_e\vartheta)\Big(1-\frac1m\sum_Fz_e\Big)\le\prod_F(1+s'_e\vartheta)\Big(1-\frac{z_e}m\Big)=\prod_F\Big(1+s'_e\vartheta\big(1-\tfrac1m\big)\Big)\le\prod_F(1+s_e\vartheta).\]
+At the start $\pi_e=1$ and $1+\sigma_e\vartheta\le e^{b\sigma_e+b^2/8}$ by Hoeffding's lemma, so $Z_i\le\exp(b\sum_{P_i}\sigma_e+b^2a/8)$. On $E$, $\tau_i$ is not later than the time in the definition of $E$. Open pairs only get fewer, so at $\tau_i$ at least $\sum_{P_i}\sigma_e+\Delta$ pairs of $P_i$ are open, all with $s_e=1$, and $Z_i\ge\exp(b\sum_{P_i}\sigma_e+b\Delta)$ from then on. Markov's inequality gives $\PP(E)\le\exp(k(b^2a/8-b\Delta))=e^{-2k\Delta^2/a}$.\end{proof}
+
+\begin{lemma}\label{own} Let $s$ be a time and let the vertex $v$, the set $A\subset V\setminus\{v\}$ with $|A|\le a$, the set $R\subset\Lambda$, the function $\omega:\Lambda\to(0,1]$ and $\Delta>0$ depend only on the past of $s$. Let $\varphi_t(\lambda)$ be the product of the factors $1-1/|U_v(R')|$ over the credited claims $(v,R')$ in $(s,t]$ with $\lambda\in R'$, and let $A_t$ be the set of $w\in A\cap U_v(t)$ with $\lambda_s(w)\in R$ whose label has not changed in $(s,t]$. Given the past of $s$, the probability that at some $t\ge s$ we have $\varphi_t\le\omega$ on $R$ and $|A_t|\ge\sum_{w\in A_s}\omega(\lambda_s(w))+\Delta$ is at most $e^{-2\Delta^2/a}$.\end{lemma}
+\begin{proof} Repeat the last proof with $k=1$, the pairs $vw$ with $w\in A_s$, $\sigma_{vw}=\omega(\lambda_s(w))$ and $\varphi_t(\lambda_s(w))$ in place of $\pi_{vw}$, starting at time $s$. The factor of $w$ is also removed when $w$ changes its label; this lowers the product. For $w\in A_t$ the current label is $\lambda_s(w)$, so a credited claim $(v,R')$ changes $\varphi(\lambda_s(w))$ if and only if $w\in U_v(R')$, as needed. Claims made at other vertices do not change $\varphi$ and can only remove factors.\end{proof}
+
+\section{Breaker's strategy in the triangle game}\label{strat}
+Assume $(Q)_\beta$ and let $\beta'>\beta$. We show that Breaker wins the triangle game with $q'=\lceil\sqrt{\beta'n}\rceil$ claims per turn if $n$ is large. It is enough to give a randomised strategy that wins with positive probability against every deterministic Maker strategy (the game is finite with perfect information).
+
+\paragraph{Constants.} $q=\lceil\sqrt{\beta n}\rceil$, $\kappa=\min(\frac18,\frac16(\sqrt{\beta'/\beta}-1))$, $\ell=\lfloor\kappa q\rfloor$; for large $n$ we have $q+5\ell\le q'$. Let $C_0=\frac2{\kappa\beta}+2$. $(Q)_\beta$ gives $\eta,\delta,H$ and the sequences for this $C_0$. Then $\eps>0$ is chosen small in terms of all these constants, in particular $6\eps\le\delta$ and $48\eps<\eta$, and $n$ is large in terms of $\eps$. Put
+\[M_n=B_n(D_n+1)\frac n{\theta_n}\ln n ,\qquad k_n=\lceil KM_n\rceil,\]
+with $K=K(\eps,C_0)$ from Lemma \ref{whp}. By (C) $r_nM_n=o(\sqrt n)$. Since all factors of $M_n$ except $\ln n$ are at least $1$, also $B_n$, $D_n$, $n/\theta_n$ are $o(\sqrt n/\ln n)$.
+
+\paragraph{Two boards.} Breaker keeps a \emph{virtual board} on which $\GG_n$ is played. Maker's edges are the same on both boards, and every pair that is Breaker's on the virtual board is really Breaker's. The converse need not hold: some of Breaker's real claims are not recorded on the virtual board. So a pair that is really open is virtually open. All symbols ($U_v$, $\thr$, $S$, $\lambda$, $p$, exceptional, \dots) refer to the virtual board. $v$ is \emph{really closed} if no pair at $v$ is really open.
+
+\paragraph{Classification.} For a vertex $v$ let $B_1(v)$ be the set of $u$ such that $(u,v)$ has been $\eps$-exceptional at the end of some turn so far, and $B_2(v)$ the same with $6\eps$; $B_2(v)\subset B_1(v)$, and both sets only grow. $v$ is \emph{big} from the end of the first turn with $|B_1(v)|\ge\eps^3n$. A virtually open pair is \emph{risky} from the end of the first turn at which $\thr(uv)+h_{uv}\ge(1-\frac34\eta)q$. (By \eqref{win} no pair is risky before the first turn.)
+
+\paragraph{A turn.} Maker claims $uv$, a really open pair. If $uv$ is not legal in $\GG_n$, or if Maker has not been fair on the virtual board so far, the strategy \emph{stops}. Otherwise:
+\begin{enumerate}
+\item Breaker plays the turn of $\GG_n$ on the virtual board by a fixed winning strategy, drawing each $y$ uniformly at random from $U_x(R)$. He really claims all these pairs as far as they are still really open. This takes at most $q$ claims.
+\item \emph{Cleaning}, not recorded on the virtual board:
+ \begin{itemize}\item[(E)] he claims all really open $uw$ for which $(u,w)$ is now $\eps$-exceptional, and all really open $vw$ for which $(v,w)$ is. If there are more than $\ell$ such pairs at $u$ or at $v$, the strategy stops;
+ \item[(R)] at $u$ he claims the $\ell$ really open risky pairs that have been risky for longest; if there are fewer, he claims these and then any other really open pairs at $u$, until he has made $\ell$ claims or $u$ is really closed. The same at $v$;
+ \item[(G)] he claims $\ell$ really open pairs (or all, if there are fewer) at the vertex that has been big for longest among the big vertices that are not really closed.\end{itemize}
+\end{enumerate}
+Ties are broken by a fixed rule. This needs at most $q+5\ell\le q'$ claims, and the others are made anywhere and not recorded.
+
+\paragraph{If the strategy never stops, Maker has no triangle.} Consider the first triangle, completed by a claim of $xy$, with third vertex $w$. When the later one of $wx,wy$ was claimed, $xy$ was not Maker's (it is claimed last), and if it was virtually open it was a threat, so Breaker claimed it virtually and hence really. In all cases $xy$ was Breaker's after that turn, a contradiction.
+
+\paragraph{Degrees.} In every turn at $u$ Breaker makes $\ell$ real claims at $u$ in (R), or $u$ becomes really closed. So a vertex that is not really closed has been played less than $n/\ell\le 2n/(\kappa q)\le2q/(\kappa\beta)<C_0q-1$ times. Hence (L1) always holds, and all degrees are at most $C_0q$.
+
+\section{What holds with high probability}
+\begin{lemma}\label{whp} Let $K=K(\eps,C_0)$ be large enough. With probability $1-o(1)$ the following holds as long as the strategy has not stopped.
+\begin{itemize}
+\item[(a)] {\rm(F1)} holds.
+\item[(b)] For every $u$ there are fewer than $k_n$ vertices $v$ such that $(u,v)$ has been $\eps$-exceptional at the end of some turn.
+\item[(c)] {\rm(F3)} holds with $\eps$ in place of $\delta$.
+\end{itemize}
+As $k_n=o(\sqrt n)$ and $\eps\le\delta$, Maker is then fair. Also $k_n\le\ell$, so step {\rm(E)} does not stop the strategy.\end{lemma}
+\begin{proof} (a) Fix a test. For $g$ with values in $[0,1]$ convexity gives $\EE e^{\pm\delta g}\le1+(e^{\pm\delta}-1)\bar g\le\exp((e^{\pm\delta}-1)\bar g)$. So $\exp(\pm\delta\sum g(y)-(e^{\pm\delta}-1)\sum\bar g)$ are supermartingales with initial value $1$, and with probability at least $1-2e^{-\delta^2n}$ both always stay below $e^{\delta^2n}$. Then $\sum g\le\frac{e^\delta-1}\delta\sum\bar g+\delta n$ and $\sum g\ge\frac{1-e^{-\delta}}\delta\sum\bar g-\delta n$, and (F1) for this test follows from $e^\delta-1\le\delta+\delta^2$ and $1-e^{-\delta}\ge\delta-\delta^2$. There are at most $e^{\delta^2n/2}$ tests.
+
+(b) Write $B,D,\theta,M,k$ for $B_n,\dots,k_n$. Suppose that $v_1,\dots,v_k$ are different vertices, $t_1\le\dots\le t_k$ are ends of turns, and $(u,v_i)$ is $\eps$-exceptional at $t_i$ with the label set $R_i$. Let
+\[P_i=\{wv_i:\ w\in N_{t_i}(u),\ \lambda_{t_i}(w)\in R_i\}.\]
+Then $|P_i|\le C_0q$. The sets $P_i$ are disjoint: if $wv_i=w'v_j$ with $i<j$, then $w=v_j$, so $uv_j$ is Maker's at time $t_i\le t_j$, but $(u,v_j)$ is exceptional at $t_j$, so $uv_j$ is open then, a contradiction. We want to apply Lemma \ref{exp}, and for this we need numbers $\sigma_e$ from a family that is not too large.
+
+\emph{Description of the survival probabilities.} For a vertex $x$ and $\lambda\in\Lambda$ let
+\[L_x(\lambda,t)=\sum\ln\frac1{1-1/|U_x(R)|}\quad\text{over the credited claims $(x,R)$ up to time $t$ with $\lambda\in R$.}\]
+A vertex $x$ makes at most $n$ claims, and each term is at most $2/\theta$; so $L_x(\lambda,t)\le2n/\theta$. If $z$ has the labels $\lambda_0,\lambda_1,\dots$ from the times $0=\tau_0\le\tau_1\le\dots$ on, then
+\[-\ln p_x(z)(t)=\sum_j\big(L_x(\lambda_j,\min(\tau_{j+1},t))-L_x(\lambda_j,\min(\tau_j,t))\big),\]
+a sum with at most $D+1$ non-zero terms. Let $\xi=\xi_0/(D+1)$, where $\xi_0=\xi_0(\eps,C_0)>0$ satisfies $e^{4\xi_0}-1\le\eps/(2C_0)$, and replace each $L_x(\lambda,t)$ by $\hat L_x(\lambda,t)=\xi\lfloor L_x(\lambda,t)/\xi\rfloor$. This changes each difference by less than $\xi$, so $\ln p_x(z)(t)$ by at most $\xi_0$ and $\ln\pi_{xz}(t)$ by at most $2\xi_0$. Let $\hat\pi$ be the value obtained and $\sigma_e=\min(1,e^{2\xi_0}\hat\pi_e(t_i))$ for $e\in P_i$. Then
+\[\pi_e(t_i)\le\sigma_e\le e^{4\xi_0}\pi_e(t_i)\le\pi_e(t_i)+\frac\eps{2C_0},\]
+so at time $t_i$ more than $\sum_{P_i}\pi_e+\eps q\ge\sum_{P_i}\sigma_e+\frac\eps2q$ pairs of $P_i$ are open. So the event $E$ of Lemma \ref{exp} occurs with $\Delta=\frac\eps2q$ and $a=C_0q$. Its probability is at most $e^{-k\eps^2q/(2C_0)}$.
+
+\emph{Number of families $(P_i),(\sigma_e)$.} They are determined by: the $v_i$, $t_i$, $R_i$ (at most $n^{3k}2^{Bk}$ choices); the set $Y=N_{t_k}(u)$ and the times at which its elements became neighbours of $u$ (at most $n^{4C_0q}$ choices); for each $z\in Y\cup\{v_1,\dots,v_k\}$ its label history (at most $B(1+n^2B)^D\le n^{4(D+1)}$ choices); for each such $z$ and each $\lambda$ the function $\hat L_z(\lambda,\cdot)$, which is determined by the times at which $L_z(\lambda,\cdot)$ first reaches $\xi,2\xi,\dots$, if at all (at most $(n^2+1)^{2n/(\theta\xi)}$ choices). Indeed $\hat\pi_{wv_i}(t_i)$ uses only $\hat L_w$, $\hat L_{v_i}$ and the label histories of $v_i$ and $w$. As $B,D+1,n/\theta\ge1$, the logarithm of the number of families is at most $K_1(k+C_0q)M$ with $K_1=K_1(\eps,C_0)$. Now $K_1M\le\eps^2q/(8C_0)$ for large $n$ by (C), and $K_1C_0M\le k\eps^2/(8C_0)$ if $K\ge8C_0^2K_1/\eps^2$. Then the probability that such $v_i,t_i$ exist for some $u$ is at most $n\exp(\frac{k\eps^2q}{4C_0}-\frac{k\eps^2q}{2C_0})=o(1)$.
+
+(c) Fix the end $s$ of a turn, $u$, $v$ and $R$, and let $A=N_s(u)$, so $|A|\le C_0q$. If $uv$ is not open at $s$ there is nothing to prove; so $v\notin A$. Apply Lemma \ref{own} with $\Delta=\frac\eps2q$ to all functions $\omega$ on $\Lambda$ whose values are multiples of $\frac\eps{2C_0}$ in $(0,1)$ or equal to $1$. If (F3) with $\eps$ failed for $s,t,u,v,R$, let $\omega(\lambda)$ be $\varphi(\lambda)>0$ rounded up to such a value; then $\sum\omega(\lambda_s(w))\le\sum\varphi(\lambda_s(w))+\frac\eps2q$, and the event of the lemma occurs. The number of choices of $s,u,v,R,\omega$ is at most $n^4(2(1+2C_0/\eps))^B=e^{o(q)}$, as $B=o(\sqrt n)$, and each has probability at most $e^{-\eps^2q/(2C_0)}$.\end{proof}
+
+From now on assume (a)--(c). Then, as long as the strategy has not stopped, \eqref{win} holds at the end of every turn, since Breaker plays a winning strategy of $\GG_n$ on the virtual board.
+
+\begin{lemma}[Exceptions grow slowly]\label{grow} Let $s<t$ be ends of turns, $uv$ virtually open at $t$, and $(u,v)$ not $\eps$-exceptional at $s$. If $(u,v)$ is $6\eps$-exceptional at $t$, then one of the following holds:
+\begin{itemize}\item[(i)] Maker played more than $\eps q$ times at $u$ in $(s,t]$;
+\item[(ii)] more than $\eps q$ vertices $w\in N_s(u)$ changed their label in $(s,t]$;
+\item[(iii)] $\sum_{w\in N_s(u)}\big(p_w(v)(s)-p_w(v)(t)\big)>\eps q$.\end{itemize}\end{lemma}
+\begin{proof} Suppose none of them holds and let $R\subset\Lambda$. Let $A'$ be the set of $w\in N_s(u)$ with $\lambda_s(w)\in R$, and $A''\subset A'$ the set of those whose label does not change in $(s,t]$. By $\neg$(i) and $\neg$(ii) the number of $w\in N_t(u)\cap U_v(t)$ with $\lambda_t(w)\in R$ is at most $2\eps q+|A''\cap U_v(t)|$. By Lemma \ref{whp}(c)
+\[|A''\cap U_v(t)|\le\sum_{w\in A'\cap U_v(s)}\varphi(\lambda_s(w))+\eps q=\int_0^1\big|\{w\in A'\cap U_v(s):\varphi(\lambda_s(w))>x\}\big|\,dx+\eps q .\]
+For each $x$ the set in the integral consists of the $w\in N_s(u)\cap U_v(s)$ with $\lambda_s(w)$ in a certain subset of $\Lambda$. Since $(u,v)$ is not $\eps$-exceptional at $s$, its size is at most the sum of $\pi_{wv}(s)$ over $w\in A'$ with $\varphi(\lambda_s(w))>x$, plus $\eps q$. Integration gives
+\[|A''\cap U_v(t)|\le\sum_{w\in A'}\pi_{wv}(s)\varphi(\lambda_s(w))+2\eps q .\]
+The $w\in A'\setminus A''$ contribute at most $\eps q$ to the sum. For $w\in A''$ we have $p_v(w)(t)=p_v(w)(s)\varphi(\lambda_s(w))$, hence $\pi_{wv}(s)\varphi(\lambda_s(w))-\pi_{wv}(t)\le p_w(v)(s)-p_w(v)(t)$, and by $\neg$(iii) these differences sum to at most $\eps q$. Altogether the number in question is at most $\sum\pi_{wv}(t)+6\eps q$, summed over $w\in A''\subset\{w\in N_t(u):\lambda_t(w)\in R\}$. So $(u,v)$ is not $6\eps$-exceptional at $t$.\end{proof}
+
+\section{Cleaning is fast enough}\label{clean}
+\begin{lemma}\label{few} At the end of every turn, for every $v$ that is not really closed:
+(i) $|B_2(v)|\le2\eps^3n$; (ii) at most $3\eps^3n$ pairs at $v$ have become risky so far.\end{lemma}
+\begin{proof} (i) By Lemma \ref{whp}(b) $\sum_v|B_1(v)|\le nk_n$ at all times, so at most $k_n/\eps^3$ vertices ever become big. In each turn step (G) makes $\ell$ real claims at the oldest big vertex that is not really closed, or closes it. So every big vertex is really closed at most $T:=\frac{k_n}{\eps^3}(\frac n\ell+1)$ turns after it became big, and $T\le K_2k_n\sqrt n$ with $K_2=K_2(\eps,\kappa,\beta)$.
+
+If $v$ is not big at the end $t$ of the turn considered, then $|B_2(v)|\le|B_1(v)|<\eps^3n$. Otherwise let $s$ be the end of the turn before the one at whose end $v$ became big; at $s$ we have $|B_1(v)|<\eps^3n$, and there are at most $T+1$ turns in $(s,t]$. Let $u$ be in $B_2(v)$ at time $t$ but not in $B_1(v)$ at time $s$. Then $(u,v)$ is $6\eps$-exceptional at some end of turn $t'\in(s,t]$, $uv$ is virtually open at $t'$ and so at $s$, and $(u,v)$ is not $\eps$-exceptional at $s$. So Lemma \ref{grow} applies to $s,t'$. The number of $u$ with (i) is at most $2(T+1)/(\eps q)=O_\eps(k_n)$. For (ii): at most $r_n(T+1)$ vertices $w$ change their label in $(s,t]$, and each lies in $N_s(u)$ for at most $C_0q$ vertices $u$. So the number of $u$ with (ii) is at most $r_n(T+1)C_0/\eps=O_\eps(r_nk_n\sqrt n)=o(n)$ by (C). For (iii): each credited claim $(w,R)$ with $\lambda(v)\in R$ lowers $p_w(v)$ by at most $1/\theta_n$, and at most $q(T+1)$ claims are made in $(s,t]$. So
+\[\sum_u\sum_{w\in N_s(u)}\big(p_w(v)(s)-p_w(v)(t)\big)\le C_0q\sum_w\big(p_w(v)(s)-p_w(v)(t)\big)\le C_0q\cdot\frac{q(T+1)}{\theta_n},\]
+and the number of $u$ with (iii) is at most $C_0q(T+1)/(\eps\theta_n)=O_\eps(k_n\cdot n/\theta_n)=o(n)$, since both factors are $o(\sqrt n)$. Together $|B_2(v)|\le\eps^3n+o(n)\le2\eps^3n$.
+
+(ii) Let $uv$ become risky at the end of a turn. By \eqref{win} $\thr(uv)\ge(1-\frac34\eta)q-h_{uv}\ge(S_{uv}+\frac\eta4)q$. So $|N(u)\cap U_v|\ge\sum_{w\in N(u)}\pi_{wv}+\frac\eta8q$, or the same with $u$ and $v$ exchanged. As $\frac\eta8>6\eps$, this means $u\in B_2(v)$ or $v\in B_2(u)$ (take $R=\Lambda$). By (i) there are at most $2\eps^3n$ pairs $uv$ of the first kind, and by Lemma \ref{whp}(b), applied to $v$ in the role of $u$, fewer than $k_n=o(n)$ of the second.\end{proof}
+
+\begin{lemma} At the start of every turn every really open pair is legal, so the strategy never stops.\end{lemma}
+\begin{proof} (L1) was shown in Section \ref{strat}. (L3): if $(u,v)$ was $\delta$-exceptional at the end of the last turn at $u$, it was $\eps$-exceptional, and $uv$ was claimed in step (E) of that turn if it was still really open.
+
+(L2): suppose that $uv$ is really open and $\thr(uv)+h_{uv}>(1-\frac\eta2)q$ at the end of turn $t$. Let $t_1\le t$ be the turn at whose end $uv$ became risky; one turn earlier $\thr(uv)+h_{uv}$ was less than $(1-\frac34\eta)q$. In a turn in which Maker plays neither at $u$ nor at $v$ the sum does not increase. If he plays at exactly one of them, $\thr(uv)$ increases by at most $1$ and $h_{uv}$ by at most $H$. So Maker played at $u$ or $v$ in at least $\frac{\eta q}{4(H+1)}-1$ of the turns $t_1+1,\dots,t$, and at one of them, say $v$, in at least $m=\frac{\eta q}{8(H+1)}-1$ of these. In each of them step (R) claimed $\ell$ pairs at $v$ that had been risky for at least as long as $uv$ (since $uv$ itself was not claimed). So at least $m\ell$ pairs at $v$ had become risky by the end of turn $t_1$. But $v$ is not really closed, so by Lemma \ref{few}(ii) there are at most $3\eps^3n$ of them. For large $n$ we have $m\ell\ge\frac{\eta\kappa}{32(H+1)}q^2\ge\frac{\eta\kappa\beta}{32(H+1)}n>3\eps^3n$ if $\eps$ is small enough, a contradiction.
+
+By Lemma \ref{whp} Maker is fair on the virtual board and (E) causes no stop. By induction on the turns the strategy never stops.\end{proof}
+This proves Theorem \ref{main}: for every $\beta'>\beta$ and all large $n$ Breaker wins with $\lceil\sqrt{\beta'n}\rceil$ claims. The second statement uses the known bound $q^*(n)\ge\sqrt{2n}-O(1)$.\qed
+
+\section{How labels can be given on line}\label{lab}
+The condition (C) must be compatible with labels that record what happened to a vertex. The following lemma shows that history labels with any fixed accuracy are allowed. Here the partition into labels is \emph{not} refined at boundedly many moments: vertices change their labels one by one, up to order $n$ times in total. This is why the concentration lemma had to be proved in the form of Lemma \ref{whp}(b), where $p_x(z)$ depends on the moments at which $z$ changed its label.
+\begin{lemma}[History labels]\label{hist} Fix $\zeta\in(0,1)$, a depth $m\ge0$ and a finite set $\Gamma$. Labels of depth $j\le m$ are finite sequences, empty at the start, that grow as follows.
+(1) After every $\lceil\zeta q\rceil$ plays at $v$ the labels of $v$ of all depths get a new entry. It contains an element of $\Gamma$ (any information of bounded size, for example rounded values of quantities that Breaker sees) and, at depth $j\ge1$, the numbers $\lfloor c_\lambda/(\zeta^2q)\rfloor$, where $c_\lambda$ is the number of those plays in which the partner had the label $\lambda$ of depth $j-1$ at that moment.
+(2) The game is divided into epochs of $\lceil\zeta nq\rceil$ turns. In each of the first $n$ turns of an epoch one more vertex, in a fixed order, gets the number of the epoch as a new entry of its labels.
+Let $\lambda(v)$ be the label of depth $m$. Then $B_n$ and $D_n$ are bounded by constants depending on $\zeta,m,|\Gamma|,C_0$ only, and $r_n\le3$. So {\rm(C)} holds with $\theta_n=\lceil\sqrt n\ln^2n\rceil$.\end{lemma}
+\begin{proof} Degrees are at most $C_0q$, so $v$ gets at most $C_0/\zeta$ entries of type (1). There are at most $\frac12C_0nq$ turns, so at most $C_0/\zeta+1$ epochs, and as many entries of type (2) per vertex. So $D_n\le D:=2C_0/\zeta+1$. In a turn only the two played vertices and one more get a new entry. The number of labels of depth $0$ is at most $(|\Gamma|+C_0/\zeta+2)^{D}$ (allowing an empty entry), and if there are $b$ labels of depth $j-1$, there are at most $\big(|\Gamma|(\zeta^{-1}+3)^{b}+C_0/\zeta+2\big)^{D}$ of depth $j$, since $c_\lambda\le\lceil\zeta q\rceil$.\end{proof}
+(2) gives the memory that \texttt{transfer/obstacle.tex} asks for: two vertices whose labels differ when they get the entry of an epoch have different labels for ever, because the entries before this one differ. Equality of labels is an equivalence relation, as is also required there.
+
+\emph{Do the errors accumulate over the changes of labels?} In $\GG_n$ there is nothing to accumulate. The numbers $p_x(z)$, $S_{uv}$, $|U_x(R)|$, the size of every label class and the number of open pairs between two classes are exact, and Breaker reads them off the position. Labels are used only as names for the targets of random claims. The only place where approximate values enter is the count of cases in Lemma \ref{whp}(b), where they are rounded once, with mesh $\xi_0/(D+1)$. The price is that a proof of $(Q)_\beta$ must deal with vertices that have the same label and still differ, see Section \ref{rel}.
+
+\emph{The depth $m$ cannot be left out.} Without the restriction the label of $v$ would refer to labels of partners, these to labels of their partners, and so on along chains of unbounded length, and the number of labels would not be bounded.
+
+\section{A test: the known bound is an instance}\label{test}
+A hypothesis can be so strong that it is false for every $\beta$. The following shows that this is not so here, and that nothing is lost against [T2].
+\begin{proposition}\label{inst} Let $\beta_0,X,\rho,e$ satisfy the assumptions of Theorem 1 of {\rm[T2]}. Then $(Q)_\beta$ holds for every $\beta>\beta_0$, with one label, $D_n=0$, $r_n=1$, $\theta_n=\lceil\sqrt n\ln^2n\rceil$ and no tests.\end{proposition}
+With Corollary 2 of [T2] this gives $(Q)_\beta$ for $\beta>40000000/18725949\approx2.136$, and Theorem \ref{main} gives back $q^*(n)\le(1.462+o(1))\sqrt n$.
+\begin{proof} Notation in this proof: $g,W,r$ and $N(a)=\exp(-\beta_0\int_0^a\rho)$ are the functions of [T2] ($N(u)$ is still a neighbourhood), $r$ is extended by $0$ beyond $X$. As there, there is $\eta\in(0,\frac1{10})$ such that the left sides of (A) and (B) are at most $1-4\eta$ on $[0,X]^2$, and we fix $X_1<X$ with $\beta\int_0^{X_1}g>1$. $C_0$ is given. $L$ bounds $|\rho|,|r|,|e|,|g|$ and the Lipschitz constants of $r,e,g$. $\delta$ is chosen small at the end, $\delta\le\eta/8$. $C_1,C_2,\dots$ do not depend on $\delta$ and $n$. For large $n$, $q^2\le2\beta n$.
+
+With one label, $p_v(w)$ does not depend on $w$; call it $\nu_v$. So $\pi_{vw}=\nu_v\nu_w$. For $w\in N(v)$ let $\nu^v_w$ be the value of $\nu_w$ at the start of the turn in which $vw$ was claimed, and $M_v=\frac1q\sum_{w\in N(v)}\nu_w^v$. The price is $h_{uv}=h_{u|v}+h_{v|u}$ with $h_{u|v}=\lceil r(M_u)\nu_vq\rceil$.
+
+\emph{The rule.} After Maker claimed $uv$ and the threats are closed, Breaker (2) makes $h_{u|v}$ random claims at $u$ and $h_{v|u}$ at $v$ (values before the move; he stops at a closed vertex); (3) for $z=u,v$: if $z$ is not closed and $|U_z|<\theta_n$, claims $\lfloor\delta q\rfloor$ open pairs at $z$, or all; (4) uses all other claims greedily for the potential of [T2], defined with $\delta$ in place of $\eps$, that is with $\lambda=\frac{2\ln n}{\delta n}$ and the demands
+\[D_u\mathrel+=q-|N(u)\cap U_v|-h_{v|u}-\lceil6\delta q\rceil,\qquad D_v\mathrel+=q-|N(v)\cap U_u|-h_{u|v}-\lceil6\delta q\rceil .\]
+By (L2) steps 1--3 need at most $(1-\frac\eta2)q+2\delta q\le q$ claims. $M_z$ and $\nu_z$ change only in turns at $z$. So the price of $uv$ is constant in the other turns. In a turn at $u$ or $v$ it increases by at most $H:=2L+2$, because $M_u$ and $M_v$ grow by at most $1/q$ and $\nu_u,\nu_v$ do not grow.
+
+\emph{Potential.} Lemma 3 of [T2] holds with the same proof: at the end of every turn $D_v-b_v\le\delta n$ for every non-closed $v$, where $b_v$ is the Breaker degree. Its proof uses only that steps 1--3 take at most $\thr(uv)+h_{uv}+3\lfloor\delta q\rfloor$ claims, that steps 1, 2 raise $b_u$ by at least $|N(v)\cap U_u|+h_{u|v}$ or close $u$, and step 4. It does not matter who chooses the ends of the random claims.
+
+\emph{State.} We show by induction on the turns: at the end of every turn every non-closed $u$ satisfies $M_u<X_1$ and
+\[\text{(1)}\ |U_u|\le(W(M_u)+C_1\delta)n,\qquad\text{(2)}\ \nu_u\le N(M_u)+\delta_2,\]
+where $\delta_2$ depends on $\delta$ (and the fixed data) with $\delta_2\to0$ as $\delta\to0$. Consider the turns at $u$ so far, with partner $v$ and quantities at the start of the turn. If $(u,v)$ is not $\delta$-exceptional then, as $\nu_w\le\nu_w^u$,
+\[|N(u)\cap U_v|\le\sum_{w\in N(u)}\nu_w\nu_v+\delta q\le(\nu_vM_u+\delta)q ,\]
+and by (2) for $u$ and $v$ and (A) with $a=M_u$, $b=M_v$, $D_u$ grows by at least
+\[q\big(1-\nu_vM_u-r(M_v)\nu_u-C_2\delta\big)=q\big(\nu_vg(M_u)+1-[\nu_ve(M_u)+\nu_ur(M_v)]-C_2\delta\big)\ge q\big(\nu_vg(M_u)+3\eta\big)\]
+if $\delta$ is small. By (F2) there are at most $\delta q$ other turns at $u$, each with a different partner. They change $D_u$ by at least $-C_3q$ each, and $q\nu_vg(M_u)\le Lq$. In a turn $M_u$ grows by $\Delta M=\nu_v/q$, so $\sum g(M_u)\Delta M\ge\int_0^{M_u}g-LC_0/q$ and
+\[D_u\ge q^2\int_0^{M_u}g+3\eta qd_u-C_4\delta q^2-O(q).\]
+With $b_u\ge D_u-\delta n$ and $q^2\ge\beta n$ we get $|U_u|\le n-b_u\le n(1-\beta\int_0^{M_u}g+C_1\delta)$ for large $n$. This is (1), as $\beta\ge\beta_0$; and since $|U_u|>0$ and $\beta\int_0^{X_1}g>1$, also $M_u<X_1$ for small $\delta$.
+
+For (2), call a turn at $u$ \emph{late} if $|U_u|<\theta_n$ at some moment of step 2. Then step 3 claims $\lfloor\delta q\rfloor$ pairs at $u$ or closes $u$. So as long as $u$ is not closed there are at most $\theta_n/\lfloor\delta q\rfloor+1=O_\delta(\ln^2n)$ late turns. In every other turn at $u$ all of the at least $r(M_u)\nu_vq$ random claims at $u$ are credited, and $|U_u|\le(W(M_u)+C_1\delta)n$ by (1) for the previous turn. As $q^2\ge\beta_0n$, $\ln\nu_u$ decreases by at least $\beta_0\psi(M_u)\Delta M$ with $\psi=\rho W/(W+C_1\delta)$. The late turns contribute $O_\delta(\ln^2n/q)$ to $\sum\psi(M_u)\Delta M$. Hence $\ln\nu_u\le-\beta_0\int_0^{M_u}\psi+o(1)$, and
+\[0\le\int_0^{M_u}(\rho-\psi)\le\int_0^X\frac{C_1\delta\,\rho}{W+C_1\delta},\]
+which tends to $0$ with $\delta$ by dominated convergence, since $W>0$ on $[0,X)$. This is (2) for large $n$.
+
+\emph{Conclusion.} For every open $uv$, by (2) and (B),
+\[S_{uv}+\tfrac1qh_{uv}\le\nu_v(M_u+r(M_u))+\nu_u(M_v+r(M_v))+\tfrac2q\le1-4\eta+C_5\delta_2+\tfrac2q\le1-\eta .\qedhere\]\end{proof}
+I expect that the two-state criterion of \texttt{paper/theorem3.tex} ($\beta>2.1082$) is an instance in the same way, but I have not written this out.
+
+\section{Relation to the model P, and why the types are not bounded}\label{rel}
+$\GG_n$ is what I can prove the transfer from. In one respect P is more generous to Maker: he gets the largest number of threats that the survival probabilities allow, whether or not a graph with these threats exists, while in $\GG_n$ he has to build the graph. In the following points $\GG_n$ gives him more than P does. So the statement (Q) of \texttt{realgame/NOTES.md}, which is about P, is not known to be sufficient.
+
+\textbf{1. Hidden differences.} In P two vertices are in different groups as soon as Maker has treated them differently. In $\GG_n$ the labels are few, and vertices with one label may differ in everything the label does not record: the exact number of plays inside the current stage, and everything beyond depth $m$. Breaker sees these differences, but cannot aim random claims at them without new labels. The searches in P do not test this.
+
+\textbf{2. Exceptional partners of one vertex.} The bound ``few exceptional $v$ for every $u$'' in (F2) allows one vertex $v$ to be exceptional for all $u$. For example, let half of the pairs at $v$ be claimed by random claims at $v$, let $A\subset V$ with $|A|=xq$, about half of it closed to $v$, and let Maker join many vertices $u$ to all of $A$. Then he raises exactly those $w\in A$ that are closed to $v$, and Breaker answers by random claims at these $w$ whose targets include the label of $v$. Now $\sum_{w\in A}\pi_{wv}$ falls, while $N(u)\cap U_v$ stays the same. So $(u,v)$ becomes exceptional for all these $u$ without a play at $u$ or $v$. P computes the threats that the play $uv$ makes at $v$ from the survival probabilities, which is then too small for \emph{all} further plays at $v$. Step (E) removes exceptional pairs that arise in a turn at $u$, and (L3) passes this on to the model; the pairs of the example are not covered. For most vertices $v$ this cannot happen, by (F2). A version of P would have to allow, for types of mass $0$, forced claims computed with the value that $p_w(v)$ had at the last play of $u$. (F3) says that $v$'s own claims do act proportionally, as long as the labels of $N(u)$ do not change.
+
+\textbf{3. Outcomes.} In P a random claim lowers the open mass of all targets proportionally. In $\GG_n$ single pairs are closed, Maker chooses which, and the proportional behaviour is guaranteed only for the tests that Breaker has announced (at most $e^{\delta^2n/2}$), up to $\delta n$.
+
+\textbf{4. Fewer threats.} In P Maker always takes the largest possible number of threats. In $\GG_n$ he may also take fewer.
+
+\paragraph{Bounded number of types.} To replace the $n$ vertices by boundedly many types one would need a partition such that all vertices of a class have nearly the same number of neighbours in each class. Refining until this holds need not stop: a new division of one class divides the classes of its neighbours, and so on. If Maker's graph consists of many blocks that are joined to each other like a random cubic graph, and the blocks have two different levels in random order, then a first moment calculation (not written out, only for partitions that do not cut blocks) indicates that no partition with a bounded number of classes has this property up to a small fixed error. So I do not expect a reduction to bounded dimension without using more about Breaker's rule, namely that the answer to a play depends little on the structure beyond some depth. A proof of $(Q)_\beta$ by an inequality that holds for all numbers of types, such as (D*) in \texttt{prove\_P/D\_proof.tex}, would not need such a reduction, since the $n$ vertices can be taken as the types.
+
+\section{Weakest points}\label{weak}
+I re-read the proof looking for errors. These are the places where a referee should look first.
+\begin{enumerate}
+\item \emph{The strength of the hypothesis.} $(Q)_\beta$ is a statement about games of growing size. It moves the whole difficulty of hidden differences between vertices into the hypothesis. For $2<\beta\le2.136$ I have no evidence for it apart from the searches in P, which test less.
+\item \emph{Lemma \ref{whp}(b).} The union bound must cover label changes at individual times. It does so by listing the times at which $L_x(\lambda,\cdot)$ passes multiples of $\xi$; this is where the threshold $\theta_n$ and (C) come from. Without a threshold there would be no bound on the number of these times. \texttt{check\_step.py} tests the inequality behind Lemma \ref{exp} on random data and compares its bound with the best adversary in tiny cases; it is not part of the proof.
+\item \emph{Lemma \ref{few}(i).} Big vertices are closed one after the other, and in the meantime $B_2(v)$ must not grow. This uses the threshold again (a credited claim changes $p_w(v)$ by at most $1/\theta_n$) and the bound $r_n$ on label changes per turn. A rule that relabels many vertices at once is not covered, and there the argument would really fail: labels could be chosen according to whether $wv$ is open.
+\item \emph{Disjointness of the $P_i$.} The vertices $v_i$ may lie in $N(u)$ at an earlier or later time. The proof uses that $uv_i$ is open at $t_i$.
+\item \emph{Unrecorded claims.} Cleaning is hidden from $\GG_n$. So Breaker's rule may waste claims on pairs that he already owns. This is harmless, because Maker's real moves are also moves of $\GG_n$ and the real threats are among the virtual ones.
+\item \emph{Asymptotics.} $\eps$ is much smaller than $\eta\kappa\beta/(H+1)$, and $n$ is large in terms of $\eps$. Nothing is said about moderate $n$.
+\end{enumerate}
+\end{document}

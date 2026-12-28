@@ -21,6 +21,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `transfer/` | Can the model strategy be used in the real game? `obstacle.pdf` proves that the obvious version fails |
 | `prove_P/` | `D_proof.pdf`: the local Breaker is safe in the continuous model for q²/n ≥ 2, with a referee report. The other files there are unfinished work |
 | `excess/`, `hedge/`, `realgame/`, `vertexgame/` | More realistic models: a plan that beats the simple rule, repaired rules, one lemma about the real game, a failed idea. See items 11 to 14 |
+| `transfer2/` | A conditional theorem: what one would have to prove to get √2. See item 15 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -69,6 +70,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     nothing beyond a bound computed from Breaker's random claims alone. So a Breaker rule that is safe in the pessimistic model of this folder should carry over to the real game, but two steps of that argument are missing.
     One rule tried there was beaten: closing nearly full pairs first loses to two stars built at the same time, up to q²/n = 2.1. The same rule without that priority was not beaten.
 14. **A one-vertex relaxation** (`vertexgame/`) gives Maker too much and proves nothing.
+15. **From a game without chance to the real game** (`transfer2/transfer.pdf`). A conditional theorem: if Breaker wins a certain deterministic game for a given q²/n (statement (Q) there), he wins the real game
+    for every larger q²/n and all large n. So √2 would follow from (Q) for all q²/n > 2. This does the two steps missing in item 13, but for a different and larger game with one state per vertex,
+    not for the model of `realgame/`. (Q) is proved only for q²/n > 2.136, where the bound was known already. Written by one AI agent and re-derived by a second one, not checked by a person.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).
