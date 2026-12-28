@@ -23,7 +23,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `excess/`, `hedge/`, `realgame/`, `vertexgame/` | More realistic models: a plan that beats the simple rule, repaired rules, one lemma about the real game, a failed idea. See items 11 to 14 |
 | `transfer2/` | A conditional theorem: what one would have to prove to get √2. See item 15 |
 | `smallcase/` | The smallest hard cases of the model, with proofs and searches. See item 16 |
-| `allplays/` | Rules against all plays in the model: one theorem, one unproved candidate rule. See item 17 |
+| `allplays/` | Rules against all plays in the model: one theorem, and a candidate rule that turned out to lose. See item 17 |
 | `attack/` | Searches for a Maker win against every Breaker answer, with controls. See item 18 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
@@ -82,8 +82,8 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     Written by one AI agent and re-derived by a second one, not checked by a person.
 17. **All plays in the model, up to a point** (`allplays/`). In the model Breaker is proved to be safe for every q²/n > 2, against every way of playing, until Maker has joined a fraction 1e-5 of the vertices to
     q/100 others each. Breaker is told nothing and nothing has to be treated alike; the price is that the fraction is tiny. After that point nothing is proved. A rule without parameters ("need first": the vertex
-    of lower degree gets only what keeps it as closed as in a single star, the rest protects the other vertex) is proved to keep every degree below q, but not to stop triangles. It has survived all fine-step searches so far, though a danger measure (1 = Maker wins) has reached .81 in the longest ones, while
-    seven other simple rules lose when several sets are large. Written by one AI agent and re-derived by a second one, not checked by a person.
+    of lower degree gets only what keeps it as closed as in a single star, the rest protects the other vertex) is proved to keep every degree below q, but not to stop triangles. It **loses** in the model
+    even for q²/n = 2.05, to a plan with two tiny stars on small partner sets that earlier searches could not see because they ignored very small sets. Seven other simple rules lose when several sets are large. Written by one AI agent and re-derived by a second one, not checked by a person.
 18. **Looking for a Maker win against every answer** (`attack/`). Undecided. In the model, at q²/n = 2.02, Maker makes one large play in small steps and may launch any of nine star attacks after each step; Breaker does not know which.
     For all 55 choices of the set sizes tried there is a Breaker answer that does as well as against a single star. That is numerical, for three large sets, one value of q²/n and one step size. The deterministic game of item 15 lets Maker
     make one vertex look more closed than it is; Breaker can bound the real threats there, so this is a gap in the argument and not a known Maker win, but it is not repaired yet.

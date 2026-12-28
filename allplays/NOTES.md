@@ -1,5 +1,7 @@
 # Model P against every Maker schedule
 
+> **Correction: rule N is beaten.** The five-play plan `sched_win.txt` gives S = 1.33 against rule N with exact levelling at beta = 2.0001, 2.02 and 2.05, at all steps from .01 to .0006 (`trace.cpp`, end of `runs_exact.txt`; NUMERICAL, but with a wide margin and all vertices below their curves). Everything below that calls rule N unbeaten, or .81 a plateau, is out of date: those searches did not allow types lighter than about 1.5e-4, and the plan needs two types of mass 1e-7. The plan: a hub set of mass .1 is joined to the bulk; two small sets B1, B2 (mass .001) are joined to the hub and reach level .68 as the *lower* ends, so they get no claims of their own once forced claims have closed their other pairs; plays inside the bulk close the bulk to everything; then a tiny star on B1 and one on B2, both to level .67. The stars look safe (few open pairs), so rule N gives them nothing, and the pairs star-B stay fully open. This beats the rule, not every Breaker: claims on the pairs star-B would close them at once. Theorem 1, the corollary and Proposition 1 are not affected.
+
 Every statement is marked PROVED, NUMERICAL or HEURISTIC. Notation as in `../smallcase/NOTES.md`; level of a type v = sum_k m_k d_vk, zeta = sqrt(1 - 2/beta). The goal was a rule that keeps S <= 1 - eta(beta) at all open pairs for every beta > 2 against every schedule. **The goal is not reached.** What is reached:
 
 | | statement | status |
