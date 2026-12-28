@@ -1,0 +1,2 @@
+n 400 X 0.989244 N(X) 0.00844 1/G(0) = 2.914952 min E 0.0083 least slacks 7.10e-03 3.08e-07 beta 2.92 CERTIFIED
+n 400 X 0.989244 N(X) 0.00844 1/G(0) = 2.909133 min E 0.0083 least slacks 7.09e-03 -1.37e-03 beta 2.92 fails

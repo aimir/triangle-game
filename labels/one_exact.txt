@@ -1,0 +1,4 @@
+LP value -0.00313
+beta 3.085 N 100 phi(0)=0.9420 exact max of a G(b)+b G(a) - beta = -3.132e-03 CERTIFIED (C_beta)
+LP value 0.00281
+beta 2.97 N 100 exact: lhs - beta*sum = 2.535e-03 (sum 1.000) CERTIFIED: (C_beta) impossible

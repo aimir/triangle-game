@@ -28,6 +28,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `link/` | Real game: first theorems at √2 for restricted Makers, and why a model rule does not carry over directly. See item 19 |
 | `rulen/` | Proof that the "need first" rule loses in the model, and tests of a replacement. See item 20 |
 | `link3/` | **The reduction:** a rule that wins a finite model without n gives the bound in the real game. See item 23 |
+| `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
 | `link2/` | Real game: need and randomness together, a rule that loses, and one that stops pairs of stars above √2. See item 21 |
 
@@ -109,6 +110,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     So √2 would follow from a rule for every β > 2. The model is harder for Breaker than the one used in items 16 to 22: he can aim his claims only at a bounded number of groups of vertices, and a vertex changes its group rarely and with
     a delay that Maker chooses. This settles two of the four open points of item 21: the exceptional pairs, and threats that exist in the model but not on the board. **No new bound follows yet:** a winning rule is known only for β > 4,
     which is the old bound 2√n. For 2 < β ≤ 4 the condition is open, and it could be false near 2 even if √2 is the right constant; a first version of it was false.
+24. **First rules for the finite model** (`labels/`). Item 23 asks for a rule in a finite model for a value β. Proved, partly with exact computer checks: if all vertices are treated as one group, a rule exists for β > 3.085 and none for β < 2.97
+    (numerically the border is 3.026). With finitely many groups a rule exists for every β > 2.92, so several groups are better than one. Through item 23 this gives only 1.709·√n, which is weaker than 1.452·√n. The reason is known: the finite model
+    gives Breaker no credit for the pairs that he is forced to claim, and Maker can use this by playing inside many small clusters. Where the limit for many groups lies is open, between 2 and 2.92. Two ways on: a better rule in the model without credit, or a version of item 23 with credit.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).
