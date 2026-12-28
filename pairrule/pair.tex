@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\title{The pair rule: where the pair inequality (T) fails, and where it holds}
+\author{}\date{}
+\begin{document}\maketitle
+
+\section{The model}
+There are finitely many groups with masses $m_k>0$, $\sum m_k=1$. For functions $u,v$ on the groups, $\br{u}=\sum_k m_ku_k$ and $\br{u,v}=\sum_k m_ku_kv_k$. $D=D(t)$ and $H=H(t)$ are symmetric matrices, $D=0$ and $H=1$ at the start. $D_a$, $H_a$ are the rows. Put
+$$x_a=\br{D_a},\quad w_a=\br{H_a},\quad W_{ab}=\br{H_a,H_b},\quad S_{ab}=\br{D_a,H_b}+\br{D_b,H_a},\quad (D^2)_{ab}=\br{D_a,D_b}.$$
+Fix $\beta>2$, $h(s)=s-s^2/2$ and $\zeta=\sqrt{1-2/\beta}$. Then $\beta h(1-\zeta)=1$. At each time Maker chooses a pair $ab$ with $H_{ab}>0$ ($a=b$ is allowed) and $D_{ab}$ grows at unit speed.
+\begin{itemize}
+\item \emph{Forced claims.} All entries of $H$ get the factor $\exp(-\beta\dd (D^2))$, that is $H_{kl}$ falls at the rate $\beta H_{kl}\frac{\dd}{\dd t}(D^2)_{kl}$. So, while $ab$ is played, $H_{kb}$ falls at a rate $\ge \beta m_aD_{ak}H_{kb}$ and $H_{ka}$ at a rate $\ge\beta m_bD_{bk}H_{ka}$, for all $k$.
+\item \emph{Free claims.} In addition $H_{ab}$ falls at the rate $\beta(1-S_{ab})^+$, until it is $0$.
+\end{itemize}
+This is the \emph{pair rule}. The statement under test is
+$$\textup{(T)}\qquad W_{ab}\le 1-\beta h(S_{ab})\quad\text{for all }a,b\text{ at all times.}$$
+
+\section{(T) is false for $\beta$ near 2}
+\begin{theorem}\label{false}
+Let $\beta>2$ and $\ln(1/\zeta)+\zeta>2$, that is $\zeta<0.1586$, $\beta<2.0516$ (rounded). Then there are masses and a Maker plan for which \textup{(T)} fails.
+\end{theorem}
+\begin{proof}
+\emph{Groups.} $J_1,\dots,J_n$ of mass $\mu=(1-2m-2\alpha)/n$ each, $C$ and $K$ of mass $m$ each, $a$ and $b$ of mass $\alpha$ each. Here $n$ is large and $m,\alpha$ are small; they are chosen at the end.
+
+\emph{Stage 1.} Let $0<\varepsilon<1$ and define $0=X_0<X_1<\dots<X_n<1$ by $\beta h(X_i)=(1-\varepsilon)i/n$; this is possible because $1/\beta<1/2$. Put $d_i=n(X_i-X_{i-1})$. For $i=1,\dots,n$ Maker plays $C$ with $J_i$ until $D_{CJ_i}=d_i$ and then $K$ with $J_i$ until $D_{KJ_i}=d_i$.
+
+Look first at the limit system $m=\alpha=0$ (the equations make sense for masses $0$). There $H_{J_lJ_i}$ does not change, because its rate of change has a factor $m$. So while $C$ and $J_i$ are played, $S_{CJ_i}=\br{D_C}$, which grows from $X_{i-1}$ to $X_i$ at speed $\mu=1/n$, and $H_{CJ_i}$ falls by
+$$\beta\int(1-\br{D_C})\dd D_{CJ_i}=\beta n\,(h(X_i)-h(X_{i-1}))=1-\varepsilon .$$
+(There are no forced claims on $CJ_i$, since $C$ and $J_i$ have no common partner.) So $H_{CJ_i}\ge\varepsilon$ during stage 1, and $S_{CJ_i}\le X_n<1$. The same holds for $K$. In this region the right-hand sides of the equations are polynomials in $D,H$ and the masses, and the lengths of the plays do not depend on $m,\alpha$. Hence the state at the end of stage 1 depends continuously on $(m,\alpha)$ near $(0,0)$. In the limit system it has
+$$D_{CJ_i}=D_{KJ_i}=d_i,\qquad H_{CC}=H_{KK}=e^{-\theta},\qquad \theta=\beta\sum_i\tfrac1n d_i^2=\beta n\sum_i(X_i-X_{i-1})^2 .$$
+Let $X(t)=1-\sqrt{1-2(1-\varepsilon)t/\beta}$, so $X_i=X(i/n)$ and $X'(t)^2=\beta^{-2}(1-\varepsilon)^2/(1-2(1-\varepsilon)t/\beta)$. As $n\to\infty$,
+$$\theta\to\beta\int_0^1X'(t)^2\dd t=-\frac{1-\varepsilon}2\ln\Big(1-\frac{2(1-\varepsilon)}\beta\Big),$$
+and this tends to $\ln(1/\zeta)$ as $\varepsilon\to0$. The function $\theta+e^{-\theta}$ is increasing, and at $\theta=\ln(1/\zeta)$ it is $\ln(1/\zeta)+\zeta>2$. So we can fix $\varepsilon$ and $n$ with $\theta+e^{-\theta}>2$.
+
+\emph{Stage 2.} Nothing has happened in the rows of $a$ and $b$: $D_a=D_b=0$, $H_a=H_b=1$. Now Maker plays $a$ with $C$ until $D_{aC}=t$, then $b$ with $K$ until $D_{bK}=t$. For fixed $m>0,\alpha\ge 0$ and small $t$ all pairs played stay open and the solution is analytic in $t$. Let
+$$V(t)=W_{ab}-1+\beta h(S_{ab})=c_1t+c_2t^2+O(t^3)$$
+at the end; $c_1,c_2$ depend continuously on $(m,\alpha)$. (T) fails if $V(t)>0$ for some $t$.
+
+\emph{$c_1=0$.} At the start of stage 2, a play of $aC$ closes in the row of $a$ (all with weight $H_{b}=1$) $\beta m(1-S_{aC})$ by free and $\beta m\br{D_C,H_a}=\beta m\br{D_C}$ by forced claims, and $S_{aC}=\br{D_C}$. It closes nothing in the row of $b$, because $D_{Cb}=D_{ab}=0$. So $W_{ab}$ falls at the rate $\beta m$, and $S_{ab}$ grows at the rate $m$. The same holds for $bK$. As $h'(0)=1$, $c_1=-2\beta m+2\beta m=0$.
+
+\emph{$c_2$ for $\alpha=0$.} Write $y=mt$, $d_i=D_{CJ_i}$, $d_i'=D_{KJ_i}$ (values at the end of stage 1 for the given $m$; from now on they are constant, and so are $H_{CC},H_{KK}$ since $\alpha=0$). When $x_a=x$, we have $H_{aJ_i}=e^{-\beta xd_i}$, $H_{aK}=1$ and $S_{aC}=xH_{CC}+\sum\mu d_ie^{-\beta xd_i}$. So at the end
+$$mH_{aC}=m-\beta\int_0^y\Big(1-xH_{CC}-\sum_i\mu d_ie^{-\beta xd_i}\Big)\dd x .$$
+The same holds for $b$ with $K,d'$, and $H_{bC}=1$. Hence $S_{ab}=y+y=2y$ and
+$$W_{ab}=\sum_i\mu e^{-\beta y(d_i+d_i')}+mH_{aC}+mH_{bK}.$$
+With $\sum\mu+2m=1$ the expansion to second order is
+$$\sum_i\mu e^{-\beta y(d_i+d'_i)}=\sum\mu-\beta y\sum\mu(d_i+d'_i)+\tfrac{\beta^2y^2}2\sum\mu(d_i+d_i')^2+O(y^3),$$
+$$mH_{aC}=m-\beta y+\tfrac{\beta y^2}2H_{CC}+\beta y\sum\mu d_i-\tfrac{\beta^2y^2}2\sum\mu d_i^2+O(y^3),$$
+so
+$$W_{ab}=1-2\beta y+\beta y^2\Big(\beta\sum\mu d_id_i'+\tfrac12(H_{CC}+H_{KK})\Big)+O(y^3).$$
+As $\beta h(2y)=2\beta y-2\beta y^2$, we get
+$$c_2(m,0)=\beta m^2\Big(\beta\sum\mu d_id'_i+\tfrac12(H_{CC}+H_{KK})-2\Big).$$
+For $m\to0$ the bracket tends to $\theta+e^{-\theta}-2>0$. So fix $m>0$ with $c_2(m,0)>0$, then $\alpha>0$ with $c_2(m,\alpha)>0$. Since $c_1=0$, $V(t)>0$ for all small $t>0$.
+\end{proof}
+
+\begin{remark}[numerical]
+A plan found by search (plan\_viol\_20005.txt, 13 groups at most) violates (T) by $7.8\cdot10^{-5}$ at $\beta=2.0001$ and at $\beta=2.00005$, the same at steps $.01$, $.0025$, $.0005$. This is more than $\beta/2-1$. So for $\beta$ this close to $2$ even (T) with an error term $\delta<\beta/2-1$, the form a win on the board could use, fails for the pair rule. The pair in question has $S_{ab}<.05$, and $S_{ab}$ stays far below $1$ in the plan.
+\end{remark}
+
+\section{What is true for every $\beta>2$}
+Fix a time $T$ and groups $a,b$ ($a=b$ is allowed). Final values are written
+$$p=D_a,\quad q=D_b,\quad f=H_a,\quad g=H_b,\quad x=x_a,\quad y=x_b .$$
+$$s_a=\br{p,g},\quad P=\br{p,1-g}=x-s_a,\quad s_b=\br{q,f},\quad Q=\br{q,1-f}=y-s_b,$$ and $S=S_{ab}=s_a+s_b$.
+When $b$ plays with $c$, we integrate over $\dd x_b=m_c\dd D_{bc}$; the integrand is taken at the time of the play, except for $f$, which is always the final row. Let
+$$\Lambda_{ab}=\int\sum_j m_jD_{cj}H_{bj}\,(f_c-f_j)^+\dd x_b .$$
+Up to a factor $\beta$ this is the share of vertices $j$ closed to $b$ by threats of $b$'s own plays although $j$ ends up (more) closed to $a$: the threats that are wasted for the pair $ab$.
+
+\begin{lemma}[star inequality]\label{star}
+$1-w_a\ge\beta h(x_a)$ at all times. So $x_a\le1-\zeta$. Let $e_a=1-w_a-\beta h(x_a)\ge0$.
+\end{lemma}
+\begin{lemma}[weighted rows]\label{row}
+Let $\omega_j\in[0,1]$ be fixed numbers. Then up to time $T$
+$$\sum_jm_j\omega_j(1-H_{bj})\ \ge\ \beta\int\Big[\omega_c(1-\br{D_b,H_c})-\sum_jm_jD_{cj}H_{bj}(\omega_c-\omega_j)\Big]\dd x_b .$$
+\end{lemma}
+\begin{proof}
+Entries of $H$ never grow. While $bc$ is played, $H_{bc}$ falls by free claims at a rate $\ge\beta(1-S_{bc})$, and every $H_{bj}$ falls by forced claims at a rate $\ge\beta m_cD_{cj}H_{bj}$. Since $\dd x_b=m_c\dd D_{bc}$, the left side grows per unit of $x_b$ by at least
+$$\beta\Big[\omega_c(1-S_{bc})+\sum_jm_j\omega_jD_{cj}H_{bj}\Big],\qquad S_{bc}=\br{D_b,H_c}+\sum_jm_jD_{cj}H_{bj}.$$
+This is the integrand on the right.
+\end{proof}
+\begin{proof}[Proof of Lemma \ref{star}]
+Take $\omega=1$ (and $a$ for $b$). As $H\le1$, $\br{D_a,H_c}\le x_a$ at the time of the play, so $1-w_a\ge\beta\int_0^{x_a}(1-x)\dd x=\beta h(x_a)$. As $1-w_a\le1$ and $x_a$ grows continuously from $0$, $x_a\le1-\zeta$.
+\end{proof}
+
+\begin{theorem}\label{acc}
+For every $\beta>2$, all pairs and all times
+$$1-W_{ab}-\beta h(S_{ab})\ \ge\ \beta\Big[s_b(s_a-Q)+P(1-x)+\tfrac12P^2-\Lambda_{ab}\Big]+e_a ,\eqno(1)$$
+and the same with $a$ and $b$ exchanged. Moreover
+$$W_{ab}\le1-\beta h(S_{ab})+\beta\min(\Lambda_{ab},\Lambda_{ba}).$$
+\end{theorem}
+\begin{proof}
+$1-W_{ab}=\br{1-fg}=\br{1-f}+\br{f,1-g}$, and $\br{1-f}=\beta h(x)+e_a$. Lemma \ref{row} with $\omega=f$ gives
+$$\br{f,1-g}\ge\beta\int f_c(1-x_b)\dd x_b-\beta\Lambda_{ab}.$$
+During the integration split $x_b=\sigma+\rho$, where $\dd\sigma=f_c\dd x_b$ and $\dd\rho=(1-f_c)\dd x_b$. At the end $\sigma=s_b$ and $\rho=Q$. So $\int f_c(1-x_b)\dd x_b=\int(1-\sigma-\rho)\dd\sigma\ge h(s_b)-Qs_b$. Together
+$$1-W_{ab}\ge\beta\,[h(x)+h(s_b)-Qs_b-\Lambda_{ab}]+e_a .$$
+Now $h(x)=h(s_a+P)=h(s_a)+P(1-s_a)-\frac12P^2=h(s_a)+P(1-x)+\frac12P^2$ and $h(s_a)+h(s_b)=h(S)+s_as_b$. This is (1).
+
+For the second claim, $P(1-x)\ge0$ by Lemma \ref{star}. If $s_a\ge Q$, (1) gives $1-W_{ab}-\beta h(S)\ge-\beta\Lambda_{ab}$. If $s_a<Q$, then $S<Q+s_b=y\le1-\zeta$, and $h$ is increasing on $[0,1]$, so $1-W_{ab}\ge1-w_b\ge\beta h(y)\ge\beta h(S)$. Exchange $a$ and $b$ for the other bound.
+\end{proof}
+\begin{corollary}\label{class}
+Let $\beta>2$. If no threat of $b$ is wasted, that is $f_j\ge f_c$ whenever $b$ plays $c$ while $D_{cj}H_{bj}>0$, then \textup{(T)} holds for $ab$. The rest of the position and all plays of $a$ are arbitrary. In particular this holds in the limit $m_b\to0$ if the partners of $b$ have no partners outside $b$ when $b$ plays them.
+\end{corollary}
+\begin{proof} $\Lambda_{ab}=0$ in the first case. In the second case only $j=b$ contributes, with a factor $m_b$.\end{proof}
+
+So only wasted threats can break (T), and in Theorem \ref{false} they do: there $a$ and $b$ close the same large set, both by threats.
+
+\begin{theorem}[symmetric form]\label{sym}
+Suppose no $S_{kl}$ has exceeded $1$ up to time $T$. Split $1-f=r+c$ and $1-g=r'+c'$ into the closings by free and by forced claims in the rows of $a$ and $b$. Then
+$$1-W_{ab}-\beta h(S_{ab})\ \ge\ \beta\,(s_as_b-s_aP-s_bQ)-\br{c,c'} .$$
+\end{theorem}
+\begin{proof}
+Lemma \ref{row} with $\omega=1$ gives $e_a\ge\beta\int(x_a-\br{D_a,H_j})\dd x_a$, the integrand being $\ge0$, and the same for $b$. Since $S_{aj}\ge\br{D_a,H_j}$ at the time of the play,
+\begin{align*}
+\br{r,1-g}&\le\beta\int(1-S_{aj})(1-g_j)\dd x_a\\
+&\le\beta\int(1-x_a)(1-g_j)\dd x_a+\beta\int(x_a-\br{D_a,H_j})\dd x_a\ \le\ \beta h(P)+e_a ,
+\end{align*}
+where the last step uses that $\pi=\int(1-g_j)\dd x_a\le x_a$ during the play and $\pi=P$ at the end, so the first integral is at most $\int_0^P(1-\pi)\dd\pi$. In the same way $\br{c,r'}\le\beta h(\br{q,c})+e_b\le\beta h(Q)+e_b$. Now
+$$\br{(1-f)(1-g)}=\br{r,1-g}+\br{c,r'}+\br{c,c'}\le\beta h(P)+\beta h(Q)+e_a+e_b+\br{c,c'},$$
+and $1-W_{ab}=\br{1-f}+\br{1-g}-\br{(1-f)(1-g)}$ with $\br{1-f}=\beta h(x)+e_a$, $\br{1-g}=\beta h(y)+e_b$. A computation with $x=s_a+P$, $y=s_b+Q$, $S=s_a+s_b$ gives
+\[h(x)+h(y)-h(S)=s_as_b-s_aP-s_bQ+h(P)+h(Q).\qedhere\]
+\end{proof}
+
+\begin{theorem}\label{large}
+If $\beta>72/11=6.54\ldots$, then \textup{(T)} holds for all pairs at all times. So $S_{ab}\le1-\zeta<1$ for ever.
+\end{theorem}
+\begin{proof}
+Let $X=1-\zeta$; $\beta>72/11$ means $X<1/6$. Choose $\zeta'<\zeta$ so close to $\zeta$ that $\theta_0:=X/\zeta'<1/5$ (possible, as $X/\zeta<1/5$). Let $T$ be such that $S_{ab}\le1-\zeta'$ for all pairs on $[0,T]$. We show (T) on $[0,T]$. Then $\beta h(S_{ab})\le1$, so $S_{ab}\le1-\zeta<1-\zeta'$ on $[0,T]$, and since the $S_{ab}$ are continuous and start at $0$, the set of such $T$ is open and closed in $[0,\infty)$. This proves the theorem.
+
+\emph{Bounds.} While $kj$ is played, $H_{kj}\le1$ falls at a rate $\ge\beta\zeta'$. So $D_{kj}\le\delta:=1/(\beta\zeta')$, and with Lemma \ref{star} $\br{D_k,D_l}\le\delta X$. Note $\beta\delta X=\theta_0$ and $\beta\delta x\le\theta_0$, $\beta\delta y\le\theta_0$.
+
+Split $1-f_j=r_j+c_j$ into the free and the forced closings of $H_{aj}$, and $1-g_j=r'_j+c'_j$ in the same way. The free claims give $r_j\le\beta p_j$. The forced ones give $c_j\le\beta(D^2)_{aj}=\beta\br{p,D_j}$ and $c'_j\le\beta\br{q,D_j}$. Let $P_r=\br{p,r'}$, $P_c=\br{p,c'}$, $Q_r=\br{q,r}$, $Q_c=\br{q,c}$, so $P=P_r+P_c$ and $Q=Q_r+Q_c$. Then
+$$P_c,\,Q_c\ \le\ \beta\sum_{j,k}m_jm_kp_jD_{jk}q_k\ \le\ \beta\delta xy\ \le\ \theta_0\min(x,y).$$
+
+\emph{The wasted threats.} As $f_c\le1$, $(f_c-f_j)^+\le f_c(1-f_j)=f_c(r_j+c_j)$. The part with $c_j$ in $\Lambda_{ab}$ is at most
+$$\int f_c\br{D_c,c}\dd x_b\le\int f_c\,\beta\sum_km_kp_k\br{D_c,D_k}\dd x_b\le\theta_0\,x\,s_b .$$
+The part with $r_j$ is $\beta^{-1}\br{r,\kappa}\le\br{p,\kappa}=:L$ with $\kappa_j=\beta\int f_cD_{cj}H_{bj}\dd x_b$. Here $\kappa_j\le c'_j$, because $\beta\int D_{cj}H_{bj}\dd x_b$ is a part of the forced closings of $H_{bj}$; so $L\le P_c$. Also $\kappa_j\le\beta\delta s_b$, so $L\le\beta\delta xs_b$ and $Lx\le\theta_0xs_b$.
+
+\emph{Putting it into (1).} The square bracket in (1) is at least
+\begin{align*}
+&s_b(x-P-Q)+P(1-x)-\theta_0xs_b-L\\
+&\ge s_b(x-P-Q)+P_r(1-x)-Lx-\theta_0xs_b &&(\text{as }P_c\ge L)\\
+&\ge s_b\big(x-P_r-Q_r-4\theta_0x\big)+P_r(1-x) &&(P_c,Q_c\le\theta_0x)\\
+&=s_b\big((1-4\theta_0)x-Q_r\big)+P_r(1-x-s_b).&&(2)
+\end{align*}
+Here $1-x-s_b\ge1-2X>0$. If $Q_r\le(1-4\theta_0)x$, then (2) is $\ge0$ and (T) holds. If $P_r\le(1-4\theta_0)y$, then (T) holds by the same argument with $a,b$ exchanged. If $Q>s_a$, then (T) holds as in the proof of Theorem \ref{acc}. In the remaining case $Q_r\le Q\le s_a\le x$ and $P_r>(1-4\theta_0)y\ge(1-4\theta_0)s_b$, so (2) is at least
+$$s_b\big[(1-4\theta_0)(1-2X)-4\theta_0x\big]\ \ge\ s_b\big[\tfrac15\cdot\tfrac23-\tfrac45\cdot\tfrac16\big]=0 .$$
+So (T) holds on $[0,T]$.
+\end{proof}
+\begin{remark}
+The constant is not optimised. Known strategies win on the board for much smaller $\beta$; the point is only that (T) is a true inequality for large $\beta$ and a false one near $2$.
+\end{remark}
+
+\section{What is open}
+\begin{conjecture}[numerical support only] For the pair rule \textup{(T)} holds exactly when $\ln(1/\zeta)+\zeta\le2$ ($\beta\ge2.0516$), and $S_{ab}\le1-\zeta$ holds for every $\beta>2$.\end{conjecture}
+For the second part it is enough to look at a pair at the first time when $S_{ab}=1$. Then $1-W_{ab}\le1<\beta h(1)$, so by (1) it is enough to prove, for such a pair and in one of the two orders,
+$$\Lambda_{ab}\ \le\ s_b(s_a-Q)+P(1-x)+\tfrac12P^2+e_a/\beta .\eqno(3)$$
+This is the missing step. It is not proved. Numerically it holds with room: in a search over some $10^5$ plans at $\beta=2.0005$, $2.002$ and $2.01$, for pairs with $S_{ab}\ge\frac12$ and $s_a,s_b\ge.002$ or $.01$, the better of the two orders always had
+$$s_b(s_a-Q)+P(1-x)+\tfrac12P^2+e_a/\beta-\Lambda_{ab}\ \ge\ .74\,s_as_b .$$
+So the loss found in Theorem \ref{false} is a phenomenon of small $S_{ab}$ only. A proof must bound the wasted threats when $x_a$ is large: if $e_a$ is small, the partners of $a$ are pairwise open, hence share few partners, and then threats can close only few vertices to $a$.
+\end{document}

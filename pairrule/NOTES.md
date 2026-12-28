@@ -1,7 +1,9 @@
 # The pair rule with credit, and a pair criterion for the board
 
-**CORRECTION.** The exact inequality (T) without error is FALSE in the model of Section 3 for beta close to 2 (by a second-order formula, for beta < about 2.05). The violations found so far are tiny (at most 5e-5), far below the resolution of the search in Section 3, which had reported 0.0000. Details in PROOF_NOTES.md; the first example (beta 2.0002, two tiny stars on two tiny sets that are joined to one large set; violation 5.4e-9) was replayed with independent code: 5.5e-9 at step .0005.
-What this changes: (T) with an error delta n (Section 1) is not refuted for fixed beta > 2 by these examples, since they stay below (beta-2)/2. But delta has to go to 0 as beta -> 2, and how large the violations can get there is OPEN. So (T) may be the wrong inequality for sqrt 2 itself. The rule of Section 3 has still not been beaten: that S stays at most the single-star value is NUMERICAL as before.
+**CORRECTION (second version).** The inequality (T) is FALSE in the model of Section 3 for 2 < beta < 2.0516. PROVED in pair.tex, Theorem 1 (written by an AI agent, every proof in pair.tex re-derived by a second one). The violations are tiny, far below the resolution of the search in Section 3, which had reported 0.0000.
+(T) with an error delta < beta/2 - 1 (the form that Section 1 needs) also fails for the pair rule when beta is close enough to 2: NUMERICAL, violation 7.83e-5 at beta 2.0001, where only 5e-5 is allowed (plan_viol_20005.txt, two independent programs agree). An earlier version of this correction said that the examples stay below the allowed error; that is true for beta >= 2.0005, but not nearer to 2.
+So (T) for all pairs cannot give sqrt 2 with this rule. What is still possible, and enough for a win, because S grows continuously: (T) only at pairs with S >= s0, for a fixed s0 < 1. Then inequality (3) of pair.tex is the missing step. OPEN; NUMERICAL support in PROOF_NOTES.md.
+The rule itself has not been beaten: S stayed at most 1 - zeta, the value of a single star, in all plans (NUMERICAL).
 
 Labels: PROVED (argument given here, checked by its author only), NUMERICAL, OPEN. Written by an AI agent. Nothing here proves sqrt 2.
 Units: beta = q^2/n, h(s) = s - s^2/2. O(a) = vertices y with ay unclaimed, N(a) = Maker neighbours of a.
