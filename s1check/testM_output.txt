@@ -1,0 +1,1 @@
+histories 1838626899; largest M-y0 = -0.000277; (sup of program) - (best history found): min 4.29e-07 median 2.02e-04 max 2.73e-03

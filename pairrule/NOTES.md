@@ -1,7 +1,7 @@
 # The pair rule with credit, and a pair criterion for the board
 
 **NEWEST RESULT: s1.tex.** In the group model the pair rule keeps every pair below S = 1, for every beta > 2, all masses and all Maker plans: 1 - S_ab >= eta(zeta) > 0 with zeta = sqrt(1-2/beta).
-PROVED, computer-assisted, written by one AI agent; a second one checked every step of the text by hand, read the checking program against the text and ran it (VERIFIED, 99 squares, 46.8 million cells). It does not use the inequality (T). Not interval arithmetic. No person has checked it.
+PROVED, computer-assisted, written by one AI agent; a second one checked every step of the text by hand, read the checking program against the text and ran it (VERIFIED, 99 squares, 46.8 million cells). It does not use the inequality (T). A third one refereed it independently and confirmed the certificate with its own program with rigorous outward rounding (../s1check/). No person has checked it.
 This settles the points marked OPEN below only for the statement "S stays below 1" in the group model; (T) itself stays false near beta = 2, and nothing is claimed for the board.
 Files: s1.tex/.pdf (proof), s1all.cpp + s1cert_all.txt (certificate for all beta > 2), s1check.cpp + s1cert_z04.txt (smaller one, beta >= 2.0033), S1_NOTES.md (history), gen/ (how the certificate was found; not needed for the proof).
 

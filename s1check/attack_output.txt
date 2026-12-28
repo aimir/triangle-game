@@ -1,0 +1,156 @@
+mode 1 zeta 0.0224 n<=9 xmin 0: plans 643232, refined 333; best value 1.90479; at step .002: ratio 1.9048 (x 0.900 0.005) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00033 [3419 pairs], pay1 slack 0.00000 (max uN/bound 0.008), pay2 slack 0.000000, row1 error 2.2e-05, rho-eta min 0.01317, both slack 0.1035, dense/nu max 0.1152
+  best plan, step .002: min dual slack 0.00177, max (M-y0)/(1+y0) -0.00412 [16 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.9e-11, rho-eta min 0.04955, both slack 0.3732, dense/nu max 0.0000
+  n=9 masses 0.00037335 0.0028879 0.89706 0.0033735 0.088497 1.3321e-08 0.0061494 9.3151e-05 0.0010616
+  moves 5-3:0 1-2:1 8-6:0 5-4:0 8-7:0 0-8:0 8-1:0 4-4:0.4908 8-5:0 5-2:0 2-5:0.9155 2-0:0 5-7:0 1-1:0.6021 0-6:0 3-8:0.3258 1-5:0.5524
+mode 1 zeta 0.05 n<=9 xmin 0: plans 647597, refined 380; best value 1.92486; at step .002: ratio 1.9249 (x 0.004 0.900) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00031, max (M-y0)/(1+y0) -0.00039 [3921 pairs], pay1 slack 0.00000 (max uN/bound 0.001), pay2 slack 0.000000, row1 error 2.2e-06, rho-eta min 0.02650, both slack 0.2107, dense/nu max 0.0287
+  best plan, step .002: min dual slack 0.00171, max (M-y0)/(1+y0) -0.00412 [6 pairs], pay1 slack 0.00001 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.5e-09, rho-eta min 0.05000, both slack 0.4081, dense/nu max 0.0000
+  n=7 masses 7.9751e-08 0.0074918 1.72e-07 0.045233 7.965e-06 0.93073 0.014039
+  moves 6-4:0 0-4:0 4-6:0 2-6:0 2-5:0 3-2:0 6-2:0 0-0:0 6-6:0 6-2:0.7981 0-4:0.9367 5-2:0.2349 2-3:0.03094 1-0:0 1-1:0 0-4:0.5787
+mode 1 zeta 0.1 n<=9 xmin 0: plans 632697, refined 551; best value 2.00000; at step .002: ratio 2.0000 (x 0.900 0.000) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00168, max (M-y0)/(1+y0) -0.00116 [5682 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.1e-06, rho-eta min 0.05000, both slack 0.4081, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00171, max (M-y0)/(1+y0) -0.00121 [8 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 6.9e-08, rho-eta min 0.05000, both slack 0.4081, dense/nu max 0.0000
+  n=9 masses 2.3332e-09 8.7743e-08 4.4987e-06 0.40716 0.42895 0.0041144 0.034179 0.090772 0.024819
+  moves 5-0:0 7-1:0.01955 0-7:0 0-3:0 1-5:0 0-8:0 0-6:0 2-0:0 3-7:0.7859 0-4:0 8-5:0 3-3:0 5-5:0.08932 0-4:0.7032 5-0:0.01964 2-2:0 5-2:0.9121
+mode 1 zeta 0.156 n<=9 xmin 0: plans 685031, refined 606; best value 2.17270; at step .002: ratio 2.1727 (x 0.844 0.000) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00430, max (M-y0)/(1+y0) -0.00521 [5743 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.0e-05, rho-eta min 0.08420, both slack 0.6384, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00483, max (M-y0)/(1+y0) -0.01122 [6 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 6.5e-08, rho-eta min 0.08420, both slack 0.6384, dense/nu max 0.0000
+  n=7 masses 5.2706e-06 4.578e-10 0.29711 0.29866 0.039266 0.0099331 0.33069
+  moves 1-5:0 0-1:0 1-4:0 1-6:0 1-3:0 0-0:0 2-1:0
+mode 1 zeta 0.3 n<=9 xmin 0: plans 676465, refined 610; best value 3.52941; at step .002: ratio 3.5294 (x 0.700 0.000) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00747, max (M-y0)/(1+y0) -0.01899 [6200 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 7.9e-07, rho-eta min 0.21500, both slack 1.4225, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.01260, max (M-y0)/(1+y0) -0.02323 [9 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 5.6e-09, rho-eta min 0.21500, both slack 1.4225, dense/nu max 0.0000
+  n=9 masses 7.7981e-10 0.0034162 0.0010223 0.017572 0.25769 0.37568 0.22964 0.021322 0.0036691
+  moves 0-5:0 0-1:0 0-1:0.2813 0-4:0 0-8:0 0-7:0 6-0:0.2278 0-6:0 4-1:0.668 2-0:0 4-0:0 0-1:0 2-0:0 0-3:0 1-2:0.03595 2-5:0.5423 1-8:0.2993
+mode 1 zeta 0.0224 n<=9 xmin 0.05: plans 698864, refined 298; best value 2.30514; at step .002: ratio 2.3051 (x 0.050 0.800) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00021 [3348 pairs], pay1 slack 0.00000 (max uN/bound 0.010), pay2 slack 0.000000, row1 error 6.7e-06, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.0356
+  best plan, step .002: min dual slack 0.00669, max (M-y0)/(1+y0) -0.01122 [9 pairs], pay1 slack 0.00014 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 5.7e-09, rho-eta min 0.11491, both slack 0.8336, dense/nu max 0.0000
+  n=6 masses 0.00091076 1.837e-09 0.059811 0.26923 0.021623 0.64792
+  moves 1-0:0 4-1:0 5-2:0.04123 5-1:0.02456 5-1:0.8809 0-1:0.002219 5-1:0 1-3:0 1-5:0 1-0:0 3-1:0 4-4:0.0366 5-4:0 0-2:0 1-4:0.03035 4-0:0 4-5:0.1291 1-5:0
+mode 1 zeta 0.05 n<=9 xmin 0.05: plans 655954, refined 281; best value 2.32812; at step .002: ratio 2.3281 (x 0.801 0.050) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00033, max (M-y0)/(1+y0) -0.00140 [3217 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 2.3e-06, rho-eta min 0.02715, both slack 0.2140, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00684, max (M-y0)/(1+y0) -0.01159 [14 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 3.9e-10, rho-eta min 0.11463, both slack 0.8317, dense/nu max 0.0000
+  n=6 masses 4.9071e-11 0.00060663 0.28555 0.057299 0.00054627 0.6535
+  moves 5-3:0 0-4:0 3-1:0.5166 1-0:0 5-0:0 3-1:0.002539 3-1:0 0-5:0 2-0:0 1-5:0 4-4:0.2489 0-1:0 0-1:0.9039 5-4:0 5-4:0 5-3:0 1-2:0.868 1-5:0.9291 1-4:0.3056 2-4:0.264 5-5:0.8639 5-4:0.1626
+mode 1 zeta 0.1 n<=9 xmin 0.05: plans 720448, refined 305; best value 2.49592; at step .002: ratio 2.4959 (x 0.050 0.798) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00170, max (M-y0)/(1+y0) -0.00121 [3471 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 4.6e-06, rho-eta min 0.05491, both slack 0.4302, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00751, max (M-y0)/(1+y0) -0.01123 [15 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 2.9e-10, rho-eta min 0.11689, both slack 0.8431, dense/nu max 0.0000
+  n=8 masses 0.00024229 5.6055e-06 0.051899 0.010258 0.049542 0.71531 0.055913 0.10683
+  moves 1-2:0 4-5:0 1-5:0.728 1-5:0.8646 5-1:0.5595 5-1:0 1-7:0.8219 1-3:0 0-1:0 1-6:0.1897 7-1:0.003376 1-6:0 1-0:0.7278 1-7:0 4-2:0 4-0:0.7189
+mode 1 zeta 0.156 n<=9 xmin 0.05: plans 740379, refined 306; best value 2.70425; at step .002: ratio 2.7043 (x 0.050 0.800) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00458, max (M-y0)/(1+y0) -0.00494 [3261 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 2.6e-06, rho-eta min 0.08420, both slack 0.6384, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00543, max (M-y0)/(1+y0) -0.01123 [9 pairs], pay1 slack 0.00003 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 2.3e-08, rho-eta min 0.11499, both slack 0.8338, dense/nu max 0.0000
+  n=8 masses 2.2742e-10 0.00017513 0.060731 0.03929 0.20423 0.11649 0.53204 0.022707
+  moves 0-3:0.01368 0-1:0 7-2:0.09379 1-3:0.02793 3-0:0.7209 0-2:0.6277 0-2:0 2-0:0 5-0:0 5-5:0 7-6:0.01354 1-7:0 1-7:0.467 6-0:0.4503 7-1:0.02741 6-0:0 0-1:0.01452 0-4:0.6739 4-0:0 2-1:0.553 7-3:0 0-2:0
+mode 1 zeta 0.3 n<=9 xmin 0.05: plans 734953, refined 385; best value 4.11765; at step .002: ratio 4.1176 (x 0.050 0.700) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00793, max (M-y0)/(1+y0) -0.02065 [4098 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.4e-05, rho-eta min 0.21500, both slack 1.4225, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00960, max (M-y0)/(1+y0) -0.02314 [15 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 4.5e-08, rho-eta min 0.21500, both slack 1.4225, dense/nu max 0.0000
+  n=8 masses 0.00022468 0.094835 0.0027513 0.46808 2.9063e-06 1.4435e-07 0.3441 4.5317e-09
+  moves 1-5:0 2-5:0 6-5:0 5-3:0 7-1:0 5-4:0.3506 2-5:0.1273 5-0:0 5-4:0 4-5:0.713 5-5:0 7-7:0 7-7:0.3192 2-4:0.9373 0-6:0.6304 3-4:0.8704 7-2:0.03148 6-2:0.05436 3-2:0.03876
+mode 1 zeta 0.0224 n<=9 xmin 0.2: plans 675558, refined 290; best value 2.61645; at step .002: ratio 2.6165 (x 0.200 0.978) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00021 [2688 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.7e-05, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.1247
+  best plan, step .002: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00024 [8 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.9e-08, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.0000
+  n=9 masses 1.4635e-10 4.8615e-06 0.1243 0.014692 0.13034 0.0024969 0.35991 0.00011334 0.36765
+  moves 0-6:0 0-7:0 1-0:0 4-0:0.03765 0-2:0 4-0:0 0-5:0 3-0:0 2-4:0.5147 6-1:0 4-2:0.04827 1-0:0.772 0-8:0 5-3:0.6813 3-4:0.07137 0-7:0.02262 4-2:0.2613 0-1:0.7277 0-2:0.04002 3-8:0.4085 8-3:0.7068 0-6:0 1-7:0.03366 7-6:0.0238 1-1:0
+mode 1 zeta 0.05 n<=9 xmin 0.2: plans 694996, refined 321; best value 2.94116; at step .002: ratio 2.9806 (x 0.201 0.950) dense 0.0394
+  all refined plans, step .01: min dual slack 0.00031, max (M-y0)/(1+y0) -0.00039 [2826 pairs], pay1 slack 0.00000 (max uN/bound 0.008), pay2 slack 0.000000, row1 error 9.1e-06, rho-eta min 0.02650, both slack 0.2107, dense/nu max 0.0394
+  best plan, step .002: min dual slack 0.00031, max (M-y0)/(1+y0) -0.00040 [17 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 3.1e-08, rho-eta min 0.02650, both slack 0.2107, dense/nu max 0.0394
+  n=9 masses 6.8741e-06 0.00041995 5.0723e-06 8.0017e-11 2.6187e-10 0.0051365 0.36 0.24844 0.38349
+  moves 3-6:0 2-3:0 2-6:0 3-0:0.3666 4-7:0 1-3:0 5-6:1 6-2:0 3-6:0 5-4:0.1308 3-0:0 3-8:0 3-7:0 3-5:0 5-0:0.8388 1-3:0.8323 3-8:0.001808 2-3:0 0-2:0.796 2-6:0 8-5:0.648 1-8:0 2-7:0 1-6:0.5206 2-5:0.4687 3-7:0.6362 3-1:0.4794 8-6:0.8155 1-4:0 4-3:0 7-4:0.5943 1-4:0 4-7:0.02635 8-8:0.4117 2-8:0.502 3-2:0.1393 5-4:0 3-5:0.5887 2-4:0 4-1:0
+mode 1 zeta 0.1 n<=9 xmin 0.2: plans 691282, refined 327; best value 3.52941; at step .002: ratio 3.5355 (x 0.200 0.900) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00169, max (M-y0)/(1+y0) -0.00116 [3014 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 3.2e-06, rho-eta min 0.05000, both slack 0.4081, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00171, max (M-y0)/(1+y0) -0.00118 [10 pairs], pay1 slack 0.00001 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.4e-08, rho-eta min 0.05000, both slack 0.4081, dense/nu max 0.0000
+  n=8 masses 2.1118e-10 0.00011527 0.098259 1.3598e-09 0.0077705 0.36 0.016974 0.50688
+  moves 0-5:0 0-2:0 0-1:0 0-4:0 7-0:0.0007196 0-7:0 7-7:0 3-0:0 7-4:0 0-6:0 1-0:0.9809 5-3:0 0-1:0.1823 1-0:0 0-2:0.7716 4-0:0.0465 5-0:0 3-6:0.5662 5-5:0.01632 5-2:0.6885 4-4:0.594 1-4:0.01527
+mode 1 zeta 0.156 n<=9 xmin 0.2: plans 742327, refined 342; best value 4.18823; at step .002: ratio 9.1066 (x 0.452 0.452) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00453, max (M-y0)/(1+y0) -0.00501 [2793 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.4e-05, rho-eta min 0.08420, both slack 0.6384, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00483, max (M-y0)/(1+y0) -0.00521 [7 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 6.5e-09, rho-eta min 0.08420, both slack 0.6384, dense/nu max 0.0000
+  n=8 masses 1.3648e-08 5.8267e-06 0.00019839 2.7037e-07 0.026826 3.5323e-05 0.36 0.5886
+  moves 5-3:0.03129 0-6:0 0-1:0 3-5:0.03816 3-3:0.8135 0-6:0.9476 0-4:0.4614 5-0:0.03835 2-0:0 3-5:0.593 4-0:0.9124 5-0:0 0-7:0 4-0:0.9619 0-4:0 6-1:0.3338 4-5:0.5954 0-3:0 4-3:0.2279 0-4:0.9464 5-3:0 2-5:0.7295 6-1:0 4-6:0.6163 0-3:0.4586
+mode 1 zeta 0.3 n<=9 xmin 0.2: plans 808517, refined 411; best value 5.40134; at step .002: ratio 5.4013 (x 0.424 0.200) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00765, max (M-y0)/(1+y0) -0.02143 [2278 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 9.2e-06, rho-eta min 0.21674, both slack 1.4302, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.03357, max (M-y0)/(1+y0) -0.02312 [9 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 5.1e-09, rho-eta min 0.49113, both slack 3.2422, dense/nu max 0.0000
+  n=8 masses 3.6023e-07 5.4607e-05 0.00018706 0.35911 0.0027531 0.048498 0.32054 0.17886
+  moves 2-0:0 3-6:0 0-3:0 6-3:0 5-0:0 0-7:0 7-2:0 0-2:0 5-5:0.01643 3-6:0.02931 1-0:0 2-2:0 0-1:0.1181 1-0:0.09848 0-4:0 1-5:0.636 0-6:0.4784 3-2:0.7165 6-6:0 0-7:0.6628 4-5:0.166 1-2:0.1996 1-6:0.3936 7-4:0
+mode 2 zeta 0.0224 n<=20 xmin 0: plans 200647, refined 192; best value -0.12678; at step .002: ratio 2.0005 (x 0.900 0.000) dense 0.1268
+  all refined plans, step .01: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00021 [3706 pairs], pay1 slack 0.00000 (max uN/bound 0.127), pay2 slack 0.000000, row1 error 2.9e-07, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.1268
+  best plan, step .002: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00048 [16 pairs], pay1 slack 0.00000 (max uN/bound 0.001), pay2 slack 0.000000, row1 error 6.3e-08, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.1268
+  n=17 masses 1.0086e-08 0.59452 0.23438 0.10171 0.030283 0.030893 0.0042649 0.0019576 0.00099 0.00039616 9.9652e-05 2.4919e-06 1.2205e-06 1.154e-06 3.2713e-07 1.3916e-07 1.0578e-07
+  moves 0-5:0 3-0:0.3194 0-3:0 0-8:0 0-2:0 0-1:0 0-4:0 0-6:0.379 0-9:0 0-10:0 0-11:0 0-7:0 0-6:0 13-1:1 0-12:0.03899 0-13:0 0-12:0 12-10:0.3882 5-8:0.101 0-15:0 0-14:0 10-13:0.3145 12-12:0 0-16:0
+mode 5 zeta 0.0224 n<=12 xmin 0: plans 153996, refined 208; best value -0.12677; at step .002: ratio 2.0013 (x 0.901 0.000) dense 0.1268
+  all refined plans, step .01: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00021 [2451 pairs], pay1 slack 0.00000 (max uN/bound 0.127), pay2 slack 0.000000, row1 error 3.9e-07, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.1268
+  best plan, step .002: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00024 [10 pairs], pay1 slack 0.00000 (max uN/bound 0.127), pay2 slack 0.000000, row1 error 4.4e-08, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.1268
+  n=10 masses 5.0269e-08 0.37191 0.38878 0.22206 0.0010319 0.005392 0.0018595 0.0017777 0.0066922 2.7132e-08
+  moves 0-2:0 4-0:0 0-5:0 0-6:0 0-2:0 5-6:0 0-7:0 7-7:0.1007 0-3:0 0-1:0 5-2:0.663 0-8:0 0-3:0.01754 1-2:0.1057 0-8:0.2393 1-1:0.5522 0-9:0
+mode 3 zeta 0.0224 n<=9 xmin 0: plans 305763, refined 636; best value -0.00024; at step .002: ratio 2.0407 (x 0.900 0.001) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00007, max (M-y0)/(1+y0) -0.00021 [6857 pairs], pay1 slack 0.00000 (max uN/bound 0.034), pay2 slack 0.000000, row1 error 3.5e-06, rho-eta min 0.01266, both slack 0.0993, dense/nu max 0.1122
+  best plan, step .002: min dual slack 0.00303, max (M-y0)/(1+y0) -0.00047 [17 pairs], pay1 slack 0.00001 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 3.8e-08, rho-eta min 0.03766, both slack 0.2513, dense/nu max 0.0000
+  n=9 masses 2.0179e-05 0.0024678 9.1804e-06 5.5499e-06 3.6587e-06 6.4061e-05 4.9071e-06 0.81843 0.17849
+  moves 4-7:0.5187 1-3:0 1-2:0.01472 0-8:0 5-1:0.02357 6-6:0 1-7:0 6-6:0.1161 1-6:0.04972 4-6:0 1-8:0 3-2:0.05406 7-1:0.5932 2-8:0.02263 1-1:0 8-3:0.6453 8-7:0.9781 3-5:0.03207 6-6:0.9198 8-7:0 4-3:0.4916 5-5:0.355 6-1:0 8-4:0 5-2:0 5-3:0.1334 5-6:0 6-6:0.1605 5-4:0.1759 6-4:0.3105 5-3:0.8349 8-5:0.01446 2-1:0.7477
+mode 2 zeta 0.0707 n<=20 xmin 0: plans 211123, refined 321; best value -0.00662; at step .002: ratio 1.9995 (x 0.901 0.000) dense 0.0066
+  all refined plans, step .01: min dual slack 0.00176, max (M-y0)/(1+y0) -0.00113 [5677 pairs], pay1 slack 0.00000 (max uN/bound 0.007), pay2 slack 0.000000, row1 error 1.1e-07, rho-eta min 0.03623, both slack 0.2930, dense/nu max 0.0066
+  best plan, step .002: min dual slack 0.00177, max (M-y0)/(1+y0) -0.00113 [16 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 4.4e-08, rho-eta min 0.03623, both slack 0.2930, dense/nu max 0.0066
+  n=17 masses 1.1116e-07 3.8084e-08 1.4142e-06 3.815e-06 0.49654 0.1903 0.17931 0.086818 0.023856 0.012271 0.0020296 0.00018905 0.0016547 0.001005 0.00056095 0.00027319 0.00019222
+  moves 0-11:0.02608 0-1:0 12-1:0 1-6:0 1-4:0 1-8:0 1-7:0 0-2:0 1-10:0 1-9:0 1-5:0 9-10:0.1212 1-11:0 6-11:0 1-12:0.8506 1-14:0.5821 1-13:0 0-1:0.3085 2-1:0 1-15:0 1-16:0 15-16:0.7157 12-11:0 9-15:0.05988 2-15:0.4955 4-13:0.1662 15-5:0.7099 0-0:0.8293 2-9:0.3048 2-4:1 3-1:0 14-1:0 3-14:0 3-16:0 3-12:0.5633 3-9:0 3-8:0 3-6:0.3391
+mode 5 zeta 0.0707 n<=12 xmin 0: plans 172981, refined 552; best value -0.00661; at step .002: ratio 2.0003 (x 0.900 0.000) dense 0.0066
+  all refined plans, step .01: min dual slack 0.00169, max (M-y0)/(1+y0) -0.00113 [6897 pairs], pay1 slack 0.00000 (max uN/bound 0.007), pay2 slack 0.000000, row1 error 1.1e-07, rho-eta min 0.03623, both slack 0.2930, dense/nu max 0.0066
+  best plan, step .002: min dual slack 0.00177, max (M-y0)/(1+y0) -0.00412 [9 pairs], pay1 slack 0.00000 (max uN/bound 0.007), pay2 slack 0.000000, row1 error 2.5e-08, rho-eta min 0.03623, both slack 0.2930, dense/nu max 0.0066
+  n=10 masses 2.3488e-07 0.84346 0.076028 0.057126 0.010342 0.0058177 0.0015419 0.00048393 0.00019752 6.9011e-07
+  moves 0-4:0 0-2:0 4-4:0 0-3:0 0-1:0.6487 0-5:0 0-1:0 0-7:0 0-8:0 0-6:0 0-9:0
+mode 3 zeta 0.0707 n<=9 xmin 0: plans 280664, refined 611; best value 0.00090; at step .002: ratio 2.1253 (x 0.858 0.000) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00167, max (M-y0)/(1+y0) -0.00090 [6730 pairs], pay1 slack 0.00000 (max uN/bound 0.003), pay2 slack 0.000000, row1 error 1.3e-05, rho-eta min 0.03623, both slack 0.2930, dense/nu max 0.0063
+  best plan, step .002: min dual slack 0.00701, max (M-y0)/(1+y0) -0.00121 [6 pairs], pay1 slack 0.00002 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 7.0e-11, rho-eta min 0.06862, both slack 0.5082, dense/nu max 0.0000
+  n=7 masses 0.010928 0.00079885 0.00012283 0.63579 0.33643 0.0057827 0.005152
+  moves 0-2:0.5037 4-1:0 5-0:0 0-4:0 0-3:0 4-1:0.9807 0-6:0 1-6:0 0-2:0 2-0:0 1-4:0 0-2:0 2-0:0.6652 1-5:0.9899 2-2:0
+mode 2 zeta 0.156 n<=20 xmin 0: plans 198428, refined 331; best value -0.00000; at step .002: ratio 2.1728 (x 0.844 0.000) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00439, max (M-y0)/(1+y0) -0.00521 [7335 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 9.6e-08, rho-eta min 0.08421, both slack 0.6385, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.00483, max (M-y0)/(1+y0) -0.01130 [16 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 8.4e-08, rho-eta min 0.08422, both slack 0.6385, dense/nu max 0.0000
+  n=17 masses 3.3768e-06 0.33768 0.22094 0.14456 0.094582 0.061883 0.040489 0.026491 0.017333 0.011341 0.00742 0.0048548 0.0031764 0.0020783 0.0013598 0.00088968 0.00058211
+  moves 0-1:0 0-2:0 0-3:0 0-4:0 0-5:0 0-6:0 0-7:0 0-8:0 0-9:0 0-10:0 0-11:0 0-12:0 0-13:0 0-14:0 0-15:0 0-16:0
+mode 5 zeta 0.156 n<=12 xmin 0: plans 191424, refined 953; best value -0.00000; at step .002: ratio 7.5612 (x 0.036 0.356) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00446, max (M-y0)/(1+y0) -0.00521 [10836 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.9e-07, rho-eta min 0.08422, both slack 0.6385, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.05470, max (M-y0)/(1+y0) -0.14373 [1 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 3.4e-13, rho-eta min 0.55820, both slack 5.0582, dense/nu max 0.0000
+  n=12 masses 0.001675 0.00063562 0.049054 0.072782 0.13695 0.1746 0.048176 0.16879 0.082723 0.04606 0.12471 0.069515
+  moves 0-2:0.7901 1-2:0.3921 0-3:0.2291 1-3:0.85 0-4:0.4616 1-4:0.8325 0-5:0.4375 1-5:0.571 0-6:0.1227 1-6:0.5055 0-7:0.05316 1-7:0.3282 0-8:0.9765 1-8:0.7735 0-9:0.2235 1-9:0.7709 0-10:0.5961 1-10:0.9574 0-11:0.4865 1-11:0.1003 7-1:0.7786 3-0:0.08422 0-7:0.3803 10-9:0.4485
+mode 3 zeta 0.156 n<=9 xmin 0: plans 312828, refined 723; best value 0.00366; at step .002: ratio 3.0799 (x 0.751 0.028) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00437, max (M-y0)/(1+y0) -0.00366 [8124 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 8.9e-06, rho-eta min 0.08420, both slack 0.6384, dense/nu max 0.0000
+  best plan, step .002: min dual slack 0.01760, max (M-y0)/(1+y0) -0.00366 [9 pairs], pay1 slack 0.00008 (max uN/bound 0.000), pay2 slack 0.000044, row1 error 1.8e-10, rho-eta min 0.20287, both slack 1.0928, dense/nu max 0.0000
+  n=8 masses 0.033907 0.010772 0.13521 0.42431 0.00032935 0.34279 0.0044472 0.0239
+  moves 2-6:0 0-4:0.05264 3-1:0 0-2:0 4-2:0.2265 0-6:0 1-6:0 3-0:0 1-2:0 0-5:0.03842 5-0:0.9704 0-2:0 0-4:0.5535 0-5:0 4-0:0.6319 1-5:0.8336 0-4:0.2752 6-4:0 1-7:0 0-4:0.05375 0-7:0.34 0-7:0 7-5:0.04638 1-7:0.2274 1-4:0.02602 0-7:0.555 5-0:0.4385
+mode 2 zeta 0.002 n<=22 xmin 0: plans 147854, refined 85; best value -0.22671; at step .002: ratio 2.0007 (x 0.900 0.000) dense 0.2266
+  all refined plans, step .01: min dual slack 0.00000, max (M-y0)/(1+y0) -0.00000 [973 pairs], pay1 slack 0.00000 (max uN/bound 0.226), pay2 slack 0.000000, row1 error 1.1e-07, rho-eta min 0.00127, both slack 0.0093, dense/nu max 0.2267
+  best plan, step .002: min dual slack 0.00001, max (M-y0)/(1+y0) -0.00000 [9 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 5.0e-08, rho-eta min 0.00127, both slack 0.0094, dense/nu max 0.2266
+  n=20 masses 2.0026e-09 0.1013 0.51674 0.069487 0.063223 0.022316 0.12927 0.0046212 0.013083 0.053028 0.015326 0.0050378 0.0010117 0.00021354 0.00047827 0.0012383 0.00042668 0.00091447 0.00039271 0.001874
+  moves 0-3:0 0-4:0 0-5:0 0-10:0 0-1:0 0-2:0 16-0:0 0-8:0 0-9:0.2135 0-11:0 0-10:0 0-7:0 8-4:0.739 0-12:0 0-6:0 5-6:0 0-13:0 0-9:0 0-18:0 0-14:0 6-7:0 0-15:0 5-10:0.8863 3-6:0.07562 2-16:0.5319 0-17:0 0-19:0 17-7:0.3795 5-18:0.2214 8-9:0 14-1:0 14-3:0.002806
+mode 5 zeta 0.002 n<=14 xmin 0: plans 128177, refined 128; best value -0.22660; at step .002: ratio 2.0006 (x 0.900 0.000) dense 0.2266
+  all refined plans, step .01: min dual slack 0.00000, max (M-y0)/(1+y0) -0.00000 [1154 pairs], pay1 slack 0.00000 (max uN/bound 0.227), pay2 slack 0.000000, row1 error 3.8e-07, rho-eta min 0.00127, both slack 0.0093, dense/nu max 0.2267
+  best plan, step .002: min dual slack 0.00002, max (M-y0)/(1+y0) -0.00000 [9 pairs], pay1 slack 0.00000 (max uN/bound 0.227), pay2 slack 0.000000, row1 error 7.8e-08, rho-eta min 0.00128, both slack 0.0094, dense/nu max 0.2266
+  n=14 masses 7.2506e-09 6.0183e-08 1.9979e-07 1.2065e-06 0.1574 0.18956 0.045012 0.16472 0.41227 0.026151 0.003692 0.00081005 0.00038016 5.6705e-08
+  moves 1-0:0 0-8:0 0-9:0 0-4:0 9-0:0 0-6:0 0-7:0 0-5:0 0-3:0 0-2:0 11-0:0.2254 0-12:0 0-11:0 0-10:0 0-13:0.1153 1-7:0 1-8:0 1-10:0 0-10:0.02965 2-9:0 1-12:0.01521 1-2:0 3-1:0.499 2-1:0.02985 2-4:0.2491 2-2:0.08887 1-1:0 8-9:0.3226 3-0:0 3-12:0.2165 10-8:0.4581 3-8:0 3-10:0 0-5:0.3214 3-4:0.8844 1-11:0 3-2:0
+mode 2 zeta 0.002 n<=22 xmin 0: plans 76283, refined 47; best value -0.22669; at step .002: ratio 2.0003 (x 0.900 0.000) dense 0.2266
+  all refined plans, step .01: min dual slack 0.00000, max (M-y0)/(1+y0) -0.00000 [344 pairs], pay1 slack 0.00000 (max uN/bound 0.227), pay2 slack 0.000000, row1 error 1.1e-07, rho-eta min 0.00127, both slack 0.0093, dense/nu max 0.2267
+  best plan, step .002: min dual slack 0.00000, max (M-y0)/(1+y0) -0.00000 [11 pairs], pay1 slack 0.00002 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 5.6e-08, rho-eta min 0.00128, both slack 0.0094, dense/nu max 0.2266
+  n=21 masses 1.3803e-09 0.69864 0.18966 0.034285 0.022015 0.01788 0.011362 0.0098787 0.00099583 0.010391 0.0014601 0.0012878 0.00064347 0.00028583 0.00040972 0.00024328 0.00019362 0.00012274 7.2507e-05 5.7924e-05 0.00011937
+  moves 0-1:0 0-5:0 0-3:0.8539 0-2:0 0-9:0.9985 0-3:0 0-6:0.5168 0-6:0 0-8:0 0-4:0 2-4:0.8055 0-7:0 0-9:0 0-12:0 0-10:0 2-3:0 0-13:0 5-6:0 12-6:0 5-13:0 13-3:0 0-18:0 0-16:0 0-11:0 0-15:0 0-19:0 4-12:0 0-17:0 0-14:0 1-7:0 0-20:0 14-3:0
+mode 5 zeta 0.002 n<=14 xmin 0: plans 54082, refined 56; best value -0.22664; at step .002: ratio 2.0013 (x 0.900 0.000) dense 0.2265
+  all refined plans, step .01: min dual slack 0.00000, max (M-y0)/(1+y0) -0.00000 [548 pairs], pay1 slack 0.00000 (max uN/bound 0.227), pay2 slack 0.000000, row1 error 1.1e-07, rho-eta min 0.00127, both slack 0.0093, dense/nu max 0.2267
+  best plan, step .002: min dual slack 0.00002, max (M-y0)/(1+y0) -0.00001 [5 pairs], pay1 slack 0.00000 (max uN/bound 0.227), pay2 slack 0.000000, row1 error 1.6e-08, rho-eta min 0.00128, both slack 0.0095, dense/nu max 0.2265
+  n=14 masses 8.4098e-09 1.087e-06 1.2172e-06 0.67684 0.1303 0.041489 0.14465 0.0018151 0.0037107 0.00097726 9.8808e-05 0.00010305 3.1667e-06 5.671e-10
+  moves 0-3:0 0-4:0 1-7:1 6-0:0.4521 2-0:0 0-7:0 0-5:0 0-6:0 0-10:0 11-0:0 1-0:0 7-11:0.3025 0-9:0 0-8:0 0-6:0 7-0:0.7405 11-10:0 0-12:0 1-11:0 0-13:0 1-0:0 1-10:0 1-12:0.468 12-6:0 1-9:0.7458 7-9:0 1-5:0 2-0:0.9384 1-3:0.7057 5-6:0 0-12:0.8646 2-4:0 10-9:0.6757 9-8:0.4018
+mode 1 zeta 0.0316 n<=6 xmin 0.001: plans 1579752, refined 1031; best value 1.90978; at step .002: ratio 1.9098 (x 0.900 0.005) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00031, max (M-y0)/(1+y0) -0.00040 [6224 pairs], pay1 slack 0.00000 (max uN/bound 0.011), pay2 slack 0.000000, row1 error 3.0e-05, rho-eta min 0.01726, both slack 0.1365, dense/nu max 0.0847
+  best plan, step .002: min dual slack 0.00601, max (M-y0)/(1+y0) -0.01196 [11 pairs], pay1 slack 0.00014 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 7.9e-10, rho-eta min 0.05000, both slack 0.4081, dense/nu max 0.0000
+  n=5 masses 1.1724e-06 4.53e-10 0.0090015 0.051763 0.93824
+  moves 3-1:0 2-0:0 0-2:0 3-1:0.05663 0-1:0 4-1:0 0-1:0.162 0-1:0.09531 1-0:0.4463 3-2:0.1813 0-2:0 2-0:0.03633 3-1:0 4-3:0.05547 0-3:1 2-4:0.3289 0-2:0.2927 1-4:0.9191 0-4:0 1-0:0 0-3:0 2-0:0.03612 0-0:0 4-1:0.08359 4-3:0 2-4:0
+mode 1 zeta 0.0224 n<=6 xmin 0.001: plans 1603279, refined 1062; best value 1.90479; at step .002: ratio 1.9048 (x 0.900 0.005) dense 0.0000
+  all refined plans, step .01: min dual slack 0.00008, max (M-y0)/(1+y0) -0.00040 [6355 pairs], pay1 slack 0.00000 (max uN/bound 0.014), pay2 slack 0.000000, row1 error 2.5e-05, rho-eta min 0.01263, both slack 0.0991, dense/nu max 0.1195
+  best plan, step .002: min dual slack 0.00266, max (M-y0)/(1+y0) -0.00459 [6 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 1.4e-11, rho-eta min 0.05000, both slack 0.4051, dense/nu max 0.0000
+  n=5 masses 0.0094983 5.9462e-11 0.9829 0.0070967 4.5547e-06
+  moves 4-1:0 4-0:0 0-0:0.3152 1-3:0.09675 1-2:0 1-3:0 1-2:0.6156 2-0:0 2-4:0 3-4:0 1-3:0.5743 2-4:0.5154 1-1:0 1-0:0.2548 4-0:0.4175
+# next run: only pairs with e<=1/256 and x_b>=.64(1-x_a)
+mode 1 zeta 0.0005 n<=14 xmin 0: plans 251471, refined 44; best value 3.05663; at step .002: ratio 3.1356 (x 0.004 1.000) dense 0.2276
+  all refined plans, step .01: min dual slack 0.00000, max (M-y0)/(1+y0) -0.00000 [407 pairs], pay1 slack 0.00000 (max uN/bound 0.203), pay2 slack 0.000000, row1 error 3.3e-07, rho-eta min 0.00024, both slack 0.0018, dense/nu max 0.2373
+  best plan, step .002: min dual slack 0.00008, max (M-y0)/(1+y0) -0.00004 [4 pairs], pay1 slack 0.00000 (max uN/bound 0.000), pay2 slack 0.000000, row1 error 8.1e-09, rho-eta min 0.00031, both slack 0.0023, dense/nu max 0.2276
+  n=12 masses 5.382e-12 0.39522 0.084865 0.095998 0.019867 0.0036963 0.33257 0.016786 0.0090911 0.0080802 0.030628 0.0031968
+  moves 7-0:0 0-1:0.248 0-1:0 0-6:0 0-4:0 0-2:0 0-5:0 0-7:0 0-3:0 10-0:0 0-9:0 0-3:0 2-6:0.1645 0-10:0 0-11:0 0-8:0 9-0:0.02471 5-1:0.5612 4-6:0.03703 5-10:0.01322 7-7:0.5352
