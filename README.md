@@ -30,6 +30,8 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `link3/` | **The reduction:** a rule that wins a finite model without n gives the bound in the real game. See item 23 |
 | `credit/` | **Better reduction:** a finite model that gives Breaker credit for forced claims, and still implies the bound in the real game. See item 26 |
 | `starsafe/` | Why safety against every single star is not enough as a rule for Breaker. See item 27 |
+| `fullinfo/` | Late and coarse information costs Breaker nothing in a simple full-information game; but that game cannot give √2. See item 28 |
+| `memoryless/` | Work in progress: rules for Breaker that depend only on Maker's present edges, not on their order |
 | `hcheck/` | Independent referee of the reduction in `link3/`, and tests of its hypothesis. See item 25 |
 | `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
@@ -127,6 +129,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     whatever Breaker claims. The play helps two stars at once, but Breaker is paid only once. **This is not evidence against √2:** Breaker must have played badly to get into that position, and the same thing happens for large β, where Breaker is known to win. So a winning rule must also control what the two ends of an open pair need together.
     Also numerical: the rule "always answer the most dangerous star" loses for β up to about 2.14, because it never closes the pair that is being played, while the rule "claim only on the played pair" loses because it looks at nothing else. A half-and-half mix was not beaten at β = 2.05, but the values had not settled as the steps got finer.
     The proof was written by one AI agent and re-derived by a second one, who corrected an error in a side result. No person has checked it.
+28. **What a rule for √2 must be able to do** (`fullinfo/`). In the model of item 26 Breaker sees the vertices only in groups and with a delay. Proved: for a simple game with full information, in which each vertex has three numbers, this costs him nothing: a winning rule there for a value β0 gives the bound of item 26 for every β > β0.
+    It also brings the bound 1.452 into this setting. But proved as well: in this simple game Maker wins for β = 2.00001, so it cannot give √2, and neither can the method behind 1.452. Maker's plan uses two tiny stars. In the simple game a claim at a vertex falls on all its partners alike, so Breaker cannot close the few pairs between the two stars.
+    So a rule for √2 must **aim**: it must close pairs between two heavily played vertices faster than other pairs. A second transfer theorem allows some aimed claims, but only of the opposite kind; for the kind that is needed the transfer is open, and the obstacle is described exactly.
+    Written by one AI agent, re-derived by a second one without finding a gap, not checked by a person.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

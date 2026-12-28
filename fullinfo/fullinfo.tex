@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{definition}{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\La}{\Lambda}\newcommand{\LC}{\mathcal L^{c}}\newcommand{\QQ}{\mathcal Q}\newcommand{\wt}{\widetilde w}\newcommand{\hs}{\hat s}\newcommand{\hg}{\hat g}\newcommand{\hM}{\widehat M}\newcommand{\hmu}{\hat\mu}\newcommand{\om}{\omega}\newcommand{\RR}{\mathcal R}
+\title{A full-information game for the triangle problem\\ in which late and coarse information costs nothing}\author{Working draft}\date{}
+\begin{document}\maketitle
+Maker claims one edge of $K_n$ per turn, then Breaker at most $q$; $q^*(n)$ is the least $q$ with which Breaker prevents a Maker triangle. [Cr] is \texttt{credit/credit.tex}, [T3] is \texttt{paper/theorem3.tex}. In [Cr] a finite model $\LC$ with parameters $\tau,\delta,\chi,B,D$ is defined, and it is proved that the hypothesis $(H^c)_\beta$ (Breaker has a winning rule in $\LC$, with parameters that do not depend on the cells) implies $q^*(n)\le(\sqrt\beta+o(1))\sqrt n$. In $\LC$ Breaker sees the cells only through finitely many labels, which are late, and prices contain the constant $\tau$. Here we define a game $\QQ_\beta$ without labels, delay, blocked pairs and $\tau$, and prove: \emph{if Breaker wins $\QQ_{\beta_0}$, then $(H^c)_\beta$ holds for every $\beta>\beta_0$} (Theorem \ref{main}). Breaker's rule in $\QQ$ may be any function of the history.
+
+%%SECTION 1
+\section{The game $\QQ_\beta$}\label{game}
+\paragraph{Position.} A finite set $I$ of \emph{types} with masses $m_i>0$, $\sum m_i=1$. Each type has three numbers
+\[a_i\in(0,1]\ \text{(survival)},\qquad M_i\ge0\ \text{(weighted load)},\qquad w_i\in[0,1]\ \text{(open mass)},\]
+at the start $a_i=1$, $M_i=0$, $w_i=1$. The type is \emph{open} as long as $w_i>0$; when $w_i=0$ it is closed for ever.
+\paragraph{A step.} \emph{Maker} chooses two open types $i\ne j$ and an amount $\mu>0$. The \emph{loads} of the step are $\mu/m_i$ for $i$ and $\mu/m_j$ for $j$. He also names the \emph{paid threats}
+\begin{equation}\label{b}0\le b_i\le a_iM_j,\qquad 0\le b_j\le a_jM_i .\end{equation}
+\emph{Breaker} chooses $s_i,s_j,g\ge0$ (claims in the row of $i$, claims in the row of $j$, claims in the pair $ij$) with
+\begin{equation}\label{bud}s_i+s_j+g\le\beta(1-b_i-b_j)\mu .\end{equation}
+Then, with the values before the step on the right side,
+\begin{equation}\label{upd}a_i\leftarrow a_i\exp\Big(-\frac{s_i}{m_iw_i}\Big),\qquad M_i\leftarrow M_i+a_j\frac\mu{m_i},\qquad w_i\leftarrow\Big(w_i-\frac{s_i+g+\beta b_i\mu}{m_i}\Big)^+,\end{equation}
+and the same with $i$ and $j$ exchanged. The other types do not change.
+\paragraph{End.} Breaker wins if after every step
+\begin{equation}\label{win}a_jM_i+a_iM_j\le1\qquad\text{for all open types }i\ne j .\end{equation}
+\begin{definition} \emph{Breaker wins $\QQ_\beta$} if for every $\La\ge1$ there is a step bound $h_0>0$ such that for every finite $I$ and all masses he has a winning rule against all plays in which all loads are at most $h_0$ and the sum of the loads of each type is at most $\La$. A \emph{rule} is any function of the history of the game. $\beta_\QQ$ is the infimum of the $\beta$ for which Breaker wins $\QQ_\beta$.\end{definition}
+\paragraph{Meaning.} $a_ia_j$ is an upper bound for the share of the pairs between $i$ and $j$ that survive the row claims. Maker's edges between $i$ and a type $k$ create threats at $j$ in the share $a_k a_j$ of the cases, where $a_k$ is taken at the time of the edge and $a_j$ now; so $a_jM_i$ bounds the number of threats at $j$ (in units of $q$). Threats that are really paid use up budget, and they lower the open mass of the end at which they lie: this is the credit $\beta b_i\mu$ in \eqref{upd}. A claim in the row of $i$ is random among all open pairs at $i$; it lowers $a_i$ and $w_i$. A claim ``in the pair $ij$'' lowers the open mass of both ends and is not used in the bound for the threats. Such a claim is always possible in $\QQ$; that this is allowed, although there may be few open pairs between types like $i$ and types like $j$, is a part of the theorem.
+\paragraph{Regularity that is assumed.} Only one thing: \emph{the step bound $h_0$ is the same for all sets of types and all masses} (it may depend on $\La$). No margin, no continuity, no bound for the complexity of the rule, nothing about types of tiny mass.
+\begin{lemma}\label{mono} If Breaker wins $\QQ_\beta$ and $\beta'>\beta$, he wins $\QQ_{\beta'}$, with the same step bounds.\end{lemma}
+\begin{proof} He plays $\QQ_\beta$ on the side with the same $i,j,\mu,b_i,b_j$, and uses the claims $s_i,s_j,g$ of his rule there. Let $a'_i,M'_i,w'_i$ be the numbers in $\QQ_{\beta'}$. By induction $a'_i\le a_i$, $M'_i\le M_i$, $w'_i\le w_i$: this is clear from \eqref{upd}. So \eqref{b} holds in $\QQ_\beta$, open types of $\QQ_{\beta'}$ are open in $\QQ_\beta$, the claims are within the budget, and \eqref{win} holds.\end{proof}
+
+%%SECTION 2
+\section{The theorem}\label{thm}
+\begin{theorem}\label{main} If Breaker wins $\QQ_{\beta_0}$, then $(H^c)_\beta$ holds for every $\beta>\beta_0$. So $q^*(n)\le(\sqrt{\beta_\QQ}+o(1))\sqrt n$. In particular, if $\beta_\QQ=2$, then $q^*(n)=(\sqrt2+o(1))\sqrt n$.\end{theorem}
+The second sentence follows from the first by [Cr], Theorem 1; the third because $q^*(n)\ge(\sqrt2-o(1))\sqrt n$ is classical. (This also shows $\beta_\QQ\ge2$.) We recall what is needed from $\LC$; for the full definition see [Cr], Section 1.
+
+\paragraph{$\LC$ in short.} Cells $i\in I$ with masses $m_i$; densities $d_{ij}$; numbers $p_i(j)$, $F_{ij}=p_i(j)p_j(i)$; credit numbers $r_{ij}$, which start at $1$ and are lowered by Maker; $w_i(R)=\sum_{j\ne i,\la_j\in R}m_jF_{ij}r_{ij}$, $w_i=w_i(\text{all labels})$; accounts $P_i$ (paid threats at $i$) and $C_i$ (all decreases of $w_i$ by lowering $r$). In a step Maker plays a playable pair $ij$ by $h$, with $m_ih,m_jh\le\delta$ and levels at most $\La$. Put $\mu=m_im_jh$; the load of $i$ is $\mu/m_i=m_jh$, that of $j$ is $\mu/m_j$. He names paid threats $t_k,t'_k$; $b_j=\sum_km_kd_{ik}t_k\le\sum_{k\ne i,j}m_kd_{ik}F_{kj}$, $b_i=\sum_km_kd_{jk}t'_k\le\sum_{k\ne i,j}m_kd_{jk}F_{ki}$. $P_i$ is raised by $\beta b_i\mu/m_i$, $P_j$ by $\beta b_j\mu/m_j$, $P_k$ by $\beta m_im_jh(d_{ik}t_k+d_{jk}t'_k)$ for $k\ne i,j$, each only if the open mass was larger than $\tau$ before the step. He lowers numbers $r$ such that $P_x-C_x\le\tau$ for all $x$ afterwards. Then Breaker makes at most $B$ row claims $(x,R,s)$ with $\sum s\le f=\beta(1-b_i-b_j)\mu$: $p_x(k)$ is multiplied by $\exp(-s/(m_x(w_x(R)+\tau)))$ for all $k\neq x$ with $\la_k\in R$. The claims at $x$ in the whole game have at most the sum $Bm_x$. At the end he may order changes of labels, at most $D$ for each cell; Maker carries out each order within the time $\delta$ (time is the sum of the $\mu$). A pair is \emph{playable} if $\rho_{ij}>0$, $F_{ij}\ge\xi=\tau e^{-\La}$ and it is not blocked. Windows have length $\delta$; the gain of a cell is its load in the steps since the start of the previous window; if both ends of a pair have a gain above $\chi$ after a step, the pair is blocked for ever. Breaker wins if always $S_{ij}\le1$ for all playable pairs, where (with one colour) $S_{ij}\le\sum_{k\ne j}m_kd_{ik}F_{kj}+\sum_{k\ne i}m_kd_{jk}F_{ki}$.
+
+\begin{proof}[Proof of Theorem \ref{main}] The plan is that of [Cr], Theorem 2. There Breaker's claims come from a criterion with functions $N$, $W$. Here they come from a game of $\QQ_{\beta_0}$ that he plays on the side; \emph{the types of this game are the cells themselves}, so nothing is merged, split or averaged. Labels are needed only to aim the claims $g$.
+
+\emph{0. Constants.} Let $\beta>\beta_0$ and
+\[\ka=\min\big(1,(\beta/\beta_0)^{1/3}-1\big),\quad\text{so }(1+\ka)^3\beta_0\le\beta;\qquad\eta=\tfrac18\ka^2\beta_0;\qquad C_1=6+\beta .\]
+Let $\La$ be given, and let $h_0$ be the step bound of $\QQ_{\beta_0}$ for total loads up to $2\La$. Let $\eps>0$ be small in terms of $\beta_0,\beta,\ka,\La$, and
+\[\varsigma_1=\frac\eta{8\beta},\quad\sigma=\frac\eta{4\beta C_1\eps},\quad\chi=\eps^3,\quad\tau=\eps^{16},\quad D=\Big\lceil\frac{2\beta\La+3}\eps\Big\rceil,\quad L=\Big\lceil\frac4\eps\Big\rceil,\quad B=\lceil\max(L,4,\beta\La)\rceil .\]
+Last, $\delta>0$ is small in terms of all these numbers and of $h_0$; in particular $\La\delta\le\chi^2$ and $2\delta\le h_0$. Let $\varsigma=2\sqrt\tau+\beta\delta/\tau$. None of these numbers depends on $I$ and the masses.
+
+\emph{1. The game on the side.} When Maker plays $ij$ in $\LC$ with $\mu,b_i,b_j$, he plays $ij$ in the side game $\QQ_{\beta_0}$ with $\hmu=(1+\ka)\mu$ and the same $b_i,b_j$. Let $a_i,\hM_i,v_i$ be the three numbers of $i$ in the side game ($v_i$ is the open mass there), and $\hs_i,\hs_j,\hg$ the answer of Breaker's winning rule. Put $M_i=\hM_i/(1+\ka)$. So
+\begin{equation}\label{side}\hs_i+\hs_j+\hg\le\beta_0(1+\ka)(1-b_i-b_j)\mu,\qquad m_iv_i\text{ falls by }\hs_i+\hg+\beta_0(1+\ka)b_i\mu,\end{equation}
+$a_i$ is multiplied by $\exp(-\hs_i/(m_iv_i))$, and $M_i$ grows by $a_j\mu/m_i$ (values before the step). Let
+\[\wt_i=w_i+C_i-P_i,\qquad e_i=\wt_i-(1+\ka)v_i+\ka .\]
+When Maker lowers numbers $r$, $\wt_i$ does not change. $\wt_i$ changes only by claims, which lower $w_i$, and by paid threats, which raise $P_i$. So $\wt_i$ never grows; also $v_i$ never grows. After Maker's part of each step, and so always except in the middle of Maker's part,
+\begin{equation}\label{wtw}w_i\le\wt_i+\tau,\qquad\wt_i\ge-\tau .\end{equation}
+At the start $e_i=(1-m_i)-(1+\ka)+\ka<0$. In a step with the end $i$, \emph{whatever the claims are},
+\begin{equation}\label{grow}e_i\text{ grows by at most }\big((1+\ka)(\hs_i+\hg)+(1+\ka)^2\beta_0b_i\mu\big)/m_i\le(1+\ka)^2\beta_0(1-b_j)\mu/m_i\le\beta\mu/m_i,\end{equation}
+that is, by at most $\beta$ times the load; in steps in which $i$ is not an end, $e_i$ does not grow. In some steps an end will be \emph{forgiven}; $z_i$ is the sum of the loads of $i$ in these steps, and $e^\circ_i=e_i-\beta z_i$. In part 7 we show $z_i\le\eps$. By induction over the steps we show, before and after every step, for all $i\ne k$,
+\[\text{(I1) }p_i(k)\le a_i;\qquad\text{(I2) }\Phi:=\sum_km_k\psi(e^\circ_k)\le1,\ \ \psi(e)=e^{\sigma e};\qquad\text{(I3) }e^\circ_i\le\tfrac\ka8+2C_1\eps .\]
+At the start they hold. (I3) and $z_i\le\eps$ give $e_i\le\frac\ka4$, so by \eqref{wtw}
+\begin{equation}\label{vpos}(1+\ka)v_i\ge\wt_i+\tfrac34\ka,\qquad v_i\ge\tfrac12(\tfrac34\ka-\tau)>\tfrac\ka4 .\end{equation}
+
+\emph{The side game is played correctly.} All types are open before the step by \eqref{vpos}. The loads are at most $(1+\ka)\delta\le h_0$ and their sums at most $2\La$. Next, \emph{(I1) bounds the threats}: let $k\ne i,j$. $F_{kj}=p_k(j)p_j(k)\le p_k(j)a_j$, and since $p_k(j)$ never grows, it is at most $a_k$ at the time of any earlier step with the pair $ik$. $m_kd_{ik}$ is the sum of the loads of $i$ in these steps. Hence
+\begin{equation}\label{thr}\sum_{k\ne i,j}m_kd_{ik}F_{kj}\le a_jM_i,\qquad\text{so}\quad b_j\le a_jM_i\le a_j\hM_i,\quad b_i\le a_iM_j\le a_i\hM_j ,\end{equation}
+as \eqref{b} requires. In a step $v_i$ changes by at most $\beta\delta<\frac\ka4$, so all types are open also after the step, and the positive part in \eqref{upd} plays no role.
+
+\emph{Breaker wins.} As all types are open in the side game, \eqref{win} holds there for all pairs, before and after each step: $a_j\hM_i+a_i\hM_j\le1$. By \eqref{thr} (where the terms with $k=i$ or $k=j$ do not occur because $d_{ii}=0$ and $k\neq j$ in $S$)
+\begin{equation}\label{S}S_{ij}\le a_jM_i+a_iM_j\le\frac1{1+\ka}\quad\text{for all }i\ne j,\qquad\text{and}\qquad1-b_i-b_j\ge\frac\ka{1+\ka} .\end{equation}
+So it remains to give the claims and the labels, and to prove (I1)--(I3) and $z_i\le\eps$.
+
+\emph{2. Effect of a claim.} Let a claim $(x,R,s)$ belong to a step with the end $x$, $s\le\beta\mu$. Its exponent is $t=\frac s{m_x(w_x(R)+\tau)}\le\frac{\beta\delta}\tau$. As $F$ and $r$ are symmetric,
+\begin{equation}\label{eff}\sum_{k:\la_k\in R}m_k\cdot(\text{fall of }w_k)=m_x\cdot(\text{fall of }w_x)=m_xw_x(R)(1-e^{-t})\le s,\end{equation}
+and this is at least $(1-\varsigma)s$ if $w_x(R)\ge\frac12\sqrt\tau$, because then $\frac{w_x(R)}{w_x(R)+\tau}\ge1-2\sqrt\tau$ and $\frac{1-e^{-t}}t\ge1-t$. The share of $k$ in the sum is $m_kF_{xk}r_{xk}/w_x(R)$. Each $w_k$, $k\ne x$, falls by at most $t$. The falls of $\wt$ are the same.
+
+\emph{3. Hedges, and served cells.} Consider a step with the pair $ij$. Claims are made after Maker's part of the step. Breaker makes in this order: one claim of size $g=(1+\ka)\hg+4\eta\mu$, at an end and on a set of labels that are chosen in part 6; the \emph{hedges} $s_i=(1+\ka)\hs_i+\eta\mu$ at $i$ and $s_j=(1+\ka)\hs_j+\eta\mu$ at $j$, each on all labels; sometimes one more claim of size $\eta\mu$. By \eqref{side} and \eqref{S} the sum is at most
+\[(1+\ka)^2\beta_0(1-b_i-b_j)\mu+7\eta\mu\le\beta(1-b_i-b_j)\mu-\ka(1+\ka)^2\beta_0\frac\ka{1+\ka}\mu+7\eta\mu\le f,\]
+since $\ka^2\beta_0=8\eta$. There are at most $4\le B$ claims, and all claims at $x$ in the game have at most the sum $\beta\La m_x\le Bm_x$.
+
+\emph{(I1).} $a_i$ is multiplied by $\exp(-\hs_i/(m_iv_i))$, with $v_i$ from before the step. At the time of the hedge the open mass of $i$ is at most $\wt_i+\tau$ with $\wt_i$ from before the step, by \eqref{wtw} and because $\wt_i$ never grows. By \eqref{vpos} $\wt_i+2\tau\le(1+\ka)v_i$. So the hedge multiplies all $p_i(k)$ by at most $\exp\big(-\frac{(1+\ka)\hs_i}{m_i(1+\ka)v_i}\big)$. This proves (I1) after the step.
+
+\emph{Finished and served.} The end $i$ is \emph{finished} if $w_i<\sqrt\tau$ after Maker's part of the step; this remains so for ever. If $i$ is not finished, then $w_i\ge\sqrt\tau>\tau$ also before the step, so $P_i$ was raised by $\beta b_i\mu/m_i$ and $\wt_i$ fell by this amount. $i$ is \emph{served} if the claim of size $g$ is made at $i$, either on all labels, or on $\{\la_j\}$ when $w_i(\la_j)\ge\sqrt\tau$ after Maker's part. All claims of one step together lower no $w_x$ by more than the factor $e^{-4\beta\delta/\tau}\ge\frac12$. So by \eqref{eff} the claim of size $g$ lowers $m_iw_i$ by at least $(1-\varsigma)g$, and the hedge at $i$ lowers it by at least $(1-\varsigma)s_i$, because $w_i\ge\frac12\sqrt\tau$ at that time. If $i$ is not finished and is served, then with \eqref{side}
+\begin{equation}\label{served}m_i\cdot(\text{change of }e_i)\le(1+\ka)(\hs_i+\hg)+(1+\ka)^2\beta_0b_i\mu-(1-\varsigma)(s_i+g)-\beta b_i\mu\le-5\eta\mu+\varsigma\beta\mu<0 .\end{equation}
+If $j$ is not finished and the claim of size $g$ is not counted for it, the hedge at $j$ still counts with at least $(1-\varsigma)s_j$ for the same reason, the credit $\beta b_j\mu$ is at least the term $(1+\ka)^2\beta_0b_j\mu$, and
+\begin{equation}\label{unserved}m_j\cdot(\text{change of }e_j)\le(1+\ka)\hg-\eta\mu+\varsigma s_j\le(1+\ka)\hg=g-4\eta\mu .\end{equation}
+
+\emph{4. Labels.} For each cell Breaker keeps a reference value $\bar e_i$, at the start $\bar e_i=e_i$. When after a step $|e_i-\bar e_i|\ge\eps$, he puts $\bar e_i=e_i$. The label is $\lfloor\bar e_i/\eps\rfloor$, and a change of $\bar e_i$ gives an order. Since $\wt_i\ge-\tau$ and $v_i\le1$, always $-1-\tau\le e_i\le\frac\ka4$, so at most $L$ labels are in use. By \eqref{grow} the upward movements of $e_i$ have at most the sum $\beta\La$, so the total variation is at most $2\beta\La+2$, and there are at most $D$ orders for a cell. The \emph{label period} of $i$ is the time since the last order for $i$ was carried out (or since the start). $\la_i$ is always the visible label (orders carried out).
+
+(A) \emph{For each $k$ there is a moment $t_k$, not earlier than just before a step that ended at most $\delta$ ago, at which $|e_k-\eps\la_k|\le2\eps$.} If no order for $k$ is waiting, take the moment after the last step. Otherwise take the moment just before the step after which the oldest waiting order was given; at this moment the visible label (of now) belonged to the reference value in force.
+
+(B) \emph{The cells $k$ for which $\wt_k$ has fallen by at least $\eps$ since $t_k$ have together at most the mass $4\beta\delta/\eps$.} In a step $\sum_km_k\cdot(\text{fall of }\wt_k)$ is at most $2f=2\beta(1-b_i-b_j)\mu$ from claims by \eqref{eff}, and from paid threats at most
+\[\beta b_j\mu+\beta b_i\mu+\sum_km_k\beta m_im_jh(d_{ik}t_k+d_{jk}t'_k)=2\beta(b_i+b_j)\mu .\]
+The sum is at most $2\beta\mu$. The sum of the $\mu$ since the earliest $t_k$ is at most $2\delta$ (a single step has $\mu\le\delta$).
+
+Call a cell \emph{slow} if its gain is at most $\chi$, otherwise \emph{fast}. Two fast cells form a blocked pair: the gain does not grow when a new window starts, so if both are fast now, both had a gain above $\chi$ after the last step. So at least one end of a playable pair is slow.
+
+(C) \emph{If $j$ is slow, $\la_k=\la_j$ and $e^\circ_k<e^\circ_j-C_1\eps$, then $\wt_k$ has fallen by at least $\eps$ since $t_k$.} Since $t_j$ the load of $j$ is at most $\chi+\delta$: the step that ended at most $\delta$ ago ended after the start of the previous window. By (A) and \eqref{grow} $e_j\le\eps\la_j+2\eps+\beta(\chi+\delta)\le\eps\la_j+3\eps$ now. As $v_k$ never grows, $e_k\ge e_k(t_k)-\varphi\ge\eps\la_k-2\eps-\varphi$, where $\varphi$ is the fall of $\wt_k$ since $t_k$. Therefore $e^\circ_j-e^\circ_k\le e_j-e_k+\beta z_k\le5\eps+\varphi+\beta\eps$. If $\varphi<\eps$, this is less than $C_1\eps$.
+
+\emph{Moments.} In (A)--(C) and in part 5 the numbers $\wt,e,e^\circ$ and ``slow'' refer to the time just before the present step, and $w_i(\la_j)$ to the time after Maker's part of the step.
+
+\emph{5. Good claims.} Let $i,j$ be unfinished. The claim of size $g$ at $i$ on $\{\la_j\}$ is \emph{good} if $w_i(\la_j)\ge\sqrt\tau$ and the cells $k$ with $\la_k=\la_j$, $e^\circ_k<e^\circ_j-C_1\eps$ contribute at most $\varsigma_1w_i(\la_j)$ to $w_i(\la_j)$. The same with $i,j$ exchanged.
+
+(D) \emph{In a step with a good claim, in which nobody is forgiven, $\Phi$ does not grow.} Let the claim be made at $i$. $e_i$ falls by \eqref{served}. For $k\ne i$ let $y_k=e_k^\circ$ before the step and $x_k$ the fall of $w_k$ by the claim of size $g$; $x_k\le\beta\delta/\tau$, and $x_k=0$ if $\la_k\ne\la_j$. For $k\ne i,j$ the change of $e^\circ_k$ is at most $-x_k$, for $k=j$ it is at most $\frac a{m_j}-x_j$ with $a=g-4\eta\mu\ge0$ by \eqref{unserved}, and $\frac a{m_j}\le\beta\delta$. $\psi'$ is increasing and $\psi'(y+u)=e^{\sigma u}\psi'(y)$, so
+\[\psi(y_k-x_k)-\psi(y_k)\le-x_k\psi'(y_k)e^{-\sigma x_k},\qquad\psi(y_j+\tfrac a{m_j}-x_j)-\psi(y_j-x_j)\le\tfrac a{m_j}\psi'(y_j)e^{\sigma\beta\delta}.\]
+By \eqref{eff} and since the claim is good, the cells $k$ with $\la_k=\la_j$, $y_k\ge y_j-C_1\eps$ have $\sum m_kx_k\ge(1-\varsigma_1)(1-\varsigma)g$. For them $\psi'(y_k)\ge e^{-\sigma C_1\eps}\psi'(y_j)$. Therefore $\Phi$ changes by at most
+\[\psi'(y_j)\Big(a\,e^{\sigma\beta\delta}-(1-\varsigma_1)(1-\varsigma)\,g\,e^{-\sigma C_1\eps-\sigma\beta\delta/\tau}\Big)\le\psi'(y_j)\mu\Big(-4\eta+\beta\big[(e^{\sigma\beta\delta}-1)+\varsigma_1+\varsigma+\sigma C_1\eps+\sigma\tfrac{\beta\delta}\tau\big]\Big),\]
+where $a\le g\le\beta\mu$ was used. $\beta\varsigma_1=\frac\eta8$, $\beta\sigma C_1\eps=\frac\eta4$, and the other three terms are together less than $\eta$ for small $\eps$ and then small $\delta$. So the change is negative.
+
+(E) \emph{If the claim at $i$ on $\{\la_j\}$ is not good and $j$ is slow, then $w_i(\la_j)<\sqrt\tau$.} Otherwise the cells in (C) contribute at most their mass, which is at most $4\beta\delta/\eps\le\varsigma_1\sqrt\tau\le\varsigma_1w_i(\la_j)$ by (B) and (C), and the claim is good.
+
+(F) \emph{If $e^\circ_j\ge\frac\ka8+C_1\eps$, then the claim at $i$ on $\{\la_j\}$ is not good.} By (I2) the cells with $e_k^\circ\ge\frac\ka8$ have at most the mass $e^{-\sigma\ka/8}$. If the claim were good, then $(1-\varsigma_1)\sqrt\tau\le e^{-\sigma\ka/8}$. As $\sigma$ is a constant times $\frac1\eps$ and $\sqrt\tau=\eps^8$, this is false for small $\eps$.
+
+\emph{6. The rule for the claim of size $g$.}
+\begin{itemize}\item[(a)] If an end is finished, it is forgiven. If the other end is not finished, it is served on all labels. (If both are finished, the claim of size $g$ is not made.)
+\item[(b)] If both ends are unfinished and there is a good claim, a good claim is made.
+\item[(c)] If both are unfinished and there is no good claim, one end $v$ is served on all labels, the other end $u$ is forgiven and also makes a claim of size $\eta\mu$ on $\{\la_v\}$. The choice:
+(c1) if both are slow, $u$ is the end whose label period started later (if at the same moment, any fixed choice);
+(c2) if one end $i$ is slow and the other end $j$ is fast, and we are in window $r$: $u=i$ if the label period of $i$ started in window $r-1$ or $r$, otherwise $u=j$.\end{itemize}
+\emph{Conclusion.} (I2): in (a) and (c) no $e^\circ_k$ grows: for a forgiven end $\beta z$ grows by $\beta$ times the load, and $e$ by at most this by \eqref{grow}; for a served end $e$ falls by \eqref{served}; for the other cells $e$ does not grow. For (b) see (D). (I3): $e^\circ_i$ can grow only in case (b), if the claim is made at $j$ on $\{\la_i\}$. Then by (F) $e_i^\circ<\frac\ka8+C_1\eps$ before the step, and it grows by at most $\beta\delta\le C_1\eps$. It remains to show that always $z_u\le\eps$.
+
+\emph{7. Forgiven loads.} Let $\theta=\frac{2\sqrt\tau}\eta\ln\frac1\xi+\delta$, $\ln\frac1\xi=\La+\ln\frac1\tau$. (R) \emph{If in each step of a family of steps at $u$ there is a claim of size at least $\eta\mu$ at $u$ on a set $R$ with $w_u(R)\le\sqrt\tau$, and the partner in each step of the family had a label in $R$ at all earlier steps of the family, then the load of $u$ in the family is at most $\theta$.} Each such claim multiplies $p_u(k)$, $\la_k\in R$, by at most $\exp(-\frac\eta{2\sqrt\tau}\cdot\text{load})$. Let $k$ be the partner in the last step. Before this step $p_u(k)\ge F_{uk}\ge\xi$, because the pair was playable. So the load in the earlier steps is at most $\frac{2\sqrt\tau}\eta\ln\frac1\xi$.
+
+In (a): from the moment on at which $u$ is finished, each hedge at $u$ is such a claim, where $R$ is the set of all labels. So the load is at most $\theta$.
+
+In (c1): $v$ is slow, and the claim at $u$ on $\{\la_v\}$ is not good, so $w_u(\la_v)<\sqrt\tau$ by (E). Fix a label period of $u$ and a label $l$, and take the steps of this kind in this period with $\la_v=l$. The label period of the partner $v$ started not later than that of $u$. So $v$ had the label $l$ in all earlier steps of the family, and (R) gives at most $\theta$. Together at most $(D+1)L\theta$.
+
+In (c2) with $u=i$ slow: for a fixed label period of $i$ this happens only in the window in which the period started and in the next one. In each window the load of $i$ in steps before which $i$ is slow is at most $\chi+\delta$. Together at most $2(D+1)(\chi+\delta)$.
+
+In (c2) with $u=j$ fast: $v=i$ is slow, so $w_j(\la_i)<\sqrt\tau$ by (E). Fix a window $r$ and a label $l$. All partners in the steps of this kind in window $r$ with $\la_i=l$ have had the label $l$ since before the start of window $r-1$. By (R) the load of $j$ is at most $\theta$. $j$ is fast before some step in at most $\frac{2\La}\chi+1$ windows, since each part of the load counts for the gain in at most two windows. Together at most $(\frac{2\La}\chi+1)L\theta$.
+
+So $z_u\le\big(1+(D+1)L+(\frac{2\La}\chi+1)L\big)\theta+2(D+1)(\chi+\delta)$. $L\le\frac5\eps$, $D\le\frac C\eps$ with $C$ depending on $\beta,\La$ only, $\chi=\eps^3$, $\sqrt\tau=\eps^8$, and $\delta$ is as small as we like. So this is at most $C'\eps^{-4}\eps^8(\La+16\ln\frac1\eps)+C'\eps^2\le\eps$ for small $\eps$.\end{proof}
+\begin{remark} (1) The order of the constants is: $\beta_0,\beta$; $\ka,\eta,C_1$; $\La$; $h_0$; $\eps$; $\varsigma_1,\sigma,\chi,\tau,D,L,B$; $\delta$. (2) Of $\QQ_{\beta_0}$ only one play for each play of $\LC$ is used, with types $=$ cells. Therefore the rule may depend on everything. (3) The proof of [Cr], Theorem 1, uses only equal masses and steps of equal size. So for $q^*(n)$ it is enough that Breaker wins $\QQ_\beta$ for equal masses $\frac1n$ and all loads equal, for all large $n$.\end{remark}
+
+%%SECTION 3
+\section{What is known about $\beta_\QQ$}\label{known}
+\begin{proposition}\label{two} $\beta_\QQ\ge2$. If the functions $p,G$ satisfy the hypotheses of {\rm[T3]}, Theorem 1, then $\beta_\QQ\le\beta_0=1/G(0,1)$. In particular $\beta_\QQ\le\frac{500000}{237177}<2.10814$, and $(H^c)_\beta$ holds for all $\beta>\frac{500000}{237177}$.\end{proposition}
+([Cr] shows $(H^c)_\beta$ for $\beta>2.136$ and leaves open whether the bound of [T3] can be obtained in $\LC$.)
+\begin{proof} If Breaker wins $\QQ_\beta$, then $q^*(n)\le(\sqrt\beta+o(1))\sqrt n$ by Lemma \ref{mono} and Theorem \ref{main}, and $q^*(n)\ge(\sqrt2-o(1))\sqrt n$; so $\beta\ge2$.
+
+For the upper bound let $\beta_0<\beta\le2\beta_0$ (this is enough by Lemma \ref{mono}). We use the notation of [T3]: $\Sigma=[0,X]\times[0,1]$, $N=\exp(-\int p)$, $4c=\beta/\beta_0-1$, $c_1=c/(2\beta)$, $K=\{s\in\Sigma:G(s)\ge c_1\}$, and the function $h:K\times K\to[0,1]$ and the number $\eta>0$ of the lemma ``choice of the hedges'' in [T3], called [T3,(i)--(iii)]. All of them, and the constants in $O(\cdot)$ below, depend only on $p,G,\beta$. Breaker keeps for each type numbers $\bar M_i$ (at the start $0$) and $y_i$ (at the start $1$) and puts $z_i=y_i/N(\bar M_i)$, $\bar s_i=(\bar M_i,z_i)$. When Maker plays $i,j,\mu,b_i,b_j$, let $h=h(\bar s_i;\bar s_j)$, $h'=h(\bar s_j;\bar s_i)$. Breaker claims
+\[s_i=\beta h\mu,\qquad s_j=\beta h'\mu,\qquad g=\beta(1-b_i-b_j-h-h')\mu .\]
+With $t=\mu/m_i$ he then puts $\bar M_i\leftarrow\bar M_i+y_jt$, $y_i\leftarrow y_i\exp(-ht/G(\bar s_i))$, and the same with $i,j$ exchanged. We show by induction that every open type $i$ satisfies
+\[\text{(1) }\bar s_i\in K,\ z_i\le1;\qquad\text{(2) }w_i\le\beta G(\bar s_i)-4c;\qquad\text{(3) }a_i\le y_i,\ M_i\le\bar M_i .\]
+At the start $w_i=1=\beta G(0,1)-4c$. Consider a step and its end $i$. By (3) and [T3,(i)],
+\[b_i+b_j+h+h'\le a_iM_j+a_jM_i+h+h'\le y_i\bar M_j+y_j\bar M_i+h+h'\le1-4\eta .\]
+So $g\ge0$; and \eqref{win} holds as long as (1)--(3) hold. (3) is kept: by (2) $w_i\le\beta G(\bar s_i)$, so the factor of $a_i$ is at most the factor of $y_i$; $\bar M_i$ grows at least as much as $M_i$. $z_i\le1$: $\ln z_i$ changes by $t(p(\bar M_i)y_j-h/G(\bar s_i))+O(t^2)$; if $z_i\ge1-\eta$ this is negative for small $t$ by [T3,(iii)], and if $z_i<1-\eta$, $z_i$ remains below $1$ for small $t$. (2): as in [T3], the change of $\bar s_i$ and [T3,(ii)] give
+\[G(\bar s_i^+)-G(\bar s_i)\ge t\,(h'-1+y_j\bar M_i+3\eta)-O(t^2).\]
+$w_i$ falls by $\frac1{m_i}(s_i+g+\beta b_i\mu)=\beta t(1-b_j-h')\ge\beta t(1-y_j\bar M_i-h')$, or $i$ becomes closed. So $w_i-\beta G(\bar s_i)$ does not grow if $t\le h_0$, where $h_0$ depends only on $p,G,\beta$. (1): if $i$ is open after the step, $0<w_i\le\beta G(\bar s_i^+)-4c$, so $G(\bar s_i^+)\ge4c/\beta>c_1$. ($\bar s_i^+\in\Sigma$ for small $t$, because $K$ has a positive distance from the line $a=X$.) The numerical value is the corollary in [T3].\end{proof}
+
+%%SECTION 4
+\section{The threshold of $\QQ$ is larger than $2$}\label{lower}
+\begin{theorem}\label{low} Maker wins $\QQ_\beta$ for $\beta=2+10^{-5}$: Breaker has no winning rule for $\La=2$, for any step bound. So $2+10^{-5}\le\beta_\QQ\le\frac{500000}{237177}$.\end{theorem}
+So a rule for $\QQ$ cannot prove $q^*(n)=(\sqrt2+o(1))\sqrt n$. By Proposition \ref{two} the same holds for the method of [T3]: all $p,G$ as there have $1/G(0,1)\ge2+10^{-5}$. We did not try to find a good constant.
+\begin{proof} By Lemma \ref{mono} the second sentence follows from the first. Let $\beta=2+\ka^2$, $\ka^2=10^{-5}$. Suppose that Breaker has a winning rule for a certain finite set of types with certain masses, chosen below, and loads at most $h_0$. All loads in Maker's steps will be at most $h\le h_0$, where $h$ is as small as we like. ``Untouched'' types have the state $(1,0,1)$. In a step with the pair $ij$ and the amount $\mu$, by \eqref{bud},
+\begin{equation}\label{fall}m_i\cdot(\text{fall of }w_i)\le s_i+g+\beta b_i\mu\le\beta(1-b_j)\mu-s_j .\end{equation}
+
+\emph{(a) Partners.} Let $z$ be untouched, and then let it be played with a total load of at most $\zeta\le\frac1{100}$. By \eqref{fall} $w_z\ge1-\beta\zeta$, and $-\ln a_z\le\sum\frac{s_z}{m_zw_z}\le\frac{\beta\zeta}{1-\beta\zeta}\le3\zeta$. So $z$ is open and $a_z\ge1-3\zeta$.
+
+\emph{(b) A star.} Let $x$ be played only with partners as in (a), and let Maker always name $b_z=a_zM_x$, $b_x=0$; let $M_x\le1$ before each step. Put $\om_x=w_x-\frac\beta2(1-M_x)^2$. \emph{While $M_x$ grows by $\Delta$ in total, $\om_x$ falls by at most $\beta(4\zeta+h)\Delta$, as long as $x$ is open.} Indeed, let $t$ be the load of $x$ in a step. $M_x$ grows by $\Delta'=a_zt\le h$, and by \eqref{fall} $w_x$ falls by at most $\beta t(1-a_zM_x)=\beta\Delta'(\frac1{a_z}-M_x)\le\beta\Delta'(1-M_x+4\zeta)$, while $\frac\beta2(1-M_x)^2$ falls by $\beta\Delta'(1-M_x)-\frac\beta2\Delta'^2$.
+
+\emph{(c) Finishing.} \emph{If $y$ is an open type with $M_y\le1$, $\om_y\ge\frac{\ka^2}4$, and there are enough untouched types, then Maker wins.} He plays $y$ as in (b) with untouched partners, each up to the load $\zeta$, where $\zeta$ and $h$ are so small that $\beta(4\zeta+h)\cdot2\le\frac{\ka^2}8$. So $\om_y>0$, and $y$ remains open, until $M_y>1$ for the first time. This needs a load of $y$ of at most $1.1$. Then for an untouched type $z$ the left side of \eqref{win} for the pair $yz$ is $M_y>1$. ``Enough'' means: the mass $\frac{2m_y}\zeta$, and one more type.
+
+\emph{(d) The main plan.} Maker has two types $x_1,x_2$ of mass $m$, for each of them types $y_1,\dots,y_N$ of the mass $\rho m$, and untouched types enough for one use of (c). ($\rho$ is small, $N$ large, and $m$ is chosen such that all masses have the sum $1$.) He plays $x=x_1$ first with $y_1$, then with $y_2$ and so on, as in (b), each $y$ up to the load $\ka<\frac1{100}$. He stops as soon as $M_x\ge0.55$. Then he does the same with $x_2$.
+
+Consider the \emph{phase} with $y=y_l$. Let $u=1-a_x$ before and $u'=1-a_x$ after the phase, and $S$ the sum of the $s_x$ in the phase. As $a_x$ does not grow, $\ka(1-u')\le M_y\le\ka$ at the end of the phase. By \eqref{fall} with $b_x=0$, $w_y\ge1-\beta\ka+\frac S{m_y}>0$. If $\om_y\ge\frac{\ka^2}4$, Maker wins by (c). Otherwise
+\[1-\beta\ka+\frac S{m_y}<\frac\beta2\big(1-2\ka(1-u')+\ka^2\big)+\frac{\ka^2}4,\qquad\text{so}\qquad\frac S{m_y}<\beta\ka u'+\ka^2\Big(\frac12+\frac\beta2+\frac14\Big)\le\ka(\beta u'+2\ka).\]
+In words: \emph{as long as the row of $x$ is still full, Breaker can hardly afford row claims at $x$, because they would help $y$.} At the start $\om_x=-\frac{\ka^2}2$. By (b) with $\zeta=\ka$, for $M_x\le0.56$ and small $h$ always $w_x\ge(1-M_x)^2-4.5\ka=:v(M_x)$, and $v(0.56)>0.17$. The load of $x$ in the phase is $\theta=\rho\ka$, and $M_x$ grows by at least $(1-3\ka)\theta$. Therefore
+\[u'-u\le\ln\frac{1-u}{1-u'}\le\frac S{m\,v(M'_x)}\le\frac{\theta\,(\beta u'+2\ka)}{v(M'_x)},\]
+where $M'_x$ is the value after the phase. For $\bar u=\beta u+2\ka$ this is $\bar u'-\bar u\le\frac{\beta\theta}{v(M_x')}\bar u'$. At the start $\bar u=2\ka$. The sum over the phases converges for $\rho\to0$, $h\to0$ to an integral; so for $\rho$ and $h$ small enough, at the end
+\[\ln\frac{\bar u}{2\ka}\le\frac{\beta}{1-3\ka}\int_0^{0.55}\frac{dM}{(1-M)^2-4.5\ka}+0.01 .\]
+With $\ka=0.0031623$: $4.5\ka<0.01424$, the integral is less than $1.273$, the factor less than $2.0193$, so $\bar u<2\ka e^{2.581}<26.5\ka$ and $u<12.3\ka<0.04$.
+
+So at the end $x_1,x_2$ are open, $M\ge0.55$ and $a\ge0.96$ for both, and the left side of \eqref{win} for this pair is at least $2\cdot0.96\cdot0.55=1.056>1$. Maker wins. All loads together are at most $\ka+1.1<2$ for the $y$, and less for the others.\end{proof}
+\paragraph{What the plan shows.} The two stars may have a tiny mass. Then the row claims at $x_1,x_2$ lower the open mass of nobody else by a noticeable amount. So credit for the vertices that are hit does \emph{not} help against this plan. What Breaker lacks in $\QQ$ is a cheap way to close the pairs $x_1x_2$: there are few of them, but a claim in the row of $x_1$ in $\QQ$ always falls on all partners alike. In $K_n$ and in $\LC$ he can aim the claims at the partners with a high load. So the first thing to add to $\QQ$ is \emph{aimed row claims}; credit for third parties comes second (it matters for stars that have a positive share of the mass).
+
+%%SECTION 5
+\section{Aimed claims: which history-free $F$ can be transferred}\label{aimed}
+We now let the survival number of a pair be $F(\theta_i,\theta_j)$, where $F$ is a \emph{fixed} function and $\theta_i$ is a state of $i$. Then row claims are aimed (they depend on the state of the partner), and every type that is hit gets its credit.
+
+\paragraph{The model $\RR_\beta$.} \emph{Data:} an integer $d$; $\Theta=[0,1]^d$ with the coordinatewise order and the norm $|\cdot|=|\cdot|_\infty$; a symmetric function $F:\Theta\times\Theta\to(0,1]$, $F(0,0)=1$, that does not grow in either argument; numbers $C,K\ge1$, $\tau_0,\xi,h_0\in(0,1)$. For $\theta\le\theta'$, $\varphi\le\varphi'$ in $\Theta$ we demand
+\begin{gather}|\ln F(\theta',\varphi)-\ln F(\theta,\varphi)|\le K|\theta'-\theta|,\label{lip}\\
+0\le\ln F(\theta',\varphi')-\ln F(\theta',\varphi)-\ln F(\theta,\varphi')+\ln F(\theta,\varphi)\le K\,|\theta'-\theta|\,|\varphi'-\varphi| .\label{mix}\end{gather}
+The left inequality in \eqref{mix} says: \emph{a play of $i$ lowers $F(\theta_i,\varphi)$ by a larger factor for a fresh partner $\varphi$ than for an advanced partner $\varphi'$} (or by the same factor). Products $F(\theta,\varphi)=N(\theta)N(\varphi)$ have equality, and (smoothed) $\min(N(\theta),N(\varphi))$ is of this kind.
+
+\emph{Position:} types $I$, masses, $d_{ij}$, $K_{ij}=\sum_km_kd_{ik}d_{kj}$, $\rho_{ij}=(1-\beta K_{ij})^+$, credit numbers $r_{ij}$ and accounts $P_i,C_i$ as in $\LC$; states $\theta_i\in\Theta$, at the start $0$; $F_{ij}=F(\theta_i,\theta_j)$, $w_i=\sum_{k\ne i}m_kF_{ik}r_{ik}$. A pair is \emph{open} if $\rho_{ij}>0$ and $F_{ij}\ge\xi$. There are no labels, no delay, no blocked pairs.
+\emph{Step:} Maker chooses an open pair and $h$ with loads at most $h_0$ and levels at most $\La$, names paid threats and lowers numbers $r$ as in $\LC$ (one colour, $\tau_0$ in the place of $\tau$). Breaker chooses, by any function of the history, $\theta_i^+\ge\theta_i$ and $\theta_j^+\ge\theta_j$ with $|\theta_x^+-\theta_x|\le C\cdot(\text{load of }x)$ for $x=i,j$ and
+\begin{equation}\label{cost}\sum_{x\in\{i,j\}}m_x\sum_{k\ne x}m_kr_{xk}\big(F(\theta_x,\theta_k)-F(\theta^+_x,\theta_k)\big)\le\beta(1-b_i-b_j)m_im_jh .\end{equation}
+He wins if after each step $S_{ij}=\sum_km_kd_{ik}F_{kj}+\sum_km_kd_{jk}F_{ki}\le1$ for all open pairs.
+\begin{definition} \emph{Breaker wins $\RR_\beta$} if for every $\La\ge1$ there is a $d$ such that for arbitrarily small $\xi$ there are $F,C,K,\tau_0,h_0$ as above with
+\begin{equation}\label{scale}\Big(\frac{KC}{\tau_0}\Big)^{d+2}\le\frac1\xi\end{equation}
+for which he has a winning rule for every finite $I$ and all masses.\end{definition}
+(\eqref{scale} is needed because in $\LC$ a pair is closed only when its survival number is below $\tau e^{-\La}$. If $F$ falls like an exponential function from a small constant to $\xi$ while the load grows by a constant, then $K$ is about $\ln\frac1\xi$, and \eqref{scale} is a weak demand.)
+
+\begin{theorem}\label{sup} If Breaker wins $\RR_{\beta_0}$, then $(H^c)_\beta$ holds for every $\beta>\beta_0$.\end{theorem}
+\begin{proof} Let $\ka,\eta$ be as in part 0 of the proof of Theorem \ref{main}, and let $\La$ be given. Take $d$ for $2\La$. Then $\xi$ is small in terms of $\beta_0,\beta,\La,d$; it determines $F,C,K,\tau_0,h_0$. Let $\frac1\eps$ be the least integer that is at least $\frac{40KC\La}{\eta'\tau_0}$ with $\eta'=\min(\eta,1)$, let $L=(\frac1\eps+1)^d$, $\tau=\frac{\eta'\tau_0}{8KCL}$, $D=\lceil\frac d\eps\rceil$, $B=\lceil2L+\beta\La\rceil$, and at last $\chi$ and $\delta$ small in terms of all these, $\La\delta\le\chi^2$. Then $\tau e^{-\La}\ge c(\frac{\tau_0}{KC})^{d+1}\ge c\,\xi^{(d+1)/(d+2)}>\xi$ with $c$ depending on $\beta_0,\beta,\La,d$ only, by \eqref{scale} and as $\xi$ is small.
+
+\emph{The side game.} Types are cells. Maker's step $ij$, $h$ in $\LC$ is copied with $\hat h=(1+\ka)h$; so $\hat d=(1+\ka)d$. The numbers $r$ are the same. The paid threats are $\hat t=t/(1+\ka)$, so $\hat b=b$. The rule of $\RR_{\beta_0}$ gives the states $\theta_i$. Movements are at most $2C$ times the load in $\LC$.
+
+\emph{Labels and claims.} The label of $k$ is $\theta_k$ rounded down to multiples of $\eps$ in each coordinate; Breaker orders a change when this vector changes. There are at most $L$ labels and at most $D$ orders for each cell. Let $\la_k\in\Theta$ be the visible label. It is an older rounded state, so
+\begin{equation}\label{old}\la_k\le\theta_k .\end{equation}
+In a step $ij$ and for $x\in\{i,j\}$ and each label $l$ let $t_x(l)=\ln\frac{F(\theta_x,l)}{F(\theta_x^+,l)}\ge0$. Breaker makes the claim $(x,\{l\},s)$ with $s=t_x(l)\,m_x(w_x(l)+\tau)$, where $w_x(l)$ is the open mass in $\LC$ at this moment. So $p_x(k)$ is multiplied by exactly $e^{-t_x(\la_k)}$. Let $F'_{xy}=p_x(y)p_y(x)$ be the numbers in $\LC$, $F_{xy}=F(\theta_x,\theta_y)$, $w$ and $\hat w$ the open masses in $\LC$ and in the side game.
+
+(1) \emph{$F'_{xy}\le F_{xy}$ always.} We show that $e_{xy}=\ln F_{xy}-\ln F'_{xy}$ does not fall. In a step with $x$ and not $y$ it changes by $t_x(\la_y)-t_x(\theta_y)$, which is in $[0,2KC\cdot\text{load}_x\cdot|\theta_y-\la_y|]$ by \eqref{mix} and \eqref{old}. In a step with the pair $xy$ it changes by $t_x(\la_y)-t_x(\theta_y)+t_y(\la_x)-t_y(\theta_x)$ and the mixed difference in \eqref{mix} for $\theta_x,\theta_x^+$ and $\theta_y,\theta_y^+$; all three are in $[0,\cdot]$.
+
+(2) \emph{Winning.} A playable pair of $\LC$ has $F_{ij}\ge F'_{ij}\ge\tau e^{-\La}>\xi$ and $\beta K_{ij}<1$; since $\beta_0\hat K_{ij}=\beta_0(1+\ka)^2K_{ij}\le\beta K_{ij}$, it is open in the side game. So by (1) and as Breaker wins the side game, $S_{ij}\le\sum_km_kd_{ik}F_{kj}+\sum_km_kd_{jk}F_{ki}\le\frac1{1+\ka}$, and $1-b_i-b_j\ge\frac\ka{1+\ka}$.
+
+(3) \emph{Old labels.} If no order for $k$ is waiting, $|\theta_k-\la_k|<\eps$. Otherwise $\la_k$ is the rounded state just before a step that ended at most $\delta$ ago. So $|\theta_k-\la_k|\le2\eps$ for all $k$ except those whose load since then is at least $\frac\eps{2C}$. The sum of the $\mu$ in this time is at most $2\delta$, so these cells have together at most the mass $\frac{8C\delta}\eps$. A given $x$ has at most $D$ orders, so the time during which $|\theta_x-\la_x|\ge\eps$ is in total at most $2D\delta$.
+
+(4) \emph{$|w_x-\hat w_x|\le\frac{\tau_0}2$ always.} The difference is at most $\sum_ym_y|F_{xy}-F'_{xy}|\le\sum_ym_ye_{xy}$. We use the bounds in (1). The steps at $x$ add to this sum at most $2KC\La(2\eps+\frac{8C\delta}\eps)$ by (3). A step with an end $y$, seen from $x$, adds at most $m_y\cdot2KC\frac\mu{m_y}|\theta_x-\la_x|$; as the whole time is at most $\frac\La2$, the sum is at most $4KC(\eps\frac\La2+2D\delta)$. The third term in the steps with $x$ itself adds at most $4KC^2\delta\La$. For small $\delta$ the sum is at most $7KC\La\eps\le\frac{\tau_0}2$.
+
+(5) \emph{Maker's part is allowed in the side game.} $\hat t_k=0$ if $\hat\rho_{kj}=0$, since then $\rho_{kj}=0$; $\sum_km_k\hat d_{ik}\hat t_k=b_j\le\sum_km_kd_{ik}F'_{kj}\le\sum_km_k\hat d_{ik}F_{kj}$. If an account $\hat P_x$ is raised, then $\hat w_x>\tau_0$, so $w_x>\tau$ by (4), and $P_x$ is raised by at least as much, because $\beta_0(1+\ka)\le\beta$. If numbers $r$ are lowered, $\hat C_x$ grows at least as much as $C_x$, by (1). So $\hat P_x-\hat C_x\le P_x-C_x\le\tau\le\tau_0$.
+
+(6) \emph{The budget.} The claims in a step $ij$ cost at most
+\[\sum_{x\in\{i,j\}}m_x\Big(\sum_km_kF'_{xk}r_{xk}t_x(\la_k)+\tau\sum_lt_x(l)\Big),\qquad F'_{xk}\le F_{xk}.\]
+By \eqref{mix} and (3), $\sum_km_kt_x(\la_k)\le\sum_km_kt_x(\theta_k)$ plus at most $2KC\,\text{load}_x(2\eps+\frac{8C\delta}\eps)$; the same holds with the weights $F_{xk}r_{xk}\le1$. And $F_{xk}t_x(\theta_k)\le(1+\ka)(F(\theta_x,\theta_k)-F(\theta_x^+,\theta_k))$ for small $\delta$. $m_x\text{load}_x=\mu$ for both $x$. So by \eqref{cost} the cost is at most
+\[(1+\ka)^2\beta_0(1-b_i-b_j)\mu+4KC\big(3\eps+\tau L\big)\mu\le(1+\ka)^2\beta_0(1-b_i-b_j)\mu+2\eta\mu\le\beta(1-b_i-b_j)\mu,\]
+the last step as in part 3 of the proof of Theorem \ref{main}. There are at most $2L\le B$ claims in a step, and the claims at $x$ have at most the sum $\beta\La m_x\le Bm_x$.\end{proof}
+
+\paragraph{What is used, and what fails without \eqref{mix}.} The rule for the states may depend on the whole history; only $F$ must be fixed, and \eqref{mix} is used only in (1). Suppose \eqref{mix} is replaced by $|\cdot|\le K|\theta'-\theta||\varphi'-\varphi|$. Then (3), (4), (6) remain true, so for each $x$ the numbers $F'_{xy}$ and $F_{xy}$ are close for all $y$ except a set of tiny mass. The exceptions are pairs $xy$ in which both cells move by more than a small constant within the same time of length about $\delta$ (``both labels are old''). But the winning condition is a sum with the weights $m_kd_{ik}$, and Maker can put the whole load of a cell $i$ on a set of tiny mass, and then move all these $k$ and a cell $j$ in one window. In $\RR$ Breaker lowers $F_{kj}$ in time; in $\LC$ he cannot, since the claims at $j$ see the old states of the $k$ and conversely. (The pairs $kj$ are blocked, but they still count in $S_{ij}$.) So \emph{for general fixed $F$ the transfer is open}, and exactly these pairs are the obstacle. The cost of the missing claims would be negligible, so a natural way out is to extend [Cr], Theorem 1, to a model in which Breaker may claim pairs between cells of large gain by name, without delay. This has not been examined.
+
+\paragraph{Does \eqref{mix} still allow $\beta$ near $2$? (Heuristic.)} Probably not. By \eqref{mix} $F(\theta,\varphi)\ge F(\theta,0)F(\varphi,0)$: pairs of loaded types survive at least as often as under independent row claims. This is the property that Maker uses in Theorem \ref{low}: the stars $x_1,x_2$ stay open to each other, and so do the partners $y,y'$ of the same star, so that the plays $xy$ always create the threats $yy'$. Breaker needs an $F$ that hits pairs of loaded types \emph{harder}, that is, with the opposite sign in \eqref{mix}, and there the difficulty of the last paragraph appears.
+
+%%SECTION 6
+\section{Status and weakest points}
+\begin{itemize}
+\item \emph{Proved here by hand by one AI agent, and re-derived step by step by a second one, who found no gap; no person has checked it:} Theorem \ref{main} (transfer from $\QQ$), Proposition \ref{two} (it uses the theorem and the computer certificate of [T3]), Theorem \ref{low} (the plan was also played by a program against four simple Breaker rules, with the expected result), Theorem \ref{sup} (transfer for fixed $F$ with \eqref{mix}).
+\item \emph{All statements about $q^*(n)$ also rest on} [Cr], Theorem 1.
+\item \emph{Heuristic:} the last two paragraphs of Section \ref{aimed}, and the remarks after Theorem \ref{low}.
+\item \emph{Open:} the value of $\beta_\QQ$ in $[2+10^{-5},2.10814]$; a transfer theorem for fixed $F$ without the sign in \eqref{mix}; whether some fixed $F$ wins near $\beta=2$; a common generalisation of $\QQ$ and $\RR$ ($\RR$ has no separate claims $g$ on the played pair, so Theorem \ref{sup} does not contain Theorem \ref{main}; we do not know the threshold of $\RR$).
+\item \emph{Where to look first.} Theorem \ref{main}: part 3, the inequalities \eqref{served} and \eqref{unserved} (the hedge is priced with the open mass $v_i$ of the side game, which is larger than the real one), and part 7, case (c1). Theorem \ref{low}: the bound for $S/m_y$ in (d). Theorem \ref{sup}: the step with both ends in (1), the mass bound (4), and the accounts in (5).
+\item \emph{A mistake to avoid.} It is not true that Breaker may play the average of two positions, or merge types with equal loads. The winning condition is only required at open pairs, and this is not linear in $F$. Example: let $u$ have the load $0.9$ on a small set $L$ and $k$ the load $0.9$ on a small set $J$. If $F_{uk}=0$ and $F_{Ju}=F_{Lk}=1$, then $S_{uk}=1.8$, but the pair is closed. If $F_{uk}=1$ and $F_{Ju}=F_{Lk}=\frac12$, then $S_{uk}=0.9$. The average has $F_{uk}=\frac12$ and $S_{uk}=1.35$. Nothing above uses averages.
+\end{itemize}
+\end{document}
