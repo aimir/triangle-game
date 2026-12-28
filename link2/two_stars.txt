@@ -1,0 +1,6 @@
+# two_stars (no arguments, 90 seconds): largest S found for two stars against hidden splittings, by random restarts and climbing; best plan re-evaluated at finer steps
+# values above 1-zeta at coarse steps are step errors; the control must exceed 1-zeta clearly
+beta 2.02 1-zeta 0.9005 | refined only: step .004 0.9240, .001 0.9060, .0001 0.9010 | control, no memory: step .004 1.8400, .001 1.0770, .0001 1.7802
+beta 2.10 1-zeta 0.7818 | refined only: step .004 0.7920, .001 0.7840, .0001 0.7820 | control, no memory: step .004 1.5760, .001 1.2340, .0001 1.4044
+beta 2.30 1-zeta 0.6388 | refined only: step .004 0.6440, .001 0.6400, .0001 0.6388 | control, no memory: step .004 1.2800, .001 1.2750, .0001 1.2741
+beta 2.60 1-zeta 0.5196 | refined only: step .004 0.5240, .001 0.5210, .0001 0.5196 | control, no memory: step .004 1.0400, .001 1.0190, .0001 1.0385

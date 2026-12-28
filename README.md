@@ -27,6 +27,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `attack/` | Searches for a Maker win against every Breaker answer, with controls. See item 18 |
 | `link/` | Real game: first theorems at √2 for restricted Makers, and why a model rule does not carry over directly. See item 19 |
 | `rulen/` | Proof that the "need first" rule loses in the model, and tests of a replacement. See item 20 |
+| `link2/` | Real game: need and randomness together, a rule that loses, and one that stops pairs of stars above √2. See item 21 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -96,6 +97,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 20. **The "need first" rule loses, and a candidate to replace it** (`rulen/`). Proved in the model: for q²/n from 2 up to 16/7, five plays beat the rule of item 17. A small set reaches a high degree only as the lower end, so
     the rule never spends claims on it, and two stars on its two halves then win. The replacement puts a fixed share (40%) of the free claims on the pair just played and spreads the rest over both ends. A search that beats the old rule
     from random starts in 90 seconds gets the danger to .67 against the new one (1 = Maker wins), but that search sees only one kind of pair, the general search is weak, and nothing is proved about the new rule.
+21. **Two obstacles between the model and the real game** (`link2/`). Proved in the real game: (a) claims can be random and still go where they are needed. (b) But if the claims of a quickly raised star go to the vertices that
+    need them most, Maker wins for q²/n below 8/3. (c) If they go to vertices with the same history as the one just played, then for every q²/n > 2 two stars are no better than one, even if Maker hides which half of a group he is
+    using and Breaker finds out late. (c) holds for a known set of centres, for neighbours of small degree, and up to O(n ln n) exceptional pairs. Plays among ordinary vertices are not covered, and there is no link yet to a winning model rule.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

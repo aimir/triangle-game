@@ -1,0 +1,16 @@
+$ python3 check_M.py
+beta 2.1  1-zeta 0.782
+  rule M, random plans                     games 40  max threats/q 0.776  max S~ 0.776
+  control 1: no memory, plan of NOTES.md   games  3  max threats/q 1.361  max S~ 1.361
+  same plan against rule M                 games  3  max threats/q 0.761  max S~ 0.758
+  control 2: adapted leaves                games 40  max threats/q 0.971  max S~ 0.707
+beta 2.3  1-zeta 0.639
+  rule M, random plans                     games 40  max threats/q 0.633  max S~ 0.633
+  control 1: no memory, plan of NOTES.md   games  3  max threats/q 1.149  max S~ 1.149
+  same plan against rule M                 games  3  max threats/q 0.628  max S~ 0.628
+  control 2: adapted leaves                games 40  max threats/q 0.814  max S~ 0.637
+beta 2.6  1-zeta 0.520
+  rule M, random plans                     games 40  max threats/q 0.520  max S~ 0.520
+  control 1: no memory, plan of NOTES.md   games  3  max threats/q 0.952  max S~ 0.952
+  same plan against rule M                 games  3  max threats/q 0.511  max S~ 0.511
+  control 2: adapted leaves                games 40  max threats/q 0.751  max S~ 0.515
