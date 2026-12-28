@@ -2,6 +2,9 @@
 Written by an AI agent. Labels: PROVED (written out in board.tex, checked by its author only) / DERIVED (argued on paper) / PLAN / OPEN / FALSE.
 Notation: q^2 = beta' n, beta' = (1+rho)^2 beta, Breaker has (1+rho) q claims. (H_beta): in the group model the pair rule keeps S <= 1-eta for all finite plans, all masses, at all pairs that are open.
 
+## After the two referee reports (boardcheck1/, boardcheck2/)
+Repaired in board.tex: (m3) at the index l=1 (the line on which the clock of k is 0 may carry mass in the limit: the term is replaced by 0); fact (iv) now covers step functions of the clocks; step (6) stops at the first vertex that does not fit; one place for the choice of the slow sequences; averages over l != k in Proposition comp; the set Y* depends on n; why errors do not add up over the steps.
+
 ## Route chosen (version 3)
 Black box use of (H_beta). The board is compared with a finite plan by a COMPARISON PRINCIPLE, not by Gronwall:
 if (D,H) closes at least as much as the pair rule does for the same D, then H <= H* and S <= S*, where H* is the pair rule. So only one-sided inequalities are needed and errors do not multiply.
