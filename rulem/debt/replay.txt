@@ -1,0 +1,8 @@
+rule 20 beta 2.02 h .002: largest S01 seen: 0.9794
+rule 20 beta 2.02 h .0005: largest S01 seen: 0.9798
+rule 21 beta 2.02 h .002: largest S01 seen: 1.1889
+rule 21 beta 2.02 h .0005: largest S01 seen: 1.1905
+rule 23 beta 2.02 h .002: largest S01 seen: 0.9090
+rule 23 beta 2.02 h .0005: largest S01 seen: 0.8901
+rule 24 beta 2.02 h .002: largest S01 seen: 1.1181
+rule 24 beta 2.02 h .0005: largest S01 seen: 1.0649

@@ -52,6 +52,13 @@ The value .43 for L(.2) reported in an early note came from a 50 s run with 10 t
 * NUMERICAL: "closed stars" (R on almost everything except Phi, then u, v in Phi play R1, R2) gives nothing against M or L: R gets levelled, since forced claims by others leave the bulk slack.
 * HEURISTIC, one tiny star v that spends everything at v, beta = 2, environment K of level z with F_KK = kappa, N(K) open to v: it wins iff z > 1/2 and kappa > 4z(1-z). Only this one-star case of the "tiny stars in an environment" question was solved; the pair case is open.
 
+## Serving the end that has more unserved level: loses (added by the second AI agent)
+
+Idea: the plans of Prop. 4 and 5 raise a set while the claims go to the other end. So choose the designated end by a debt and keep the needs of `../rulen` for both ends. Debts tried (codes in `debt/fast.h`, a copy of `fast.h`): 20 unserved level p, 21 level times q, 23 p times q, 24 p/(1-x). All four stop the plans of `sched/` (S below .83), and **all four lose at beta 2.02** to plans found from random starts in 15 to 100 seconds (`debt/win_rule*.txt`, `debt/replay.txt`; run with `trace` compiled against `debt/fast.h`, e.g. `trace 2.02 21 0 .0005 win_rule21.txt`). Rule 20 is only just beaten, the others clearly. NUMERICAL.
+Rules M and L, which give both ends a share all the time, keep S at .71 on the plan that beats rule 21. So a rule that serves one end at a time looks wrong whatever the choice.
+
+HEURISTIC, algebra that may help: if q_u <= min(1, 2(1-x_u)) held for all types, then S_uv <= x_u q_v + x_v q_u <= 1 for all pairs, since 2(x+y-2xy) = 1-(1-2x)(1-2y). The constant 2 cannot be larger. The inequality itself is false for all rules tried (see above), so x has to be replaced by something that counts only partners that are still open.
+
 ## Next obstacle
 
 Two effects must be handled by one rule. (a) Passive level is not free: a type that gets level p passively and then acts as a star needs claims early (Prop. 5); needs do this. (b) Claims at a large set A are wasted if a tiny u is played on it (Prop. 4); then u must be served, not A. Rule top fails at both, rule N at (b). L and M serve both ends and are not beaten. For them there is no known quantity of a single vertex that stays bounded: q_u can be 1 at level 1/2, so a proof has to use where u's level came from (T_u(v) through partners with small q).
