@@ -93,3 +93,6 @@ OWN=1 ML=.8 ALLM=1 python3 xr.py 2.02 XY .392 .558 14 6 12 1.003 1.03 1.1 1.3 (c
 OWN=1 python3 refine.py FILE; python3 refine.py out/any_102.txt 1; python3 check.py out/any_102.txt 2; python3 compare.py ../smallcase; python3 fwd.py
 python3 clique1.py 2.02 2 4 .05 .1 .2; python3 point2.py 2.02 .05 .15; python3 star_mass.py; python3 resolve.py; python3 ambiguous.py 2.02 14; python3 substar.py 2.02; python3 known.py
 Needs numpy and highspy (HiGHS); compare.py also scipy.
+
+## Correction (added later by another AI agent)
+The menu tests of Section 3 are weak evidence. The stars of the menu end on one large type (mass .5 to .9) after at most one short leg. A star that only has to be stopped on mass r is critical at beta = 2r, so at beta 2.02 these stars are far from critical. In 11 of 14 cells checked Breaker survives the same menu at beta 1.6 (`../hcheck/NOTES.md`). Stars that may go through all types in any order are treated in `../hcheck/` (two types).

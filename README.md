@@ -28,6 +28,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `link/` | Real game: first theorems at √2 for restricted Makers, and why a model rule does not carry over directly. See item 19 |
 | `rulen/` | Proof that the "need first" rule loses in the model, and tests of a replacement. See item 20 |
 | `link3/` | **The reduction:** a rule that wins a finite model without n gives the bound in the real game. See item 23 |
+| `hcheck/` | Independent referee of the reduction in `link3/`, and tests of its hypothesis. See item 25 |
 | `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
 | `link2/` | Real game: need and randomness together, a rule that loses, and one that stops pairs of stars above √2. See item 21 |
@@ -93,6 +94,7 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 18. **Looking for a Maker win against every answer** (`attack/`). Undecided. In the model, at q²/n = 2.02, Maker makes one large play in small steps and may launch any of nine star attacks after each step; Breaker does not know which.
     For all 55 choices of the set sizes tried there is a Breaker answer that does as well as against a single star. That is numerical, for three large sets, one value of q²/n and one step size. The deterministic game of item 15 lets Maker
     make one vertex look more closed than it is; Breaker can bound the real threats there, so this is a gap in the argument and not a known Maker win, but it is not repaired yet.
+    *Correction:* this test is weaker than it sounds. Its star attacks play almost only on the largest of the three sets, and such stars become dangerous only well below q²/n = 2 (in 11 of 14 cells checked Breaker survives them even at 1.6). See item 25.
 19. **First results at √2 in the real game, for restricted Makers** (`link/`). For every fixed q²/n > 2 and large n: (a) Maker has no triangle in the first c·n^1.5 turns, a constant share of the game, where c depends on
     q²/n and goes to 0 at 2; (b) if all of Maker's edges touch a set of at most n/10 vertices that Breaker knows, Maker never gets a triangle. In (b) 2 cannot be lowered: below it a single star wins. The full
     problem is (b) with the set of all vertices, so this does not improve 1.452. The tool is a lemma that lets Breaker spread his free claims in any prescribed way, for very many sets of pairs at once. It is also proved that the obvious way to carry a model rule over
@@ -113,6 +115,9 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 24. **First rules for the finite model** (`labels/`). Item 23 asks for a rule in a finite model for a value β. Proved, partly with exact computer checks: if all vertices are treated as one group, a rule exists for β > 3.085 and none for β < 2.97
     (numerically the border is 3.026). With finitely many groups a rule exists for every β > 2.92, so several groups are better than one. Through item 23 this gives only 1.709·√n, which is weaker than 1.452·√n. The reason is known: the finite model
     gives Breaker no credit for the pairs that he is forced to claim, and Maker can use this by playing inside many small clusters. Where the limit for many groups lies is open, between 2 and 2.92. Two ways on: a better rule in the model without credit, or a version of item 23 with credit.
+25. **Second opinion on the reduction** (`hcheck/`). A separate AI agent tried to break the proof of item 23 and found no gap (three remarks on wording). It then looked for a Maker win in the finite model for q²/n slightly above 2. None was found and none is excluded.
+    The dangerous feature is the missing credit for forced claims. Proved for very small plays only: at q²/n = 2 the lost credit is always smaller than what Breaker gains from the pairs he has closed. For large plays there is a new exact star test with two sets of vertices, in which the star may go through
+    all sets in any order: Breaker's margin was never below that of the empty board in 75 single plays and 7 longer searches. The same search beats a weak rule in seconds, so it can find wins, but it knows only two sets.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

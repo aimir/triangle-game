@@ -1,0 +1,7 @@
+t 140 value -0.0247, more tries 0.0144 | s 0.2397 ZZ 0.2654 ZF 0.5167 ZF 0.0825 ZZ 0.3338
+t 193 value 0.0107, more tries 0.0274 | s 0.1975 ZZ 0.1079 ZF 0.0379 ZZ 0.1054 ZZ 0.1564
+t 223 value 0.0091, more tries 0.0101 | s 0.4960 ZZ 0.0139 FF 0.0838
+t 300 value -0.0095, more tries 0.0272 | s 0.1890 ZZ 0.0606 ZF 0.0705 ZF 0.4997
+t 490 value -0.0084, more tries 0.0192 | s 0.1350 ZF 0.1766 ZF 0.0240 ZF 0.0830 ZF 0.4226
+t 574 value 0.0098, more tries 0.0100 | s 0.2811 ZZ 0.0145 FF 0.1467 ZF 0.1038 ZZ 0.2313
+t 636 value 0.0102, more tries 0.0144 | s 0.2082 ZZ 0.1568 ZZ 0.0210 ZF 0.1740 FF 0.0750
