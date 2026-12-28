@@ -1,0 +1,69 @@
+# climb s74.txt 2.0001 4050 SEED 1500 .005 KMAX   (seeds 1, 2: at most 10 types; 3, 4: at most 7 types, starting temperature .008). s74 = the plan of runs_ratio.txt with ratio .74, types 2 and 3 split in two, one more tiny type
+seed 1
+start 0.5780
+evals 413125 types 10 plays 17 best ratio 0.8128
+h 0.005000 S 0.8985 ratio 0.8128
+h 0.002500 S 0.8985 ratio 0.8129
+h 0.001250 S 0.8985 ratio 0.8129
+h 0.000625 S 0.8985 ratio 0.8129
+h 0.000313 S 0.8985 ratio 0.8130
+seed 2
+start 0.5780
+evals 345073 types 10 plays 18 best ratio 0.7843
+h 0.005000 S 0.8847 ratio 0.7843
+h 0.002500 S 0.8847 ratio 0.7843
+h 0.001250 S 0.8850 ratio 0.7849
+h 0.000625 S 0.8841 ratio 0.7834
+h 0.000313 S 0.8844 ratio 0.7842
+seed 3
+start 0.5780
+evals 676441 types 7 plays 18 best ratio 0.8094
+h 0.005000 S 0.8966 ratio 0.8095
+h 0.002500 S 0.8971 ratio 0.8104
+h 0.001250 S 0.8966 ratio 0.8094
+h 0.000625 S 0.8963 ratio 0.8089
+h 0.000313 S 0.8960 ratio 0.8084
+seed 4
+start 0.5780
+evals 834523 types 7 plays 18 best ratio 0.8137
+h 0.005000 S 0.8991 ratio 0.8139
+h 0.002500 S 0.8991 ratio 0.8139
+h 0.001250 S 0.8990 ratio 0.8137
+h 0.000625 S 0.8982 ratio 0.8125
+h 0.000313 S 0.8978 ratio 0.8119
+
+# peak SCHEDULE (rule 4050): the state where the ratio is largest
+sched_c4.txt
+max ratio 0.8128 after play 18, pair 0-0, S 0.8931 = T_u(w) 0.4466 + T_w(u) 0.4466, K_uw 0.500 F_uw 0.999
+0 m 0.0002 lev 0.461 U 0.289 g 0.290 | m*d_u 0.000 F_kw 0.000 R_kw 0.00 | m*d_w 0.000 F_ku 0.000 R_ku 0.00
+1 m 0.2058 lev 0.258 U 0.155 g 0.551 | m*d_u 0.219 F_kw 0.968 R_kw 0.70 | m*d_w 0.219 F_ku 0.968 R_ku 0.70
+2 m 0.3211 lev 0.558 U 0.000 g 0.196 | m*d_u 0.000 F_kw 0.000 R_kw 0.62 | m*d_w 0.000 F_ku 0.000 R_ku 0.62
+3 m 0.1162 lev 0.459 U 0.097 g 0.292 | m*d_u 0.132 F_kw 0.968 R_kw 0.73 | m*d_w 0.132 F_ku 0.968 R_ku 0.73
+4 m 0.2588 lev 0.551 U 0.000 g 0.201 | m*d_u 0.000 F_kw 0.000 R_kw 0.64 | m*d_w 0.000 F_ku 0.000 R_ku 0.64
+5 m 0.0978 lev 0.458 U 0.099 g 0.293 | m*d_u 0.110 F_kw 0.968 R_kw 0.73 | m*d_w 0.110 F_ku 0.968 R_ku 0.73
+6 m 0.0001 lev 0.541 U 0.000 g 0.211 | m*d_u 0.000 F_kw 0.000 R_kw 0.69 | m*d_w 0.000 F_ku 0.000 R_ku 0.69
+sched_c1.txt
+max ratio 0.8118 after play 17, pair 0-0, S 0.8980 = T_u(w) 0.4490 + T_w(u) 0.4490, K_uw 0.500 F_uw 1.000
+0 m 0.0001 lev 0.459 U 0.293 g 0.293 | m*d_u 0.000 F_kw 0.000 R_kw 0.00 | m*d_w 0.000 F_ku 0.000 R_ku 0.00
+1 m 0.0809 lev 0.220 U 0.152 g 0.608 | m*d_u 0.087 F_kw 0.967 R_kw 0.70 | m*d_w 0.087 F_ku 0.967 R_ku 0.70
+2 m 0.1793 lev 0.548 U 0.000 g 0.204 | m*d_u 0.000 F_kw 0.000 R_kw 0.71 | m*d_w 0.000 F_ku 0.000 R_ku 0.71
+3 m 0.1036 lev 0.459 U 0.100 g 0.292 | m*d_u 0.114 F_kw 0.990 R_kw 0.73 | m*d_w 0.114 F_ku 0.990 R_ku 0.73
+4 m 0.1292 lev 0.555 U 0.000 g 0.198 | m*d_u 0.000 F_kw 0.000 R_kw 0.67 | m*d_w 0.000 F_ku 0.000 R_ku 0.67
+5 m 0.1174 lev 0.458 U 0.099 g 0.293 | m*d_u 0.129 F_kw 0.990 R_kw 0.73 | m*d_w 0.129 F_ku 0.990 R_ku 0.73
+6 m 0.0002 lev 0.577 U 0.000 g 0.179 | m*d_u 0.000 F_kw 0.000 R_kw 0.33 | m*d_w 0.000 F_ku 0.000 R_ku 0.33
+7 m 0.1172 lev 0.274 U 0.147 g 0.526 | m*d_u 0.129 F_kw 0.967 R_kw 0.70 | m*d_w 0.129 F_ku 0.967 R_ku 0.70
+8 m 0.2693 lev 0.560 U 0.000 g 0.194 | m*d_u 0.000 F_kw 0.000 R_kw 0.57 | m*d_w 0.000 F_ku 0.000 R_ku 0.57
+9 m 0.0028 lev 0.546 U 0.000 g 0.206 | m*d_u 0.000 F_kw 0.000 R_kw 0.75 | m*d_w 0.000 F_ku 0.000 R_ku 0.75
+
+# refine sched_b1.txt 2.0001 RULE .0003   (found by climbing with rule 4040): S/ratio at steps .01 .005 .0025 .00125 .000625 .0003
+rule 4040
+0.3627/0.1784 0.8786/0.7773 0.8819/0.7834 0.8805/0.7807 0.8852/0.7898 0.8854/0.7904 
+rule 4050
+0.4198/0.1857 0.4158/0.1857 0.4177/0.1873 0.4184/0.1870 0.4165/0.1870 0.4169/0.1871 
+
+# twostar_attack 2.0001 4050 .75 .055 .12 .004 .00001 .8 .78
+h 0.010000 levels B 0.750 E 0.726 A 0.112 | F(B,0) 0.053 F(E,0) 0.000 U0 0.8707 || max S(0,1) 0.0761 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
+h 0.005000 levels B 0.750 E 0.726 A 0.112 | F(B,0) 0.057 F(E,0) 0.000 U0 0.8720 || max S(0,1) 0.0819 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
+h 0.002500 levels B 0.750 E 0.729 A 0.113 | F(B,0) 0.059 F(E,0) 0.000 U0 0.8721 || max S(0,1) 0.0878 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
+h 0.001250 levels B 0.750 E 0.730 A 0.113 | F(B,0) 0.060 F(E,0) 0.000 U0 0.8722 || max S(0,1) 0.0893 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
+h 0.000625 levels B 0.750 E 0.730 A 0.113 | F(B,0) 0.060 F(E,0) 0.000 U0 0.8724 || max S(0,1) 0.0900 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750

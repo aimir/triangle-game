@@ -82,7 +82,7 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     Written by one AI agent and re-derived by a second one, not checked by a person.
 17. **All plays in the model, up to a point** (`allplays/`). In the model Breaker is proved to be safe for every q²/n > 2, against every way of playing, until Maker has joined a fraction 1e-5 of the vertices to
     q/100 others each. Breaker is told nothing and nothing has to be treated alike; the price is that the fraction is tiny. After that point nothing is proved. A rule without parameters ("need first": the vertex
-    of lower degree gets only what keeps it as closed as in a single star, the rest protects the other vertex) is proved to keep every degree below q, but not to stop triangles. It has survived all fine-step searches so far, while
+    of lower degree gets only what keeps it as closed as in a single star, the rest protects the other vertex) is proved to keep every degree below q, but not to stop triangles. It has survived all fine-step searches so far, though a danger measure (1 = Maker wins) has reached .81 in the longest ones, while
     seven other simple rules lose when several sets are large. Written by one AI agent and re-derived by a second one, not checked by a person.
 18. **Looking for a Maker win against every answer** (`attack/`). Undecided. In the model, at q²/n = 2.02, Maker makes one large play in small steps and may launch any of nine star attacks after each step; Breaker does not know which.
     For all 55 choices of the set sizes tried there is a Breaker answer that does as well as against a single star. That is numerical, for three large sets, one value of q²/n and one step size. The deterministic game of item 15 lets Maker

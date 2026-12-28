@@ -71,6 +71,16 @@ Rule N was run in two versions. In the continuous model they are the same rule. 
 * A natural closed form, S <= x_u + x_v - 1 + sqrt((1-x_u)^2 + (1-x_v)^2) (the value for two disjoint stars), is **false** for rule N: exceeded by up to .10 (NUMERICAL, state version, beta 2.0001, output not kept).
 * HEURISTIC: a hand calculation suggested a win against rule N: a set A of mass alpha at level about 1/2, a tiny v on A, a star u with rho_uA just above 0, S = 1 - theta + .56 alpha. In the simulator it does not work: levelling at A leaves slack at the bulk vertices, and then u can lower F_uA cheaply. Climbing from this design gives ratio .69 (`sched_d3.txt`), with an extra set that takes up slack .38 (`sched_d1.txt`), both with the state version. Against the pure rule the same attack wins.
 
+## Rule N with exact levelling (code 4050), added by a second AI agent
+
+The text of rule N says that the largest F at the higher end are lowered *together*. Codes 4020 and 4040 spend a whole step on one of them; when types are tiny this overshoots and gives a different rule. Code 4050 does it exactly (water filling). All numbers below: `runs_exact.txt`, beta = 2.0001, NUMERICAL.
+
+* **The largest ratio is now .81** (four climbs with `climb.cpp`, 25 minutes each, may split types: .813, .784, .809, .814), the same at all steps from .005 to .0003. So .74 above was not the limit. Whether the ratio stays below 1 is open.
+* Longer climbs with code 4040 reached .79, but that plan has ratio .19 with exact levelling (`sched_b1.txt`): it uses the overshoot. Values of 4020/4040 with tiny types say little about rule N.
+* **All of the best plans end in the same kind of state** (`peak.cpp`): the pair is a pair u, u' of two vertices of the *same* tiny type, level x = .46, joined to a set B of mass b = .42 with F_uB = .97 to .99 still almost 1, and K_uu = x^2/b = 1/2, exactly where the pair u, u' would be closed by force. The open mass at u is on the star curve. All other pairs at u are closed.
+* PROVED (Cauchy-Schwarz): for an open pair of this kind S_uu = 2 sum_k m_k d_uk F_uk <= 2 sqrt(sum_k m_k F_uk / beta). So S = 1 needs sum_k m_k F_uk >= beta/4, level >= 1/2 and, as U_u <= (1-x)^2, that forced claims have closed about half of the pairs between u and its own neighbours.
+* A hand-made attack with two different tiny stars on nearly full partner sets (`twostar_attack.cpp`) fails: S = .09. Pairs that third parties close by force give the lower ends slack, rule N spends it on levelling, and F at the partner sets is small when the tiny stars start.
+
 ## Next obstacle
 
 After mass 1e-5 has reached level 1/100, the open question is about pairs of two high vertices when neither has small mass. Theorem 1 pays for closing such pairs out of the bulk partners; with large masses there is no bulk to pay (rule 5020, which adds this closing phase to rule N, loses with 4 types). Rule N does not close such pairs but levels, and seems to profit from slack created by third parties. A proof needs a quantitative statement of this kind: *if S_uv is near 1, then the partners of u or v had slack, and this slack was spent on lowering F at u or v.* I do not have it.
@@ -80,4 +90,5 @@ After mass 1e-5 has reached level 1/100, the open question is about pairs of two
 * `small_heavy.tex`: proofs. `python3 constants.py > constants.txt`: exact check of the constants.
 * `asim.h`: simulator and all rules (basic part from `../smallcase/psim.h`). `gs.cpp`: search over all schedules. `hs.cpp`: same with structured starts (hosts, stars on hosts, blocks). `layer.cpp`: layered attack. `replay.cpp`: fixed schedules. `refine.cpp`: one schedule from a file (`sched_*.txt`) at finer and finer steps, and climbing from it.
 * `bash runs.sh <directory for binaries> 1` writes `runs_general.txt`, with `2` it writes `runs_small.txt` and `replay.txt`. Every result line stands under the exact command. The searches are limited by time, so numbers change a little from machine to machine.
+* `climb.cpp`: climbing that may split types; `peak.cpp`: prints the state at the largest ratio; `twostar_attack.cpp`: hand-made plan; `sched_c1.txt`, `sched_c4.txt`, `sched_b1.txt`: schedules; output in `runs_exact.txt`.
 * `runs_first.txt`: an earlier, longer batch for rule N. `runs_ratio.txt`: the ratio search; these commands were run by hand, binaries compiled as in `runs.sh`.

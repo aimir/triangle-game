@@ -1,6 +1,6 @@
 // Model P in product form W = F*rho (basic parts from ../smallcase/psim.h). All plays are allowed, no type is special.
 // Rules: 1 pure; 20,421,423,.. ledger rules (divert what an edge can spare); 3010,3020 only the higher end diverts, restricted targets;
-// 4020 rule N, state version; 4040 rule N, rate version; 4001,4004 need first with other targets; 4030 levelling without need; 5020 need first + closing phase;
+// 4020 rule N, state version; 4040 rule N, rate version; 4050 rule N, rate version with exact water filling; 4001,4004 need first with other targets; 4030 levelling without need; 5020 need first + closing phase;
 // 6000 rule W of small_heavy.tex with parameters from the environment (ELL LAM TT SIGW GAM MU); 6001 without closing phase, 6002 without levelling; CAP = class restriction.
 #include <bits/stdc++.h>
 using namespace std;typedef double db;const int KM=44;
@@ -38,14 +38,17 @@ struct Sim{int K;db beta,m[KM],d[KM][KM],F[KM][KM],R[KM][KM];int g[KM],G;db M[KM
    c+=max(0.,left);db o=c-claim(x,y,c);if(o>1e-15)spendlow(x,o);return;}
   if(rule>=4000){ // needs-first rule: v (lower level) gets on u x v only what keeps U_v <= (1-X_v)^2, X_v = sum m d (1-phi0*eps); the rest is spent at u, rule%10: 0 waterfill, 1 largest S, 2 largest T_u, 4 potential sum W/(1-S)^2
    db lx=lev(x),ly=lev(y);if(ly>lx)swap(x,y),swap(lx,ly);int tg=rule%10,md=(rule/10)%10;db X_=0,U_=0;for(int z=0;z<G;z++){U_+=M[z]*f(y,z)*r(y,z);db e=0;for(int k=0;k<G;k++)e+=M[k]*(1-f(z,k));X_+=M[z]*d[rp[y]][rp[z]]*(1-phi0*e);}
-   db Q=(md==2?1-beta*X_+beta/2*X_*X_:(1-X_)*(1-X_))-U_;if(md==3)Q=1;if(rule>=5000)Q+=debt[rp[y]];db need=max(0.,-Q)*M[y]+nex*c;if(md==1&&lx-ly<1e-9)need=c;if(md==4){Q=beta/2*(1-X_)*(1-X_)-beta/2+1-U_;need=max(0.,-Q)*M[y]+nex*c;db fr=max(1e-9,1-S(rp[x],rp[y]));need=min(need,c/fr*max(0.,1-ly-T(rp[x],rp[y]))+nex*c);} /* 4040: rate version, never more than the need of this play, old debt is not repaid */
+   db Q=(md==2?1-beta*X_+beta/2*X_*X_:(1-X_)*(1-X_))-U_;if(md==3)Q=1;if(rule>=5000)Q+=debt[rp[y]];db need=max(0.,-Q)*M[y]+nex*c;if(md==1&&lx-ly<1e-9)need=c;if(md>=4){Q=beta/2*(1-X_)*(1-X_)-beta/2+1-U_;if(md==5)nex=0;need=max(0.,-Q)*M[y]+nex*c;db fr=max(1e-9,1-S(rp[x],rp[y]));need=min(need,c/fr*max(0.,1-ly-T(rp[x],rp[y]))+nex*c);} /* 4040: rate version, never more than the need of this play, old debt is not repaid */
    
    if(rule>=5000&&ly<=ell&&lx>ell){ // rule 5000: u may borrow from a light leaf v at most par*(eps_u-mu) to close its pairs to other heavy types (level > ell); the debt of v is recorded
     db eu=0;for(int k=0;k<G;k++)eu+=M[k]*(1-f(x,k));db fr=1-S(rp[x],rp[y]);db cd=fr>1e-9?min(need,c/fr*max(0.,par*(eu-mu5))):0;db left=cd;
     for(int it=0;it<G&&left>1e-15;it++){int bk=-1;db bv=ell;for(int k=0;k<G;k++)if(f(x,k)>0){db lk=lev(k);if(lk>bv)bv=lk,bk=k;}if(bk<0)break;left-=claim(x,bk,left);}
     cd-=left;need-=cd;c-=cd;for(int i=0;i<K;i++)if(g[i]==y)debt[i]+=cd/M[y];}
    c-=claim(x,y,min(c,need));
-   auto dostar=[&](int u,db c){for(int it=0;it<G+1&&c>1e-15;it++){int bk=-1;db bv=-1;db q=c;
+   // 4050: as 4040, but the largest F at u are lowered exactly together (water filling), as the text of rule N says. 4020/4040 spend a whole step on one of them and can overshoot when types are tiny.
+   auto fill=[&](int u,db c){for(int it=0;it<3*G+3&&c>1e-16;it++){db mx=0,nx=0,pr=0;for(int k=0;k<G;k++)mx=max(mx,f(u,k));if(mx<=0)break;for(int k=0;k<G;k++){db w=f(u,k);if(w>=mx-1e-12)pr+=cost(u,k);else nx=max(nx,w);}
+     if(pr<=0)break;db dn=min(mx-nx,c/pr);for(int k=0;k<G;k++)if(f(u,k)>=mx-1e-12&&f(u,k)>0)setF(u,k,mx-dn);c-=dn*pr;}return c;};
+   auto dostar=[&](int u,db c){if(md==5)return fill(u,c);for(int it=0;it<G+1&&c>1e-15;it++){int bk=-1;db bv=-1;db q=c;
      if(tg==0){for(int k=0;k<G;k++)if(f(u,k)>bv&&f(u,k)>0)bv=f(u,k),bk=k;}
      else{db sv[KM],w[KM];for(int k=0;k<G;k++){sv[k]=min(.999,S(rp[u],rp[k]));w[k]=M[k]*f(u,k)*r(u,k)/pow(1-sv[k],3)*2;}
       for(int k=0;k<G;k++)if(f(u,k)>0){db v=0;if(tg==1)v=sv[k];else if(tg==2)v=T(rp[u],rp[k]);else{v=1/pow(1-sv[k],2);for(int b=0;b<G;b++)v+=w[b]*d[rp[b]][rp[k]]/max(.02,r(u,k));}if(v>bv+1e-12)bv=v,bk=k;}}
