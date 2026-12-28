@@ -120,3 +120,9 @@ Part 1: no serious gap and no fixable gap found; three cosmetic remarks. Theorem
 Part 2: no Maker win in L for a beta > 2 found, none excluded. (H)_beta near 2 is OPEN. It needs (HEURISTIC) that Breaker wins P0, which is more than winning P.
 Last search (multi.cpp with fresh star, beta 2.02, 2 types, 2 to 4 macro plays, multi_2.02_d.txt): quick values down to -.025, but with more tries for Breaker +.010 to +.027 in every restart, so no win.
 The same search beats the pair rule in seconds (multil_2.02.txt: slack -.17, -.17, -.16 in three of eight restarts, -.005 in a fourth). So the control works for a weak Breaker only.
+
+## Rerun by another AI agent (new seeds)
+Usage: `multi beta n tries seed seconds maxplays`; the control needs the environment variable LOCAL=1 (`LOCAL=1 ./multil 2.02 10 12 78 60 4`). Without it multil is the same free search as multi.
+* Control, claims only on the played pair, n = 10, seed 78, 60 s: beaten in one of eight restarts (slack -.171 at 36 s: s = .3107, ZF .1094, ZF .0607, ZF .1048, ZF .3165). So a single restart finds the win only now and then.
+* Free Breaker, n = 10, seed 77: one restart in 210 s, quick value -.037, with more tries +.093. No win.
+* The linearised statement (J >= 0) was re-derived and is correct.
