@@ -1,0 +1,10 @@
+# top_indep (no arguments, 50 seconds): written from the definitions, K recomputed at every step
+beta 2.05 p 0.35 eps 0.0006: bound 0.9429, largest S 0.8321, largest q-(1-a) 0.0000 (step .004), highest level 0.836, 41712 schedules
+beta 2.05 p 0.48 eps 0.0001: bound 0.9600, largest S 0.9081, largest q-(1-a) 0.0000 (step .004), highest level 0.836, 34474 schedules
+beta 2.30 p 0.35 eps 0.0033: bound 0.8680, largest S 0.6948, largest q-(1-a) 0.0000 (step .004), highest level 0.639, 42571 schedules
+beta 2.30 p 0.48 eps 0.0004: bound 0.9600, largest S 0.8261, largest q-(1-a) 0.0000 (step .004), highest level 0.637, 36236 schedules
+beta 2.80 p 0.35 eps 0.0071: bound 0.8046, largest S 0.6930, largest q-(1-a) 0.0000 (step .004), highest level 0.474, 44686 schedules
+beta 2.80 p 0.48 eps 0.0010: bound 0.9600, largest S 0.6883, largest q-(1-a) 0.0000 (step .004), highest level 0.480, 44631 schedules
+Prop. 4 plan, beta 2.3: S_uv 1.1787 open 1, levels 0.590 0.590 0.601 0.601 0.621, passive part of R 0.0000
+Prop. 5 plan, beta 2.02, passive part 0.0074 = (1+0.5) zeta^2/2: largest S_uC 1.0200
+Prop. 5 plan, beta 2.02, passive part 0.0025 = (1-0.5) zeta^2/2: largest S_uC 0.9287

@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=2.3cm}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}[lemma]{Theorem}\newtheorem{prop}[lemma]{Proposition}\newtheorem{cor}[lemma]{Corollary}\theoremstyle{definition}\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Fb}{\bar F}\newcommand{\ze}{\zeta}\newcommand{\eps}{\varepsilon}
+\title{Model P: a rule with exact thresholds, and a family with weaker needs}\author{}\date{}
+\begin{document}\maketitle
+\noindent Status: everything called Theorem, Lemma, Proposition or Corollary is proved by hand here; no person has checked it. It concerns model P only. \textbf{Statement (Q) (one rule, every $\beta>2$, every schedule) stays open.} Theorem \ref{main} gives a parameter-free rule that is safe against every schedule in which each type obeys a bound on its level or on its \emph{passive} level. Propositions \ref{four} and \ref{three} show that both bounds are sharp for this rule.
+
+\section{Notation}
+As in \texttt{../rulen/rulen.tex}: types with masses $m_i$, $\sum m_i=1$, Maker density $d_{ij}$, $F_{ij}$ the share of pairs that survived free claims, $K_{ij}=\sum_km_kd_{ik}d_{kj}$, $\rho_{ij}=(1-\beta K_{ij})^+$, $\Fb_{ij}=F_{ij}1[\rho_{ij}>0]$, $T_i(j)=\sum_km_kd_{ik}\Fb_{kj}$, $S_{ij}=T_i(j)+T_j(i)$, $U_v=\sum_km_kF_{vk}\rho_{vk}$, level $x_v=\sum_km_kd_{vk}$. A pair is open if $\Fb_{ij}>0$. A play of an open pair $(i,j)$ by $dd$ gives $\beta(1-S_{ij})^+m_im_j\,dd$ free claims (half if $i=j$); lowering $F_{ab}$ by $\delta$ costs $m_am_b\rho_{ab}\delta$ (half if $a=b$). Maker wins when $S>1$ at an open pair. $\ze=\sqrt{1-2/\beta}$, $g(x)=1-\beta x+\frac\beta2x^2$.
+Further $q_u=\max_k\Fb_{uk}$, $R_u=\sum_km_k\rho_{uk}$. Always $T_u(v)\le x_uq_v$ and $T_u(v)\le x_u$.
+
+$F$, $\rho$, $q$, $R$ never increase, $x$ never decreases. All these numbers are continuous in time, except that $\Fb$, and so $q$, $T$, $S$, can jump \emph{down} when a pair closes by force.
+
+\textbf{Rule top.} In a play $(u,v)$ the end of higher level is the \emph{designated} end, say $u$ (at equal levels Breaker chooses). All free claims are made at $u$ and lower the largest $\Fb_{uk}$ of $u$, all largest ones together. For $u=v$ all free claims are made at $u$ in the same way. (This is rule N of \texttt{../rulen} without its needs. It has no parameter.)
+
+\textbf{Active and passive level.} Split $x_u=a_u+p_u$: in a play the growth of the level of the designated end is added to $a_u$ (active), that of the other end to its $p$ (passive). For $u=v$ half of the growth goes to each. All start at $0$.
+
+\section{Rule top is safe if passive levels are controlled}
+\begin{lemma}\label{one} In a play in which $u$ is the designated end and $v$ the other end (or $v=u$), while $S_{uv}\le1$,
+\[\text{(i)}\ \ -R_u\,dq_u\ \ge\ \beta(1-S_{uv})\,da_u,\qquad\text{(ii)}\ \ -d(q_uR_u)\ \ge\ \beta(1-T_u(v))\,da_u .\]
+In all other plays $q_u$ and $q_uR_u$ do not increase.\end{lemma}
+\begin{proof} Let $u\ne v$. Then $da_u=dx_u=m_v\,dd$. The free claims are $\beta(1-S_{uv})m_u\,da_u$. Lowering $q_u$ by $\delta$ costs at most $m_u\sum_km_k\rho_{uk}\delta=m_uR_u\delta$. This is (i). Forced closing: $K_{uk}$ grows by at least $m_vd_{vk}\,dd=d_{vk}\,da_u$, so $-q_u\,dR_u\ge\beta\,da_u\sum_{k:\rho_{uk}>0}m_kd_{vk}q_u\ge\beta T_v(u)\,da_u$. Adding (i) gives (ii).
+For $u=v$: $dx_u=m_u\,dd=2\,da_u$, the free claims are $\frac12\beta(1-S_{uu})m_u^2dd=\beta(1-S_{uu})m_u\,da_u$, which gives (i); forced closing gives $-q_u\,dR_u\ge\beta T_u(u)\,dx_u=2\beta T_u(u)\,da_u=\beta S_{uu}\,da_u$. The sum is $\ge\beta\,da_u$.\end{proof}
+
+\begin{theorem}\label{main} Let $2<\beta\le3$, $0<p<\frac12$, $0\le\eps\le\frac1{20}$, $2\eps<\ze^2$, $s:=\sqrt{\ze^2-2\eps+\eps^2}$, and
+\begin{equation}\label{E}s\ge2\beta\eps,\qquad(1-2p)\,s\ge\beta\eps .\end{equation}
+Breaker follows rule top. Suppose that at every time every type $u$ satisfies
+\[\text{(L) } x_u\le p\qquad\text{or}\qquad\text{(H) } p_u\le\eps .\]
+Then at every time $S\le\max\bigl(2p,\ 1-\tfrac38s\bigr)<1$ at all open pairs, for all masses, any number of types and every such schedule. Moreover $q_u\le1-a_u$ and $a_u\le1-\eps-s$ for every open type with (H).\end{theorem}
+Condition (\ref{E}) holds for example for $\eps=0$, and for $\eps=\frac1{12}(1-2p)\ze^2$ (then $s\ge.91\,\ze$ and $\ze^2\le\frac13$, so $2\beta\eps\le\frac12\ze^2$, $\beta\eps\le\frac14(1-2p)\ze^2$, $\eps\le\frac1{36}$). For $\eps=(1-\tau)\frac{\ze^2}2$ with fixed $\tau\in(0,1)$ and fixed $p$ we have $s\ge\sqrt\tau\,\ze$, so (\ref{E}) holds for all $\beta$ close enough to $2$.
+\begin{proof} (L) and (H) may both hold; once $p_u>\eps$, this stays so, and $u$ has (L) for ever. Consider the time up to the first moment at which $S$ reaches $1$ at an open pair. The bound shown below excludes this moment, because $S$ only grows continuously.
+
+\emph{Step 1.} Let $u$ have (H). Then $p_u\le\eps$ at all earlier times too, so $T_u(v)\le x_u\le a_u+\eps$ in all its active plays, and (ii) of Lemma \ref{one} gives
+\[q_uR_u\le D(a_u),\qquad D(a)=1-\beta\bigl((1-\eps)a-\tfrac{a^2}2\bigr)=\tfrac\beta2\bigl((1-\eps-a)^2-s^2\bigr).\]
+(For the second form use $\frac\beta2((1-\eps)^2-s^2)=\frac\beta2(1-\ze^2)=1$.) $D$ decreases on $[0,1-\eps]$ and is $0$ at $1-\eps-s$. If $a_u$ reaches this value, $q_uR_u=0$, so all pairs of $u$ are closed and $u$ cannot be played any more. Hence always
+\begin{equation}\label{a}1-a_u\ge\eps+s .\end{equation}
+Further $D(a)-(1-a)^2=-a\bigl[(\beta-2)(1-\tfrac a2)-\beta\eps\bigr]\le0$ for $0\le a\le1$, because $(\beta-2)(1-\frac a2)\ge\frac{\beta-2}2=\frac{\beta\ze^2}2>\beta\eps$.
+
+\emph{Step 2: $q_u\le1-a_u$ for all types with (H).} It holds at the start. While $q_u\ge1-a_u$, Step 1 gives $R_u\le D(a_u)/q_u\le1-a_u$. We show
+\begin{equation}\label{want}\beta(1-S_{uv})>1-a_u\quad\text{in each play with $u$ designated,}\end{equation}
+whenever $q_u=1-a_u$ and $q_w\le1-a_w$ for all $w$ with (H).
+
+This suffices: if the claim fails, let $t_0$ be the last moment before which it holds for all types. It holds at $t_0$, as $q_w-(1-a_w)$ jumps only down. Some $u$ violates it at times arbitrarily soon after $t_0$, so $q_u=1-a_u$ at $t_0$, and $u$ is designated then, as otherwise neither $a_u$ nor $q_u$ grows. There are finitely many types, the inequality (\ref{want}) is strict, and its two sides change continuously or in the favourable direction. So $\beta(1-S_{uv})>1-a_u\ge R_u$ also for a short time after $t_0$, as long as $q_u\ge1-a_u$, and then $-dq_u\ge da_u$ by (i): $q_u-(1-a_u)$ does not grow while it is $\geq 0$. Contradiction.
+
+\emph{Proof of (\ref{want}).} Write $a=a_u$, $f=1-S_{uv}$, $q_u=1-a$. So $T_v(u)\le x_v(1-a)$.
+
+\emph{Case 1: $v$ has (L)}, $v\ne u$. $f\ge1-(a+\eps)-p(1-a)=(1-p)(1-a)-\eps$. By (\ref{a}), $\beta f-(1-a)\ge(\beta(1-p)-1)(1-a)-\beta\eps\ge(\beta(1-p)-1)(\eps+s)-\beta\eps$. As $\beta(1-p)-1>1-2p>0$, this is $>(1-2p)s-\beta\eps\ge0$.
+
+\emph{Case 2: $v$ has (H)}, or $v=u$. Put $b=a_v$. Then $q_v\le1-b$, $x_v\le b+\eps$, and $b\le x_v\le x_u\le a+\eps$. So
+\begin{equation}\label{HH}S_{uv}\le(a+\eps)(1-b)+(b+\eps)(1-a)\le1-E+2\eps,\qquad E:=1-a-b+2ab .\end{equation}
+If $a\ge\frac12$, then $E=(1-a)+b(2a-1)\ge1-a$ and $\beta f-(1-a)\ge2E-2\beta\eps-(1-a)\ge1-a-2\beta\eps\ge\eps+s-2\beta\eps$, which is positive by (\ref{E}) (for $\eps=0$ because $s=\ze>0$).
+If $a<\frac12$, then $E=(1-a)-b(1-2a)\ge(1-a)-(a+\eps)(1-2a)\ge1-2a+2a^2-\eps$ and
+$\beta f-(1-a)\ge2E-2\beta\eps-(1-a)\ge1-3a+4a^2-2\eps-2\beta\eps\ge\frac7{16}-8\eps>0$.
+
+\emph{Step 3: the bound.} Let $(u,v)$ be any open pair, $u=v$ allowed. If both have (L), $S\le x_u+x_v\le2p$. If $u$ has (H) and $v$ has (L), then $S\le(a_u+\eps)+p(1-a_u)=1-(1-p)(1-a_u)+\eps\le1-\frac12(\eps+s)+\eps=1-\frac12(s-\eps)\le1-\frac38s$, as $\eps\le\frac s4$ by (\ref{E}). If both have (H), (\ref{HH}) holds. If $a\ge\frac12$ or $b\ge\frac12$, then $E\ge\eps+s$ by the computation in Case 2 and by symmetry, so $S\le1-s+\eps\le1-\frac34s$. If both are below $\frac12$, then $E=\frac12+\frac12(1-2a)(1-2b)\ge\frac12$ and $S\le\frac12+2\eps\le.6<1-\frac38s$, as $s\le\ze\le1/\sqrt3$.\end{proof}
+
+\begin{cor} If Maker beats rule top at some $\beta\in(2,3]$, then for every $p<\frac12$ some type has both level $>p$ and passive level $>\frac1{12}(1-2p)\ze^2$ at some time before.\end{cor}
+What is covered, for instance: any number of stars of any masses on hosts, also stars on stars, as long as each star centre stays the higher end in its plays and the hosts stay below level $p$. No bound on the mass of any set is assumed, and Breaker need not know who the stars are.
+
+\section{Both bounds are sharp for rule top}
+\begin{prop}[level]\label{four} Let $2\le\beta<\frac83$, so that $1-\ze>\frac12$, and $\frac12<p<1-\ze$. For every $\eps'>0$ four plays against rule top lead to an open pair with $S\ge2p-\eps'$, while one type $R$ has no passive level and all other types have level at most $p$. So Maker wins.\end{prop}
+\begin{proof} Choose $p-\frac{\eps'}4<y_2<y_1\le p<y<1-\ze$, $y_2>\frac12$. Types: $u,v$ (mass $\mu$ each), $A_1,A_2$ (mass $\frac\alpha2$ each, $A=A_1\cup A_2$), $R$ (mass $r$), $\Phi$ (mass $\frac14$, never played), $C$ (the rest, $c$). Choose $r$ with $\frac r2<g(y)$ (possible, as $g(y)>0$), $ry/c$ and $\beta ry^2/c^2$ small, $y(1+\frac rc)<1$; then $\alpha$ small against $r$, then $\mu$ small against $\alpha$. As $\Phi$ is never played, $\rho_{k\Phi}=1$ for all $k$, and $F_{k\Phi}=q_k$ for all $k\ne\Phi$ (levelling lowers all largest values together).
+
+\emph{1. $R\times C$ until $x_R=y$.} $x_C=rx_R/c<x_R$, so $R$ is designated and $C$ is not; $F_{CC}=1$, $\rho_{CC}=1-\beta rx_R^2/c^2>0$, $T_R(C)=x_R$. $S_{RC}\le x_R(1+\frac rc)<1$. By the proof of Lemma \ref{one} with exact sums (all claims of this play lie on pairs of $R$, forced claims at $R$ only on $R\times R$, which counts half) the open mass $P$ of the pairs that touch $R$ satisfies $-dP\le\beta r(1-x_R)\,dx_R$, $P=r(1-\frac r2)$ at the start. So $rq_R\ge P\ge r(g(y)-\frac r2)$ and $q_R$ is at least a positive constant $q_*$. $K_{RC}=0$. The pair stays open.
+
+\emph{2. $A\times R$ until $x_A=y_1$.} $x_R\ge y>x_A$, so $R$ is designated. The free claims are at most $\beta\alpha y_1$, so $q_R=F_{R\Phi}$ falls by at most $4\beta\alpha y_1/r$ and stays $\ge\frac{q_*}2$ for small $\alpha$. $F_{RA}=q_R$, $K_{AR}=0$: the pair stays open (if $S>1$ occurs, Maker has won). $A$ is not designated, so $F_{Ak}=1$ for $k\in\{A,\Phi,u,v\}$ afterwards.
+
+\emph{3. $u\times A_1$ and 4. $v\times A_2$ until $x_u=y_2$, $x_v=y_2$.} $x_{A_i}\ge y_1>y_2$, so $A_i$ is designated. The free claims are at most $\beta\mu y_2$ in each play, so $q_{A_i}=F_{A_i\Phi}$ falls by at most $\eps_1:=8\beta\mu y_2/\alpha$, and $F_{A_iu},F_{A_iv}\ge1-\eps_1$. $K_{uA_1}=0$ as $d_{uR}=0$, $d_{A_1A_1}=0$; the same for $v,A_2$. The pairs stay open. $x_{A_i}$ grows by at most $2\mu y_2/\alpha$; decrease $y_1$ a little so that it stays $\le p$.
+
+At the end $K_{uv}=0$, $K_{A_1v}=K_{A_2u}=0$ and $F_{uv}=1$, as $u,v$ were never designated. So $(u,v)$ is open and $S_{uv}=x_u\Fb_{A_1v}+x_v\Fb_{A_2u}\ge2y_2(1-\eps_1)\ge2p-\eps'$ for small $\mu$. $x_C=ry/c\le p$.\end{proof}
+So for every $\beta\in(2,\frac83)$ the number $\frac12$ in Theorem \ref{main} is exact.
+
+\begin{prop}[passive part]\label{three} Let $2<\beta<3$ and $0<p\le b\le\frac14$ with
+\begin{equation}\label{W}\tfrac\beta2\bigl(1-p\,g(b)\bigr)^2<1-\beta pb .\end{equation}
+Then three plays beat rule top; one type $u$ has passive level $p$, no other type has passive level more than an arbitrarily small number. For $p=b=(1+\tau)\frac{\ze^2}2$ with fixed $\tau>0$, (\ref{W}) holds for all $\beta$ close enough to $2$.\end{prop}
+\begin{proof} Types $u$ (mass $\mu$), $R$ (mass $r$), $C$ (the rest, $c$), $\mu\ll r\ll1$.
+\emph{1. $R\times C$ until $x_R=b$.} $R$ is designated, $x_C=rb/c$. As $R_R=1-O(r)$ and $f=1-x_R-O(r)$ in this play, $q_R=g(b)+O(r)$ at the end, and all $F_{Rk}=q_R$; $g(b)\ge1-\frac\beta4>0$.
+\emph{2. $u\times R$ until $x_u=p$.} $x_u\le b\le x_R$: $R$ is designated (if $p=b$, stop at a slightly smaller level; (\ref{W}) is an open condition). The claims are at most $\beta\mu p$, so $q_R$ changes by $O(\mu/r)$. $K_{uR}=0$. $S_{uR}\le b+pq_R<1$. Then $d_{uR}=p/r$, $K_{uC}=pb/c$, $F_{uC}=1$.
+\emph{3. $u\times C$.} $x_u\ge p>x_C$ for small $r$, so $u$ is designated. Let $a$ be its active level. $K_{uC}$ does not change, as $d_{CC}=d_{uu}=0$, so $\rho_{uC}=1-\beta pb/c$. $F_{CC}=1$ and $\rho_{CC}>0$, so $T_u(C)=a+pF_{RC}=a+p\,g(b)+O(r+\frac\mu r)$, and $T_C(u)\ge0$. So the free share is at most $(1-a-p\,g(b)+o(1))^+$. Lowering $F_{uC}$ by $\delta$ costs at least $\mu c\rho_{uC}\delta$. So always
+\[F_{uC}\ \ge\ 1-\frac{\frac\beta2(1-p\,g(b))^2+o(1)}{1-\beta pb+o(1)}\ >\ 0\]
+by (\ref{W}). The pair never closes, and $S_{uC}\ge a+p\,g(b)-o(1)$ passes $1$ (at $a<1$).
+\emph{The last sentence.} For $p=b=O(\ze^2)$ the right side of (\ref{W}) minus the left side is $1-\frac\beta2+\beta p+O(\ze^4)=\frac\beta2(2p-\ze^2)+O(\ze^4)=\frac\beta2\tau\ze^2+O(\ze^4)$.\end{proof}
+So for $\beta\to2$ the largest admissible passive part $\eps$ in Theorem \ref{main} is $(1+o(1))\frac{\ze^2}2$, for each fixed $p<\frac12$.
+\begin{remark} The two plans use the two weaknesses of rule top: claims at a large set $A$ are wasted when a tiny type is played on it (Proposition \ref{four}, the idea of \texttt{../rulen}), and passive level is free (Proposition \ref{three}). Needs repair the second weakness but not the first (rule N).\end{remark}
+
+\section{A family with weaker needs}
+Let $L_v=\max\{T_v(k):k\text{ open to }v\}$ (effective level); $L_v\le x_v$.
+\begin{prop}\label{L} Let $\beta>2$. In a play $(u,v)$ let $f=1-S_{uv}$. For the end $v$ let $k^*$ be one of the types that attain $L_v$, with the largest $\Fb_{uk^*}$ among them, and
+\[n_v=0\ \text{ if }U_v<g(L_v),\qquad n_v=\bigl((1-L_v)\Fb_{uk^*}-T_u(v)\bigr)^+\ \text{ if }U_v=g(L_v),\]
+and $n_u$ in the same way. Then $n_u,n_v\le f$. Every rule that splits $f=\pi+l_u+l_v$ ($\pi$ on the pair, $l_w$ on open pairs of $w$) with $0\le l_u\le f-n_v$, $0\le l_v\le f-n_u$ (for $u=v$: at least the share $n_u$ on $u\times u$, the rest at $u$) can be carried out, and as long as $S\le1$ it keeps $U_w\le g(L_w)$ for all types. So $T_w(k)\le1-\ze$ at all open pairs $(w,k)$.\end{prop}
+\begin{proof} $u$ is open to $v$, so $T_v(u)\le L_v$ and $n_v\le1-L_v-T_u(v)\le1-T_v(u)-T_u(v)=f$ (or $n_v=0$). $L_v$ changes in three ways. When a pair of $v$ closes, or some $F$ falls, it does not grow. In a play in which $v$ is not an end it does not grow. In a play $(u,v)$ each $T_v(k)$ grows by at most $\Fb_{uk}\,dx_v$, so $dL_v\le\Fb_{uk^*}dx_v$. $g$ is decreasing on $[0,1]$ with $-g'(L)=\beta(1-L)$. Suppose $U_v=g(L_v)$. The pairs of $v$ get the free share $\pi+l_v=f-l_u\ge n_v$ and the forced share $T_u(v)$, so $-dU_v\ge\beta(n_v+T_u(v))dx_v\ge\beta(1-L_v)\Fb_{uk^*}dx_v\ge-dg(L_v)$. For $u=v$ a claim inside $u\times u$ serves both its ends, so the share $n_u$ there counts fully. As $U\ge0$, $g(L_v)\ge0$, that is, $L_v\le1-\ze$ (it starts at $0$ and grows only continuously).\end{proof}
+\textbf{Rule L$(\pi)$} takes the pair share at least $\pi f$ and gives the rest in equal parts to both ends as far as these bounds allow; each end levels its largest $\Fb$. With $x_w$ in place of $L_w$ this is rule M$(\pi)$ of \texttt{../rulen}. No bound for $S$ is proved for either.
+
+\begin{lemma}\label{good} $S_{uv}\le\min(L_u,x_uq_v)+\min(L_v,x_vq_u)$ at open pairs. If $x_u\le1$ and $q_v+L_v\le1$, then $S_{uv}\le1-(1-x_u)q_v$.\end{lemma}
+\begin{proof} $T_u(v)\le L_u$ as $v$ is open to $u$, and $T_u(v)\le x_uq_v$. For the second part use $x_uq_v+L_v\le x_uq_v+1-q_v$.\end{proof}
+So a pair with $S$ near $1$ needs, unless one end is nearly finished, two ends with $q+L>1$ and $L_u+L_v$ near $1$ or more.
+\end{document}

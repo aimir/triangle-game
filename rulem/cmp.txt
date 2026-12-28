@@ -1,0 +1,30 @@
+# ./cmp 2.02 sched/plan5_ruleN.txt 500 and 2000
+rule 2 steps 500: maxS new 0.7022 old 1.3227 | largest difference in F 0.0000, in S 0.0000 | largest S01 while open: new 1.3227 old 1.3227
+rule 3 steps 500: maxS new 0.6900 old 0.6903 | largest difference in F 0.0287, in S 0.0001 | largest S01 while open: new 0.0024 old 0.0023
+rule 2 steps 2000: maxS new 0.7022 old 1.3227 | largest difference in F 0.0000, in S 0.0000 | largest S01 while open: new 1.3227 old 1.3227
+rule 3 steps 2000: maxS new 0.6902 old 0.6905 | largest difference in F 0.0026, in S 0.0000 | largest S01 while open: new 0.0013 old 0.0013
+# ./cmp 2.02 sched/control1.txt 500 and 2000
+rule 2 steps 500: maxS new 0.3276 old 0.8444 | largest difference in F 1.0000, in S 0.6271 | largest S01 while open: new 1.1912 old 0.8444
+rule 3 steps 500: maxS new 0.3360 old 0.3359 | largest difference in F 0.0000, in S 0.0000 | largest S01 while open: new 0.0000 old 0.0000
+rule 2 steps 2000: maxS new 0.3286 old 0.8481 | largest difference in F 1.0000, in S 0.6271 | largest S01 while open: new 1.2000 old 0.8481
+rule 3 steps 2000: maxS new 0.3367 old 0.3366 | largest difference in F 0.0000, in S 0.0000 | largest S01 while open: new 0.0000 old 0.0000
+# ./cmp 2.02 sched/control2.txt 500 and 2000
+rule 2 steps 500: maxS new 0.7792 old 0.7780 | largest difference in F 0.9996, in S 0.7122 | largest S01 while open: new 1.1567 old 0.5796
+rule 3 steps 500: maxS new 0.3504 old 0.3504 | largest difference in F 0.0211, in S 0.0022 | largest S01 while open: new 0.0033 old 0.0032
+rule 2 steps 2000: maxS new 0.7800 old 0.7800 | largest difference in F 0.9996, in S 0.7114 | largest S01 while open: new 1.1556 old 0.5847
+rule 3 steps 2000: maxS new 0.3511 old 0.3511 | largest difference in F 0.0046, in S 0.0005 | largest S01 while open: new 0.0032 old 0.0032
+# ./cmp 2.02 sched/control3.txt 500 and 2000
+rule 2 steps 500: maxS new 0.3742 old 0.9943 | largest difference in F 0.0357, in S 0.0197 | largest S01 while open: new 1.0140 old 0.9943
+rule 3 steps 500: maxS new 0.4099 old 0.4064 | largest difference in F 0.0445, in S 0.0007 | largest S01 while open: new 0.0000 old 0.0000
+rule 2 steps 2000: maxS new 0.3719 old 1.0184 | largest difference in F 0.0170, in S 0.0086 | largest S01 while open: new 1.0098 old 1.0184
+rule 3 steps 2000: maxS new 0.4105 old 0.4069 | largest difference in F 0.0339, in S 0.0000 | largest S01 while open: new 0.0000 old 0.0000
+# ./cmp 2.02 sched/M.4_ratio.txt 500 and 2000
+rule 2 steps 500: maxS new 0.5936 old 0.6269 | largest difference in F 0.0298, in S 0.0041 | largest S01 while open: new 0.6262 old 0.6261
+rule 3 steps 500: maxS new 0.6723 old 0.6689 | largest difference in F 0.0306, in S 0.0184 | largest S01 while open: new 0.6373 old 0.6329
+rule 2 steps 2000: maxS new 0.5971 old 0.6289 | largest difference in F 0.0296, in S 0.0041 | largest S01 while open: new 0.6293 old 0.6287
+rule 3 steps 2000: maxS new 0.6739 old 0.6694 | largest difference in F 0.0305, in S 0.0126 | largest S01 while open: new 0.6338 old 0.6334
+# ./cmp 2.02 sched/M.4_S.txt 500 and 2000
+rule 2 steps 500: maxS new 0.7281 old 0.7305 | largest difference in F 0.0246, in S 0.0128 | largest S01 while open: new 0.6461 old 0.6433
+rule 3 steps 500: maxS new 0.7883 old 0.8066 | largest difference in F 0.0307, in S 0.0149 | largest S01 while open: new 0.8006 old 0.8066
+rule 2 steps 2000: maxS new 0.7307 old 0.7344 | largest difference in F 0.0228, in S 0.0129 | largest S01 while open: new 0.7346 old 0.7315
+rule 3 steps 2000: maxS new 0.7888 old 0.8078 | largest difference in F 0.0304, in S 0.0148 | largest S01 while open: new 0.8023 old 0.8078

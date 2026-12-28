@@ -1,0 +1,6 @@
+beta 2.050 p 0.40 eps 0.0012 (hypothesis ok) h 0.0040 runs 20000 steps 6411833: max S 0.8334, S-bound -0.1110, q-(1-a) 0.00400, qR-D 0.00814, largest a 0.833, max S with a_u>.5,a_v>.3: 0.419
+beta 2.400 p 0.40 eps 0.0080 (hypothesis ok) h 0.0040 runs 20000 steps 6364816: max S 0.7760, S-bound -0.0784, q-(1-a) 0.00400, qR-D 0.00947, largest a 0.596, max S with a_u>.5,a_v>.3: 0.247
+beta 2.400 p 0.30 eps 0.0200 (hypothesis ok) h 0.0040 runs 20000 steps 5804136: max S 0.6236, S-bound -0.2427, q-(1-a) 0.00400, qR-D 0.00935, largest a 0.612, max S with a_u>.5,a_v>.3: 0.227
+beta 2.050 p 0.40 eps 0.0012 (hypothesis ok) h 0.0010 runs 5000 steps 6950849: max S 0.8410, S-bound -0.1034, q-(1-a) 0.00100, qR-D 0.00204, largest a 0.841, max S with a_u>.5,a_v>.3: 0.405
+beta 2.400 p 0.40 eps 0.0080 (hypothesis ok) h 0.0010 runs 5000 steps 6347408: max S 0.7734, S-bound -0.0811, q-(1-a) 0.00100, qR-D 0.00237, largest a 0.597, max S with a_u>.5,a_v>.3: 0.237
+beta 2.400 p 0.30 eps 0.0200 (hypothesis ok) h 0.0010 runs 5000 steps 5840743: max S 0.6326, S-bound -0.2337, q-(1-a) 0.00100, qR-D 0.00235, largest a 0.614, max S with a_u>.5,a_v>.3: 0.228

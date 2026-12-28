@@ -1,0 +1,44 @@
+Compile: g++ -std=c++17 -O3 -march=native -ffast-math -o gen gen.cpp   (the same for cmp, trace, check_top)
+Arguments of gen: beta rule pi Kmax seed seconds slice out [start]. Printed: best value (smallest of steps h,h/2,h/4), then [value S x_u x_v] at H, H/2, ..., H/32. Time limited, so a rerun need not give the same digits.
+All searches start from random schedules unless a start file is named. Two runs side by side.
+
+== positive controls, rule N (rule 2)
+OBJ=2 XC=.6 ./gen 2.02 2 0 10 1 100 20 out                 S = 1.2000 (the cap 2 XC) at all steps to H/32, reached after 40 s   (sched/control1.txt)
+OBJ=2 XC=.6 ./gen 2.02 2 0 10 11 100 33 out
+nm 0 tg 0 rule 2 pi 0.00 beta 2.0200 obj 2 Kmax 10 seed 11: 100s evals 1089217 restarts 4 best 1.1792 | [1.1792 S 1.1792 x 0.585 0.595] [1.1792 S 1.1792 x 0.585 0.595] [1.1792 S 1.1792 x 0.585 0.595] [1.1287 S 1.1287 x 0.580 0.583] [1.1433 S 1.1433 x 0.580 0.580] [1.1494 S 1.1494 x 0.579 0.579]   (sched/control2.txt)
+BIP=1 OBJ=1 RF=.2 H=.04 ./gen 2.02 2 0 10 1 50 10 out
+nm 0 tg 0 rule 2 pi 0.00 beta 2.0200 obj 1 Kmax 10 seed 1: 50s evals 714457 restarts 5 best 1.1945 | [1.2043 S 1.0924 x 0.544 0.548] [1.2043 S 1.0924 x 0.544 0.548] [1.1945 S 1.0879 x 0.540 0.548] [1.0816 S 1.0369 x 0.535 0.548] [1.0259 S 1.0117 x 0.532 0.548] [1.0235 S 1.0106 x 0.531 0.548]   (sched/control3.txt, also S > 1 in the older simulator, cmp.txt)
+Failed controls (S > 1 only at coarse steps): OBJ=2 XC=.7 Kmax 8 seed 2; OBJ=1 RF=.25 Kmax 10 seed 1 (95 s); and
+OBJ=1 RF=.25 ./gen 2.02 2 0 12 2 100 33 out
+nm 0 tg 0 rule 2 pi 0.00 beta 2.0200 obj 1 Kmax 12 seed 2: 100s evals 649503 restarts 4 best 1.0334 | [1.0363 S 1.0178 x 0.510 0.508] [1.0367 S 1.0180 x 0.510 0.508] [1.0334 S 1.0164 x 0.508 0.508] [0.4165 S 0.6992 x 0.485 0.215] [0.4165 S 0.6992 x 0.485 0.215] [0.4165 S 0.6992 x 0.485 0.215]
+
+== rule M (rule 3, NM=0)
+OBJ=1 RF=.25 ./gen B 3 .6 12 SEED 100 33 out
+nm 0 tg 0 rule 3 pi 0.60 beta 2.0020 obj 1 Kmax 12 seed 2: 100s evals 814280 restarts 4 best 0.7949 | [0.7952 S 0.9144 x 0.582 0.539] [0.7949 S 0.9135 x 0.578 0.544] [0.7949 S 0.9112 x 0.567 0.527] [0.7500 S 0.8874 x 0.550 0.505] [0.7322 S 0.8789 x 0.548 0.493] [0.7315 S 0.8778 x 0.545 0.492]
+nm 0 tg 0 rule 3 pi 0.60 beta 2.0200 obj 1 Kmax 12 seed 1: 100s evals 834896 restarts 4 best 0.6904 | [0.7006 S 0.8625 x 0.530 0.541] [0.6904 S 0.8535 x 0.514 0.527] [0.6905 S 0.8496 x 0.512 0.514] [0.6011 S 0.8010 x 0.501 0.461] [0.5940 S 0.7970 x 0.500 0.452] [0.5753 S 0.7866 x 0.497 0.440]
+
+== rule L (rule 3, NM=1)
+NM=1 OBJ=2 XC=.6 ./gen 2.02 3 .2 10 1 100 33 out        .8698 (H/4), .8241 (H/32), levels .53/.58   (sched/L.2_S.txt)
+NM=1 OBJ=2 XC=.6 H=.01 ./gen 2.02 3 .2 10 21 95 32 out  
+nm 1 tg 0 rule 3 pi 0.20 beta 2.0200 obj 2 Kmax 10 seed 21: 95s evals 131410 restarts 3 best 0.8036 | [0.8039 S 0.8039 x 0.597 0.600] [0.8037 S 0.8037 x 0.596 0.600] [0.8036 S 0.8036 x 0.595 0.600] [0.8022 S 0.8022 x 0.595 0.597] [0.8008 S 0.8008 x 0.594 0.596] [0.8010 S 0.8010 x 0.594 0.596]
+NM=1 OBJ=1 RF=.25 ./gen 2.02 3 .2 12 2 100 33 out       ratio .6063 (H/4), .5764 (H/32), S .7757, levels .467/.470   (sched/L.2_ratio.txt)
+the same, started from it, Kmax 14 seed 3, 100 s: no improvement; beta 2.002, Kmax 14 seed 5: .6051 (H/4), .5756 (H/32); L(.3) beta 2.002 seed 6: .6088, .5537
+NM=1 OBJ=1 RF=.25 ./gen B 3 PI 12 SEED 100 33 out
+nm 1 tg 0 rule 3 pi 0.00 beta 2.0200 obj 1 Kmax 12 seed 1: 100s evals 271113 restarts 4 best 0.6447 | [0.6782 S 0.8381 x 0.497 0.496] [0.6447 S 0.8164 x 0.483 0.475] [0.6495 S 0.8264 x 0.505 0.454] [0.5400 S 0.7542 x 0.466 0.445] [0.5279 S 0.7477 x 0.466 0.438] [0.5241 S 0.7456 x 0.466 0.437]
+nm 1 tg 0 rule 3 pi 0.10 beta 2.0200 obj 1 Kmax 12 seed 2: 100s evals 258522 restarts 4 best 0.5599 | [0.5651 S 0.8183 x 0.582 0.477] [0.5837 S 0.8177 x 0.562 0.462] [0.5599 S 0.7984 x 0.542 0.392] [0.5456 S 0.7866 x 0.530 0.385] [0.5393 S 0.7783 x 0.519 0.383] [0.3990 S 0.6513 x 0.420 0.383]
+nm 1 tg 0 rule 3 pi 0.20 beta 2.2000 obj 1 Kmax 12 seed 1: 100s evals 265538 restarts 4 best 0.3750 | [0.4115 S 0.6008 x 0.296 0.322] [0.3766 S 0.5541 x 0.274 0.285] [0.3750 S 0.5456 x 0.273 0.273] [0.3634 S 0.5345 x 0.268 0.269] [0.3574 S 0.5274 x 0.264 0.265] [0.3556 S 0.5251 x 0.263 0.262]
+nm 1 tg 0 rule 3 pi 0.50 beta 2.0200 obj 1 Kmax 12 seed 2: 100s evals 314725 restarts 4 best 0.6345 | [0.6345 S 0.8169 x 0.499 0.489] [0.6345 S 0.8148 x 0.493 0.472] [0.6384 S 0.8173 x 0.495 0.453] [0.6222 S 0.8074 x 0.490 0.443] [0.6116 S 0.8019 x 0.490 0.467] [0.5831 S 0.7856 x 0.486 0.466]
+
+== one-vertex bounds that fail
+NM=. CC=. LE=. LO=. OBJ=6 or 7 RF=.1 XC=.4 or .45 H=.02 ./gen 2.01 RULE PI 10 SEED 25 12 out
+q_u/(1-x_u) (OBJ=6): rule 9 CC=1.6 7.9 (LO=0), 8.0 (LO=1); CC=1.2 5.7; M(0) 9.1; L(0) 10.0; L(.2) 9.1
+q_u/(1-L_u) (OBJ=7): rule 9 LE=1 CC=1.6 3.1, CC=1.2 2.8; rule top 5.2; L(0) 9.2; L(.2) 9.0; M(.2) 9.2
+rule 9 as a rule (OBJ=1 RF=.25, 2.02, 50 s): LE=1 CC=1.2 ratio .67; LE=1 CC=1.6 1.24 (S 1.06, loses); LE=1 LO=1 CC=1.6 1.35 (loses); LE=0 LO=1 CC=1.8 .91
+rule 7 (levelling at the end of larger L, no needs), BIP=1: 1.29 (loses, sched/rule7_win.txt); rule 6 (rule N with L): 1.31, S 1.08 (loses)
+
+== S + phi(I)
+OBJ=5 IV=1,2 RF=.35 H=.008 (IV=0: RF=.1 H=.03, 33 s) ./gen 2.01 3 PI 10 SEED 40 20 out: M(.4) IV=1 1.068, IV=2 1.096; L(.2) IV=0 1.204, IV=1 1.104, IV=2 1.088 (at H/32)
+TG=3 (levelling steered at the largest S+phi(I)), NM=1 OBJ=1 RF=.25 H=.04 2.02 L(.2) 45 s: WS=.5 ratio .426/.408; WS=1 1.07 at coarse, .64 at fine steps
+
+== check of Theorem 2: check_top.txt, made by
+./check_top 2.05 .4 .0012 1 N h; ./check_top 2.4 .4 .008 2 N h; ./check_top 2.4 .3 .02 3 N h   with (N,h) = (20000,.004) and (5000,.001)

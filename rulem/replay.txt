@@ -1,0 +1,49 @@
+-- controls: rule N (2) loses
+plan5_ruleN beta 2.02 rule 2 pi 0 NM=0 h .002: largest S01 seen: 1.3227
+plan5_ruleN beta 2.02 rule 2 pi 0 NM=0 h .0005: largest S01 seen: 1.3227
+control1 beta 2.02 rule 2 pi 0 NM=0 h .002: largest S01 seen: 1.2000
+control1 beta 2.02 rule 2 pi 0 NM=0 h .0005: largest S01 seen: 1.2000
+control2 beta 2.02 rule 2 pi 0 NM=0 h .002: largest S01 seen: 1.1601
+control2 beta 2.02 rule 2 pi 0 NM=0 h .0005: largest S01 seen: 1.1563
+control3 beta 2.02 rule 2 pi 0 NM=0 h .002: largest S01 seen: 1.0067
+control3 beta 2.02 rule 2 pi 0 NM=0 h .0005: largest S01 seen: 1.0104
+-- rule top (8), plans of Propositions 4 and 5 (in the three-play plans S is taken at u x C, see the maxS column of trace)
+plan4_top_b2.5 beta 2.5 rule 8 pi 0 NM=0 h .002: largest S01 seen: 1.0391
+plan4_top_b2.5 beta 2.5 rule 8 pi 0 NM=0 h .0005: largest S01 seen: 1.0391
+plan4_top_b2.02 beta 2.02 rule 8 pi 0 NM=0 h .002: largest S01 seen: 1.6705
+plan4_top_b2.02 beta 2.02 rule 8 pi 0 NM=0 h .0005: largest S01 seen: 1.6705
+plan3_top_b2.05 beta 2.05 rule 8 pi 0 NM=0 h .002: largest S01 seen: 0.9991
+plan3_top_b2.05 beta 2.05 rule 8 pi 0 NM=0 h .0005: largest S01 seen: 0.9991
+plan3_top_fails beta 2.05 rule 8 pi 0 NM=0 h .002: largest S01 seen: 0.7600
+plan3_top_fails beta 2.05 rule 8 pi 0 NM=0 h .0005: largest S01 seen: 0.7600
+last play u x C of the three-play plan: largest S at the pair (u,C) = (0,2)
+plan3_top_b2.05 h .002: 1.020: maxS 1.036(0,2)
+plan3_top_b2.05 h .0005: 1.020: maxS 1.038(0,2)
+plan3_top_fails h .002: 1.020: maxS 0.907(0,2)
+plan3_top_fails h .0005: 1.020: maxS 0.915(0,2)
+-- rule M (3, NM=0)
+M.2_S beta 2.002 rule 3 pi .2 NM=0 h .002: largest S01 seen: 0.8949
+M.2_S beta 2.002 rule 3 pi .2 NM=0 h .0005: largest S01 seen: 0.8930
+M.4_S beta 2.002 rule 3 pi .4 NM=0 h .002: largest S01 seen: 0.8906
+M.4_S beta 2.002 rule 3 pi .4 NM=0 h .0005: largest S01 seen: 0.8819
+M.4_ratio beta 2.002 rule 3 pi .4 NM=0 h .002: largest S01 seen: 0.8553
+M.4_ratio beta 2.002 rule 3 pi .4 NM=0 h .0005: largest S01 seen: 0.8482
+M.6_ratio beta 2.002 rule 3 pi .6 NM=0 h .002: largest S01 seen: 0.8760
+M.6_ratio beta 2.002 rule 3 pi .6 NM=0 h .0005: largest S01 seen: 0.8756
+-- rule L (3, NM=1)
+L.2_S beta 2.02 rule 3 pi .2 NM=1 h .002: largest S01 seen: 0.6949
+L.2_S beta 2.02 rule 3 pi .2 NM=1 h .0005: largest S01 seen: 0.8241
+L.2_S_fine beta 2.02 rule 3 pi .2 NM=1 h .002: largest S01 seen: 0.8014
+L.2_S_fine beta 2.02 rule 3 pi .2 NM=1 h .0005: largest S01 seen: 0.8011
+L.2_ratio beta 2.02 rule 3 pi .2 NM=1 h .002: largest S01 seen: 0.7724
+L.2_ratio beta 2.02 rule 3 pi .2 NM=1 h .0005: largest S01 seen: 0.7740
+-- variants that lose
+L.2_TG2_win beta 2.02 rule 3 pi .2 NM=1 TG=2 h .002: largest S01 seen: 1.0348
+L.2_TG2_win beta 2.02 rule 3 pi .2 NM=1 TG=2 h .0005: largest S01 seen: 1.0337
+rule7_win beta 2.02 rule 7 pi 0 NM=1 h .002: largest S01 seen: 1.1041
+rule7_win beta 2.02 rule 7 pi 0 NM=1 h .0005: largest S01 seen: 1.1053
+-- hand plan 'closed stars' that fails
+closed_stars beta 2.002 rule 3 pi .2 NM=1 h .002: largest S01 seen: 0.0000
+closed_stars beta 2.002 rule 3 pi .2 NM=1 h .0005: largest S01 seen: 0.0000
+closed_stars beta 2.002 rule 3 pi .4 NM=0 h .002: largest S01 seen: 0.0000
+closed_stars beta 2.002 rule 3 pi .4 NM=0 h .0005: largest S01 seen: 0.0000
