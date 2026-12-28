@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=2.3cm}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}{Theorem}\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\Fb}{\bar F}\newcommand{\hw}{\hat w}\newcommand{\hX}{\hat X}\newcommand{\al}{\alpha}
+\title{Model P: Breaker wins for every $\beta>2$ when all special sets together are small}\author{}\date{}
+\begin{document}\maketitle
+\noindent Status: Lemmas 1, 2 and the inequalities below are proved by hand. The numerical side conditions (C1)--(C7) are checked by \texttt{constants.py},
+which bounds every function from the safe side on each cell of a grid, in ordinary floating point (slack $10^{-9}$, no interval arithmetic).
+
+\section{The model in product form}
+Types $i$ have masses $m_i$, $\sum m_i=1$; $d_{ij}$ is Maker's density; $F_{ij}\in[0,1]$ is the share of pairs surviving free claims.
+Let $K_{ij}=\sum_k m_kd_{ik}d_{kj}$ and $\rho_{ij}=\max(0,1-\beta K_{ij})$.
+\begin{lemma}\label{prod} The open share is $W_{ij}=F_{ij}\rho_{ij}$. Lowering $F_{ij}$ by $u$ costs $m_im_j\rho_{ij}u$ claims if $i\ne j$, half of that if $i=j$.\end{lemma}
+\begin{proof} A play of $(a,b)$ by $dd$ forces claims on $(b,k)$ at rate $\beta m_ad_{ak}F_{kb}$ and on $(a,k)$ at rate $\beta m_bd_{bk}F_{ka}$ while these pairs are open. This is
+$dW_{bk}=-\beta F_{bk}\,dK_{bk}$, since $dK_{bk}=m_ad_{ak}\,dd$ from this play; same for $(a,k)$. Free claims multiply $F$ and $W$ by the same factor. So $W=F\rho$. \end{proof}
+Write $\Fb_{ij}=F_{ij}$ if $\rho_{ij}>0$ and $0$ otherwise, $T_i(j)=\sum_km_kd_{ik}\Fb_{kj}$, $S_{ij}=T_i(j)+T_j(i)$.
+A play of $(i,j)$ by $dd$ gives Breaker $\beta(1-S_{ij})m_im_j\,dd$ free claims (half if $i=j$). For a vertex of type $v$ let $U_v=\sum_km_kW_{vk}$ (open mass at $v$).
+In a play $(v,r)$ the level of $v$ rises by $dz=m_r\,dd$, and forced claims lower $U_v$ by at least $\beta T_r(v)\,dz$
+(they hit the pairs $(v,k)$, $k\in N(r)$). If all free claims of the play are at $v$, then in total
+\begin{equation}\label{all} -dU_v\ \ge\ \beta\bigl(1-S_{vr}+T_r(v)\bigr)dz=\beta\bigl(1-T_v(r)\bigr)dz .\end{equation}
+For $r=v$ this holds too: a claim inside the type serves two vertices.
+\begin{lemma}\label{mono} If a rule keeps $S\le1-\eta$ on open pairs for $\beta$ against a class of Maker schedules, then there is such a rule, with the same $\eta$, for every $\beta'>\beta$.\end{lemma}
+\begin{proof} Breaker runs the $\beta$-game alongside, with the same Maker plays, and keeps $F'=F$. Then $\rho'\le\rho$, so lowering $F$ costs no more, open pairs of the $\beta'$-game are open in the
+$\beta$-game, $\Fb'\le\Fb$ and $S'\le S$; the budget $\beta'(1-S')$ is at least $\beta(1-S)$.\end{proof}
+Put $\zeta=\sqrt{1-2/\beta}$. We use $1-\beta x+\frac\beta2x^2=\frac\beta2\bigl((1-x)^2-\zeta^2\bigr)\le(1-x)^2$ for $\beta\ge2$, $0\le x\le 1$.
+
+\section{The theorem}
+\textbf{Class $G(\al)$.} One type $B$ has mass $\ge1-\al$, and Maker never plays a pair inside $B$. Everything else is allowed: any number of other types, any order, plays among them and
+between them and $B$. At any time $N$ is the group of all types that were treated exactly like $B$ so far ($n$ its mass, $n\ge n_0:=1-\al$; it is the only group of mass $>1/2$, so Breaker can see it).
+The other types are \emph{active}, $A$ is their set, $m(A)=1-n\le\al$. We always have $d_{NN}=0$. A type becomes active at its first separate play.
+
+This contains, for total special mass $\le\al$: (a) several stars, any masses, simultaneous or not, played on the bulk and on each other; (b) a set $H$ played inside itself, stars on $H$, on $B\setminus H$, on both;
+(c) hosts raised on the bulk and stars raised on the hosts, to any depth.
+\begin{theorem}\label{G} Let $\al_0=.075$. For every $\beta>2$ Breaker has a rule that keeps $S_{ij}\le1-\eta(\beta)$ at all open pairs against every schedule in $G(\al_0)$;
+for $2<\beta\le2.01$ one can take $\eta=\min(.019,\,.87\,\zeta)$.\end{theorem}
+\textbf{Rule G.} For $u\in A$: $q_u=d_{uN}$, $w_u=F_{uN}$, $g_u=\max_{k\in A}F_{uk}$ ($k=u$ included), $\hw_u=\max(w_u,g_u)$. Fix $\lambda=.17$. $F_{NN}=1$ is never changed.
+\begin{itemize}\itemsep0pt
+\item Play $(u,v)$ with $u,v\in A$: all free claims on $u\times v$.
+\item Play $(u,N)$, $q_u<\lambda$ (phase 1): all free claims on $u\times N$.
+\item Play $(u,N)$, $q_u\ge\lambda$: lower the largest of the numbers $F_{uk}$, $k\in A\cup\{N\}$; if several are largest, all of them together. (Phase 2 while $g_u>w_u$, phase 3 from the moment $g_u\le w_u$.)
+\end{itemize}
+All free claims of a play $(u,\cdot)$ are at $u$; those of $(u,v)$ are at both ends. $F$ never grows, $\hw_u$ never grows, and in phase 3 always $w_u=\hw_u$, because $N$ then always belongs to the largest.
+By Lemma \ref{mono} it is enough to treat $2<\beta\le2.01$.
+
+\section{The two potentials}
+For $v\in A$ let $\hX_v=nq_v+\sum_{k\in A}m_kd_{vk}\hw_k$, and $\hX_N=\sum_{k\in A}m_kq_k\hw_k$.
+\begin{lemma}\label{pot} Under rule G, as long as {\rm(C1), (C4), (C5)} below apply, $U_v\le\frac\beta2\bigl((1-\hX_v)^2-\zeta^2\bigr)\le(1-\hX_v)^2$ for all $v\in A$ and for $v=N$. In particular $\hX_v\le1-\zeta$.\end{lemma}
+\begin{proof} At the start $U=1$, $\hX_N=0$: equality. When a type $u$ becomes active, $F_{uu}=1$, so $\hw_u=1$, $q_u=0$, $d_{uk}=q_k$: $\hX_u=\hX_N$, $U_u=U_N$, and the other $\hX$ do not change
+(the part $m_uq_v$ of $nq_v$ becomes $m_ud_{vu}\hw_u$). So we must show $-dU_v\ge\beta(1-\hX_v)\,d\hX_v$ for all plays. Plays away from $v$ only lower $U_v$ and the $\hw_k$. Note $T_v(r)\le\hX_v$ for every $r$, because $\Fb_{kr}\le\hw_k$ and $F_{Nr}\le1$.
+
+\emph{$v\in A$, play $(v,N)$ by $dq$.} $d\hX_v\le n\,dq$ and by \eqref{all} $-dU_v\ge\beta(1-T_v(N))n\,dq$.
+\emph{$v\in A$, play $(v,u)$, $u\in A$, by $dd$.} $d\hX_v\le\hw_um_u\,dd$ and $-dU_v\ge\beta(1-T_v(u))m_u\,dd$; $\hw_u\le1$.
+
+\emph{$v=N$, play $(u,N)$ by $dq$.} $d\hX_N\le m_u(\hw_u+q_u\hw_u')\,dq$. Forced claims at a vertex of $N$: $K_{NN}=\sum_{k\in A}m_kq_k^2$ grows by $2m_uq_udq$ and $K_{kN}$ by $m_ud_{uk}dq$; $\rho_{NN},\rho_{kN}>0$ by (C1). So
+forced claims lower $U_N$ by at least $\beta m_u\,dq\,(nq_u+T_u(N))$.
+\emph{Phase 1:} the free claims lower $U_N$ by $\beta(1-S_{uN})m_u\,dq$. Total at least $\beta m_u(1-T_N(u))dq\ge\beta(1-\hX_N)m_u\,dq$.
+\emph{Phase 2:} $T_u(N)\ge nq_u\ge z_0:=n_0\lambda$, so forced claims give $\ge2\beta m_uz_0\,dq$. Lowering all largest $F_{uk}$, $k\in A$, by $\delta$ costs at most $m_um(A)\delta$, so
+$\hw_u'\le-\beta(1-S_{uN})n/m(A)\le-R$ with $R=2(1-s)n_0/\al$, $s$ a bound of $S_{uN}$ in phases 1, 2. Enough: (C4) $2z_0\ge1-\lambda R$.
+\emph{Phase 3:} the part of the free claims on $u\times N$ is at least $\sigma=n_0r_0/(n_0r_0+\al)$, $r_0\le\rho_{uN}$. With $T=T_u(N)\ge z_0$, $x=T_N(u)\le\min(t,\hX_N)$ the total is at least
+$\beta m_udq\,(z_0+T+\sigma(1-T-x))\ge\beta m_udq\,(2z_0+\sigma(1-z_0-x))$. Needed: $\beta m_udq(1-x)\omega$, $\omega\ge w_u$. This is (C5), linear in $x$, checked at $x=0,t$.
+
+\emph{$v=N$, play inside $A$:} $q$ is unchanged, $\hw$ and $U_N$ do not grow.\end{proof}
+
+\section{The constants}
+Let $D$ bound $d_{uv}$ over active pairs ($u=v$ included), $t$ bound $T_N(u)$, and let phase 2 end before $q_u=l_2$. Put $a=\al D$ (so $\sum_{k\in A}m_kd_{uk}\le a$). All of the following holds up to the first time $\tau$ at which one of the three bounds fails.
+We use $\beta\ge2$ in rates and $\beta\le2.01$ in $\rho$. By Lemma \ref{pot}, $q_k\le1/n_0$.
+\begin{itemize}\itemsep1pt
+\item[(C1)] $\rho_{uN}\ge r_0:=1-2.01\,a/n_0>0$, $\rho_{NN}\ge1-2.01\,\al/n_0^2>0$.
+\item[(C2)] In phases 1, 2: $S_{uN}\le s:=l_2+a+t$ and $\hX_u\le q_u+a$; phase 2 lasts at most $\al/(2n_0(1-s))$ in $q$. So $l_2>\lambda+\al/(2n_0(1-s))$ suffices.
+In phase 1, $dw_u\le-2(1-q-a-t)dq$, so $w_u\le1-2q(1-a-t)+q^2$; $\omega$ is the value at $q=\lambda$, an upper bound of $w_u$ in phases 2 and 3.
+\item In phase 3, $n_0r_0\hw_u\le U_u$ gives $\hw_u=w_u\le\min\bigl(\omega,\ C(1-\hX_u)^2\bigr)$, $C=1/(n_0r_0)$.
+\item[(C3)] $T_N(u)=\sum_km_kq_k\Fb_{ku}\le\al\max_kq_k\hw_k\le\al\max\bigl(l_2,\ \max_Xn_0^{-1}X\min(\omega,C(1-X)^2)\bigr)<t$.
+\item[(C6)] $T_u(v)\le\min\bigl(\hX_u,\ nq_uw_v+a\hw_v\bigr)$. With the bounds above for the two phases this bounds $S_{uv}$ by a function of the states of $u$ and $v$. If the smaller of $\theta_u=1-\hX_u$, $\theta_v$ is $\theta=\theta_u\le.02$, then $u$ is in
+phase 3 and $S_{uv}\le\hX_u+(1+a)\hw_u\le1-\theta+(1+a)C\theta^2$, so $1-S_{uv}\ge c_1\theta$ with $c_1>0$. For $\theta\ge.02$ the grid gives $1-S_{uv}\ge.0198$.
+\item[(C7)] A play of $(u,v)$ by $dd$ lowers $F_{uv}$ by $\beta(1-S_{uv})\rho_{uv}^{-1}dd\ge2(1-S_{uv})dd$. Always $F_{uv}\le\min(\hw_u,\hw_v)$. Let $\mu(F)$ be the infimum of $1-S_{uv}$ over the states with $\min(\hw_u,\hw_v)\ge F$; by (C6)
+$\mu(F)\ge\min(\mathrm{const},c_1\sqrt{F/C})$. So from the value $F_0$ on, $d_{uv}$ grows by at most $E(F_0)=\int_0^{F_0}dF/(2\mu(F))<\infty$. When the later of $u,v$, say $v$, becomes active, $d_{uv}=q_u$ and $F_{uv}=w_u$ (or $d_{uv}=0$ if $u=v$ or both start together from $q=0$). So
+$d_{uv}\le\max\bigl(E(1),\ q+E(w)\bigr)$ over the states $(q,w)$ of $u$, and this must be $<D$.
+\end{itemize}
+\texttt{constants.py} verifies all of them with strict inequality for $\al=.075$, $\lambda=.17$, $D=1.7$, $t=.019$, $l_2=.24$. The quantities $d,q,F$ are continuous in time (at an activation the bounds hold by the last item), so no bound can fail first and $\tau=\infty$.
+
+\begin{proof}[Proof of Theorem \ref{G}] $S_{uv}\le1-\min(.0198,c_1\zeta)$, $c_1\ge.96$, by (C6) and Lemma \ref{pot}. $S_{uN}\le s\le.39$ in phases 1, 2; in phase 3, $T_N(u)\le\hw_u\al/n_0$, so $1-S_{uN}\ge\theta_u-(C\al/n_0)\theta_u^2\ge(1-.122)\theta_u\ge.87\zeta$.
+$S_{NN}\le2t$. For $\beta>2.01$ use Lemma \ref{mono}.\end{proof}
+\begin{remark} Why the potential uses $\hw$ and not the plain level: in phase 2 the claims of $u$ go to pairs inside $A$ and do not serve $N$. A vertex of $N$ is paid by the fall of the weight $\hw_u$ of its edges to $u$.\end{remark}
+\begin{remark} The size $\al_0$ comes from (C7) only. The same estimates, only sampled on a grid instead of bounded from the safe side, still close at $\al=.08$ and no longer at $.085$. Nothing suggests that this is a true limit of rule G (see NOTES.md).\end{remark}
+\end{document}

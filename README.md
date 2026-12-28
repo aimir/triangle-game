@@ -22,6 +22,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `prove_P/` | `D_proof.pdf`: the local Breaker is safe in the continuous model for q²/n ≥ 2, with a referee report. The other files there are unfinished work |
 | `excess/`, `hedge/`, `realgame/`, `vertexgame/` | More realistic models: a plan that beats the simple rule, repaired rules, one lemma about the real game, a failed idea. See items 11 to 14 |
 | `transfer2/` | A conditional theorem: what one would have to prove to get √2. See item 15 |
+| `smallcase/` | The smallest hard cases of the model, with proofs and searches. See item 16 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -73,6 +74,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 15. **From a game without chance to the real game** (`transfer2/transfer.pdf`). A conditional theorem: if Breaker wins a certain deterministic game for a given q²/n (statement (Q) there), he wins the real game
     for every larger q²/n and all large n. So √2 would follow from (Q) for all q²/n > 2. This does the two steps missing in item 13, but for a different and larger game with one state per vertex,
     not for the model of `realgame/`. (Q) is proved only for q²/n > 2.136, where the bound was known already. Written by one AI agent and re-derived by a second one, not checked by a person.
+16. **The smallest hard cases of the model** (`smallcase/`). In the model of `realgame/` (not in the real game) Breaker is proved to win for every q²/n > 2 in three cases: (a) Maker builds several stars at once
+    on one bulk, with any sizes, if Breaker knows which set is the bulk and the stars are never joined to each other; (b) Maker first plays inside a set of any size and then builds small stars; (c) any play at all, as long as
+    at least 92.5% of the vertices are treated alike and no edge is played among them. Case (c) includes the two simultaneous stars that beat the earlier rule. Large special sets are open: the rule of (c) itself fails when they have mass .8.
+    Written by one AI agent and re-derived by a second one, not checked by a person.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

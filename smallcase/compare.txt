@@ -1,0 +1,3 @@
+h 0.00500: 60 schedules, largest difference in W 0.02023, in F (open pairs) 0.01539
+h 0.00250: 60 schedules, largest difference in W 0.01737, in F (open pairs) 0.00614
+h 0.00125: 60 schedules, largest difference in W 0.00747, in F (open pairs) 0.00354

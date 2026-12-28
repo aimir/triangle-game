@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=2.3cm}
+\newtheorem{lemma}{Lemma}\newtheorem{theorem}{Theorem}\theoremstyle{definition}\newtheorem{remark}{Remark}
+\newcommand{\Fb}{\bar F}\newcommand{\fb}{\bar\varphi}\newcommand{\al}{\alpha}
+\title{Model P: stars of any masses on one bulk, and tiny stars after a set $H$}\author{}\date{}
+\begin{document}\maketitle
+\noindent Model, notation and the inequality
+\begin{equation}\label{all} -dU_v\ge\beta(1-T_v(r))\,dz\quad\text{if all free claims of the play $(v,r)$ are at $v$} \end{equation}
+are those of \texttt{smallactive.tex} ($W=F\rho$, $\rho_{ij}=[1-\beta K_{ij}]_+$, $\Fb=F\cdot1[\rho>0]$, $\zeta=\sqrt{1-2/\beta}$). Everything here is proved by hand for all $\beta>2$ directly.
+
+\section{Stars of any masses (case (a))}
+Bulk $B$, mass $b$; star types $i\in I$ with masses $m_i$, $\sum m_i=M=1-b$. Maker plays only pairs $i\times B$, in any order and mixture. Breaker is told which set is $B$ (Remark \ref{told}).
+Let $q_i=d_{iB}$, $x_i=bq_i$ (level), $w_i=F_{iB}$, $\varphi=F_{BB}$, $\fb=\Fb_{BB}$, $y=\sum m_iq_i$ (level of a bulk vertex), $T_i:=T_B(i)=\sum_jm_jq_j\Fb_{ij}\le y$. Since $d_{II}=d_{BB}=0$:
+\[K_{iB}=0,\ \rho_{iB}=1,\qquad \rho_{ij}=[1-\beta x_iq_j]_+,\qquad \rho_{BB}=[1-\beta\textstyle\sum m_jq_j^2]_+,\]
+\[S_{iB}=x_i\fb+T_i,\qquad S_{ij}=x_iw_j+x_jw_i,\qquad S_{BB}=2\textstyle\sum m_jq_jw_j .\]
+\begin{theorem}\label{A} For all masses and every $\beta>2$ Breaker keeps $S\le1-\min(.045,\zeta)$ at all open pairs.\end{theorem}
+\noindent Two rules are used: rule D$'$ if $b\le.335$, rule FF if $b\ge.335$.
+
+\subsection{Rule D$'$, $b\le.335$}
+Let $\mu=2-\sqrt2$. In a play $(i,B)$ a share $\mu$ of the free claims goes on $i\times B$ and $1-\mu$ on $B\times B$, as long as $B\times B$ is open. Afterwards all go on $i\times B$. (What does not fit in one place goes to the other.)
+Call the time while $B\times B$ is open stage 1. Write $dy=m_idq_i$.
+
+\emph{1. Stage 1 is short.} The open mass per bulk vertex $b\varphi\rho_{BB}$ falls by $2\beta(1-\mu)(1-S_{iB})dy$ (free) plus $2\beta x_i\varphi\,dy$ (forced), together $2\beta[(1-\mu)(1-T_i)+\mu x_i\varphi]dy\ge4(1-\mu)(1-y)dy$.
+So in stage 1 $b>2(1-\mu)(1-(1-y)^2)$, that is $1-y>Y$ where $Y^2:=1-\frac b{2(1-\mu)}$.
+
+\emph{2. $S_{iB}$ in stage 1.} $S_{iB}\le x_i+1-Y$ and $b\,dw_i=-\beta\mu(1-S_{iB})dx_i\le-2\mu(Y-x_i)dx_i$, so $b(1-w_i)\ge2\mu(Yx_i-x_i^2/2)$. Because
+\[Y^2-\tfrac b\mu=1-b\Bigl(\tfrac1\mu+\tfrac1{2(1-\mu)}\Bigr)=1-b\bigl(\tfrac32+\sqrt2\bigr)\ge.023,\]
+$i\times B$ is closed at the latest at $x_i=x^*:=Y-\sqrt{Y^2-b/\mu}$, and $S_{iB}\le1-\sqrt{Y^2-b/\mu}\le.85$ while it is open.
+
+\emph{3. $S_{iB}$ after stage 1.} All claims touch $B$, so for a vertex of $B$ \eqref{all} gives $-dU_B\ge\beta(1-T_i)dy\ge\beta(1-y)dy$, $U_B\le1-\beta y+\frac\beta2y^2$ and $y\le1-\zeta$. As $\fb=0$ now, $S_{iB}=T_i\le y\le1-\zeta$.
+
+\emph{4. A second bound for $y$.} Let $R=\sum m_jw_j$. In stage 1 $-dR=\beta\mu(1-S_{iB})dy\ge2\mu(1-y-x_i\fb)dy$ and $\int x_i\fb\,dy\le\frac b2\sum m_jq_j^2\le\frac b4$, because $\beta\sum m_jq_j^2\le1$ in stage 1. So at its end, with $y=y_1$, $1-y_1=Y_1\ge Y$: $R\le M-\mu(1-Y_1^2)+\frac{\mu b}2$.
+Afterwards $-dR=\beta(1-T_i)dy\ge2(1-y)dy$. Hence
+\[(1-y)^2\ge Y_1^2-R\ge b\bigl(1-\tfrac\mu2\bigr)-(1-\mu)(1-Y_1^2)\ge b\bigl(1-\tfrac\mu2\bigr)-\tfrac b2=\tfrac{b(1-\mu)}2=:r^2 .\]
+
+\emph{5. $S_{ij}$.} After stage 1 $b\,dw_i\le-2r\,dx_i$. In stage 1 $1-w_i\ge x_i/x^*$ (the function $Yx-x^2/2$ is concave and $1-w_i\ge1$ at $x^*$). So always $w_i\le1-x_i/\bar X$ with $\bar X=\max(x^*,\frac b{2r})$, and $x_i\le\bar X$ while $i\times B$ is open or $x_i$ can still grow. The function
+$x_i(1-x_j/\bar X)+x_j(1-x_i/\bar X)$ is linear in each variable, so its maximum on $[0,\bar X]^2$ is at a corner: $S_{ij}\le\bar X$. Here $\frac b{2r}=\sqrt{b/(2(1-\mu))}\le.64$ and $x^*\le.62$ (both grow with $b$).
+
+\emph{6. $S_{BB}$} matters in stage 1 only: $S_{BB}\le2y\le2(1-Y)\le.46$. \qed
+
+\subsection{Rule FF, $b\ge.335$}
+All free claims of a play $(i,B)$ go on the open pairs $i\times I$, in proportion to their open mass; when $i\times I$ is closed (star $i$ is \emph{finished}), on $i\times B$. No free claims in $B\times B$, so $\varphi=1$.
+Put $\theta_i=1-x_i$. All claims are at $i$ and $T_i(B)=x_i\fb\le x_i$, so $U_i\le1-\beta x_i+\frac\beta2x_i^2\le\theta_i^2$. In the same way, for an unfinished star the open mass of $i\times I$ is $U^I_i\le M-\beta x_i+\frac\beta2x_i^2\le\theta_i^2-b$: the free claims are $\beta(1-S_{iB})dx_i$, the forced ones on $i\times I$ are
+$\beta\sum_jm_jq_j\Fb_{ij}dx_i=\beta T_idx_i$. So an unfinished star has $\theta_i>\sqrt b$, $w_i=1$.
+
+\emph{1. $S_{ij}$.} If $i\times j$ is open, both are unfinished: $S_{ij}=x_i+x_j\le2(1-\sqrt b)\le.85$.
+
+\emph{2. $S_{iB}$, $i$ finished.} $T_i=0$, so $S_{iB}\le x_i\le1-\zeta$.
+
+\emph{3. $S_{iB}$, $i$ unfinished, $\rho_{BB}>0$.} Let $x=x_i$, $\theta=1-x$, $T=T_i$ and assume $S_{iB}=x+T\le1$ so far. From $\rho_{ij}=1-\beta x q_j$ on open pairs,
+\[\sum_jm_j\Fb_{ij}=U^I_i+\beta x T\le M-\beta x(1-\tfrac x2-T)\le M-2x(1-\tfrac x2-T)=\theta^2-b+2(1-\theta)T .\]
+By Cauchy--Schwarz, $\Fb\le1$ and $\beta\sum m_jq_j^2<1$: $T^2\le\frac12\sum_jm_j\Fb_{ij}$, so $p(T):=2T^2-2(1-\theta)T-(\theta^2-b)\le0$. Now $p(\theta)=3\theta^2-2\theta+b$; since $\theta\ge\sqrt b>\frac13$ this is at least $4b-2\sqrt b\ge.18$. As $p'\le4$ on $[0,1]$,
+$p(T)\le0$ forces $T\le\theta-.045$, i.e. $S_{iB}\le1-.045$. So $S_{iB}=1$ is never reached (all quantities are continuous).
+
+\emph{4. Attribution.} Give every closed unit of $I\times I$ to the star whose play closed it. By the count above star $j$ has got at least $c_j:=2x-x^2$ per unit of its mass, $x$ its present level, or its level $x^f_j$ when it was finished. The total mass of $I\times I$ is $M^2/2$, so
+$\sum_jm_jc_j\le M^2/2$, and $c_j\le M$.
+
+\emph{5. $S_{iB}$, $i$ unfinished, $\rho_{BB}=0$.} $S_{iB}=T_i\le\sum_{j\text{ unfinished}}m_jx_j/b$. For those $c_j\ge(1+\sqrt b)x_j$, so $S_{iB}\le\frac{M^2}{2b(1+\sqrt b)}\le.42$.
+
+\emph{6. $S_{BB}=\frac2b\sum m_jx_jw_j$.} After finishing, $b\,dw=-\beta(1-x\fb)dx$, so with $c=c_j$ always $x\ge x^f$ and
+\[x_jw_j\le \ell_x(c):=\tfrac xb\bigl(b-1+c+(1-x)^2\bigr),\qquad x=x_j,\ c\le c(x):=2x-x^2 .\]
+Let $X_0=1-\sqrt b$ and $G_0=\max_{0\le x\le1}\ell_x(0)$. As $c(x)\ge M$ for $x\ge X_0$ and $c(x)\ge(1+\sqrt b)x$ for $x\le X_0$, $G_0\le\max_xx(1-(1+\sqrt b)x/b)=\frac b{4(1+\sqrt b)}$ if $b<1/2$.
+Let first $b\le4/9$. \emph{Claim:} $\ell_x(c)\le G_0+(X_0-G_0)c/M$ for $0\le c\le\min(M,c(x))$. Both sides are linear in $c$, so look at the ends. $c=0$: definition of $G_0$. If $x\le X_0$, the other end is $c=c(x)$, $\ell_x=x$; the right side is concave in $x$, is $\ge0$ at $x=0$ and
+$=X_0$ at $x=X_0$, so it is $\ge x$. If $x>X_0\ge\frac13$, the other end is $c=M$, $\ell_x(M)=x(1-x)^2/b$, which decreases for $x\ge\frac13$ and is $X_0$ at $x=X_0$. This proves the claim. With item 4,
+\[S_{BB}\le\tfrac2b\Bigl(G_0M+\tfrac{X_0-G_0}M\cdot\tfrac{M^2}2\Bigr)=\tfrac Mb(X_0+G_0)\le\tfrac{1-b}b\Bigl(1-\sqrt b+\tfrac b{4(1+\sqrt b)}\Bigr)\le.942,\]
+decreasing in $b$, value at $b=.335$. Let now $b\ge4/9$. $w_j\le\min(1,(1-x_j)^2/b)$ gives $x_jw_j\le\max(X_0,\frac4{27b})\le\frac13$ and $S_{BB}\le\frac{2M}{3b}\le.84$. \qed
+
+\begin{remark} Both rules have room at $b=.335$: D$'$ works for $b<(\frac32+\sqrt2)^{-1}=.3431$, FF for $b\ge.325$. Outside its range FF really fails: at $b=.27$, $\beta=2.005$ the search finds $S_{BB}=1.13$.\end{remark}
+\begin{remark}\label{told} Breaker must know which side is the bulk. From the second star on he sees it. If only one pair $(X,Y)$ has been played so far and neither set is small, he cannot tell; the theorem does not cover a Maker who uses this. For total star mass $\le.075$ there is no such gap (\texttt{smallactive.tex}).\end{remark}
+\begin{remark} The simplest rule, all free claims of $(i,B)$ on $i\times B$, is not enough: at star mass $M=.5$, $\beta=2.005$ the search finds $S=1.13$ (threat at $i\times B$ coming from the other stars).\end{remark}
+
+\section{A set $H$ played inside first, then small stars (case (b))}
+$H$ has mass $h$, $B'=B\setminus H$ has mass $b$, star types $i\in I$ have total mass $M$, $h+b+M=1$. First Maker plays $H\times H$ (any amount), then pairs $i\times H$ and $i\times B'$ in any order and mixture.
+\begin{theorem}\label{B} For all $h,b_0>0$ with $h+b_0=1$ there are $M_0,\eta_0>0$, not depending on $\beta$, such that for $M\le M_0$, $b=b_0-M$ and every $\beta>2$ Breaker keeps $S\le1-\min(\eta_0,\zeta/2)$.\end{theorem}
+\textbf{Rule.} $H\times H$ plays: claims on $H\times H$. Plays of star $i$: claims on $i\times(\text{stars already played, $i$ included})$; when these are closed, on $i\times H$; when this is closed, on $i\times N$, where $N$ is $B'$ with the stars not yet played.
+
+\smallskip\noindent\emph{Step 1, $H\times H$.} Let $e=d_{HH}$, $f=F_{HH}$. $S_{HH}=2he\bar f$. While $S_{HH}\le\frac12$ we have $df\le-2\cdot\frac12de$, so $f\le1-e$ and $S_{HH}\le2he(1-e)\le\frac h2$. So $S_{HH}\le\frac12$ always, $f\le1-e$, $e\le1$. Also $\beta he^2\le1$, so $he\le\sqrt{h/2}<.71$.
+
+\smallskip\noindent\emph{Step 2, one star, $M\to0$.} Let $x_H=hd_{iH}$, $x_B=bd_{iN}$, $x=x_H+x_B$. Up to $O(M)$: $T_i(H)=:y_1=fx_H+x_B$, $T_i(N)=x$, $T_N(i)=0$, $T_H(i)=he\Fb_{iH}$, $\rho_{iH}=1-\beta ex_H$, $\rho_{iN}=1$.
+While $i\times H$ is open, its open mass falls by $\beta(1-T_i(H))dx_H$ in $(i,H)$ plays (free $\beta(1-S_{iH})$, forced $\beta T_H(i)$) and by $\beta(1-x)dx_B$ in $(i,N)$ plays. The sum of the integrals does not depend on the order: $h\Fb_{iH}(1-\beta ex_H)\le h-\frac\beta2C$,
+$C=2x-x^2+(1-f)x_H^2$. Hence $C<h$ while $i\times H$ is open, in particular $(1-x)^2>1-h$ and $S_{iN}\le x\le1-\sqrt{1-h}$. After that $S_{iN}\le x$ and $U_i\le1-\beta x+\frac\beta2x^2$ by \eqref{all}, so $x\le1-\zeta$.
+
+It remains to see that $S_{iH}=y_1+he\Fb_{iH}$ stays below 1. If $S_{iH}\ge1$ then $(1-y_1)(1-\beta ex_H)\le e(h-\frac\beta2C)$, or
+$1-y_1\le e\bigl[h-\frac\beta2\bigl(C-2x_H(1-y_1)\bigr)\bigr]$, and $C-2x_H(1-y_1)=2x_B-x_B^2+fx_H^2\ge0$. So $\beta=2$ is the worst case and
+\[\Delta:=1-fx_H-x_B-e\bigl[h-2x_B+x_B^2-fx_H^2\bigr]\le0 .\]
+But $\Delta>0$: if $e=0$ then $f=1$ and $\Delta=1-x\ge\sqrt{1-h}$. If $e>0$, $\Delta$ is concave in $\theta'=1-x_B\in[x_H,1]$, so look at the ends.
+At $\theta'=x_H$: $\Delta=(1-f)x_H(1-ex_H)+e(1-h)>0$, as $ex_H\le\frac12$ on open pairs. At $\theta'=1$: $\Delta=1-fx_H-e(1-fx_H^2)+e(1-h)$; for $f>0$, $\min_{0\le x\le1}\frac{1-fx}{1-fx^2}=\frac{1+\sqrt{1-f}}2\ge\frac{1+\sqrt e}2\ge e$
+because $1-f\ge e$ and $e\le1$; for $f=0$ it is $1-e\ge0$. So $\Delta\ge e(1-h)>0$.
+The set of states $(e,f,x_H,x_B)$ with $C\le h$, $f\le1-e$, $ex_H\le\frac12$, $x\le1$ is compact and $\Delta$ is continuous, so $\Delta\ge\delta(h)>0$, and there is $\eta_1(h)>0$ with $S_{iH}\le1-\eta_1$ while $i\times H$ is open.
+
+\smallskip\noindent\emph{Step 3, small $M$.} Constants in $O(\cdot)$ depend on $h,b_0$ only; all $d_{iH}\le1/h$, $d_{iN}\le 2/b_0$. Stars change $T_H(H),T_H(N),\rho_{HH},\rho_{HN},\rho_{NN},\rho_{iN}$ by $O(M)$, so $S_{HH}\le\frac12+O(M)$, $S_{HN}\le he+O(M)$, $S_{NN}=O(M)$.
+A star that has just started has $S_{iH}\le he+O(M)+x$, $S_{iN}\le x+O(M)$, so it gets free claims at rate $\ge.2\beta$ and has closed its pairs to the active stars when $x_i=O(M)$; from then on step 2 holds with errors $O(M)$ in $S_{iH}$, in the count of $i\times H$, and in $\rho_{iN}$,
+and $S_{iH}\le1-\eta_1/2$ for small $M$. Two things need care, because there the margin is only $\zeta$. Let $i$ be a star with $i\times H$ closed, $\theta=1-x_i$; again $U_i\le\theta^2$ by \eqref{all} ($T_i(r)\le x_i$ since stars have no density among themselves), so $w_i:=F_{iN}\le2\theta^2/b_0$ if $M_0$ is small.
+(i) $S_{iN}\le x_i+\sum_jm_jd_{jN}\Fb_{ij}$. Here $\Fb_{ij}>0$ only for stars $j$ started after $i$ had closed its pairs to the active ones, and then $\Fb_{ij}\le w_i^{\rm(start\ of\ }j)$, while $j$ itself has $x_j=O(M)$ as long as $i\times j$ is open. During the time in which $i\times j$ is open $i$ may be played too, and its claims do not go on $i\times j$ if $i$ is in the last stage. Therefore the rule is completed: \emph{in the last stage the claims of $i$ lower $F_{iN}$ and the $F_{ij}$ of the other stars together so that no $F_{ij}$ is larger than $F_{iN}$.} Then $\Fb_{ij}\le w_i\le2\theta^2/b_0$, all claims are still at $i$, and
+$S_{iN}\le1-\theta+O(M^2)\theta^2\le1-\theta/2$.
+(ii) $S_{ij}$ for such $i$ and a younger $j$ with $i\times j$ open: $T_i(j)\le x_i$, $T_j(i)=hd_{jH}\Fb_{Hi}+bd_{jN}\Fb_{Ni}\le x_jw_i=O(M)\theta^2$, so $S_{ij}\le1-\theta/2$. If $i\times H$ is still open, $x_i\le1-\sqrt{1-h}+O(M)$ and $x_j=O(M)$ or the roles are exchanged. With $\theta\ge\zeta$ the theorem follows.\qed
+
+\begin{remark} Not covered: plays inside $H$ after the first star play, and star centres taken out of $H$ (they start with density to $H$), unless $h+M\le.075$, where \texttt{smallactive.tex} covers everything.\end{remark}
+\end{document}

@@ -1,0 +1,19 @@
+// adversarial search over Maker schedules in the class of smallactive.tex: all types but the last have total mass <= al, no play inside the bulk.
+// args: beta K P rule h seed seconds al [lam] [mmin] [mode]    mode 0: all plays; 1: (a) stars on the bulk only (al = total star mass exactly, up to 1); value: largest S of an open pair at steps h, h/2, h/4 (minimum of the three)
+#include "psim.h"
+mt19937_64 E;db U(){return (E()>>11)*0x1p-53;}db Gs(){static normal_distribution<db>n;return n(E);}
+int K,Pn,rule_,mode=0;db beta_,al,lam_=.06,mmin=1e-3;struct Sch{vector<db>lm;vector<Play>p;db tot;};
+void masses(const Sch&c,db*m){db s=0,A=mode==1?al*1.:al*c.tot;for(int i=0;i<K-1;i++)s+=exp(c.lm[i]);for(int i=0;i<K-1;i++)m[i]=max(mmin,exp(c.lm[i])/s*A);if(mode>=2){int st=mode==2?K-2:2;for(int i=0;i<st;i++)m[i]=2*mmin;s=0;for(int i=st;i<K-1;i++)s+=exp(c.lm[i]);for(int i=st;i<K-1;i++)m[i]=max(mmin,exp(c.lm[i])/s*(A-2*mmin*st));}s=0;for(int i=0;i<K-1;i++)s+=m[i];if(s>al)for(int i=0;i<K-1;i++)m[i]*=al/s;s=0;for(int i=0;i<K-1;i++)s+=m[i];m[K-1]=1-s;}
+db ev(const Sch&c,db h,bool pr=false){db m[KM];masses(c,m);Sim s;s.init(K,beta_,m);s.rule=rule_;s.lam=lam_;s.mu=2-sqrt(2.);if(getenv("CLEAN"))s.clean=atof(getenv("CLEAN"));s.thr=mmin*.5;for(auto&p:c.p){s.play(p.A,p.B,p.amt,h);if(pr){printf(" play %x-%x %.4f maxS %.4f (%d,%d) lev",p.A,p.B,p.amt,s.maxS,s.wi,s.wj);for(int i=0;i<K;i++)printf(" %.3f",s.level(i));puts("");}}
+ if(pr){printf(" m");for(int i=0;i<K;i++)printf(" %.5f",m[i]);puts("");}return s.maxS;}
+// mode 2: H = type K-2 is played inside itself, the other types are stars raised on H, on the bulk or on both. mode 3: types 0,1 are stars, types 2..K-2 are hosts raised on the bulk;
+// stars are raised on hosts or on the bulk. In modes 2 and 3 the stars get mass 2*mmin each and H resp. the hosts the rest of al.
+Play rp(){Play p;int full=(1<<K)-1,blk=1<<(K-1);if(mode==2){int H=1<<(K-2);p.amt=U()<.3?1.2:U()*U();if(U()<.3){p.A=p.B=H;return p;}p.A=1<<(E()%(K-2));db u=U();p.B=u<.4?H:u<.8?blk:H|blk;return p;}
+ if(mode==3){p.amt=U()<.3?1.2:U()*U();if(U()<.4){p.A=(1+E()%((1<<(K-3))-1))<<2;p.B=blk;return p;}p.A=U()<.8?1<<(E()%2):3;p.B=U()<.25?blk:(1+E()%((1<<(K-3))-1))<<2;return p;}
+ if(mode==1){p.A=U()<.7?1<<(E()%(K-1)):1+E()%(blk-1);p.B=blk;}else{p.A=U()<.6?1<<(E()%(K-1)):1+E()%(blk-1);p.B=U()<.45?blk:U()<.5?1<<(E()%K):1+E()%full;}p.amt=U()<.3?1.2:U()*U();return p;}
+Sch rnd(){Sch c;for(int i=0;i<K-1;i++)c.lm.push_back(-U()*5);c.tot=U()<.7?1:U();for(int i=0;i<Pn;i++)c.p.push_back(rp());return c;}
+Sch mut(Sch c){int n=1+E()%3;while(n--){db u=U();int i=E()%c.p.size();if(u<.25)c.lm[E()%(K-1)]+=Gs()*(U()<.5?.1:1);else if(u<.3)c.tot=min(1.,c.tot*exp(.3*Gs()));else if(u<.65)c.p[i].amt=min(1.4,max(1e-4,c.p[i].amt*exp(Gs()*(U()<.5?.05:.6))));else if(u<.75){int j=E()%c.p.size();swap(c.p[i],c.p[j]);}else if(u<.93){Play q=rp();if(U()<.5)q.amt=c.p[i].amt;c.p[i]=q;}else c.p[i].amt=1e-4;}return c;}
+int main(int c,char**v){beta_=atof(v[1]);K=atoi(v[2]);Pn=atoi(v[3]);rule_=atoi(v[4]);db h=atof(v[5]);E.seed(atoi(v[6]));db sec=atof(v[7]);al=atof(v[8]);if(c>9)lam_=atof(v[9]);if(c>10)mmin=atof(v[10]);if(c>11)mode=atoi(v[11]);
+ auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<db>(chrono::steady_clock::now()-t0).count();};Sch B;db bv=-1;long ne=0;int rs=0;
+ while(el()<sec){Sch C;db cv=-1;for(int i=0;i<20;i++){Sch t=rnd();db e=ev(t,h);ne++;if(e>cv)cv=e,C=t;}cv=min(cv,min(ev(C,h/2),ev(C,h/4)));int fail=0;while(fail<500&&el()<sec){Sch t=mut(C);db e=ev(t,h);ne++;if(e>cv+1e-6){e=min(e,min(ev(t,h/2),ev(t,h/4)));ne+=2;}if(e>cv+1e-6)cv=e,C=t,fail=0;else fail++;if(cv>1.3)break;}rs++;if(cv>bv)bv=cv,B=C;if(bv>1.3)break;}
+ printf("beta %.4f K %d P %d rule %d al %.3f lam %.3f mmin %.4f mode %d seed %s: evals %ld restarts %d best S %.4f; h %.4f h/2 %.4f h/4 %.4f h/8 %.4f (star 1-zeta %.4f)\n",beta_,K,Pn,rule_,al,lam_,mmin,mode,v[6],ne,rs,bv,ev(B,h),ev(B,h/2),ev(B,h/4),ev(B,h/8),1-sqrt(max(0.,1-2/beta_)));ev(B,h/4,true);}

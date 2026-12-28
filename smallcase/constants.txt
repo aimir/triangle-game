@@ -1,0 +1,10 @@
+alpha 0.075 lam 0.170 D 1.700 t 0.0190 l2 0.240: a 0.1275 r0 0.7229 omega 0.7387 C 1.4954 s 0.3865 c1 0.966
+  C1 rho>0             margin 0.72295
+  C2 phase 2 ends      margin 0.00392
+  C3 t                 margin 0.00100
+  C4 N, phase 2        margin 1.88711
+  C5 N, phase 3        margin 0.33051
+  C6 1-S on the grid   margin 0.01987
+  C6 tail              margin 0.61250
+  C7 D                 margin 0.03707
+ALL OK
