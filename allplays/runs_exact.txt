@@ -67,3 +67,31 @@ h 0.005000 levels B 0.750 E 0.726 A 0.112 | F(B,0) 0.057 F(E,0) 0.000 U0 0.8720 
 h 0.002500 levels B 0.750 E 0.729 A 0.113 | F(B,0) 0.059 F(E,0) 0.000 U0 0.8721 || max S(0,1) 0.0878 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
 h 0.001250 levels B 0.750 E 0.730 A 0.113 | F(B,0) 0.060 F(E,0) 0.000 U0 0.8722 || max S(0,1) 0.0893 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
 h 0.000625 levels B 0.750 E 0.730 A 0.113 | F(B,0) 0.060 F(E,0) 0.000 U0 0.8724 || max S(0,1) 0.0900 at level 0.776, F(0,B1) 0.000 F(1,B1) 0.000 rho(0,A) 0.000; other pairs: before 0.750
+
+# climb sched_c4.txt 2.0001 4050 11 2700 .005 10  (temperature .006), then climb sched_c1.txt 2.0001 4050 12 2700 .005 13 (.006): 45 minutes each
+start 0.8137
+evals 653468 types 10 plays 18 best ratio 0.8143
+h 0.005000 S 0.8987 ratio 0.8143
+h 0.002500 S 0.8990 ratio 0.8149
+h 0.001250 S 0.8991 ratio 0.8151
+h 0.000625 S 0.8980 ratio 0.8134
+h 0.000313 S 0.8978 ratio 0.8131
+start 0.8128
+evals 291005 types 13 plays 18 best ratio 0.8135
+h 0.005000 S 0.8979 ratio 0.8135
+h 0.002500 S 0.8982 ratio 0.8141
+h 0.001250 S 0.8984 ratio 0.8143
+h 0.000625 S 0.8972 ratio 0.8125
+h 0.000313 S 0.8975 ratio 0.8130
+# peak sched_e1.txt
+max ratio 0.8130 after play 18, pair 0-0, S 0.8975 = T_u(w) 0.4488 + T_w(u) 0.4488, K_uw 0.500 F_uw 0.997
+0 m 0.0001 lev 0.456 U 0.295 g 0.296 | m*d_u 0.000 F_kw 0.000 R_kw 0.00 | m*d_w 0.000 F_ku 0.000 R_ku 0.00
+1 m 0.2091 lev 0.315 U 0.144 g 0.470 | m*d_u 0.234 F_kw 0.993 R_kw 0.73 | m*d_w 0.234 F_ku 0.993 R_ku 0.73
+2 m 0.1663 lev 0.541 U 0.000 g 0.211 | m*d_u 0.000 F_kw 0.000 R_kw 0.62 | m*d_w 0.000 F_ku 0.000 R_ku 0.62
+3 m 0.1382 lev 0.457 U 0.088 g 0.295 | m*d_u 0.151 F_kw 0.972 R_kw 0.72 | m*d_w 0.151 F_ku 0.972 R_ku 0.72
+4 m 0.2542 lev 0.533 U 0.000 g 0.218 | m*d_u 0.000 F_kw 0.000 R_kw 0.63 | m*d_w 0.000 F_ku 0.000 R_ku 0.63
+5 m 0.0658 lev 0.455 U 0.089 g 0.297 | m*d_u 0.071 F_kw 0.980 R_kw 0.72 | m*d_w 0.071 F_ku 0.980 R_ku 0.72
+6 m 0.0003 lev 0.578 U 0.000 g 0.178 | m*d_u 0.000 F_kw 0.000 R_kw 0.61 | m*d_w 0.000 F_ku 0.000 R_ku 0.61
+7 m 0.0180 lev 0.630 U 0.000 g 0.137 | m*d_u 0.000 F_kw 0.000 R_kw 0.08 | m*d_w 0.000 F_ku 0.000 R_ku 0.08
+8 m 0.1478 lev 0.538 U 0.000 g 0.214 | m*d_u 0.000 F_kw 0.000 R_kw 0.57 | m*d_w 0.000 F_ku 0.000 R_ku 0.57
+9 m 0.0001 lev 0.626 U 0.000 g 0.140 | m*d_u 0.000 F_kw 0.000 R_kw 0.08 | m*d_w 0.000 F_ku 0.000 R_ku 0.08
