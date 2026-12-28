@@ -1,0 +1,15 @@
+beta 2.050 n 4000000 mesh 0.0499: d1/q 1.000 open share left at u1 0.408, d2/q 0.494 MAKER WINS
+beta 2.050 n 4000000 mesh 0.0098: d1/q 1.000 open share left at u1 0.330, d2/q 0.421 MAKER WINS
+beta 2.050 n 4000000 mesh 0.0007: d1/q 1.000 open share left at u1 0.308, d2/q 0.408 MAKER WINS
+beta 2.300 n 4000000 mesh 0.0498: d1/q 1.000 open share left at u1 0.305, d2/q 0.421 MAKER WINS
+beta 2.300 n 4000000 mesh 0.0099: d1/q 1.000 open share left at u1 0.204, d2/q 0.366 MAKER WINS
+beta 2.300 n 4000000 mesh 0.0007: d1/q 1.000 open share left at u1 0.183, d2/q 0.351 MAKER WINS
+beta 2.600 n 4000000 mesh 0.0499: d1/q 1.000 open share left at u1 0.178, d2/q 0.362 MAKER WINS
+beta 2.600 n 4000000 mesh 0.0099: d1/q 1.000 open share left at u1 0.059, d2/q 0.314 MAKER WINS
+beta 2.600 n 4000000 mesh 0.0006: d1/q 1.000 open share left at u1 0.034, d2/q 0.302 MAKER WINS
+beta 2.750 n 4000000 mesh 0.0497: d1/q 1.000 open share left at u1 0.099, d2/q 0.348 MAKER WINS
+beta 2.750 n 4000000 mesh 0.0099: d1/q 0.895 open share left at u1 0.002, d2/q 0.294 u1 closed
+beta 2.750 n 4000000 mesh 0.0006: d1/q 0.823 open share left at u1 0.002, d2/q 0.282 u1 closed
+beta 3.000 n 4000000 mesh 0.0499: d1/q 1.000 open share left at u1 0.004, d2/q 0.309 MAKER WINS
+beta 3.000 n 4000000 mesh 0.0098: d1/q 0.700 open share left at u1 0.002, d2/q 0.265 u1 closed
+beta 3.000 n 4000000 mesh 0.0006: d1/q 0.665 open share left at u1 0.002, d2/q 0.255 u1 closed

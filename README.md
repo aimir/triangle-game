@@ -25,6 +25,7 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `smallcase/` | The smallest hard cases of the model, with proofs and searches. See item 16 |
 | `allplays/` | Rules against all plays in the model: one theorem, and a candidate rule that turned out to lose. See item 17 |
 | `attack/` | Searches for a Maker win against every Breaker answer, with controls. See item 18 |
+| `link/` | Real game: first theorems at √2 for restricted Makers, and why a model rule does not carry over directly. See item 19 |
 
 Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o local/bar local/bar.cpp`.
 
@@ -87,6 +88,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
 18. **Looking for a Maker win against every answer** (`attack/`). Undecided. In the model, at q²/n = 2.02, Maker makes one large play in small steps and may launch any of nine star attacks after each step; Breaker does not know which.
     For all 55 choices of the set sizes tried there is a Breaker answer that does as well as against a single star. That is numerical, for three large sets, one value of q²/n and one step size. The deterministic game of item 15 lets Maker
     make one vertex look more closed than it is; Breaker can bound the real threats there, so this is a gap in the argument and not a known Maker win, but it is not repaired yet.
+19. **First results at √2 in the real game, for restricted Makers** (`link/`). For every fixed q²/n > 2 and large n: (a) Maker has no triangle in the first c·n^1.5 turns, a constant share of the game, where c depends on
+    q²/n and goes to 0 at 2; (b) if all of Maker's edges touch a set of at most n/10 vertices that Breaker knows, Maker never gets a triangle. In (b) 2 cannot be lowered: below it a single star wins. The full
+    problem is (b) with the set of all vertices, so this does not improve 1.452. The tool is a lemma that lets Breaker spread his free claims in any prescribed way, for very many sets of pairs at once. It is also proved that the obvious way to carry a model rule over
+    to the real game (group vertices with a similar history, claim at random inside groups) fails below q²/n = 8/3. Written by one AI agent, checked line by line by a second one, not by a person.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

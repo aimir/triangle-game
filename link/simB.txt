@@ -1,0 +1,28 @@
+# simB N BETA |A|/N MAKER SEED OMEGA ; Breaker = strategy of Theorem B on a real board, omega chosen by hand (n is far below what the theorem needs)
+# Makers: 0 stars one after the other, 1 largest number of threats, 2 all of A evenly. beta 1.7 is the control: Maker must win
+beta 1.7
+MAKER exceeds q: thr 36 q 35 turn 36 deg 36 0
+MAKER exceeds q: thr 36 q 35 turn 50 deg 36 0
+MAKER exceeds q: thr 38 q 35 turn 2057 deg 39 3
+beta 2.1
+n 700 q 39 |A| 70 mode 0: no win, turns 1778, max threats/q 0.718, max degree in A/q 0.744
+n 700 q 39 |A| 70 mode 1: no win, turns 1737, max threats/q 0.718, max degree in A/q 0.744
+n 700 q 39 |A| 70 mode 2: no win, turns 1698, max threats/q 0.667, max degree in A/q 0.692
+beta 2.3
+n 700 q 41 |A| 70 mode 0: no win, turns 1623, max threats/q 0.634, max degree in A/q 0.659
+n 700 q 41 |A| 70 mode 1: no win, turns 1556, max threats/q 0.585, max degree in A/q 0.610
+n 700 q 41 |A| 70 mode 2: no win, turns 1601, max threats/q 0.585, max degree in A/q 0.634
+beta 2.6
+n 700 q 43 |A| 70 mode 0: no win, turns 1486, max threats/q 0.535, max degree in A/q 0.558
+n 700 q 43 |A| 70 mode 1: no win, turns 1452, max threats/q 0.535, max degree in A/q 0.558
+n 700 q 43 |A| 70 mode 2: no win, turns 1476, max threats/q 0.512, max degree in A/q 0.535
+larger sets than the theorem allows, beta 2.6
+n 500 q 37 |A| 150 mode 0: no win, turns 2593, max threats/q 0.514, max degree in A/q 0.622
+n 500 q 37 |A| 150 mode 1: no win, turns 2454, max threats/q 0.514, max degree in A/q 0.568
+n 500 q 37 |A| 150 mode 2: no win, turns 2500, max threats/q 0.459, max degree in A/q 0.595
+n 500 q 37 |A| 300 mode 0: no win, turns 4447, max threats/q 0.541, max degree in A/q 0.703
+n 500 q 37 |A| 300 mode 1: no win, turns 4224, max threats/q 0.595, max degree in A/q 0.568
+n 500 q 37 |A| 300 mode 2: no win, turns 3856, max threats/q 0.351, max degree in A/q 0.595
+n 500 q 37 |A| 500 mode 0: no win, turns 6165, max threats/q 0.514, max degree in A/q 0.892
+n 500 q 37 |A| 500 mode 1: no win, turns 5348, max threats/q 0.486, max degree in A/q 0.757
+n 500 q 37 |A| 500 mode 2: no win, turns 4333, max threats/q 0.351, max degree in A/q 0.595
