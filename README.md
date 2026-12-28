@@ -31,7 +31,9 @@ The previous bound was √(8/3) ≈ 1.633; the lower bound is √2 ≈ 1.414. Th
 | `credit/` | **Better reduction:** a finite model that gives Breaker credit for forced claims, and still implies the bound in the real game. See item 26 |
 | `starsafe/` | Why safety against every single star is not enough as a rule for Breaker. See item 27 |
 | `fullinfo/` | Late and coarse information costs Breaker nothing in a simple full-information game; but that game cannot give √2. See item 28 |
-| `memoryless/` | Work in progress: rules for Breaker that depend only on Maker's present edges, not on their order |
+| `memoryless/` | Rules for Breaker that depend only on Maker's present edges, not on their order: proved impossible below β = 2.03. See item 29 |
+| `aimed/` | Transfer theorem for rules with aimed claims of any kind. Not refereed yet. See item 30 |
+| `pairrule/` | The rule "answer the threats, then close pairs like the played one", and a criterion on the board that would give √2. See item 31 |
 | `hcheck/` | Independent referee of the reduction in `link3/`, and tests of its hypothesis. See item 25 |
 | `labels/` | Rules for the finite model of `link3/`: exact answer for one group of vertices, and a proof that several groups do better. See item 24 |
 | `rulem/` | A simple rule with a proof and exact limits, and wider searches against the candidate rule. See item 22 |
@@ -133,6 +135,10 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     It also brings the bound 1.452 into this setting. But proved as well: in this simple game Maker wins for β = 2.00001, so it cannot give √2, and neither can the method behind 1.452. Maker's plan uses two tiny stars. In the simple game a claim at a vertex falls on all its partners alike, so Breaker cannot close the few pairs between the two stars.
     So a rule for √2 must **aim**: it must close pairs between two heavily played vertices faster than other pairs. A second transfer theorem allows some aimed claims, but only of the opposite kind; for the kind that is needed the transfer is open, and the obstacle is described exactly.
     Written by one AI agent, re-derived by a second one without finding a gap, not checked by a person.
+29. **Breaker must use the order of the plays** (`memoryless/`). Proved: a symmetric rule that depends only on Maker's present edges cannot work below β = 2.030, whether or not forced claims are credited. A linear program agrees (infeasible at 2.03, feasible at 2.032). This closes a direction that had looked good for two large sets of vertices.
+30. **A transfer theorem for aimed claims** (`aimed/`). The obstacle named in item 28 is removed: a rule with aimed claims of any kind in a full-information game gives a bound for the real game. Written by one AI agent and **not yet checked by a second reader**. It gives no new bound, because no winning rule near β = 2 is known for that game.
+31. **The simplest rule, with credit** (`pairrule/`). Breaker answers the threats and closes pairs of the same kind as the played one; forced claims count as closed pairs. In the model with fixed groups the searches find no plan against it: at β = 2.02 and 2.004 the worst value stays at that of a single star, while the same search beats the rule at once if forced claims earn no credit.
+    Behind this seems to be one inequality for each pair of vertices: (number of vertices open to both) ≤ n − qS + S²/2, where S is the number of threats at the pair. Proved: if Breaker can keep it on the board for every β > 2, up to an error δn, then √2 follows. Not proved: that he can. In the model with groups it is only a numerical finding, and there the rule knows Maker's groups in advance, which Breaker does not in the real game.
 
 **Status of the proofs.** Theorems 1, 2 and 3 were written and refereed by AI agents. The referees found no gap; the remarks on theorem 3
 have been worked into the text. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

@@ -1,0 +1,36 @@
+# The pair rule with credit, and a pair criterion for the board
+
+Labels: PROVED (argument given here, checked by its author only), NUMERICAL, OPEN. Written by an AI agent. Nothing here proves sqrt 2.
+Units: beta = q^2/n, h(s) = s - s^2/2. O(a) = vertices y with ay unclaimed, N(a) = Maker neighbours of a.
+
+## 1. A criterion on the board (PROVED)
+For vertices a, b let W_ab = |O(a) & O(b)| and S_ab = |N(a) & O(b)| + |N(b) & O(a)|. If ab is open, S_ab is the number of threats after Maker claims ab.
+**Criterion.** Let beta > 2 and let delta > 0 be small in terms of beta. Suppose Breaker answers all threats and keeps, for all pairs with S_ab <= q,
+ (T) W_ab <= n - q S_ab + S_ab^2/2 + delta n.
+Then he never faces more than q threats, so Maker gets no triangle.
+Proof. W_ab >= 0 gives q S - S^2/2 <= (1+delta) n < q^2/2, so S stays away from q by at least a constant times q. S_ab starts at 0 and grows by at most 1 per turn, because Breaker's claims never raise it. So it never reaches q.
+So "(T) can be kept for every beta > 2" would prove sqrt 2. Whether it can is OPEN.
+
+## 2. Accounting for one pair (PROVED)
+Scale lengths by q and numbers of vertices by q^2. Let U_ab = 1/beta - W_ab, x_a = |N(a)|, S = S_ab. (T) without the error says U >= h(S).
+**Lemma.** Suppose that (i) U >= h(x_a) and U >= h(x_b) always, and (ii) whenever a play at a raises S by dS, U grows by at least (1-x_a) dS, and the same for b. Then U >= h(S) as long as S <= 1.
+Proof. If S <= max(x_a,x_b), use (i). If S >= max(x_a,x_b), a play at a changes U - h(S) by at least ((1-x_a) - (1-S)) dS >= 0.
+(i) is the star inequality. It holds if all q claims after a play at a, forced ones included, are worth their full number in the row of a (see 3).
+(ii) is the problem: a forced claim aj does not lower W_ab if j is already closed to b.
+
+## 3. The pair rule in the model with fixed groups
+Groups with masses m_i, Maker densities D_ij, H_ij = share of pairs that are still open. A play of ab by dD closes, by threats, H_kb at the rate beta m_a D_ak H_kb and H_ka at the rate beta m_b D_bk H_ka. The other beta (1-S_ab) dD claims all go to the pair ab (S = DH + HD).
+* PROVED: w_a = sum m_k H_ak <= 1 - beta h(x_a) for every group. A play of ab by dD closes in the row of a: beta m_b dD (1 - S_ab + Q_ba) = beta m_b dD (1 - Q_ab), and Q_ab = sum m_k D_ak H_kb <= x_a. All other effects only close more.
+* NUMERICAL: (T) in the form W_ab <= 1 - beta h(S_ab), for all pairs of groups. search.cpp looks for the largest violation (OBJ=1 open pairs, OBJ=2 all pairs): about 1.8 million plans with up to 6 groups at beta 2.02 and 2.2. What is found at step .01 is at most .0092 and is 0.0000 at step .0005; equality only at untouched pairs.
+* NUMERICAL: largest S found at an open pair: .8996 at beta 2.02 (up to 9 groups) and .9491 at beta 2.004. A single star forces .9005 and .9553. The winning condition of ../credit (forced claims not counted in S) gives the same values.
+* Controls: beta 1.9 is lost (S > 1), as it must be. Without any credit (MODE 2) the same search beats the rule at beta 2.02 after 2114 plans.
+* plan_hand.txt: a plan made to break (ii) (two tiny stars on vertices that are loaded on a common set). Slack .0275 is left at the pair of the two stars.
+* PROVED for two tiny stars a, b on untouched vertices: (T). (ii) holds there, because all threats at a lie at the partner.
+* OPEN: a proof of (T) for the pair rule in general.
+
+## 4. Why this is not yet a strategy for K_n
+The rule knows the groups before Maker has shown them. If a plays one untouched vertex k, the rule closes a only to the group of k. On the board all untouched vertices look alike, and Maker can choose the groups later.
+A direct try: weights that grow fast with the violation of (T), and Breaker claims the open pairs with the largest total weight. This pays for both ends of a play, because a claim xy also counts at both ends. By the lemma it works except for the loss in (ii).
+HEURISTIC danger: vertices k in many small clusters, each cluster joined to its own small set J. If b has closed J, a play of a at another k of the same cluster forces claims into J, which is worthless for the pair ab. Breaker must notice such clusters and close them early. There are enough claims for that; a rule that does it, with proof, is what is missing.
+
+Usage: g++ -O3 -march=native -o search search.cpp; OBJ=1 ./search beta mode seconds seed groups out.txt; replay: OBJ=2 ./search beta mode 0 plan.txt

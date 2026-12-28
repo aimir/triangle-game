@@ -1,6 +1,21 @@
 # A rule without memory: F = F*(D)
 
-WORK IN PROGRESS. Nothing here is a proof, and nothing here is about the real game directly. Labels: PROVED (short argument given), NUMERICAL, HEURISTIC.
+CLOSED: such a rule cannot reach beta = 2, see the next section. The rest is kept as a record. Labels: PROVED (short argument given), NUMERICAL, HEURISTIC.
+
+## Theorem: no symmetric rule without memory below beta = 2.03 (PROVED, checked by its author only)
+Setting: types of equal, arbitrarily small mass. F = F*(D) is the share of open pairs. Assume
+ (1) F*(0) = 1, 0 <= F* <= 1, F* does not increase in any density; F* is symmetric: renaming the types renames F*;
+ (2) every play costs at most beta in total (forced claims included, so models with and without credit are both covered); a play of a star vertex a that has only a star, at level x, closes at most beta (1-x) in the row of a;
+ (3) Maker wins if S > 1 at an open pair.
+**Then beta >= 2 + 1/(16 beta), so beta > 2.030.**
+Proof (errors that vanish with the masses are left out). Let w be the open mass in the row of a, x its level.
+ (a) If only a has been played: 1 - beta x + beta x^2/2 <= w <= (beta/2)(1-x)^2. The left side is (2). If the right side fails, Maker goes on with the star at a until x > 1, and by (2) an open pair is left.
+ (b) By (1), w <= (beta/2)(1-x_a)^2 holds for every a in every position D, since row a alone gives at least as much.
+ (c) Let T have mass t. Star at a with density y on T only: let A = F on T and C = F on the rest. Density y on everything gives 1 - beta y + beta y^2/2 at least, so by (1) A is at least that. With the right side of (a): C <= 1 + (beta-2)/(2(1-t)) - (beta/2) t y^2.
+ (d) Now play all of T x T to density y < 1/beta (possible: by symmetry all these pairs close together, and not before y = 1/beta). Let G be the closed share of T x T and g the closed share of T x rest. By (1) and (c): g >= (beta/2) t y^2 - (beta-2)/(2(1-t)). By (b): t G + (1-t) g >= beta t y - (beta/2) t^2 y^2 - (beta-2)/2. By (2): t G + 2(1-t) g <= beta t y.
+ The last two give (1-t) g <= (beta/2) t^2 y^2 + (beta-2)/2. With the first: (beta/2) t y^2 (1-2t) <= beta - 2. Take t = 1/4 and y -> 1/beta.
+NUMERICAL check: nomem.py (linear program with (1), (a) and the budget on a grid) is infeasible at beta 2.00 to 2.03 and feasible from 2.032 on.
+So Breaker's rule for sqrt 2 must use the order of the plays. The solutions for two large types below do not contradict this: they have no small types. The network fits (net.py) were stopped for this reason, without a result.
 
 ## Idea
 Model P0 (no credit for forced claims): types with masses m_i, Maker densities d_ij, F_ij = share of pairs that Breaker has not claimed, S_ij = sum_k m_k (d_ik F_kj + d_jk F_ki); a play of an open pair by dd gives beta (1-S_ij) m_i m_j dd claims.
@@ -31,8 +46,8 @@ Controls: one tiny type (mass .01, two2.py, 12 steps): no solution at beta 1.90,
 Weak point: two types only. Maker cannot split a type into parts with different histories, and the known plans that beat simple rules use three to six types.
 A first version (two.py, not kept) charged each step at its worst moment and failed even in the star case; its values are void.
 
-## Any number of types (net.py) NUMERICAL, running
-(2) is a local condition, so it can be tested at random reachable D for many types, tiny ones included (stars are then covered). net.py fits a monotone network to it. Results will be added here.
+## Any number of types (net.py) stopped
+(2) is a local condition, so it can be tested at random reachable D for many types, tiny ones included (stars are then covered). net.py fits a monotone network to it. Stopped without a result, see the theorem.
 
 ## What fullinfo/ says about the shape of F*
 fullinfo.tex, Theorem `low`: if claims at a vertex fall on all its partners alike, Maker wins for beta slightly above 2. So F* must close pairs between two loaded types faster than a product a_i a_j would. This is a test for every candidate: ln F(x,x') - ln F(x,0) - ln F(0,x') must be negative for large x, x'.

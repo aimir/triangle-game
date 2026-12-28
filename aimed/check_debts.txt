@@ -1,0 +1,7 @@
+debts n=1000 random: largest 0.0221, bound 1864.08
+debts n=1000 greedy: largest 0.0000, bound 1864.08
+debts n=1000 cup: largest 0.0609, bound 1864.08
+debts n=10000 random: largest 0.0068, bound 608.40
+debts n=10000 greedy: largest 0.0000, bound 608.40
+debts n=10000 cup: largest 0.0200, bound 608.40
+jars n=10000: largest 1.8, bound 32600
