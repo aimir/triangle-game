@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\br}[1]{\langle #1\rangle}\newcommand{\dd}{\,\mathrm{d}}\newcommand{\one}{\mathbf 1}
+\newcommand{\ka}{\kappa}\newcommand{\eb}{\bar e}\newcommand{\G}{\mathcal G}
+\newcommand{\eps}{\varepsilon}\newcommand{\ea}{e_{\mathrm{area}}}
+\title{Part I with errors and without surplus}\author{}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+\noindent\emph{This text was written by AI agents. No person has checked it yet. It is used in} \texttt{upper38.tex}.
+
+\noindent This note is about Part I of \texttt{polyrate/sqrt2\_poly.tex}. We call that text [P] and use its notation: rows $a,b$ of levels $x\ge y$, $w=1-x$, last states $(p,f)$ and $(p',f')$, $S=\br{p,f'}+\br{p',f}$, $h(x)=\frac12x(1-x)$. References like (R2), Lemma A:few, Proposition A:cert are to [P].
+
+[P] proves $1-S\ge\max(h(x),h(y))+\delta$ if $\beta>2$, and it needs all errors to be smaller than $\delta$, everywhere. Here $\beta=2$ and errors are allowed. The results are:
+\begin{itemize}
+\item The gain is of order $w$, not $w^2$ (Theorems \ref{corner} and \ref{all}). The function $h$ need not be changed for this.
+\item Near the corner the proof uses six inequalities between averages. Four of them may be wrong by a small constant times $y$, and none is needed for $y\le\frac w4$. The other two are about the open pairs at the one vertex $a$, whose share is about $w^2$. Their errors together may be as large as $\frac14w^2$ plus the share of the surplus (Theorem \ref{corner}).
+\item On the board these inequalities follow from eight tests (Section \ref{board}).
+\item In the middle region a constant error is allowed (Theorem \ref{all}).
+\item The square roots in Facts 2 and 3 do no harm. The bottleneck is the count at a single vertex. Maker can force an error of $cq^{4/3}$ pairs there, and only waste can make up for it (Section \ref{limits}).
+\item For the papers with a surplus there is a side result: the term $\frac{\zeta^2}2$ in the $\delta$ of Theorem A:main is not necessary (Section \ref{side}).
+\end{itemize}
+Everything called theorem, proposition, lemma or corollary is proved here, given [P] and the lemma in \texttt{discrepancy.tex}. Whatever is only heuristic is marked as such.
+
+\section{The corner}\label{sec:corner}
+Let $\Omega$ be a finite set with masses of sum $1$. The vertex $a$ has the level $x=1-w\le1$ and plays with partners $k(t)$, $0\le t\le x$. The vertex $b$ has the level $y\le x$ and partners $k'(t)$, $0\le t\le y$. So $\br{p,\psi}=\int_0^x\psi(k(t))\dd t$ and $\br{p',\psi}=\int_0^y\psi(k'(t))\dd t$. Let $f,f':\Omega\to[0,1]$ and
+\[\varphi=1-f' .\]
+This is the closed part of the row of $b$. As $\br p=1-w$, we have exactly
+\begin{equation}\label{start}1-S=w+\br{p,\varphi}-\br{p',f}.\end{equation}
+In words: $a$ has $wq$ plays left; Maker loses the neighbours of $a$ whose pair with $b$ is closed; and he gains the neighbours of $b$ whose pair with $a$ is still open.
+
+Let $r,c\ge0$ be functions on $\Omega$ (the free and the forced claims at $a$) and $\Delta\ge0$ a number (the waste at $a$). Let $\ka=10^{-3}$. All errors $e_\bullet$ below are numbers $\ge0$, and $z\ge0$ is a number, too. We use the following inequalities.
+\begin{align}
+&\br f\le w^2-\Delta+\ea&&\text{(open pairs at $a$)}\tag{H1}\\
+&\Delta\le w^2+e_2,\quad \br{r+c,\varphi}\ge\br\varphi-(w^2-\Delta)-e_2&&\text{($a$ is almost closed)}\tag{H2}\\
+&\br{r,\varphi}\le2(1+\ka)\br{p,\varphi}+e_3&&\text{(a free claim costs half a play)}\tag{H3}\\
+&\br{c,\varphi}\le\sqrt{28\br\varphi(\Delta+e_4)}+e_4'&&\text{(hits cost waste)}\tag{H4}\\
+&\br\varphi\ge2y-y^2-e_5&&\text{(closed pairs at $b$)}\tag{H5}\\
+&\br f\ge z+(1-\ka)\int_0^yt(1-t)f(k'(t))\dd t-e_6&&\text{(room for the plays of $b$)}\tag{H6}
+\end{align}
+The number $z$ is the mass of a part of $\Omega$ that is always open at $a$ and in which $b$ never plays. On the board it will be the share of the surplus. One can always take $z=0$.
+
+\begin{theorem}\label{corner} Let $w,y\le\frac1{100}$, or $y\le\frac9{10}$ and $w\le\frac y{10}$. Assume
+\begin{equation}\label{sizes}e_2,e_4\le10^{-6}y,\qquad e_3,e_4'\le10^{-3}y,\qquad e_5\le3\cdot10^{-3}y,\qquad \ea+e_6\le\tfrac14w^2+z .\end{equation}
+Then
+\[1-S\ \ge\ \max\big(h(x),h(y)\big)+\tfrac1{60}\max(w,y)\]
+in each of the following cases.
+\begin{itemize}
+\item[(i)] $y\le\frac w4$. Here nothing else is needed.
+\item[(ii)] $\frac w4\le y\le w$, and \textup{(H2)--(H5)} hold. Here nothing is assumed about $\ea$ and $e_6$.
+\item[(iii)] $y\ge w$, and \textup{(H1)--(H6)} hold.
+\item[(iv)] $y\ge w$, $w\le5\cdot10^{-6}$, and \textup{(H2)--(H6)} hold, and instead of \textup{(H1)} only
+\begin{equation}\tag{H1$'$}\br f\le w^2+\ea .\end{equation}
+\end{itemize}\end{theorem}
+\begin{proof} We have $h(x)=\frac w2(1-w)\le\frac w2$ and $h(y)=\frac y2-\frac{y^2}2$.
+
+\emph{(i)} $S\le\br p+\br{p'}=1-w+y$, so $1-S\ge\frac34w$, and $h(x),h(y)\le\frac w2$.
+
+\emph{The loss.} Let $y\ge\frac w4$, $D=\Delta+e_4\le w^2+e_2+e_4$ and $Y_0=2y-y^2-e_5$. The function $Y\mapsto Y-\sqrt{28YD}$ is nondecreasing for $Y\ge7D$. This is so for $Y\ge Y_0$: if $w,y\le\frac1{100}$, then $w^2\le.04y$, $7D\le.29y$ and $Y_0\ge1.9y$; if $w\le\frac y{10}$ and $y\le\frac9{10}$, then $w^2\le.009y$, $7D\le.07y$ and $Y_0\ge1.09y$. By (H2), (H4), (H5), and as $Y_0\le2y$,
+\[\br{r,\varphi}\ge\br\varphi-\sqrt{28\br\varphi D}-(w^2-\Delta)-e_2-e_4'\ \ge\ 2y-y^2-w^2-\sqrt{56yD}-e_2-e_4'-e_5 .\]
+Let $Q$ be the right side minus $e_3$; so $Q\le2y$. By (H3) $2\br{p,\varphi}\ge Q/(1+\ka)\ge Q-2\ka y$ (this is trivial for $Q<0$). Moreover $\sqrt{14yD}\le\sqrt{14y\Delta_1}+\sqrt{14ye_2}+\sqrt{14ye_4}$ with $\Delta_1=\min(\Delta,w^2)$. All error terms together are at most
+\[\tfrac12(e_2+e_3+e_4'+e_5)+\ka y+2\sqrt{14\cdot10^{-6}}\,y\ \le\ .011\,y .\]
+So \eqref{start} gives
+\begin{equation}\label{main}1-S\ \ge\ w+y-\tfrac12(y^2+w^2)-.011y-\sqrt{14y\Delta_1}-I,\qquad I=\br{p',f},\quad0\le\Delta_1\le w^2 .\end{equation}
+
+\emph{(ii)} Use $I\le\br{p'}=y$, $\Delta_1\le w^2$ and $\sqrt{14y}\le\sqrt{.14}<.3742$. Then $1-S\ge w(1-.01-.011-.3742)>.6w$, and $h(x),h(y)\le\frac w2$.
+
+\emph{The gain, for $y\ge w$.} Now $h(x)\le h(y)$, because $w\le\min(y,1-y)$. Let $\phi(t)=f(k'(t))$, so $0\le\phi\le1$ and $\int_0^y\phi=I$. As in Lemma A:few write $t(1-t)=(1-y)t+t(y-t)$. The integral $\int t\phi$ is smallest if $\phi=\one_{[0,I]}$, and $\int t(y-t)\phi$ is smallest if $\phi$ is the indicator of the first and the last $\frac I2$ of $[0,y]$. This gives $\int_0^yt(1-t)\phi\dd t\ge\frac12(1-\frac23y)I^2$. By (H6) and (H1) $\ \frac1\lambda I^2\le\br f-z+e_6\le w^2-\Delta+\ea+e_6-z$ with the $\lambda$ below, so \eqref{sizes} gives
+\begin{equation}\label{gain}I\le y,\qquad I^2\ \le\ \lambda\big(\tfrac54w^2-\Delta_1\big),\qquad\lambda=\frac2{(1-\ka)(1-\frac23y)} .\end{equation}
+
+\emph{(iii), $w\le y\le2.8w$, $y\le\frac1{100}$.} Here $\lambda<2.0155$, so $\Delta_1\le1.25w^2-I^2/2.0155$. For $\sigma=.526$ we have $\sqrt{\Delta_1}\le\frac{\Delta_1}{2\sigma w}+\frac{\sigma w}2$. Hence
+\[.3742\sqrt{\Delta_1}+I\ \le\ .5431\,w+I-.1764\,\frac{I^2}w .\]
+The right side increases with $I$ as long as $I\le2.8w$. So we may write $y$ for $I$, and \eqref{main} gives
+\[1-S-h(y)\ \ge\ .4569\,w-.51\,y+.1764\,\frac{y^2}w-.011y\ \ge\ .088\,w-.0308\,w=.0572\,w\ \ge\ .02\,y ,\]
+because the minimum of $.4569-.51s+.1764s^2$ is larger than $.088$.
+
+\emph{(iii), $y\ge2.8w$, $y\le\frac1{100}$.} By \eqref{gain} and the Cauchy--Schwarz inequality $\sqrt{14y\Delta_1}+I\le\sqrt{.14+2.0155}\cdot\sqrt{1.25}\,w<1.6415\,w$. So $1-S-h(y)\ge.48y-.6415w\ge.25y$.
+
+\emph{(iii), $w\le\frac y{10}$, $y\le\frac9{10}$.} Now $14y+\lambda\le12.6+5.006$ and $\sqrt{17.606}\cdot\sqrt{1.25}<4.692$. So $1-S-h(y)\ge.489y-w(3.692+\frac w2)\ge(.489-.374)y>.1y$.
+
+\emph{(iv)} With (H1$'$) we get in the same way $I^2\le\frac54\lambda w^2$, without $\Delta_1$. As $w\le5\cdot10^{-6}$, we have $y\le10^{-4}$ or $y\ge20w$. If $y\ge20w$, then $\sqrt{14y\Delta_1}+I\le(3.55+2.502)w$, and $1-S-h(y)\ge.489y-\frac{w^2}2-5.052w\ge.23y$. If $y\le10^{-4}$, then $\sqrt{14y\Delta_1}\le.0375w$ and $I\le\min(y,1.583w)$. For $y\le1.583w$ we get $1-S-h(y)\ge.9624w-.511y\ge.15w\ge.09y$. For $y\ge1.583w$ we get $.489y+(.9624-1.583)w\ge.09y$.\end{proof}
+
+\begin{remark} \emph{Order $w$ is the truth.} In [P] the gain near the corner is only $w^2/2$. This comes from the case $y\le\frac w2$ there, where $S\le x+y$ is used up to $y=\frac w2$. If one stops at $y=\frac w4$, the loss term takes over and the gain is linear. No other function $h$, such as $(\frac12-\eta)x(1-x)$, is necessary, so the table of [P] can stay as it is. More than order $w$ is impossible: for the star $1-S=w$.
+
+\emph{Order $w^2$ is necessary for the area.} Let $z=0$. If $\br f\ge2w^2(1+\eps')$ with a fixed $\eps'>0$, and nothing else is known, then $I=y$ is possible for $y=2w(1+\eps'/3)$. The loss is then only known to be about $y$, so $1-S\approx w$, which is less than $h(y)\approx\frac y2$. Numerically the six inequalities stop being sufficient for some $\ea$ between $\frac12w^2$ and $w^2$ (Section \ref{num}). There is also a direct reason: a star at $a$ from level $1-w$ on gives Breaker $w^2q^2/2$ claims at $a$, and if more pairs are open there, he needs waste or a larger $q$.\end{remark}
+
+\section{The same on the board}\label{board}
+\subsection{Notation}
+Let $q^2\ge2n$. We look at an open pair $ab$ of levels $y\le x\le1$ at some time. We assume that in every earlier turn Breaker answered all threats, that he made $f=q(1-S)$ free claims in this turn (and perhaps other claims), and that $1-S\ge\max(h,h)$ for the levels of the two ends at that moment. This is the induction hypothesis of [P].
+
+Let $\Omega=V\cup\{o\}$. A vertex has the mass $2/q^2$, and $o$ has the rest, $\zeta^2=1-2n/q^2$. So $e$ in the inequalities of Section \ref{sec:corner} means $e\,q^2/2\approx e\,n$ pairs. Let $N,O,F,C$ be the sets of Maker neighbours, open partners, free claims and closed partners, $C(b)=V\setminus O(b)$. Put $f=\one_{O(a)}$ and $f(o)=1$, $p=\frac q2\one_{N(a)}$, $r=\one_{F(a)}$, and let $c$ be the indicator of the $j$ such that $aj$ was closed as an answer to a play at $a$. The same for $b$. Then $\br p=|N(a)|/q=x$, and $S$ is the true number of threats divided by $q$. So $\varphi=\one_{C(b)}$.
+
+Let $k_0,k_1,\dots,k_{m-1}$ be the partners of $a$ in the order of the plays, $m=xq$. The index $i$ at $N_i,O_i,F_i$ means: before the play $ak_i$. Let $f_i$ be the number of free claims in this turn, so $f_i=q-|N_i(a)\cap O_i(k_i)|-|N_i(k_i)\cap O_i(a)|$. The \emph{waste} of the play is $i-|N_i(a)\cap O_i(k_i)|$, the number of pairs $k_ik_{i'}$, $i'<i$, that were closed before. The level interval of the play is $[\frac iq,\frac{i+1}q)$, and with $A_t=|N_i(a)\cap O_i(k_i)|/q$ there,
+\[\Delta=\int_0^x2(t-A_t)\dd t\ \ge\ \frac2{q^2}\,(\text{total waste at $a$}).\]
+The \emph{debts} of $a$ are the numbers of claims that are missing at $a$:
+\[\mathrm{debt}(a)=\sum_{i<m}\big(q-|N_i(a)\cap O_i(k_i)|\big)-\#\{\text{Breaker's claims at }a\},\qquad\mathrm{debt}_{\mathrm{free}}(a)=\sum_{i<m}f_i-|F(a)|.\]
+As the claims at $a$ contain the free ones and the $\sum_i|N_i(k_i)\cap O_i(a)|$ answers, $\mathrm{debt}(a)\le\mathrm{debt}_{\mathrm{free}}(a)$.
+
+For a partner $k_i$ let
+\begin{equation}\label{Ei}E_i(j)=\frac q{2\max\big(f,\,q\,h(s)\big)}\quad\text{if }j\in F_i(k_i),\qquad E_i(j)=0\quad\text{otherwise.}\end{equation}
+Here $f$ is the number of free claims in the turn in which $k_ij$ was claimed, and $s$ is the level of $k_i$ just before this turn. For $0<s<1$ this is $\min\big(\frac q{2f},\frac1{s(1-s)}\big)$. The $E_i$ are the dense graph that should look like Maker's edges at $k_i$.
+
+The maximum is necessary, because the free claims of a turn may lie anywhere on the board. The induction hypothesis gives $f\ge q\,h$ only for the levels of the two vertices that Maker has just played. If $k_i$ is not one of them, $f$ may be much smaller than $q\,h(s)$, and with the weight $\frac q{2f}$ the claim would count too much (see the example after Lemma \ref{pay}). If $k_i$ is one of them, then $f\ge q\,h(s)$ and nothing is cut. So every play at $k_i$ should contribute $f\cdot\frac2{q^2}\cdot\frac q{2f}=\frac1q$ to $\br{E_i}$.
+
+\subsection{The tests}\label{tests}
+Let $\ka=10^{-3}$ again. The numbers $e_\bullet\ge0$ are the additive errors, in units of $q^2/2$ pairs.
+\begin{itemize}
+\item[(T1)] $\mathrm{debt}(a)\le\ea\,\frac{q^2}2$.
+\item[(T1$'$)] (instead of (T1), for $w\le5\cdot10^{-6}$) $\ |O(a)|\le(w^2+\ea-\zeta^2)\frac{q^2}2$.
+\item[(T2)] $\mathrm{debt}_{\mathrm{free}}(a)\le e_2\,\frac{q^2}2$.
+\item[(T3)] $|F(a)\cap C(b)|\le(1+\ka)\sum_{i:\,k_i\in C(b)}f_i+e_3\,\frac{q^2}2$.
+\item[(T4)] $\mathrm{debt}(b)\le e_5\,\frac{q^2}2$.
+\item[(T5)] $|F(b)\cap O(a)|\ge(1-\ka)\sum f'_i-\frac{e_6}2\cdot\frac{q^2}2$, the sum over the plays $bk'_i$ with $k'_i\in O(a)$, and $\frac yq\le\frac{e_6}2$.
+\item[(T6)] $\sum_i|N_i(k_i)\cap C(b)|\le(1+\ka)\,q\sum_i\br{E_i,\one_{C(b)}}+e_h\,\frac{q^2}2$.
+\item[(T7)] For all plays $ak_i$ outside a set $\mathcal B$ with $\frac1q\sum_{i\in\mathcal B}\br{E_i}\le e_\ell$, and for all $\sigma\in[0,1]$: the claims of the turns before which $k_i$ had a level $<\sigma$ contribute at most $(1+\ka)\sigma+e_\ell$ to $\br{E_i}$, and the other ones at most $(1+\ka)(1-\sigma)+e_\ell$.
+\item[(T8)] The total waste at $a$ is at least $(1-\ka)\sum_{i'<i}\big(1-e^{-2\br{E_{i'},E_i}}\big)-e_v\,\frac{q^2}2$.
+\end{itemize}
+\begin{proposition}\label{boardprop} \textup{(T1)}, or \textup{(T1$'$)}, and \textup{(T2)--(T8)} imply \textup{(H1)}, or \textup{(H1$'$)}, and \textup{(H2)--(H6)}, with $z=\zeta^2$, the same $\ea,e_2,e_3,e_5,e_6$ and with $e_4=e_v+\frac1q$, $e_4'=e_h+21000\,e_\ell$. For \textup{(H2), (H3), (H5)} one needs only \textup{(T2), (T3), (T4)}, for \textup{(H4)} only \textup{(T6)--(T8)}, and for \textup{(H6)} only \textup{(T5)}.\end{proposition}
+So if $ab$ is as in Theorem \ref{corner} and the errors satisfy \eqref{sizes}, then $1-S_{ab}\ge\max(h(x),h(y))+\frac1{60}\max(w,y)$. The area condition is now $\ea+e_6\le\frac14w^2+\zeta^2$. For (T1$'$) it means that $a$ has at most $(\frac54w^2-e_6)\frac{q^2}2$ open pairs.
+\begin{proof} \emph{(H1), (H5).} The $n$ vertices are $a$ itself, $N(a)$, $O(a)$ and Breaker's claims at $a$. So
+\[\br f=1-\frac2{q^2}\big(1+m+\#\text{claims}\big)\le1-\int_0^x2(1-A_t)\dd t+\frac2{q^2}\,\mathrm{debt}(a)=w^2-\Delta+\frac2{q^2}\,\mathrm{debt}(a),\]
+because $\int_0^x2(1-A_t)\dd t=2x-x^2+\Delta$. For $b$ the same gives $\br\varphi=1-\br{f'}\ge2y-y^2-e_5$. (H1$'$) is (T1$'$).
+
+\emph{(H2).} $\br r=\frac2{q^2}|F(a)|$ and $\br c=\frac2{q^2}\sum_i|N_i(k_i)\cap O_i(a)|$. So $\br{r+c}\ge\int_0^x2(1-A_t)\dd t-e_2$, and $\br{1-r-c}\le w^2-\Delta+e_2$. As $1-r-c\ge0$, this gives $\Delta\le w^2+e_2$ and $\br{1-r-c,\varphi}\le w^2-\Delta+e_2$.
+
+\emph{(H3).} $\varphi(o)=0$, $\br{r,\varphi}=\frac2{q^2}|F(a)\cap C(b)|$, $\br{p,\varphi}=\frac1q|N(a)\cap C(b)|$ and $f_i\le q$.
+
+\emph{(H6).} In the $i$-th play of $b$ we have $f'_i\ge q\,h(\frac iq)\ge q\big(h(t)-\frac1{2q}\big)$ for $t$ in the interval of this play. The point $o$ is not in $V$, and $f(o)=1$. So $\br f-\zeta^2\ge\frac2{q^2}|F(b)\cap O(a)|\ge(1-\ka)\int_0^y\big(t(1-t)-\frac1q\big)f(k'(t))\dd t-\frac{e_6}2$.
+
+\emph{(H4)} is the next lemma with $\G=C(b)$, because $\br{c,\one_\G}\le\frac2{q^2}\sum_i|N_i(k_i)\cap\G|$.\end{proof}
+
+\begin{lemma}[Fact 3 on the board]\label{pay} Let $\G\subset V$, and let \textup{(T7), (T8)} hold, and \textup{(T6)} with $\G$ in place of $C(b)$. Then
+\[\frac2{q^2}\sum_i|N_i(k_i)\cap\G|\ \le\ \sqrt{28\,\br{\one_\G}\big(\Delta+e_v+\tfrac1q\big)}+e_h+21000\,e_\ell .\]\end{lemma}
+\begin{proof} \emph{Cutting $E_i$.} Fix $i\notin\mathcal B$ and write $k=k_i$, $m=\br{E_i,\one_\G}$. Suppose $m>0$ and $m\ge10e_\ell/\ka$. Order the claims $kj$, $j\in F_i(k)\cap\G$, by time, and give to $j$ an interval $I_j$ of length $\frac2{q^2}E_i(j)$, such that these intervals fill $[0,m]$ in this order. Let $\hat E_i(j)=E_i(j)\cdot|I_j\cap[\frac m{10},\frac{9m}{10}]|/|I_j|$, and $\hat E_i=0$ outside. Then $\hat E_i\le E_i\one_\G$ and $\br{\hat E_i}=\frac45m$. We claim
+\begin{equation}\label{L2}\br{\hat E_i^2}\le B:=\frac{2\ln9}{1-2\ka}.\end{equation}
+Let $s$ be the level of $k$ just before the turn in which $kj$ was claimed, and $\nu\in I_j\cap[\frac m{10},\frac{9m}{10}]$. For the claims up to $kj$ this level is $\le s$, and for those from $kj$ on it is $\ge s$. So by (T7) $\nu\le(1+\ka)s+e_\ell$ and $m-\nu\le(1+\ka)(1-s)+e_\ell$. Both left sides are at least $\frac m{10}\ge e_\ell/\ka$. So $s$ and $1-s$ are at least $\mu:=(1-2\ka)\min(\nu,m-\nu)>0$. By the definition \eqref{Ei} $E_i(j)\le\frac1{s(1-s)}\le\frac1{\mu(1-\mu)}$, and
+\[\br{\hat E_i^2}\le\sum_j|I_j\cap[\tfrac m{10},\tfrac{9m}{10}]|\,E_i(j)\le2\int_{m/10}^{m/2}\frac{\dd\nu}{\mu(1-\mu)}=\frac2{1-2\ka}\ln\frac{5(1-m_1/10)}{1-m_1/2},\qquad m_1=(1-2\ka)m .\]
+By (T7) $m\le1+\ka+e_\ell\le1+\ka+\frac{\ka m}{10}$, so $m_1\le1$, and the logarithm is at most $\ln9$.
+
+\emph{Adding up.} Put $\hat E_i=0$ for the other $i$. By \eqref{L2} $\br{\hat E_{i'},\hat E_i}\le B$, and $1-e^{-2\theta}\ge2c_B\theta$ for $0\le\theta\le B$, $c_B=\frac{1-e^{-2B}}{2B}$. Let $X=\frac1q\sum_i\hat E_i$. By (T8)
+\[\Delta+e_v\ \ge\ (1-\ka)\frac2{q^2}\sum_{i'<i}2c_B\br{\hat E_{i'},\hat E_i}\ =\ (1-\ka)2c_B\Big(\br{X^2}-\frac1{q^2}\sum_i\br{\hat E_i^2}\Big),\]
+and the last term costs at most $2c_BB/q\le\frac1q$. As $X$ vanishes outside $\G$, $\br{X^2}\ge\br X^2/\br{\one_\G}$. Finally $\br X=\frac45\cdot\frac1q\sum'\br{E_i,\one_\G}$, where $\sum'$ omits the $i\in\mathcal B$ and those with $m<10e_\ell/\ka$. So
+\[\frac2q\sum_i\br{E_i,\one_\G}\le\frac52\br X+2e_\ell+\frac{20e_\ell}\ka\ \le\ \Big(\frac{25}{8c_B(1-\ka)}\,\br{\one_\G}\big(\Delta+e_v+\tfrac1q\big)\Big)^{1/2}+20002\,e_\ell .\]
+Multiply by $1+\ka$ and use (T6). The constant is $(1+\ka)^2\frac{25}{8c_B(1-\ka)}\le\frac{(1.001)^2}{.998\cdot.999}\cdot27.47<28$.\end{proof}
+The induction hypothesis is not used in this proof. It is only needed to see that \eqref{Ei} is the natural weight, so that one may hope for (T6).
+
+\emph{Example: with $\frac q{2f}$ in place of \eqref{Ei} the lemma is false.} Let $M$ be large, $\theta\le\frac14$, $n=q^2/2$, and let $\G$ be a set of mass $2\theta/M$ (and a little more). Maker plays $K=\frac q{2M}$ vertices $k_1,\dots,k_K$ with $\theta q$ partners in $\G$ each, such that any two of the $k_i$ have a common partner. (For $\theta M\ge5\ln q$ random partners will do, because two of the $k_i$ have $\theta M$ common partners on average.) After each of these plays $k_ij$ he plays once at some other vertex $v$ of a level between $1-\frac1M$ and $1-\frac1{2M}$ whose partners are all fresh. There $S$ is the level of $v$, so there are between $\frac q{2M}$ and $\frac qM$ free claims, and the induction hypothesis is true. Breaker plays badly and puts all of them between $k_i$ and $\G$; the free claims of the other turns avoid the $k_i$. (He needs at most $\theta q\cdot\frac qM$ pairs for one $k_i$, and Maker needs at most $\theta q^2\le n$ partners for the vertices $v$.) At last Maker plays $ak_1,\dots,ak_K$, and then a star at $a$ with fresh partners. With the weights $\frac q{2f}$ the turn after $k_ij$ gives exactly the weight $\frac1q$ at $k_i$, at the right level. So (T6) for $\G$ and (T7) hold up to errors of order $\frac1q$. All pairs $k_ik_{i'}$ are closed, so (T8) holds, and $\Delta=\big(\frac Kq\big)^2$ up to $\frac1q$. But the left side of the lemma is $2\frac Kq\theta$, and the right side is about $\frac Kq\sqrt{56\,\theta/M}$. So the lemma would be wrong by the factor $\sqrt{\theta M/14}$. This is $13$ for $\theta=\frac14$, $M=10^4$, $q=10^{13}$. With \eqref{Ei} the claims at $k_i$ weigh much less, (T6) fails, and there is no contradiction.
+
+It helps that on the board the free claims at $k$ are a \emph{set}. In a smooth row the density of the free claims is at most $1$ only up to an error, and this error enters Fact 3 through a square root (see Lemma \ref{facts}(d)).
+
+\subsection{The list}\label{list}
+For an open pair $ab$ with $w=1-x$ small the errors may be as follows. Sizes and errors are numbers of pairs, up to absolute constants $e_0>0$ that can be read off from \eqref{sizes} and Proposition \ref{boardprop}. A surplus $\zeta^2$ is worth $\zeta^2n$ further pairs in (T1). For $y\le\frac w4$ no test is needed. For $\frac w4\le y\le w$ (T1) and (T5) are not needed. The error for $y\geq w$ and fixed $w$ is most restrictive at $y\approx w$.
+
+\medskip\noindent{\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{l|l|l|l|l|l}
+&what is compared&type&size&allowed error&relative error\\\hline
+(T1)&all claims at $a$&count at $a$&$n$&$\frac14w^2n$&$\frac14w^2$\\
+(T2)&free claims at $a$&count at $a$&$n$&$e_0\,yn$&$e_0y$\\
+(T3)&free claims at $a$ in $C(b)$&row $a$, set from $b$&$yn$&$e_0\,yn$&constant\\
+(T4)&all claims at $b$&count at $b$&$yn$&$e_0\,yn$&constant\\
+(T5)&free claims at $b$ in $O(a)$&row $b$, set from $a$&at most $\frac54w^2n$&$e_0w^2n$&constant\\
+(T6)&hits of $a$ in $C(b)$&rows $k_i$, set from $b$&at most about $yn$&$e_0\,yn$&constant\\
+(T7)&levels of the partners $k_i$&weighted count at $k_i$&$n$ for each $i$&$e_0\,yn$&constant\\
+(T8)&closed pairs inside $N(a)$&pairs of partners&at most about $yn$&$e_0\,yn$&constant
+\end{tabular}}
+
+\medskip\noindent ``Constant'' means: a relative error $\ka=10^{-3}$ is allowed besides the additive one. In (T3) and (T5)--(T8) this is part of the test. In (T4) it is so because the size is at most $2y$ in our units and \eqref{sizes} allows $e_5=3\ka y$: a relative error $\ka$ and an additive error $\ka y$. The size of (T5) is at most the number of open pairs at $a$.
+
+\emph{Counts and calibration.} (T1), (T2), (T4) are pure counts at one vertex; the test function is $\one[a\in e]$ or $\one[b\in e]$. (T7) is a count at one vertex with the weights $1/\max(f,q\,h(s))$ of \eqref{Ei}. The others compare the free claims at one vertex with the plays at this vertex on a set that belongs to another vertex, so they need calibration. This set moves with the time, and it is the \emph{last} set $C(b)$ or $O(a)$ that counts.
+
+\emph{The cut in \eqref{Ei}} makes (T7) and (T8) weaker and (T6) stronger. \emph{(Heuristic.)} But (T6) remains a test of the same kind. A free claim $k_ij$ counts there with the weight $\frac1f\cdot\min\big(1,\frac f{q\,h(s)}\big)$ in place of $\frac1f$. The second factor depends on Maker's last move only through $f$, and it is $1$ if he has just played $k_i$. The calibration theorem of [P] sorts the turns by $f$ into types. So inside one type the second factor may be replaced by a function that is known before the turn, up to the width of the type, and for Maker's own plays this function is almost $1$. This costs a small constant relative error, which (T6) allows.
+
+\emph{An additive error of $Cq\ln n$ pairs} is $2C\frac{\ln n}q$ in our units. By the table it is allowed in (T2)--(T4) and (T6)--(T8) as soon as $y\ge C'\frac{\ln n}q$. In (T1) and (T5) it is allowed if and only if $\frac14w^2+\zeta^2\ge C'\frac{\ln n}q$. So suppose that (T1) holds up to $Cq\ln n$ pairs, and the other tests up to a small relative error and $Cq\ln n$ pairs. Then Theorem \ref{corner} works for $w\ge C'(\ln n/q)^{1/2}$ without any surplus.
+
+\section{Rows with errors, and the middle region}
+Away from the corner all four facts are used for both rows, and the proof in [P] works at each kind $j\in\Omega$ separately. There the right norm is the mean over $\Omega$ of the positive part of the error. It is the same to say that one tests with the indicator of the set where the inequality fails; these are the ``self-tests'' of [P].
+
+\begin{definition}\label{approx} Let $e,\eb\ge0$. An \emph{$(e,\eb)$-row} $a$ has the same data as a row of [P], with (R1), $0\le G_t,H_a^t\le1$ and $\br{E_t}\le1$, and
+\begin{itemize}
+\item[(R2$_e$)] there is $\eta_a:\Omega\to[0,\infty)$ with $\br{\eta_a}\le e$ and $H_a^t\le1-r_a^t-\int_0^t2E_sH_a^s\dd s+\eta_a$ for all $t\le x$;
+\item[(R3$_e$)] for all $t$ outside a set of length at most $\eb$, $(E_t,G_t)$ is the last state of a sequence of plays with (R1) and (R2$_e$) (with its own $\eta$), and
+\[\int_0^x2\int_0^t\big(G_t(k(s))-e^{-2\br{E_s,E_t}}\big)^+\dd s\dd t\le\eb .\]
+\end{itemize}
+Two such rows satisfy (R4$_e$) if $\int_0^xf'(k(t))\big(2\br{p',E_t}+\ln f'(k(t))\big)^+\dd t\le\eb$, and the same with $a$ and $b$ exchanged. (The integrand is $0$ if $f'(k(t))=0$.)\end{definition}
+In (R4$_e$) the logarithm is the form in which Fact 4 uses (R4). If $f'(k(t))\le e^{-\theta_t}+z_t$ with $\theta_t=2\br{p',E_t}$, then the integrand is at most $2z_t(1+\theta_t)$. Indeed $g(\theta+\ln g)$ increases in $g$ where it is positive, and for $g=e^{-\theta}+z$ it is $g\ln(1+ze^\theta)$. This is at most $2z$ if $ze^\theta\le1$, and at most $2z(\theta+\ln2)$ otherwise.
+
+\begin{theorem}\label{all} There is no surplus here: $\beta=2$. Let $a,b$ be $(e,\eb)$-rows with \textup{(R4$_e$)}, of levels $x\ge y$, and $w=1-x$. If
+\[e\le10^{-14}w^2\quad\text{and}\quad\eb\le10^{-8}w,\]
+then $1-S\ge\max(h(x),h(y))+6\cdot10^{-6}\,w$. If $x,y$ are not as in Theorem \ref{corner}, then $e\le10^{-14}$, $\eb\le10^{-8}$ are enough, and the gain is $6\cdot10^{-6}$.\end{theorem}
+\begin{corollary}\label{exactrows} For $\beta=2$ and all rows with \textup{(R1)--(R4)} we have $1-S\ge\max(h(x),h(y))+10^{-5}(1-\max(x,y))$.\end{corollary}
+\begin{proof} Take $e=\eb=0$. By Theorem \ref{corner} the gain is at least $\frac w{60}$ in the corner, and by Proposition A:cert it is at least $10^{-5}$ elsewhere. (The proof of Proposition A:cert(a) does not use $\zeta>0$.)\end{proof}
+For $\beta>2$ see Section \ref{side}.
+
+\begin{lemma}\label{facts} Let $a$ be an $(e,\eb)$-row, $u=\int_0^x2E_t\dd t$, $\Delta=\int_0^x2(t-A_t)\dd t$.
+\begin{itemize}
+\item[(a)] $\br f\le(1-x)^2-\Delta+e$.
+\item[(b)] $\br\psi\ge\int_0^x2\rho_t\psi(k(t))\dd t-e\ge\frac12(1-\frac23x)\br{p,\psi}^2-e\ge\frac16\br{p,\psi}^2-e$ for $\psi:\Omega\to[0,1]$.
+\item[(c)] $\br u\le2x-\frac1{\sqrt6}(x^2-\Delta)+3\sqrt e+\eb$, and $S\le\sqrt6(2-x-y)+7\sqrt e$ for two rows.
+\item[(d)] $\br{u,\psi}\le\sqrt{28\br\psi(\Delta+\eb)}+50\sqrt e+2\eb$ for $\psi:\Omega\to[0,1]$, and for every $z>0$
+\[\Delta\ \ge\ \br{(zu-7z^2)^+}-\eb-z(50\sqrt e+2\eb).\]
+\item[(e)] For two rows with \textup{(R4$_e$)} and $v=\int_0^x2f'(k(t))E_t\dd t$: $\ \br{p',v}\le\br{p,L(f')}+\eb$.
+\end{itemize}\end{lemma}
+\begin{proof} (a) is the mean of (R2$_e$), as in [P]. (b) By (R2$_e$) $r_a^x\le1+\eta_a$, so $\br\psi\ge\br{r_a^x,\psi}-e$. The rest is Lemma A:few.
+
+(c) Let $t$ be outside the exceptional set. By (b) for $a$ at level $t$, $A_t=\br{D_a^t,G_t}\le\sqrt{6(\br{G_t}+e)}$. By (a) for the partner $\br{G_t}\le(1-\br{E_t})^2+e$. So $A_t\le\sqrt6(1-\br{E_t})+\sqrt{12e}$, that is $\br{E_t}\le1-\frac{A_t}{\sqrt6}+\sqrt{2e}$. For the other $t$ use $\br{E_t}\le1$ and $A_t\le1$. Integrate, with $\int_0^x2A_t\dd t=x^2-\Delta$. In the same way $\br{p,f'}\le\sqrt6(1-y)+\sqrt{12e}$ and $\br{p',f}\le\sqrt6(1-x)+\sqrt{12e}$.
+
+(d) Let $\G\subset\Omega$ and $\eps=\frac1{100}$. For $t$ outside the exceptional set let $\eta$ be the error function in the row of the partner, and $\G_t=\G\cap\{\eta\le\eps\}$. Leave out the first and the last tenth of the plays of this row with partner in $\G_t$, and let $\hat E_t$ be the density of the partners in the other ones, exactly as in the proof of Lemma A:pay. The density with the weight $s(1-s)\le2\rho_s$ is now at most $1+\eps$ on $\G_t$ instead of $1$. So $\br{\hat E_t^2}\le(1+\eps)2\ln9$ and $\br{\hat E_t}\ge\frac45\br{E_t\one_{\G_t}}$. As in Lemma A:pay, with (R3$_e$),
+\[\Big\langle\int2E_t\one_{\G_t}\dd t\Big\rangle^2\ \le\ \tfrac{25}{8c}\,|\G|\,(\Delta+\eb),\qquad\tfrac{25}{8c}\le(1+\eps)\,27.47<28 .\]
+What is missing is $\int2\br{E_t\one_{\{\eta>\eps\}}}\dd t$ and the exceptional $t$, which give at most $2\eb$. By (b), but with the bound $r\le1+\eta$ before the last step, $\frac16\br{E_t\one_{\{\eta>\eps\}}}^2\le\br{(1+\eta)\one_{\{\eta>\eps\}}}\le(\frac1\eps+1)e$. So the first part is at most $2\sqrt{606e}\le50\sqrt e$. This proves the first claim for $\psi=\one_\G$, and for general $\psi$ write $\psi=\int_0^1\one_{\{\psi>s\}}\dd s$. For the second claim let $u'=\int2E_t\one_{\{\eta\le\eps\}}\dd t$ over the $t$ outside the exceptional set; so $u'\le u$, $\br{u-u'}\le50\sqrt e+2\eb$, and $\br{u'\one_\G}^2\le28|\G|(\Delta+\eb)$ for every $\G$. For $\G=\{u'>7z\}$ this gives $\Delta+\eb\ge\br{(zu'-7z^2)^+}$ as in Lemma A:pay.
+
+(e) Multiply out: $\br{p',v}-\br{p,L(f')}=\int_0^xf'(k(t))\big(2\br{p',E_t}+\ln f'(k(t))\big)\dd t$.\end{proof}
+
+\begin{proposition}\label{cert} For all $(e,\eb)$-rows $a,b$ with \textup{(R4$_e$)} and each line of the table in \textup{[P]}
+\[S\ \le\ y_0+\Phi_a(x)+\Phi_b(y)+25\sqrt e+80\,\eb+80\,e .\]\end{proposition}
+\begin{proof} We go through the proof of Proposition A:cert(a) and note where errors enter. The letters $\alpha,\omega,\ell,\gamma,K,\alpha_1,\sigma,N,L$ are those of [P].
+
+\emph{Normalisation.} We multiply $E_t$ with a number in $[0,1]$ such that $\rho_t+C_t=1-A_t$, as in [P]. (R2$_e$) and the inequalities of Lemma \ref{facts} remain true. Let $r=r_a^x$, $c=\int_0^x2E_tH_a^t\dd t$, and $\epsilon=1-f-r-c\ge-\eta_a$.
+
+\emph{Step 1.} The first of the four relations that are added in [P] is still an identity. The other three are the second inequality of (d), (c) and (e) of Lemma \ref{facts}. They cost, for the row $a$,
+\begin{equation}\label{c1}\omega\big(\eb+z(50\sqrt e+2\eb)\big)+\ell(3\sqrt e+\eb)+\gamma\eb .\end{equation}
+
+\emph{Scaling at each kind.} At $j\in\Omega$ let $\hat r,\hat c,\hat f$ be $r,c,f$ divided by $1+\eta_a(j)$, and $\hat\epsilon=1-\hat f-\hat r-\hat c\ge0$; for $b$ in the same way. We want to use $\hat f'$ in place of $f'$ in the integral over the plays of $a$. Let $g=f'(k(t))$, $\hat g=\hat f'(k(t))$ and $\eta'=\eta_b(k(t))$. Then $0\le g-\hat g\le\min(\eta',1)$. Also $L(g)-L(\hat g)\le\eta'\hat g\ln\frac1{\hat g}\le\frac{\eta'}{\mathrm e}$, and $L\le\frac1{\mathrm e}$ (here $\mathrm e=2.718\ldots$). So $N(\hat g)-N(g)\le(1+\frac\gamma{\mathrm e})\min(\eta',1)$. By Lemma \ref{facts}(b) $\br{p,\min(\eta_b,1)}\le\sqrt{6(\br{\eta_b}+e)}\le\sqrt{12e}$. The replacement costs at most
+\begin{equation}\label{c2}\big(1+\tfrac\gamma{\mathrm e}\big)\sqrt{12e}.\end{equation}
+
+\emph{Step 2} of [P] holds for every $g\in[0,1]$; we use it with $\hat g$. So $c_0=\int_0^x2(1-\hat f'(k(t)))E_tH_a^t\dd t$, and $\hat c_0=c_0/(1+\eta_a)\le c_0$.
+
+\emph{Step 3.} Define $U,V$ by $e^{-U}=1-\hat c$ and $e^{-V}=1-(\hat c-\hat c_0)$. We have $H_a^t\le1+\eta_a-c^t$, where $c^t=\int_0^t2E_sH_a^s\dd s$. So $\hat c^t=c^t/(1+\eta_a)$ has the derivative $2E_tH_a^t/(1+\eta_a)\le2E_t(1-\hat c^t)$, and $U\le u$. In the same way $V\le v$, because $\hat f'\le f'$. Also $\hat r+(\hat f+\hat\epsilon)=e^{-U}$. So the hats satisfy all pointwise relations that [P] uses. The terms of $j$ change as follows. The term $\alpha(r+c)$ is at most $\alpha(\hat r+\hat c)+\alpha\eta_a$. The integral over the free claims $\dd r=(1+\eta_a)\dd\hat r$ has, together with the term $-\gamma'pV'$, the integrand $T-\frac{\gamma'V'}{2\rho}$. By Step 4 of [P] this is at most the larger one of the two types, and both are at most $K-\alpha$: for type A this is clear, and for type B it follows from $L(g)\le1-g$ and $4-5\alpha_1-4\gamma\ge3\alpha_1>0$. So $\dd\hat r$ in place of $\dd r$ costs at most $(K-\alpha)\eta_a$. Finally $-\alpha_1\br{c_0}\le-\alpha_1\br{\hat c_0}$. Together these changes cost at most
+\begin{equation}\label{c3}K\br{\eta_a}\le Ke .\end{equation}
+The rest of the proof in [P], including the computer step $M\le y_0$, is applied to the hats without change.
+
+\emph{Sum.} Add \eqref{c1}, \eqref{c2}, \eqref{c3} for $a$ and $b$ with the numbers of each line. The largest coefficients occur in the last line. They are $24.6$ for $\sqrt e$, $76.9$ for $\eb$ and $78.1$ for $e$.\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{all}] If $x,y$ are not as in Theorem \ref{corner}, then by Proposition A:cert(b) one of $x+y$, $\sqrt6(2-x-y)$, $y_0+\Phi_a(x)+\Phi_b(y)$ is at most $1-\max(h(x),h(y))-10^{-5}$. With $S\le x+y$, Lemma \ref{facts}(c) and Proposition \ref{cert} the error is at most $25\cdot10^{-7}+80\cdot10^{-8}+80\cdot10^{-14}<4\cdot10^{-6}$.
+
+In the corner we use Theorem \ref{corner} with $r=r_a^x$ and $c=\int_0^x2E_tH_a^t\dd t$. We take $z=0$ in (H6). (H1) and (H5) are Lemma \ref{facts}(a), with $\ea=e_5=e$. (H2): $\br{r+c}\ge\int_0^x2(1-A_t)\dd t=2x-x^2+\Delta$ and $r+c\le1+\eta_a$, so $\br{r+c,\varphi}\ge2x-x^2+\Delta-\br{1+\eta_a,1-\varphi}\ge\br\varphi-(w^2-\Delta)-e$; and $\Delta\le w^2+e$ by (a). (H3) holds without error, since $\rho_t\le1$. (H4) is Lemma \ref{facts}(d) with $c\le u$, $e_4=\eb$ and $e_4'=50\sqrt e+2\eb$. (H6) is Lemma \ref{facts}(b) for $b$, since $2\rho'_t\ge t(1-t)$, with $e_6=e$. For $y\ge\frac w4$ all of \eqref{sizes} is true: for example $e_4'\le5.1\cdot10^{-6}w\le10^{-3}y$.\end{proof}
+
+\begin{remark} In [P] the surplus $\beta>2$ is used to turn the table of Section 13 there into exact rows. For Theorem \ref{all} this is not necessary in the middle region. (T3) and (T4) of that section with a small absolute constant $\mu$ give rows with $e,\eb\le C\mu$, if $1-S$ and the levels stay away from $0$ and $1$. In the corner Theorem \ref{all} would need $\mu$ of order $w^2$ for \emph{smooth} rows. This is wasteful, and Theorem \ref{corner} with the tests of Section \ref{tests} asks for much less.\end{remark}
+
+\section{How far down can $w$ go?}\label{limits}
+Suppose that the tests hold for all pairs $ab$ of the corner with $w\ge w_0$. How is $w_0$ connected with the error term? Let $q=\sqrt{2n}+E$; then $\zeta^2=1-2n/q^2\approx2E/q$. If all debts are at most $Dq$, then (T1) holds with $\ea=2D/q$. So the area condition $\ea+e_6\le\frac14w^2+\zeta^2$ is true for \emph{every} $w$ as soon as $E$ is a little larger than $D$ and $e_6\le\frac14w^2$. The point $o$ is always open, so (H1) gives $\zeta^2\le w^2+\ea$. For $E\approx2D$ we have $\ea\le\frac12\zeta^2$. Then $w^2\ge\frac12\zeta^2$: all levels stay below $1$, and smaller $w$ do not occur. In other words:
+\begin{equation}\label{E}\parbox{.85\textwidth}{if all debts are at most $Dq$, then for the area $E\approx D$ is enough, and with $E\approx2D$ we also have $w\ge w_0\approx(E/q)^{1/2}$.}\end{equation}
+
+\subsection{The inequality itself is not the obstacle}
+\emph{(Heuristic.)} Suppose that all counts behave as random ones, so a count of size $N$ is wrong by about $\sqrt N$. Then (T1) needs $\sqrt n\le\frac14w^2n$, that is $w\ge2n^{-1/4}$. (T5) allows the error $e_0w^2q^2$. One play of $b$ in $O(a)$ calls for up to $q$ claims, and this gives a rounding error of order $q$. So (T5) needs $w^2q\ge C$, again $w\ge C'n^{-1/4}$. (T3) compares $f_i$-weighted plays, with an error $q\sqrt{yq}$, against $yq^2$, so $yq\ge C$ is enough. (T6) and (T8) are about counts of size $yq^2$. So all tests would hold down to $w_0\approx n^{-1/4}$, which means $w_0^2q=O(1)$.
+
+In particular the square roots are harmless. In $\sqrt{14y\Delta}$ the waste $\Delta$ enters with an error $e_4\le10^{-6}y$, and $\sqrt{14ye_4}\le.004y$. An error of order $w^2$ in $\Delta$ is never needed in (H4). In Fact 2 the root is $\sqrt{2(\br f-z+e_6)}$, but $\br f-z$ itself may be of order $w^2$, so a constant relative error is enough. The only square root that costs something is the one in Lemma \ref{facts}(d) for smooth rows, and on the board it disappears (Lemma \ref{pay}).
+
+\subsection{The count at one vertex}
+(T1) looks like the easiest test, because it is only about the number of claims at $a$. But it is the one that needs the precision $w^2$, and Breaker cannot control it exactly.
+\begin{proposition}[what calibration gives]\label{up} Let Breaker choose his free claims by the rule of Theorem B:cal in \textup{[P]}, with the tests $\pm\one[v\in e]$ for all vertices $v$, but with all turns in one type and with $c=\big(q\ln(4n)/(46n)\big)^{1/2}$ in its proof. If $c\le\frac1{40}$, then at every time all vertices have $|\mathrm{debt}_{\mathrm{free}}|\le32\sqrt{qn\ln(4n)}$.\end{proposition}
+\begin{proof} The proof of (B:one) in [P] works for every $c\in(0,\frac1{40}]$, and for one single type. (Several types are needed only for (B:C2).) Here $V_F=0$ and $w_F=\frac1{2n}$, so the debt $X$ of a vertex satisfies $|X|\le\frac qc\ln(4n)+23cA_F$. The free claims at $v$ are at most $n$, so the sum of the $f_i$ is at most $n+|X|$, and $A_F\le2n+|X|$. So $(1-23c)|X|\le\frac qc\ln(4n)+46cn=2\sqrt{46\,qn\ln(4n)}$, and $1-23c\ge.425$.\end{proof}
+\begin{proposition}[what Maker can force]\label{low} Let $n\ge\frac{q^2}4$, $q\ge10^{8}$ and $r=\lfloor10^{-16/3}q^{2/3}\rfloor$. Whatever Breaker does with $q$ claims per turn, Maker can reach a position with a vertex $a$ of degree at most $1000r$ and $\mathrm{debt}(a)\ge\frac{q\sqrt r}{200}$. If from then on Maker plays only at $a$ and Breaker answers all threats, then $\mathrm{debt}(a)$ never becomes smaller.\end{proposition}
+\begin{proof} By the lemma in \texttt{discrepancy.tex}, with a set $X$ of $\lceil10^5rq\rceil\le n$ vertices, Maker gets a vertex $a$ with $d\le1000r$ Maker edges and at most $qd-\frac{q\sqrt r}{100}$ claims of Breaker. The sum in the definition of the debt is at least $\sum_{i<d}(q-i)\ge qd-\frac{d^2}2$. So
+\[\mathrm{debt}(a)\ge\frac{q\sqrt r}{100}-\frac{(1000r)^2}2\ge\frac{q\sqrt r}{200},\]
+because $r^{3/2}\le10^{-8}q$. If Maker plays $ak_i$, then $|N_i(a)\cap O_i(k_i)|$ of the $q$ claims are answers at $k_i$ and do not contain $a$. So the claims at $a$ grow by at most $q-|N_i(a)\cap O_i(k_i)|$, which is also the growth of the sum.\end{proof}
+\begin{corollary}\label{bar} Let $q$ be large and $n\geq q^2/4$. Against every strategy of Breaker Maker can reach a vertex $a$ such that, as long as he then plays only at $a$, \textup{(T1)} is true only if $\ea\ge10^{-5}q^{-2/3}$. So \textup{(T1)} with the area condition $\ea\le\frac14w^2+\zeta^2$ is false at every level $1-w$ that $a$ reaches in this way and for which $\frac14w^2+\zeta^2<10^{-5}q^{-2/3}$; for example if $w<\frac1{200}q^{-1/3}$ and $\zeta^2\le3\cdot10^{-6}q^{-2/3}$.\end{corollary}
+\begin{proof} $\ea\ge\frac2{q^2}\cdot\frac{q\sqrt r}{200}=\frac{\sqrt r}{100q}$, and $\sqrt r\ge10^{-3}q^{1/3}$ for large $q$. So $\ea\ge10^{-5}q^{-2/3}$. For $w<\frac1{200}q^{-1/3}$ we have $\frac14w^2<.7\cdot10^{-5}q^{-2/3}$.\end{proof}
+So pure counts at a single vertex are \emph{not} under Breaker's exact control. But this is a conditional statement. It does not say that $a$ reaches such a level: if there is enough waste at $a$, all pairs at $a$ are closed earlier. And (T1) is needed only for open pairs $ab$ with $y\ge w$; to raise the level of $b$ Maker has to play elsewhere.
+
+How large must $E$ be then? Let Maker go on with the star at this vertex $a$, whose debt is $Dq$, until no pair at $a$ is open. By the computation for (H1) in Section \ref{tests} we have at every time $\br f=w^2-\Delta+\frac{2D}q-\frac2{q^2}(1+m)$, and at the end $\br f=\zeta^2$. As $\frac2{q^2}(1+m)-w^2\le\frac2q+\frac3{q^2}$ (also for levels above $1$) and $\zeta^2\le\frac{2E}q$, this gives
+\begin{equation}\label{waste}D\ \le\ E+\tfrac12q\Delta+2\qquad\text{at the end of the star, for every strategy that answers all threats.}\end{equation}
+So the part of the debt that is not covered by $E$ is always paid by waste. If the levels stay below $1$, we also have $w^2\le\zeta^2+\Delta+\frac3q$ at the end. Suppose that the waste is small there, say $\Delta\le\zeta^2$. If (T1) holds until the end with $\ea\le\frac14w^2+\zeta^2$, then $\frac{2D}q\le\frac14(2\zeta^2+\frac3q)+\zeta^2$, and this means $E\ge\frac23D-O(1)$. So without waste $E$ must be at least of the order of the debts, and by Proposition \ref{low} this is $cq^{1/3}$. Unless waste helps, a proof that uses the area in the form (T1), for every vertex and with the accounting ``claims at $a$ against $q$ minus answers'', cannot give more than
+\[w_0\ \approx\ q^{-1/3}\approx n^{-1/6},\qquad E\ \approx\ w_0^2q\approx n^{1/6}.\]
+With the bound of Proposition \ref{up} it gives $\ea\approx n^{-1/4}(\ln n)^{1/2}$, so
+\[w_0\ \approx\ n^{-1/8}(\ln n)^{1/4},\qquad E\ \approx\ w_0^2q\approx n^{1/4}(\ln n)^{1/2}.\]
+Where the truth lies between these two is open. \emph{(Heuristic.)} The exponent $\frac16$ may be the right one. The debt that Maker forces with degrees about $r$ is about $\sqrt r$ in units of $q$ claims. But if the degrees are about $r$, then each vertex also gets about $r^2$ closed pairs as answers to plays at its neighbours, which is $r^2/q$ in the same units. For $r\ge q^{2/3}$ this is more than the debt.
+
+\emph{A way out.} (T1$'$) in place of (T1) asks only that a vertex of level $1-w$, $w\le5\cdot10^{-6}$, has at most $(\frac54w^2-e_6)\frac{q^2}2$ open pairs. There waste counts for Breaker: a debt of $Dq$ claims may be paid by waste, that is by $Dq$ closed pairs inside $N(a)$. Corollary \ref{bar} says nothing about (T1$'$). This is the effect of the closed sets in the remark at the end of \texttt{discrepancy.tex}. For an error $E=O(1)$ or $O(\ln n)$ waste must pay the debts, by \eqref{waste} and Proposition \ref{low}. Theorem \ref{corner}(iv) allows this, but we do not know a strategy for Breaker that provides it.
+
+\subsection{The tests with two vertices}\label{two}
+\emph{(Heuristic.)} (T3), (T5) and (T6) are about a set that belongs to a second vertex. Freezing $C(b)$ and renewing it after every $c\,q$ closings at $b$ costs little: the error of the test is $C(q\,A_F\ln n)^{1/2}$ with $A_F\approx yn$ or $y^2n$, and this is small enough for $y\ge Cn^{-1/4}(\ln n)^{1/2}$. But (T3) also changes when a pair $bk$ is closed: by $+1$ if $k\in F(a)$ and by about $-q$ if $k\in N(a)$. So Breaker's claims at $b$ must hit the small set $N(a)$ at the right rate, for each single $a$. For a potential function this is a test with values up to $q$. Its error is about $q\cdot(q\cdot yq\cdot\ln n)^{1/2}=q^2(y\ln n)^{1/2}$, and allowed is $e_0yq^2$. So the calibration theorem of [P] gives nothing here for a single pair $ab$, at any level, although a random choice would do. (T5) has the same problem when pairs at $a$ are closed.
+
+[P] avoids this difficulty by averaging over many partners $b$ of the critical vertex. Let us see what this can give at best. The averaged tests have an error of about $n^{-1/4}$ (up to logarithms). If $B$ partners are bad, each by $c\,y$, we need $B\,y\gg n\cdot n^{-1/4}$. Breaker gets $B\approx E\cdot yq$ bad partners from $E$ extra claims in each of about $yq$ plays. With $y\approx w_0$ and $E\approx w_0^2q$ this gives $w_0^4\ge n^{-1/4}$, that is
+\[w_0\approx n^{-1/16},\qquad E\approx n^{3/8},\]
+and the flags, windows and smooth rows of [P] make it worse. So the averaging has to be replaced, too, before the area becomes the bottleneck.
+
+\subsection{Summary}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{l|l|l|l}
+assumption&$w_0$&$E\approx w_0^2q$&status\\\hline
+all errors as for random counts&$n^{-1/4}$&$O(1)$&heuristic\\
+(T1), if waste does not help&at best $n^{-1/6}$&at best $n^{1/6}$&from Corollary \ref{bar}, conditional\\
+(T1) by calibration&$n^{-1/8}(\ln n)^{1/4}$&$n^{1/4}(\ln n)^{1/2}$&(T1) by Prop.~\ref{up}, other tests open\\
+averaging over $b$ as in [P]&at best $n^{-1/16}$&at best $n^{3/8}$&heuristic
+\end{tabular}\end{center}
+The values of $E$ in the second and third line say what this route needs, if the waste does not help. They are not theorems about $q^*(n)$.
+
+\section{Numerical checks}\label{num}
+\begin{itemize}
+\item The two programs of \texttt{paper/check/second} were run again on copies: $M\le y_0$ for all 19 lines, and the covering of the unit square with the margin $10^{-5}$ (1471 squares, none left). The table is unchanged, because $h$ is unchanged.
+\item The smallest value of $(1-S-\max h)/\max(w,y)$ that (H2)--(H6) and (H1) or (H1$'$) allow was computed on a grid (\texttt{sim/robust\_corner\_grid.py}): $300$ values of $w$ with $w\ge10^{-6}$ (or $10^{-7}\le w\le5\cdot10^{-6}$ for (H1$'$)), $1500$ values of $y$, and $401$ values of $\Delta$. The errors $e_2,\dots,e_5$ had the full size allowed in \eqref{sizes}. For $y\ge w$ and $\ea+e_6-z=cw^2$ the results are
+\begin{center}\begin{tabular}{l|rrrr}$c$&$0$&$\frac14$&$\frac12$&$1$\\\hline with (H1)&$.148$&$.068$&$.007$&$-.081$\\with (H1$'$)&$.195$&$.121$&$.066$&$-.011$\end{tabular}\end{center}
+For $\frac w4\le y\le w$, where only (H2)--(H5) are used, the smallest value is $.124$. Theorem \ref{corner} claims $\frac1{60}\approx.017$ for $c=\frac14$. So $\frac14$ could be made a little larger, but not $1$.
+\item The coefficients at the end of the proof of Proposition \ref{cert} were computed from the table of [P] (\texttt{sim/robust\_constants.py}). They are $24.49$, $76.78$ and $77.99$, all in the last line.
+\item Rows from a game between $10$ to $40$ equal groups (\texttt{sim/robust\_groups.cpp}), $\beta=2$, with several strategies for Maker (random, greedy, stars) and also with free claims that were changed by random factors in $[0.7,1.3]$: always $1-S-\max h\ge.66\,w$. The constant in Fact 3 was at most $5.1$, where the proof has $28$. These games do not reach $w\le\frac1{100}$, since a group has no plays inside itself. So for the corner they are no test.
+\end{itemize}
+
+\section{A side result for the papers with a surplus}\label{side}
+This section is about $\beta>2$ and rows without errors. It can be put into [P], and also into \texttt{rate/sqrt2\_rate.tex}, where Part I is the same. It does not use Sections \ref{sec:corner} to \ref{num}.
+
+In [P] Theorem A:main has $\delta=\min(10^{-5},\frac{\zeta^2}2,\frac\zeta{50})$. The term $\frac{\zeta^2}2$ comes only from the case $y\le\frac w2$ in Lemma A:cor. There $S\le x+y$ is used up to $y=\frac w2$, where it is almost sharp. But the bound of the next case is still good for smaller $y$. If one changes from one bound to the other at $y=\frac w4$, the term disappears.
+
+\begin{lemma}[in place of Lemma A:cor]\label{newcor} Let $a,b$ be rows with \textup{(R1)--(R3)} of levels $x\ge y$, and $w=1-x$. Let $w,y\le\frac1{100}$, or $y\le\frac9{10}$ and $w\le\frac y{10}$. Then $1-S\ge\max(h(x),h(y))+\frac w{50}$.\end{lemma}
+\begin{proof} The first part of the proof of Lemma A:cor remains as it is. It gives, without any distinction of cases, a number $\Delta\in[0,w^2]$ with
+\begin{equation}\label{old}1-S\ \ge\ w+y-\tfrac12(y^2+w^2)-\sqrt{14y\Delta}-I,\qquad I\le y,\quad I\le\Big(\frac{2(w^2-\Delta)}{1-\frac23y}\Big)^{1/2} .\end{equation}
+Note $h(x)=\frac w2(1-w)\le\frac w2$ and $h(y)\le\frac y2$.
+
+If $y\le\frac w4$, then $S\le\br p+\br{p'}=x+y$ gives $1-S\ge w-y\ge\frac34w$. This is at least $\max(h(x),h(y))+\frac w4$.
+
+If $\frac w4\le y\le w$ and $w>0$, then $w\le\frac y{10}$ is false, so $w,y\le\frac1{100}$. Use $I\le y$ and $\Delta\le w^2$ in \eqref{old}: $1-S\ge w(1-\frac1{100}-\sqrt{.14})\ge.6w$, and $h(x),h(y)\le\frac w2$. So the gain is at least $\frac w{10}$.
+
+If $y\ge w$, then $h(x)\le h(y)$. By the second bound for $I$ and the Cauchy--Schwarz inequality for $\sqrt\Delta$ and $\sqrt{w^2-\Delta}$
+\[1-S-h(y)\ \ge\ \tfrac y2-w\big(R-1+\tfrac w2\big),\qquad R=\Big(14y+\frac2{1-\frac23y}\Big)^{1/2} .\]
+If $y\le\frac1{100}$, then $R\le1.468$ and this is at least $.02y$. If $w\le\frac y{10}$ and $y\le\frac9{10}$, then $R\le4.2$ and it is at least $.17y$. Both are at least $\frac w{50}$.\end{proof}
+\begin{theorem}[in place of Theorem A:main]\label{newmain} Let $0<\zeta\le1$ and $\delta=\min\big(10^{-5},\frac\zeta{50}\big)$. Then for all rows $a,b$ with \textup{(R1)--(R4)} and $\br f,\br{f'}\ge\zeta^2$
+\[1-S\ \ge\ \max\big(h(x),h(y)\big)+\delta .\]\end{theorem}
+\begin{proof} We may assume $x\ge y$. By Fact 1 $\zeta^2\le\br f\le(1-x)^2$, so $w\ge\zeta$. If $x,y$ are as in Lemma \ref{newcor}, the gain is at least $\frac w{50}\ge\frac\zeta{50}$. Otherwise it is at least $10^{-5}$ by Proposition A:cert and the bounds $S\le x+y$ and $S\le\sqrt6(2-x-y)$, as in [P].\end{proof}
+
+\emph{What has to be changed.} The statement and the proof of Lemma A:cor, the statement of Theorem A:main and the last line of its proof, and the definition of $\delta$ in Section 6 of [P] (``The critical time''). Everywhere else in Part II only lower bounds for $\delta$ are used: $\frac1\delta$ is at most a power of $\frac2\ka$, $C\mu\le\frac\delta8$, $2\mu<\frac{\delta\rho}{160}$, and $n$ is large in terms of $\delta$. As the new $\delta$ is not smaller than the old one, all this remains true.
+
+\emph{What it improves.} In [P] $\zeta^2=\frac\ka{4+\ka}$. So the old $\delta$ is of order $\ka$ and the new one of order $\ka^{1/2}$. This is a better gain, and weaker conditions for $\mu$: since $\rho=\ka$, the second condition above asks for $\mu\le c\,\ka^{3/2}$ in place of $c\,\ka^2$. The theorems of the two papers do \emph{not} change. Their exponent is $c=\frac1{K_0}$ with a number $K_0$ that is not computed, and the surplus $\sigma$ and the share $\rho$ of the other claims are still of order $\ka$. If one computes $K_0$ one day, the new $\delta$ makes it a little smaller.
+\end{document}

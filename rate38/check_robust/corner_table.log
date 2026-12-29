@@ -1,0 +1,8 @@
+H1  c=0.00 min ratio 0.1487 at w=0.00754 y/w=1.326 Delta/(w^2+e2)=0.128
+H1  c=0.25 min ratio 0.0683 at w=0.00692 y/w=1.445 Delta/(w^2+e2)=0.214
+H1  c=0.50 min ratio 0.0077 at w=0.00645 y/w=1.550 Delta/(w^2+e2)=0.307
+H1  c=1.00 min ratio -0.0801 at w=0.00585 y/w=1.708 Delta/(w^2+e2)=0.552
+H1' c=0.00 min ratio 0.1955 at w=5e-06 y/w=1.415 Delta/(w^2+e2)=1.000
+H1' c=0.25 min ratio 0.1212 at w=5e-06 y/w=1.582 Delta/(w^2+e2)=1.000
+H1' c=0.50 min ratio 0.0663 at w=5e-06 y/w=1.733 Delta/(w^2+e2)=1.000
+H1' c=1.00 min ratio -0.0107 at w=5e-06 y/w=2.001 Delta/(w^2+e2)=1.000

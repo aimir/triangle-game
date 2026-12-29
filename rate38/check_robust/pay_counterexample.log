@@ -1,0 +1,11 @@
+stars needed: K*delta*q turns / (q/(2M)) turns per star = 0.25 q stars, leaves = 0.5 n (<=1)
+hypothesis in a star turn at level 1-u, u in [1/(2M),1/M]: 1-S=u >= u(1-u)/2 : True
+hypothesis in a play k_i j: S <= delta + (level of j) with level of j about 2*tau*delta/(g*q)... tiny: 1-S >= .7 >= 1/8
+(T6): hits 1.25e-05 q^2  <=  q sum <E_i,1_G> = 1.25e-05 q^2   (equality, e_h=0)
+(T7): weight at k_i at levels <sigma is min(sigma,delta), the rest (delta-sigma)^+ <= 1-sigma: True, B empty, e_l = 2/q
+(T8): all pairs k_i k_i' with a common neighbour are closed: total waste = K(K-1)/2 >= sum(1-exp(..)): True, e_v=0; expected common neighbours = 2.5e+03
+Lemma 3: left 2.5e-05, right 1.87e-06 (errors 0): ratio 13.4
+(H4): y=2.5e-05, <c,phi> = <phi>(1-e^-0.50) = 1.97e-05, allowed (with e4=1e-6y, e4'=1e-3y) 1.91e-06: ratio 10.3
+with the cut-off weight min(q/(2f),1/(s(1-s))) the same position has <E_i,1_G> <= g*(max over s>=1/q..): claims at levels in [.01,.25] weigh at most 101*g = 0.00505 instead of .24, so (T6) fails and there is no contradiction
+area error 0.00 w^2: smallest (1-S-h(y))/y = 0.004 at w=0.86 y, Delta=0.32 w^2 (Theorem 1 claims >= .017)
+area error 0.25 w^2: smallest (1-S-h(y))/y = -0.089 at w=0.80 y, Delta=0.47 w^2 (Theorem 1 claims >= .017)

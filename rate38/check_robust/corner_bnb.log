@@ -1,0 +1,20 @@
+gain constant 0.0166667, e5 = 0.001 y
+(ii)  w/4<=y<=w<=1/100            : boxes 67, not proved 0 -> PROVED
+(iii) w<=y<=1/100                 : boxes 101, not proved 0 -> PROVED
+(iii) w<=y/10, y<=9/10            : boxes 35, not proved 0 -> PROVED
+(iv)  w<=y<=1/100, w<=5e-6        : boxes 3859, not proved 0 -> PROVED
+(iv)  w<=y/10, y<=9/10, w<=5e-6   : boxes 95, not proved 0 -> PROVED
+
+gain constant 0.0166667, e5 = 0.003 y
+(ii)  w/4<=y<=w<=1/100            : boxes 67, not proved 0 -> PROVED
+(iii) w<=y<=1/100                 : boxes 101, not proved 0 -> PROVED
+(iii) w<=y/10, y<=9/10            : boxes 37, not proved 0 -> PROVED
+(iv)  w<=y<=1/100, w<=5e-6        : boxes 3973, not proved 0 -> PROVED
+(iv)  w<=y/10, y<=9/10, w<=5e-6   : boxes 101, not proved 0 -> PROVED
+
+gain constant 0.06, e5 = 0.001 y
+(ii)  w/4<=y<=w<=1/100            : boxes 109, not proved 0 -> PROVED
+(iii) w<=y<=1/100                 : boxes 599, not proved 0 -> PROVED
+(iii) w<=y/10, y<=9/10            : boxes 75, not proved 0 -> PROVED
+(iv)  w<=y<=1/100, w<=5e-6        : boxes 17141, not proved 0 -> PROVED
+(iv)  w<=y/10, y<=9/10, w<=5e-6   : boxes 181, not proved 0 -> PROVED

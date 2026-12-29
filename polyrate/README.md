@@ -4,6 +4,8 @@
 
     sqrt(2n-2) - 3/2  <=  q*(n)  <=  sqrt(2n) + C * n^(1/2 - c).
 
+The upper bound is improved by now: see `rate38/` (error term n^(3/8), up to logarithms).
+
 This is stronger than `rate/sqrt2_rate.pdf`, where the relative error is a power of 1/ln n, and than `paper/sqrt2.pdf`, which has
 q*(n) = (√2 + o(1))·√n. The theorem in Peter Graham's independent paper
 ([doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000)) has no error term.

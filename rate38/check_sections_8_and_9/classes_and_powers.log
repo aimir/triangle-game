@@ -1,0 +1,24 @@
+C^(0)->outside C^(1): min distance/M ~ 1.819e-05 at (w,y)=(0.001013,0.01013)  text: 1e-6
+C^(1)->outside C^(2): min distance/M ~ 1.819e-05 at (w,y)=(0.001013,0.01013)  text: 1e-6
+C^(2)->outside C^(3): min distance/M ~ 1.819e-05 at (w,y)=(0.001014,0.01013)  text: 1e-6
+C^(3)->outside C^(4): min distance/M ~ 1.819e-05 at (w,y)=(0.001014,0.01013)  text: 1e-6
+C^(4)->outside C^(5): min distance/M ~ 1.819e-05 at (w,y)=(0.001014,0.01014)  text: 1e-6
+c7=min(c6,delta0/300)/2 = 1.67e-09, needed |Y| >= 3.33e-11 kappa M n/L
+C' = 7e+05 -> c_nu < 4.76e-17;  C'' = 26.4 -> c_nu < 1.60e-24;  cdyn(A): c_nu <= 1.26e-17
+F1: L^2 q <= k^2 n/L^4                               ok, power n^-1/4
+F2,F3: L q Lambda_m/n = k^-2 L^4 q <= k^2 n/L^4      critical in n, K0 > 2
+F2 hits, F3: L q Theta_1 = k^-1 L^4 q                ok, power n^-1/8
+F2,F3 loads: ell q = k^2 q^2/L^10                    ok by L^-6
+mflag: Theta_1 <= k^-2                               ok, power n^-1/8
+last (c),(d): L^14 k^-3 q <= k n                     critical in n, K0 > 7/2
+last (b): L^2 q <= o(n)                              ok, power n^-1/2
+smooth: n L^2 k^-2 <= Lambda_m/L^0.5                 ok by L^-1/2
+list L0: k^2 n^2/L^4 <= k^2 n^2/L^2                  ok by L^-2
+list L1: L^2 q n <= k^2 n^2/L^3                      ok, power n^-1/4
+sthr(b): L^2 q <= k n/L^2                            ok, power n^-3/8
+sthr(b): rho0 n = k^2 n/L^2 <= k n/L^2               ok, power n^-1/8
+conclusion: 2/q <= delta0 M/L                        ok, power n^-7/16
+cdyn few: k^3 n/L^5 <= k^1.5 n/L^2                   ok, power n^-3/16
+fast: 10 <= theta q (corner, M=sqrt k)               ok, power n^-7/16
+theorem cal range of p: n^-1 >= 2^-3L                ok by L^0
+largest K0 needed here: 7/2

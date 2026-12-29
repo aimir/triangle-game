@@ -1,0 +1,75 @@
+clock step >= 1/nq               min slack +9.996e-13 ok
+clock <= 5/2 + few               min slack +4.678e-01 ok
+strip                            min slack +5.988e-01 ok
+tau step <= 2/R                  min slack +4.378e-01 ok
+K3                               min slack +2.500e-01 ok
+thr first                        min slack +1.000e-12 ok
+thr second                       min slack +1.668e+00 ok
+hits: D^{<=j-1}<=D_T             min slack +1.000e-12 ok
+hits: H^i<=O_T                   min slack +0.000e+00 ok
+M4: H^i=1 => open at t_x         min slack +0.000e+00 ok
+M4: t_x' = nq tau^s              min slack +1.000e-06 ok
+M4: q' - q <= d'                 min slack +1.000e-12 ok
+sthr: D_t<=D^{<=i}               min slack +1.000e-12 ok
+sthr: O_t<=H^i + strip           min slack +6.986e-01 ok
+sthr: tau^s(i)=s/nq              min slack +1.000e-06 ok
+clock step >= 1/nq               min slack +9.994e-13 ok
+clock <= 5/2 + few               min slack +3.172e-01 ok
+strip                            min slack +5.875e-01 ok
+tau step <= 2/R                  min slack +4.336e-01 ok
+K3                               min slack +2.500e-01 ok
+thr first                        min slack +1.000e-12 ok
+thr second                       min slack +1.809e+00 ok
+hits: D^{<=j-1}<=D_T             min slack +1.000e-12 ok
+hits: H^i<=O_T                   min slack +0.000e+00 ok
+M4: H^i=1 => open at t_x         min slack +0.000e+00 ok
+M4: t_x' = nq tau^s              min slack +1.000e-06 ok
+M4: q' - q <= d'                 min slack +1.000e-12 ok
+sthr: D_t<=D^{<=i}               min slack +1.000e-12 ok
+sthr: O_t<=H^i + strip           min slack +7.314e-01 ok
+sthr: tau^s(i)=s/nq              min slack +1.000e-06 ok
+clock step >= 1/nq               min slack +9.996e-13 ok
+clock <= 5/2 + few               min slack +3.675e-01 ok
+strip                            min slack +5.772e-01 ok
+tau step <= 2/R                  min slack +4.381e-01 ok
+K3                               min slack +2.500e-01 ok
+thr first                        min slack +1.000e-12 ok
+thr second                       min slack +1.654e+00 ok
+hits: D^{<=j-1}<=D_T             min slack +1.000e-12 ok
+hits: H^i<=O_T                   min slack +0.000e+00 ok
+M4: H^i=1 => open at t_x         min slack +0.000e+00 ok
+M4: t_x' = nq tau^s              min slack +1.000e-06 ok
+M4: q' - q <= d'                 min slack +1.000e-12 ok
+sthr: D_t<=D^{<=i}               min slack +1.000e-12 ok
+sthr: O_t<=H^i + strip           min slack +6.296e-01 ok
+sthr: tau^s(i)=s/nq              min slack +1.000e-06 ok
+clock step >= 1/nq               min slack +9.996e-13 ok
+clock <= 5/2 + few               min slack +4.082e-01 ok
+strip                            min slack +5.838e-01 ok
+tau step <= 2/R                  min slack +4.226e-01 ok
+K3                               min slack +2.500e-01 ok
+thr first                        min slack +1.000e-12 ok
+thr second                       min slack +1.693e+00 ok
+hits: D^{<=j-1}<=D_T             min slack +1.000e-12 ok
+hits: H^i<=O_T                   min slack +0.000e+00 ok
+M4: H^i=1 => open at t_x         min slack +0.000e+00 ok
+M4: t_x' = nq tau^s              min slack +1.000e-06 ok
+M4: q' - q <= d'                 min slack +1.000e-12 ok
+sthr: D_t<=D^{<=i}               min slack +1.000e-12 ok
+sthr: O_t<=H^i + strip           min slack +7.092e-01 ok
+sthr: tau^s(i)=s/nq              min slack +1.000e-06 ok
+clock step >= 1/nq               min slack +9.996e-13 ok
+clock <= 5/2 + few               min slack +3.182e-01 ok
+strip                            min slack +5.841e-01 ok
+tau step <= 2/R                  min slack +4.335e-01 ok
+K3                               min slack +2.500e-01 ok
+thr first                        min slack +1.000e-12 ok
+thr second                       min slack +1.665e+00 ok
+hits: D^{<=j-1}<=D_T             min slack +1.000e-12 ok
+hits: H^i<=O_T                   min slack +0.000e+00 ok
+M4: H^i=1 => open at t_x         min slack +0.000e+00 ok
+M4: t_x' = nq tau^s              min slack +1.000e-06 ok
+M4: q' - q <= d'                 min slack +1.000e-12 ok
+sthr: D_t<=D^{<=i}               min slack +1.000e-12 ok
+sthr: O_t<=H^i + strip           min slack +6.990e-01 ok
+sthr: tau^s(i)=s/nq              min slack +1.000e-06 ok

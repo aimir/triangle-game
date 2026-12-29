@@ -1,0 +1,48 @@
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +8.475e-05 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +2.347e-04 ok
+R2_e                         min slack +1.000e-09 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +2.669e-04 ok
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +1.715e-03 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +1.276e-03 ok
+R2_e                         min slack +1.000e-09 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +3.024e-04 ok
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +4.066e-03 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +2.585e-03 ok
+R2_e                         min slack +6.948e-05 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +4.594e-04 ok
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +1.000e-09 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +1.494e-03 ok
+R2_e                         min slack +1.000e-09 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +3.414e-04 ok

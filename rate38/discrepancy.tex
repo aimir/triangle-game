@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=1in}
+\newtheorem{lemma}{Lemma}\newtheorem*{remark}{Remark}
+\newcommand{\la}{\lambda}
+\title{Maker can force an unpaid vertex}\author{}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+\noindent\emph{This text was written by AI agents. No person has checked it yet.}
+
+In a turn Maker claims one open edge and Breaker claims $q$ open edges (any edges, also answers to threats). For a vertex $x$ let $d(x)$ be its Maker degree and $c(x)$ the number of Breaker's edges at $x$. If Maker plays a star at $x$, Breaker needs about $q-i$ claims at $x$ after the $i$-th edge. So we compare $c(x)$ with $q\,d(x)$ and call
+\[z(x)=d(x)-c(x)/q\]
+the \emph{debt} of $x$, measured in Maker's edges. A play $ab$ raises $z(a)$ and $z(b)$ by $1$. A claim $cd$ lowers $z(c)$ and $z(d)$ by $1/q$. So Breaker can pay exactly as much as Maker's play costs, if he always finds open edges between two vertices in debt. The lemma says that this cannot work perfectly.
+
+\begin{lemma}\label{l} Let $r\ge1$ be a whole number and let $X$ be a set of $m\ge10^5\,rq$ vertices of the board. Before anything is claimed at $X$, Maker starts to play inside $X$. Whatever Breaker does, Maker has a strategy such that after at most $mr/2$ turns some $x\in X$ has $d(x)\le1000r$ and $z(x)\ge\frac1{100}\sqrt r$.\end{lemma}
+\begin{proof} Let $\la=1/\sqrt r\le1$ and $L=1000r$. A vertex \emph{retires} when $d(x)=L$. Let $E(x)=e^{\la z(x)}$ for the active vertices of $X$ and $E(x)=0$ for all other vertices of the board, and $\Phi=\sum_xE(x)$. At the start $\Phi=m$. \emph{Maker's strategy:} he plays the open edge $ab$ between two active vertices for which $E(a)+E(b)$ is largest.
+
+\emph{One turn.} All $E$ are taken before the turn. Let $\theta_v$ be the number of Breaker's claims at $v$ in this turn, divided by $q$. No claim contains both $a$ and $b$. So $\theta_a+\theta_b\le1$. (We may assume that he makes all $q$ claims; fewer claims only help Maker.) The gain of $\Phi$ at $a$ and $b$ is
+\[E(a)\big(e^{\la(1-\theta_a)}-1\big)+E(b)\big(e^{\la(1-\theta_b)}-1\big)\ \ge\ \sum_{v\in\{a,b\}}E(v)\Big(\la(1-\theta_v)+\frac{\la^2}2(1-\theta_v)^2\Big).\]
+A claim at another vertex $c$ lowers $\Phi$ there by at most $\frac\la qE(c)$. By the choice of $ab$: a claim $ac$ has $E(c)\le E(b)$, a claim $bc$ has $E(c)\le E(a)$, and a claim $cd$ has $E(c)+E(d)\le E(a)+E(b)$. (If one end, say $d$, is not active, this holds as long as $c$ still has an open edge to an active vertex.) So the loss at the other vertices is at most
+\[\la\big(\theta_aE(b)+\theta_bE(a)+(1-\theta_a-\theta_b)(E(a)+E(b))\big)=\la\big(E(a)(1-\theta_a)+E(b)(1-\theta_b)\big).\]
+The linear terms cancel. As $(1-\theta_a)+(1-\theta_b)\ge1$, $\Phi$ grows by at least
+\[\frac{\la^2}2\Big(E(a)(1-\theta_a)^2+E(b)(1-\theta_b)^2\Big)\ \ge\ \frac{\la^2}2\cdot\frac{E(a)E(b)}{E(a)+E(b)}\ \ge\ \frac{\la^2}4\min(E(a),E(b)).\]
+
+\emph{The smaller end is not small.} Suppose that the lemma fails: during the first $T=\lfloor mr/2\rfloor$ turns every active vertex has $z<\frac1{100}\sqrt r$, so $E<e^{0.01}<1.02$. We have $\sum_{x\in X} d(x)\le2T\le mr$, so at most $mr/L=m/1000$ vertices retire. (A vertex that retires has $z<\frac1{100}\sqrt r+1$ at this moment and $E<1.02\,e$.) So $\Phi\ge m-\frac{3m}{1000}$ all the time. (This is an induction over the turns: below we show that $\Phi$ grows in every turn in which this inequality holds before the turn, apart from the retirements.) Let $Y$ be the set of the active vertices with $E\ge\frac12$. Then $\Phi\le1.02|Y|+\frac12(m-|Y|)$, so $|Y|\ge0.9\,m$. For $x\in Y$ we have $z(x)\ge-\frac{\ln2}\la\ge-\sqrt r\ge-r$, so $c(x)\le q(d(x)+r)\le1001\,rq$, and $x$ has at most $1001rq+1000r<\frac m{40}$ edges that are not open. Every vertex of $Y$ thus has an open edge to another vertex of $Y$. So $E(a)+E(b)\ge1$. Let $E(a)\ge E(b)$. Then $a\in Y$, and $a$ has an open edge to some $c\in Y$, so $E(b)\ge E(c)\ge\frac12$.
+
+\emph{A vertex $c$ without open edges to active vertices} has more than $0.9m-1000r$ claims of Breaker, so $z(c)\le1000r-0.89\,m/q<-10^4r$ and $E(c)<e^{-10^4\sqrt r}$. The claims at such vertices together lower $\Phi$ in one turn by at most $2\la e^{-10^4\sqrt r}<\frac{\la^2}{1000}$.
+
+\emph{The sum.} In every turn $\Phi$ grows by at least $\frac{\la^2}8-\frac{\la^2}{1000}\ge\frac{\la^2}9$, apart from the retirements, which cost at most $\frac{3m}{1000}$ in total. After $T$ turns
+\[\Phi\ \ge\ m-\frac{3m}{1000}+\frac{1}{9r}\Big(\frac{mr}2-1\Big)\ \ge\ 1.05\,m .\]
+But $\Phi<1.02\,m$, a contradiction.\end{proof}
+
+\begin{remark} So Breaker cannot keep all debts bounded. This alone does not make Maker win for a smaller $n$: while Maker plays inside $X$, Breaker can choose his claims such that they contain large sets $Z$ in which all pairs are closed. If at the end the open partners of $x$ are all in such a $Z$, then the star at $x$ stops: a new edge $xk$, $k\in Z$, gives no threat with the neighbours of $x$ in $Z$. So a closed set $Z$ of open partners of $x$ is worth about $|Z|$ claims at $x$, although it costs only $|Z|^2/2$ claims once and for all. We do not know which of the two effects is stronger. A proof of $q^*(n)\le\sqrt{2n}+O(1)$ would have to use the second one.\end{remark}
+\end{document}
