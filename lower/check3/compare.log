@@ -1,0 +1,4 @@
+from ln q =  300.0 (n with about 261 digits): older is better (ladder -1.26, exact constant -1.00; older -0.500)
+from ln q = 1200.0 (n with about 1043 digits): ladder is better (ladder 0.96, exact constant 1.25; older 0.469)
+small exact values (small_cases.log): q*(8) = 3 >= 1.00, q*(9) = 3 >= 1.24 (Theorem 1 with C = 3)
+Theorem 1 with C = 3 from the star alone, n = 2..200000: violations 0

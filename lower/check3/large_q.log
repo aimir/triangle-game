@@ -1,0 +1,8 @@
+ln q from 300 to 6300 (step 1/4) and around all multiples of 300 below 20000: 0 values with a violated inequality {}
+smallest reserve in the final estimate: 0.259948 q
+al/40 per step: ln(40/al) = 14.650157 < 14.7;  14.7/300 = 0.048999999999999995
+asymptotic exponents: N_K >= q^(1.1-14.65/300) = q^1.0511661, T_K at least 2.5 q^1.0511661
+---- Theorem 1 with C = 3 for all n >= 2
+0.74 floor(ln n/600)-2 >= ln n/1000-3 for ln n in [1499, 11499]: violations 0 , smallest difference 0.68005
+general: 0.74/600-1/1000 = 0.00023333333333333322 > 0 and -2.74 > -3
+ln n < 1499: ln n/1000-3 < -1.501 and the star gives sqrt(2n-2)-3/2 >= sqrt(2n)-3/2-1/sqrt(2n-2)

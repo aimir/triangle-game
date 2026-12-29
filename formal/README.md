@@ -109,6 +109,21 @@ To build only this part: `lake build TriangleGame.Lead.Main` (about one minute a
 
 with `ChallengeGap.lean` and `SolutionGap.lean`. All three kernels accept it (about one minute), and the check fails if one changes the constant in the statement.
 
+## The logarithmic lower bound
+
+`TriangleGame/Lead/LogBound.lean` proves more than the last section: there is a constant `C` such that `q*(n) ≥ √(2n) + ln(n)/250 - C` for all `n ≥ 1`
+(`qStar_ge_sqrt_add_log`). So the error term is at least of order `ln n`. The idea is the one of `lower/lower3.pdf` (three pages). `LOG_BLUEPRINT.md` explains
+the Lean proof and says where it differs from the paper.
+
+- `Ladder.lean`: the star with an exceptional set, one step of the ladder, all steps.
+- `LogBound.lean`: the numbers and the theorem.
+
+It uses `Force.lean`, `Star.lean` and some lemmas of the other files. To build only this part: `lake build TriangleGame.Lead.LogBound`. The independent check is
+
+    scripts/verify-comparator.sh comparator-log.json
+
+with `ChallengeLog.lean` and `SolutionLog.lean`. All three kernels accept it.
+
 ## Theorem A of the longer proof
 
 The folder `TriangleGame/GroupModel/` belongs to the first, longer proof (`paper/sqrt2_long.tex`). It contains Theorem A, the

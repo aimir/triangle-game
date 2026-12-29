@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=1.05in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem*{remark}{Remark}
+\newcommand{\G}{\Gamma}\newcommand{\al}{\alpha}\newcommand{\la}{\lambda}\newcommand{\om}{\omega}\newcommand{\eps}{\varepsilon}\newcommand{\ga}{\gamma}\newcommand{\be}{\beta}\newcommand{\ka}{\kappa}\newcommand{\La}{\Lambda}
+\title{The triangle game: the error term is at least of order $\log n$}\author{}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+\noindent\emph{This text was written by AI agents. No person has checked it yet. The theorem is also proved in Lean, with a better constant (\texttt{formal/TriangleGame/Lead/LogBound.lean}). The Lean proof uses the same idea, but other numbers and another form of Lemma \ref{star}.}
+
+Maker claims one edge of $K_n$ per turn and starts, Breaker answers with at most $q$ edges. Claims that he does not use are lost. Maker wants a triangle, and $q^*(n)$ is the smallest $q$ for which Breaker wins. For a vertex $v$ let $d(v)$ be the number of Maker's edges and $c(v)$ the number of Breaker's edges at $v$, and
+\[z(v)=d(v)-\frac{c(v)}q\ \text{ (the \emph{lead})},\qquad \Psi(v)=q\,z(v)-\tfrac12d(v)^2 .\]
+A pair is \emph{open} if nobody has claimed it. A \emph{threat} is an open pair that completes a triangle of Maker. If there is a threat when it is Maker's turn, he wins. So we always assume that Breaker answers all threats at once.
+
+\section{A logarithmic lower bound}
+\begin{theorem}\label{log} There is a constant $C$ such that $q^*(n)\ge\sqrt{2n}+\frac{\ln n}{1000}-C$ for all $n\ge2$.\end{theorem}
+
+\textbf{The idea.} Let $Y$ be a set of many more than $q$ vertices that all have lead $a$. Maker chooses a small part $W\subset Y$ with $\al q$ vertices, $\al$ a small constant, and plays pairs $vw$ with $w\in W$ and always a new $v\in Y$. If Breaker does not make almost all his claims at $W$, then the average lead in $W$ grows without bound, because $W$ is so small. But if he makes them at $W$, then he can take away only $\al$ from the lead of $v$, because there are only $\al q$ pairs between $v$ and $W$. So all these $v$ have lead about $a+1-\al$ now. Their number is still a constant share of $|Y|$, because Breaker needs that many turns to close the pairs between $W$ and $Y$. So Maker can repeat this about $\ln(|Y|/q)$ times. This needs more than $q$ turns. The claims of Breaker at $W$ do not help him against the star that follows: a claim that does not contain a vertex of $W$ is missing at $W$, so there are only few of them.
+
+We use the star lemma of \texttt{lower/lower2.tex} (Lemma 3 there, without the vertex $v_0$).
+\begin{lemma}\label{star} Suppose that it is Maker's turn and that there is no threat. Let $x$ be a vertex and $P$ a set of $p$ vertices that contains $x$ and all Maker neighbours of $x$. Suppose that Breaker has claimed at most $A_0$ pairs that have no end in $P$, and at most $A_1$ pairs between $V\setminus P$ and the Maker neighbours of $x$. If
+\begin{equation}\label{cond}n\ \ge\ \frac{q^2+3q}2+2-\Psi(x)+p+4000+60\sqrt{A_0}+16A_1^{2/3},\end{equation}
+then Maker wins.\end{lemma}
+
+\subsection*{Maker's strategy}
+Let
+\[\al=\frac1{240^2},\qquad m=\lfloor\al q\rfloor,\qquad K=\Big\lfloor\frac{\ln q}{300}\Big\rfloor,\qquad N_0=\lfloor q^{11/10}\rfloor,\qquad n\ge\frac{q^2}3 .\]
+We say ``for large $q$'' if something is true for all $q\ge q_0$ with an absolute constant $q_0$. For $i=1,\dots,K$ let
+\[T_i=\Big\lfloor\frac{\al N_{i-1}}{16}\Big\rfloor,\qquad N_i=\Big\lceil\frac{T_i}2\Big\rceil,\qquad \Delta_i=\Big\lceil\frac{2T_i}m\Big\rceil .\]
+For large $q$ we have $N_i\ge\frac{\al}{40}N_{i-1}$. As $\ln\frac{40}\al<14.7$ and $\frac{14.7}{300}<0.049$, this gives
+\begin{equation}\label{N}N_i\ \ge\ q^{1.05}\quad(0\le i\le K),\qquad T_i\ge q^{1.04},\qquad \sum_iT_i\le N_0,\qquad \Delta_i\le q^{1/10} .\end{equation}
+(For the last one: $m\ge\frac{\al q}2$, so $\frac{2T_i}m\le\frac{N_0}{4q}$.)
+
+Maker plays steps $i=1,2,\dots,K$. Before step $i$ he has a set $Y_{i-1}$ of $N_{i-1}$ vertices with
+\begin{equation}\label{Y}d(v)=i-1\quad\text{and}\quad z(v)\ge(i-1)(1-2\al)\qquad\text{for all }v\in Y_{i-1}.\end{equation}
+$Y_0$ is any set of $N_0$ vertices before the first turn. In step $i$ he chooses a set $W_i\subset Y_{i-1}$ of $m$ vertices and plays $T_i$ turns. In each he plays an open pair $vw$ with $v\in Y_{i-1}\setminus W_i$, $w\in W_i$, where $v$ was not played before in this step and $w$ was played less than $\Delta_i$ times in this step. We will have $Y_i\subset Y_{i-1}\setminus W_i$. So the sets $W_1,W_2,\dots$ are disjoint, and $Y_{i}$ is disjoint from $W_1\cup\dots\cup W_i$.
+
+A claim of Breaker in step $i$ is \emph{extra} if it contains no vertex of $W_i$. Let $D_i$ be the number of the extra claims in step $i$ so far. If after some turn
+\begin{equation}\label{stop}D_i\ \ge\ (K+1)mq ,\end{equation}
+Maker stops the step at once and plays a star (Case I below). Otherwise he goes on.
+
+\emph{There is an open pair.} Consider a turn of step $i$. At least $N_{i-1}-m-T_i\ge\frac12N_{i-1}$ vertices $v$ were not played in this step, and at most $T_i/\Delta_i\le\frac m2$ of the $w$ were played $\Delta_i$ times. So there are at least $\frac14N_{i-1}m$ pairs $vw$ that Maker may use, if they are open. All of them are inside $Y_{i-1}$. In a step $j<i$ each of Maker's edges has an end in $W_j$, and so has each claim of Breaker that is not extra. As $Y_{i-1}\cap W_j=\emptyset$, only extra claims of these steps are inside $Y_{i-1}$, and there are at most $K(K+1)mq$ of them. In step $i$ at most $T_i(q+1)$ pairs have been claimed. For large $q$
+\[K(K+1)mq+T_i(q+1)\ \le\ \frac{N_{i-1}m}{16}+\frac{\al(q+1)N_{i-1}}{16}\ <\ \frac{N_{i-1}m}4 .\]
+So one of the pairs is open.
+
+\emph{The set $Y_i$.} Suppose that step $i$ ends and \eqref{stop} never happened. Let $e_i(v)$ be the number of the extra claims of this step at $v$. Then $\sum_ve_i(v)\le2D_i\le2(K+1)mq$, so at most $2(K+1)q\le\frac{T_i}2$ vertices have $e_i(v)>\al q$. Let $Y_i$ be a set of $N_i$ of the vertices $v$ that were played in this step and have $e_i(v)\le\al q$. Such a $v$ has got one edge of Maker, at most $m\le\al q$ claims of pairs between $v$ and $W_i$, and at most $\al q$ extra claims. So $z(v)$ has grown by at least $1-2\al$, and \eqref{Y} is true for $i+1$.
+
+\subsection*{The star}
+\emph{Case I: Maker stops in step $i$.} Suppose that he has played $t$ turns of step $i$. Then $(K+1)mq\le D_i\le(K+1)mq+q$. At most $tq-D_i$ claims of this step contain a vertex of $W_i$, and at most $\frac{m^2}2$ of them contain two. So in this step the sum of the $z(w)$, $w\in W_i$, has grown by at least $t-\frac1q\big(tq-D_i+\frac{m^2}2\big)\ge(K+1)m-\frac{m^2}{2q}$. By \eqref{Y} the average of $z$ over $W_i$ is at least $K+1-\frac\al2$ now.
+
+For $w\in W_i$ let $P_w$ be the set of $w$, its Maker neighbours, and all vertices of $W_1\cup\dots\cup W_i$. Let $f(w)$ be the number of Breaker's claims between $V\setminus P_w$ and the Maker neighbours of $w$. The neighbours of $w$ are one vertex in each $W_j$ with $j<i$, and at most $\Delta_i$ vertices $v$ of step $i$. A vertex of $W_j$ is a neighbour of at most $\Delta_j$ vertices of $W_i$, and each $v$ of step $i$ is a neighbour of only one vertex of $W_i$. Breaker has made at most $N_0q$ claims. So by \eqref{N}, with the first term for the neighbours in the sets $W_j$ and the second one for the vertices $v$,
+\[\sum_{w\in W_i}f(w)\ \le\ q^{1/10}\cdot2N_0q+2N_0q\ \le\ F:=4\,q^{11/5} .\]
+The average of $z(w)-\frac mFf(w)$ over $W_i$ is at least $K-\frac\al2$. So there is an $x\in W_i$ with $z(x)\ge K-\frac\al2$ and $f(x)\le\frac Fm\,z(x)\le\frac Fm\,d(x)\le\frac Fm(K+q^{1/10})\le\frac{16}\al q^{13/10}$. Use Lemma \ref{star} for $x$ and $P=P_x$. We have
+\[p\le K\al q+1+q^{1/10},\qquad A_1\le\tfrac{16}\al\,q^{13/10},\qquad \Psi(x)\ge\big(K-\tfrac\al2\big)q-\tfrac12\big(K+q^{1/10}\big)^2 .\]
+A claim with no end in $P$ is an extra claim in its step. So $A_0\le K\big((K+1)mq+q\big)\le(K+1)^2\al q^2$ for large $q$, and
+\begin{equation}\label{A0}60\sqrt{A_0}\ \le\ 60\sqrt\al\,(K+1)\,q\ =\ \tfrac14(K+1)\,q .\end{equation}
+
+\emph{Case II: all $K$ steps are finished.} Every $x\in Y_K$ has $d(x)=K$ and $z(x)\ge K(1-2\al)$. Its neighbours are one vertex in each of $W_1,\dots,W_K$. A vertex of $W_j$ is a neighbour of at most $\Delta_j\le q^{1/10}$ vertices of $Y_K$. So the sum of $c(w)$ over all pairs of an $x\in Y_K$ and a neighbour $w$ of $x$ is at most $q^{1/10}\cdot2N_0q\le2q^{11/5}$, and as $|Y_K|\ge q$, for one $x$ the sum over its neighbours is at most $2q^{6/5}$. Let $P=W_1\cup\dots\cup W_K\cup\{x\}$. Then $p\le K\al q+1$, $A_1\le2q^{6/5}$, $\Psi(x)\ge K(1-2\al)q-\frac{K^2}2$, and \eqref{A0} is true as before.
+
+\emph{In both cases} the right side of \eqref{cond} is at most
+\[\frac{q^2}2+q\Big(\frac32-K(1-2\al)+\frac\al2+K\al+\frac{K+1}4\Big)+O(q^{13/15})\ \le\ \frac{q^2}2-(0.74K-2)\,q\]
+for large $q$. (Here $\frac32+\frac14+\frac\al2<2$, $\frac34-3\al>0.74$, and $q^{13/15}$ is the order of $16A_1^{2/3}$ in Case I.) So we have shown:
+
+\begin{lemma}\label{main} There is an absolute constant $q_0$ such that Maker wins if $q\ge q_0$, $n\ge\frac{q^2}3$ and $n\ge\frac{q^2}2-\big(0.74\lfloor\frac{\ln q}{300}\rfloor-2\big)q$.\qed\end{lemma}
+
+\begin{proof}[Proof of Theorem \ref{log}] Let $h=\frac{\ln n}{1000}-3$ and $q=\lfloor\sqrt{2n}+h\rfloor$. Let $n$ be so large that $h\ge0$, $q\ge q_0$ and $n\ge\frac{q^2}3$. As $q\ge\sqrt n$, we have $0.74\lfloor\frac{\ln q}{300}\rfloor-2\ge0.74\big(\frac{\ln n}{600}-1\big)-2\ge h$. From $0\le q-h\le\sqrt{2n}$ we get $n\ge\frac{(q-h)^2}2\ge\frac{q^2}2-hq$. So Maker wins by Lemma \ref{main}, and then he wins also for all smaller $q$. Hence $q^*(n)\ge q+1>\sqrt{2n}+h$. For the finitely many other $n$ we enlarge $C$.\end{proof}
+
+\begin{remark} The bound says nothing for values of $n$ that occur in practice: it can only be better than the star of Chv\'atal and Erd\H os if $\ln n>1500$. The Lean proof has $\frac1{250}$ in place of $\frac1{1000}$. We made no attempt to find the best constant. What the theorem shows is the order of the error term: $q^*(n)-\sqrt{2n}$ is at least of order $\ln n$.\end{remark}
+\end{document}

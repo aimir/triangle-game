@@ -1,0 +1,10 @@
+('main', 'q=100', 'Gamma const,sqrt(A0),A1: 4000,60,16') runs 216, Maker does not win 0, bound for W broken 0, other claims broken 0
+('main', 'q=100', 'Gamma const,sqrt(A0),A1: 600,16,8') runs 216, Maker does not win 0, bound for W broken 0, other claims broken 0
+('main', 'q=200', 'Gamma const,sqrt(A0),A1: 4000,60,16') runs 18, Maker does not win 0, bound for W broken 0, other claims broken 0
+('control', 'q=100', 'Gamma const,sqrt(A0),A1: 0,0.5,0') runs 12, Maker does not win 10, bound for W broken 11, other claims broken 0
+('reserve', 'q=100', 'Gamma const,sqrt(A0),A1: 0,1,0') runs 36, Maker does not win 22, bound for W broken 26, other claims broken 0
+('reserve', 'q=100', 'Gamma const,sqrt(A0),A1: 0,1.5,0') runs 36, Maker does not win 20, bound for W broken 24, other claims broken 0
+('reserve', 'q=100', 'Gamma const,sqrt(A0),A1: 0,2,0') runs 36, Maker does not win 14, bound for W broken 20, other claims broken 0
+('reserve', 'q=100', 'Gamma const,sqrt(A0),A1: 0,3,0') runs 36, Maker does not win 9, bound for W broken 11, other claims broken 0
+('reserve', 'q=100', 'Gamma const,sqrt(A0),A1: 0,4,0') runs 36, Maker does not win 3, bound for W broken 3, other claims broken 0
+('reserve', 'q=100', 'Gamma const,sqrt(A0),A1: 0,6,0') runs 36, Maker does not win 0, bound for W broken 0, other claims broken 0

@@ -1,0 +1,8 @@
+NEGATIVE CONTROL 1: Breaker makes 2q claims per turn, the checks count q
+q=64 al=1/4 K=2 ct=4 N0=393744 T=24609,769 | Breaker  0 Maker 0 | case II step 2 | z(x)=1.719 Psi/q=1.688 d(x)=2 min z-i(1-2al)=0.281 | A_0/q^2=0.000 (bound 1.531) A_1/q=3052.1 p=33 | open share >= 0.50 | checks 18 FAILS 878 [claims at W_i <= tq-D+m^2/2 398/398] [open >= allowed - old extra - t(q+1) 82/84] [sum of z over W_i grows by >= t-(tq-D+m^2/2)/q 398/398]
+q=64 al=1/4 K=2 ct=4 N0=393744 T=24609,769 | Breaker  2 Maker 0 | case II step 2 | z(x)=1.531 Psi/q=1.500 d(x)=2 min z-i(1-2al)=0.266 | A_0/q^2=0.000 (bound 1.531) A_1/q=3081.9 p=33 | open share >= 0.53 | checks 18 FAILS 878 [claims at W_i <= tq-D+m^2/2 398/398] [open >= allowed - old extra - t(q+1) 82/84] [sum of z over W_i grows by >= t-(tq-D+m^2/2)/q 398/398]
+q=64 al=1/4 K=2 ct=4 N0=393744 T=24609,769 | Breaker  3 Maker 0 | case II step 2 | z(x)=1.656 Psi/q=1.625 d(x)=2 min z-i(1-2al)=0.281 | A_0/q^2=0.000 (bound 1.531) A_1/q=3163.2 p=33 | open share >= 0.50 | checks 18 FAILS 878 [claims at W_i <= tq-D+m^2/2 398/398] [open >= allowed - old extra - t(q+1) 82/84] [sum of z over W_i grows by >= t-(tq-D+m^2/2)/q 398/398]
+NEGATIVE CONTROL 2: Maker does not obey the stop rule
+q=64 Breaker 1 step 1: only 0 good v, needed 12305: Y_i does not exist | FAILS 1
+q=64 Breaker 4 step 1: only 0 good v, needed 12305: Y_i does not exist | FAILS 1
+q=64 al=1/4 K=2 ct=4 N0=393744 T=24609,769 | Breaker  5 Maker 0 | case II step 2 | z(x)=1.031 Psi/q=1.000 d(x)=2 min z-i(1-2al)=0.016 | A_0/q^2=99.133 (bound 1.531) A_1/q=1183.8 p=33 | open share >= 0.86 | checks 18 FAILS 3 [A_0 <= K((K+1)mq+q) 1/1] [D_i <= (K+1)mq+q 2/2]

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeLog",
+  "solution_module": "SolutionLog",
+  "theorem_names": [
+    "TriangleGame.triangle_game_log"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

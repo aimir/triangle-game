@@ -49,3 +49,14 @@ warn.sorry = false
 [[lean_lib]]
 name = "SolutionGap"
 roots = ["SolutionGap"]
+
+# The same for the lower bound `q*(n) ≥ √(2n) + ln(n)/250 - C`.
+[[lean_lib]]
+name = "ChallengeLog"
+roots = ["ChallengeLog"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "SolutionLog"
+roots = ["SolutionLog"]
