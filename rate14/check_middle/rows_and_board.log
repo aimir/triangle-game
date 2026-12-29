@@ -1,0 +1,27 @@
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +1.000e-09 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +1.043e-03 ok
+R2_e                         min slack +1.000e-09 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +6.803e-05 ok
+clock step >= 1/nq               min slack +9.996e-13 ok
+clock <= 5/2 + few               min slack +5.612e-01 ok
+strip                            min slack +5.940e-01 ok
+tau step <= 2/R                  min slack +4.396e-01 ok
+K3                               min slack +2.500e-01 ok
+thr first                        min slack +1.000e-12 ok
+thr second                       min slack +1.712e+00 ok
+hits: D^{<=j-1}<=D_T             min slack +1.000e-12 ok
+hits: H^i<=O_T                   min slack +0.000e+00 ok
+M4: H^i=1 => open at t_x         min slack +0.000e+00 ok
+M4: t_x' = nq tau^s              min slack +1.000e-06 ok
+M4: q' - q <= d'                 min slack +1.000e-12 ok
+sthr: D_t<=D^{<=i}               min slack +1.000e-12 ok
+sthr: O_t<=H^i + strip           min slack +7.553e-01 ok
+sthr: tau^s(i)=s/nq              min slack +1.000e-06 ok

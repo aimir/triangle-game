@@ -1,5 +1,7 @@
 # An error term of order n^(3/8)
 
+*There is a better bound by now, with n^(1/4): see `rate14/`.*
+
 `upper38.pdf` proves, with an absolute constant C and for all n ≥ 3,
 
     q*(n)  <=  sqrt(2n) + C * n^(3/8) * (ln n)^C.
@@ -23,4 +25,4 @@ a useful bound for concrete n.
 | `discrepancy.pdf` (`.tex`) | a lemma that `robust` uses in its Section 4 to show the limits of the method. `upper38` does not need it |
 | `check_robust/`, `check_sections_2_to_7/`, `check_sections_8_and_9/` | reports by AI agents that had not written the text, with their programs. They refer to older versions. What needed a repair is repaired in the present text |
 
-What is known now: √(2n) + ln(n)/250 − C ≤ q*(n) (proved in Lean, see `lower/README.md`), and the bound above.
+What is known now: √(2n) + ln(n)/250 − C ≤ q*(n) (proved in Lean, see `lower/README.md`), and the upper bound in `rate14/`.

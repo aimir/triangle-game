@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\one}{\mathbf 1}\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}\newcommand{\Cl}{\mathrm{Cl}}\newcommand{\Pl}{\mathrm{Pl}}\newcommand{\Vd}{V^{\downarrow}}\newcommand{\Vu}{V^{\uparrow}}
+\newcommand{\NN}{\mathcal N}
+\title{Calibration counted in plays, and fast partners over long windows}\author{}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+\noindent\emph{This text was written by AI agents. No person has checked it.}
+
+\medskip\noindent It contains two tools for the error term $n^{1/4}$ up to logarithms. Section \ref{sec:cal} improves the calibration theorem of \texttt{part2.tex}: if the claims are counted with the weights $g$, the error does not contain the largest value of $g$. Section \ref{sec:fast} proves Section A of \texttt{QUARTER.md}: with few extra claims Breaker can achieve that \emph{every} vertex has only few plays with partners that were played very often since the start of a long window.
+
+\section{Setting}\label{sec:set}
+We use the notation of \texttt{part2.tex}, Sections 1 and 2, but with a smaller $\ka$: $L=\ln n$ and
+\begin{equation}\label{kappa}\ka^2q\ge L^{2K_0},\quad\ka\le L^{-K_0},\quad q=\lceil\sqrt{(2+\ka)n}\,\rceil,\quad2+\ka\le\beta=\tfrac{q^2}n\le2+2\ka .\end{equation}
+Let us recall what is used. $N_t(x)$, $O_t(x)$, $C_t(x)=V\setminus O_t(x)$ are the sets of Maker neighbours, open partners and closed partners of $x$ at the start of turn $t$, $\la_t(x)=|N_t(x)|/q$ is the level and $h(\la)=\frac12\la(1-\la)$. In turn $t$ Maker plays $e_t$. Breaker answers the threats, makes $f_t=q(1-S_t(e_t))$ free claims, and then he makes other claims. For $t<t^*$ we have $f_t\ge1$, all levels are at most $1$, and
+\begin{equation}\label{hyp}f_t\ \ge\ q\,h(\la_t(x))\qquad\text{for both ends $x$ of }e_t .\end{equation}
+All statements are about times $t\le t^*$. Let $g_t=\frac n{qf_t}$, and $g(e)=g_T$ if $e$ is a free claim of turn $T$. The turn $t$ has the \emph{type} $i\ge1$ if $(1+e_1)^{i-1}\le f_t<(1+e_1)^i$, where $e_1\in(0,\frac1{100}]$ is an absolute constant. So there are at most $CL$ types. We put
+\[\phi_i=(1+e_1)^i,\qquad\gamma_i=\frac n{q(1+e_1)^{i-1}},\qquad\gamma_i\phi_i=(1+e_1)\frac nq ,\]
+so $f_t<\phi_i$ and $\frac{\gamma_i}{1+e_1}<g_t\le\gamma_i$ in turns of type $i$.
+The type is known before the free claims are chosen. $C,c>0$ are absolute constants, which may depend on $e_1$ and may change from line to line, and $n$ is large. Only $q^2\ge2n$, $q^2\leq 3n$ and these facts are used in this text; $\ka$ occurs only in remarks.
+
+\section{Calibration counted in plays}\label{sec:cal}
+A \emph{test} $F$ consists of functions $F_t^i$ on the pairs with values in $[-1,1]$, for all types $i$ and all $t$, such that $F_t^i$ is determined by the history before turn $t$. For a turn $t$ of type $i$ we write $F_t$ for $F_t^i$. For a type $i$ let
+\[V^i_F=\sum_t\max_e\big(F^i_t(e)-F^i_{t+1}(e)\big)^+,\]
+where $t$ runs over \emph{all} turns so far, of any type, and $e$ over the pairs that are open after turn $t$. Let $A^i_F$ be the sum of $\sum_e|F_t(e)|+f_t|F_t(e_t)|$ and $X^i_F$ the sum of $\sum_eF_t(e)-f_tF_t(e_t)$ over the turns $t$ of type $i$ so far, where $e$ runs over the free claims of turn $t$.
+\begin{theorem}\label{cal} Let $\F$ be a finite set of tests with weights $w_F>0$, $\sum w_F\le1$, and numbers $c_F\in(0,\frac1{40}]$. Breaker has a rule for the free claims such that at every time, for all $F\in\F$ and all types $i$,
+\begin{equation}\label{one}X^i_F\ \le\ \frac{\phi_i}{c_F}\ln\frac2{w_F}+23\,c_FA_F^i+2\phi_iV_F^i .\end{equation}\end{theorem}
+The only difference to Theorem \texttt{cal} in \texttt{part2.tex} is the number $\phi_i$, which was $q$ there.
+\begin{proof} Fix a type $i$ and write $\phi=\phi_i$. Let $\varsigma_F=c_F/\phi$,
+\[\la_F=w_F\exp\big(\varsigma_FX^i_F-23c_F\varsigma_FA^i_F-2c_FV^i_F\big),\qquad\Phi_t=\sum_F\la_F,\qquad G_t=\sum_F\varsigma_F\la_FF_t^i ,\]
+with the values before turn $t$, and let $m_t$ be the minimum of $G_t$ over the pairs that are open before turn $t$. \emph{Rule:} in a turn of type $i$ the free claims are the $f_t$ open pairs with the smallest $G_t$, after the threats have been claimed. For the quantities of this proof a turn of another type counts as a turn with $f_t=0$ and without free claims.
+
+Let $v$ be the largest $G_t$ on the free claims of the turn, $v=m_t$ if there are none. The free claims and $e_t$ were open before the turn. So $v\ge m_t$ and $G_t(e_t)\ge m_t$, and with $\Delta_F=\sum_eF_t(e)-f_tF_t(e_t)$
+\begin{equation}\label{tel}\sum_F\varsigma_F\la_F\Delta_F=\sum_eG_t(e)-f_tG_t(e_t)\le f_t(v-m_t)\le\phi\,(v-m_t) .\end{equation}
+This is the point where $f_t\le\phi$ is used in place of $f_t\le q$. Let $a_F$ and $\rho_F\le2$ be the increments of $A_F^i$ and $V_F^i$ in this turn. Then $a_F\le2f_t\le2\phi$, $|\Delta_F|\le a_F$ and $\varsigma_Fa_F\le2c_F$. The rest is the proof in \texttt{part2.tex} with $\phi$ in place of $q$; here it is. We omit the index $F$. The new value of $\la$ is $\la'=\la e^u$, $u=\varsigma\Delta-23c\varsigma a-2c\rho$. As $c\le\frac1{40}$, $|u|\le1.6\varsigma a+2c\rho\le7.2c<.2$. So $e^u\le1+u+u^2$, $|e^u-1|\le1.2|u|$ and $u^2\le2(1.6\varsigma a)^2+2(2c\rho)^2\le10.3\,c\varsigma a+16c^2\rho$. All pairs $e$ that are open after the turn have $G_t(e)\ge v$ by the rule. For them
+\[G_{t+1}(e)-G_t(e)=\sum\varsigma(\la'-\la)F^i_{t+1}(e)+\sum\varsigma\la\big(F^i_{t+1}(e)-F^i_t(e)\big)\ \ge\ -\sum\varsigma\la(1.2|u|+\rho)=:-d ,\]
+so $m_{t+1}\ge v-d$ and $\phi d\le\sum\la c(1.92\varsigma a+2.4c\rho+\rho)$. Together with \eqref{tel}
+\[\Phi_{t+1}-\Phi_t\le\phi(m_{t+1}-m_t)+\sum\la\big((1.92+10.3-23)c\varsigma a+(2.4c+1+16c-2)c\rho\big)\le\phi(m_{t+1}-m_t).\]
+So $\Phi_t\le\Phi_0+\phi m_t-\phi m_0$. As $\phi|G_t|\le\sum c_F\la_F\le\frac1{40}\Phi_t$ and $\Phi_0\le1$, we get $\Phi_t\le\frac{41}{39}\le2$. So $\la_F\le2$ for every $F$, and this is \eqref{one}.\end{proof}
+
+From now on all tests have values in $[0,1]$, and the family contains $F$ and $-F$. Let
+\[\Vd_F=\max_iV^i_F,\qquad\Vu_F=\max_iV^i_{-F},\qquad\Cl(F)=\sum_{\text{free }e}F_T(e),\qquad\Pl(F)=\sum_tf_tF_t(e_t),\]
+\[\Cl_g(F)=\sum_{\text{free }e}g(e)F_T(e),\qquad\NN(F)=\sum_tF_t(e_t),\]
+where $T$ is the turn in which $e$ was claimed. So $\NN(F)$ counts \emph{plays}. Tests may contain parameters that are only known later; ``$F$ has $\Lambda$ bits'', $\Lambda\ge L$, means that there are at most $e^{C\Lambda}$ values of the parameters. The weights and the copies of each test with $c_F=2^{-p}/40$, $0\le p\le\lceil3L\rceil$, are as in \texttt{part2.tex}, Section 2.2; the logarithm in \eqref{one} is at most $C\Lambda$ for them.
+\begin{corollary}\label{use} At every time, for every test $F$ with $\Lambda$ bits and values in $[0,1]$, and for $4e_1\le\eps\le1$:
+\begin{itemize}
+\item[(a)] if $\Cl(F)+\Pl(F)\le A$, then $\Cl(F)\le\Pl(F)+C(q\Lambda A)^{1/2}+Cq(\Lambda+\Vd_F)$ and $\Pl(F)\le\Cl(F)+C(q\Lambda A)^{1/2}+Cq(\Lambda+\Vu_F)$;
+\item[(b)] $\Cl(F)\le(1+\eps)\Pl(F)+Cq(\Lambda+\Vd_F)$ and $\Pl(F)\le(1+\eps)\Cl(F)+Cq(\Lambda+\Vu_F)$;
+\item[(c)] $\frac qn\Cl_g(F)\le(1+\eps)\NN(F)+CL(\Lambda+\Vd_F)$ and $\NN(F)\le(1+\eps)\frac qn\Cl_g(F)+CL(\Lambda+\Vu_F)$.
+\end{itemize}\end{corollary}
+\begin{proof} The types that occur have $\phi_i\le(1+e_1)q$, so the sum of these $\phi_i$ is at most $Cq$. For (a) and (b) add \eqref{one} over the types: $\Cl(F)-\Pl(F)\le\frac{Cq}{c_p}\Lambda+23c_p(\Cl(F)+\Pl(F))+Cq\Vd_F$ for every copy. In (a) choose $c_p$ equal to $\min(\frac1{40},(q\Lambda/A)^{1/2})$ up to a factor $2$, in (b) choose $23c_p\in(\frac\eps{16},\frac\eps8]$. Use the same for $-F$. (c) Take $23c_p\in(\frac\eps{32},\frac\eps{16}]$ and one type $i$. Let the index $i$ at $\Cl,\Pl,\Cl_g,\NN$ mean that only the turns of type $i$ count. Then \eqref{one} gives $\Cl^i(F)\le(1+\frac\eps4)\Pl^i(F)+C\phi_i(\Lambda+\Vd_F)$. Multiply this by $\gamma_i$. We have $\Cl_g^i\le\gamma_i\Cl^i$, and $\gamma_if_t\le(1+e_1)g_tf_t=(1+e_1)\frac nq$, so $\gamma_i\Pl^i(F)\le(1+e_1)\frac nq\NN^i(F)$. And $\gamma_i\phi_i\le2\frac nq$. So
+\[\tfrac qn\Cl^i_g(F)\le(1+e_1)(1+\tfrac\eps4)\NN^i(F)+C(\Lambda+\Vd_F)\le(1+\eps)\NN^i(F)+C(\Lambda+\Vd_F).\]
+Add this over the at most $CL$ types. The second inequality of (c) follows in the same way from $\Pl^i(F)\le(1+\frac\eps4)\Cl^i(F)+C\phi_i(\Lambda+\Vu_F)$, $\NN^i(F)=\frac qn\sum g_tf_tF_t(e_t)\le\frac qn\gamma_i\Pl^i(F)$ and $\gamma_i\Cl^i\le(1+e_1)\Cl_g^i$.\end{proof}
+\emph{What is gained.} In \texttt{part2.tex} the error in (c), counted in plays, is $\bar g\,CL(\Lambda+V)$ with the largest value $\bar g$ of $g$, up to a constant. Here the factor $\bar g\le C\ka^{-1/2}$ has disappeared, although the inequality holds for all types together. The reason is \eqref{tel}: a turn with few free claims moves the potential less.
+
+\emph{Ordered pairs.} As in \texttt{part2.tex} a function $F_t(x,k)$ of ordered pairs stands for the test $\frac12(F_t(x,k)+F_t(k,x))$. Then the sums run over all ordered pairs $(x,k)$ for which $xk$ is a free claim, or a play.
+
+\emph{Admissible claims.} Fix $\eps=10^{-4}\geq 4e_1$. A free claim $xk$ in a turn $T$ of type $i$ is \emph{admissible at $x$} if $\gamma_i\beta h(\la_T(x))\le1+\eps$. Then $g(xk)\le\frac{1+\eps}{\beta h(\la_T(x))}$. If $e_T=xk$ is a play, the inequality is true: by \eqref{hyp} $g_T=\frac1{\beta f_T/q}\le\frac1{\beta h(\la_T(x))}$, and $\gamma_i\le(1+e_1)g_T$. The indicator $\one[\gamma_i\beta h(\la_t(x))\le1+\eps]$ is determined by the history before turn $t$ and by $i$. For fixed $i$ and $x$ it increases at most once and decreases at most once, because $\la_t(x)$ does not decrease and $h$ first increases and then decreases.
+
+\section{Cups}\label{sec:cup}
+\begin{lemma}\label{cup} There are $n$ cups, empty at the start. In each round first water is poured into the cups, in total at most $P$ in a round and distributed in any way, and then a fullest cup is emptied. Then no cup ever contains more than $P(L+2)$.\end{lemma}
+\begin{proof} It is enough to look at the times just before a cup is emptied. Let $A_m(r)$ be the mean content of the $m$ fullest cups just before the $r$-th emptying. Right after it, the $m\le n-1$ fullest cups and the emptied one form a set of $m+1$ cups that contained before the emptying at least $m$ times the mean of the first $m$, and the emptied cup had at least this mean. So the mean of the $m$ fullest cups after the emptying is at most $A_{m+1}(r)$, and $A_m(r+1)\le A_{m+1}(r)+\frac Pm$. For $m=n$ the emptying removes at least $A_n(r)$, so $nA_n(r+1)\le(n-1)A_n(r)+P$, and $A_n\le P$ always. Moreover $A_m(1)\le\frac Pm$. Going back in time from $m=1$ we get $A_1(r)\le\sum_{m=1}^{n-1}\frac Pm+P\le P(\ln n+2)$.\end{proof}
+\emph{How it is used.} A \emph{round} consists of $r$ consecutive turns. At the start of each round a vertex $u$ with the largest number of certain events since the last start of a service of $u$ is chosen, a list of pairs at $u$ is written down, and the open pairs of this list are claimed during the round. This is the \emph{service} of $u$. If each turn has at most $\varpi$ events (counted for all vertices together), then the lemma with $P=\varpi r$ gives: at a time $T$ let $\sigma$ be the start of the last service of $u$ whose round is over at time $T$ (or the start of the whole procedure, if there is none). Then
+\begin{equation}\label{since}\text{at most }\varpi r(L+3)\text{ events at $u$ happened in the turns }\sigma\le t<T .\end{equation}
+For if $u$ is being served in the present round, there were at most $\varpi r(L+2)$ events between $\sigma$ and the start of this round and at most $\varpi r$ since then. Otherwise all events since $\sigma$ are in the cup of $u$.
+
+\section{Fast partners over long windows}\label{sec:fast}
+Fix a time $s_0$ and numbers $\theta,p\in(0,1]$, $s\in(0,\frac12]$, $\nu>0$ and an integer $R\ge1$, which are known at time $s_0$. Let $s_1\le s_0+\nu nq$ be a time, $s_1\le t^*$. For $s_0\le T\le s_1$ let $\mathrm{boost}_T(k)$ be the number of plays at $k$ in the turns $s_0\le t<T$, and
+\[A_T=\{k:\mathrm{boost}_T(k)\ge\theta q\},\qquad A'_T=\{k:\mathrm{boost}_T(k)\ge\tfrac12\theta q\}.\]
+\begin{theorem}\label{fast} There is a constant $C_2$, depending only on $e_1$, such that the following is true if
+\begin{equation}\tag{F}\nu nq\ge1,\qquad\nu\le\frac{\theta ps}{C_2},\qquad\nu\le\frac{R\,\theta^2p}{C_2L^2},\qquad\theta q\ge C_2L,\qquad pq\ge C_2L^2 .\end{equation}
+With at most $R$ extra claims in each turn $s_0\le t<s_1$ Breaker can achieve that for \textbf{every} vertex $x$ at most $3pq$ of the plays $e_t=xk$, $s_0\le t<s_1$, satisfy $\la_t(x)\in[s,1-s]$ and $k\in A_t$.\end{theorem}
+Here the free claims are made by the rule of Theorem \ref{cal}, for a family that contains the tests that are used in the proof. These are tests with $CL$ bits and tests $F_{(X,\dots)}$ with $CL(|X|+1)$ bits for sets $X\subset V$. The rest of Breaker's strategy is arbitrary.
+\begin{proof} For $x\in V$ let $z_T(x)$ be the number of the plays $e_t=xk$ in the turns $s_0\le t<T$ with $\la_t(x)\in[s,1-s]$ and $k\in A_t$. We call $x$ \emph{exposed} at time $T$ if $z_T(x)>pq$, and $\Xi_T$ is the set of the exposed vertices. $A_T,A'_T,\Xi_T$ grow with $T$ and are known to Breaker at time $T$. In the turns from $s_0$ to $s_1$ there are at most $2\nu nq+2\leq 4\nu nq$ incidences of plays with vertices, so
+\begin{equation}\label{A}|A_T|\le\frac{4\nu n}\theta,\qquad|A_T'|\le\frac{8\nu n}\theta .\end{equation}
+For $\la_T(x)\in[s,1-s]$ we have $h(\la_T(x))\ge h(s)\ge\frac s4$. So admissible claims $xk$ of such a turn have $g(xk)\le\frac{4(1+\eps)}{\beta s}\le\frac{2.1}s$. Note that $\frac qn\leq\frac3q$.
+
+\emph{Step 1: there are few exposed vertices.} We claim that at every time
+\begin{equation}\label{Xi}|\Xi_T|\le U:=\frac{C\,L\,\nu n}{\theta pq} .\end{equation}
+Let $X=\Xi_T$. We may assume $X\ne\emptyset$. Test for ordered pairs:
+\[F^i_t(x,k)=\one[x\in X]\,\one[s_0\le t<T]\,\one[\la_t(x)\in[s,1-s]]\,\one[\gamma_i\beta h(\la_t(x))\le1+\eps]\,\one[k\in A_t].\]
+It is determined by the parameters $X,T,s_0,s,\lceil\theta q\rceil$ and the history before turn $t$, so it has $CL(|X|+1)$ bits. (Only $n^C$ different intervals $[s,1-s]$ of levels have to be distinguished.) It increases only in the turn $s_0$, in turns in which a vertex enters $A$, or in which a level of an $x\in X$ enters $[s,1-s]$, or in which the third indicator goes from $0$ to $1$ for some $x\in X$. For fixed $i$ these are at most $1+|A_T|+2|X|$ turns. So $\Vu_F\le1+|A_T|+2|X|$. By Corollary \ref{use}(c)
+\[|X|\,pq\ \le\ \NN(F)\ \le\ (1+\eps)\frac3q\cdot|X||A_T|\cdot\frac{2.1}s+CL\big(L|X|+|A_T|\big)\ \le\ \frac{C\nu q}{\theta s}|X|+CL^2|X|+\frac{CL\nu n}\theta ,\]
+where we counted for each $x\in X$ the claims $xk$ with $k\in A_T$. By (F) with a large $C_2$ the first two terms are together at most $\frac12|X|pq$. This gives \eqref{Xi}.
+
+\emph{Step 2: the services.} Let $r=\lceil U/R\rceil$. Breaker works in rounds of $r$ turns, beginning at time $s_0$, as in Section \ref{sec:cup}. The events at $k$ are the plays at $k$ from $s_0$ on. At the start $\sigma$ of a round he chooses the vertex $k$ with the largest number of plays since the start of its last service, or since $s_0$, and lists the open pairs $xk$ with $x\in\Xi_\sigma$. By \eqref{Xi} there are at most $U\le rR$ of them. So he can claim all of them in this round with $R$ claims per turn. Each turn has $2$ events. By \eqref{since} at every time $T$ there are at most
+\begin{equation}\label{back}2r(L+3)\ \le\ \tfrac12\theta q\end{equation}
+plays at $k$ since the start of the last service of $k$ whose round is over at time $T$. The inequality \eqref{back} follows from (F): if $r=1$, use $\theta q\ge C_2L$. Otherwise $r\le2U/R$, and $2r(L+3)\le\frac{CL^2\nu n}{\theta pqR}\le\frac12\theta q$, because $n\leq q^2$.
+
+\emph{Step 3: every vertex.} Let $x$ be a vertex that is exposed at time $s_1$, and let $e>s_0$ be the first time with $x\in\Xi_e$. Then $z_e(x)\le pq+1$. Now let $e_T=xk$ be a play with $e\le T<s_1$, $\la_T(x)\in[s,1-s]$ and $k\in A_T$. We claim
+\begin{equation}\label{old}k\in A'_e .\end{equation}
+Since $\mathrm{boost}_T(k)\ge\theta q$, by \eqref{back} there is a service of $k$ whose round is over at time $T$. Let $\sigma$ be the start of the last one. By \eqref{back} $\mathrm{boost}_\sigma(k)\ge\theta q-\frac12\theta q$, so $k\in A'_\sigma$. If $x$ was exposed at time $\sigma$, then $xk$ was on the list of this service, because this pair is open at time $T$ and so was open at time $\sigma$. But then it was closed in this round, and it could not be played in turn $T$. So $x\notin\Xi_\sigma$, that is $\sigma<e$, and $k\in A'_\sigma\subset A'_e$.
+
+The set $A'_e$ is known at time $e$. So we can use the row test at $x$
+\[F_t^i(xk)=\one[e\le t<s_1]\,\one[\la_t(x)\in[s,1-s]]\,\one[\gamma_i\beta h(\la_t(x))\le1+\eps]\,\one[k\in A'_e],\]
+which has the parameters $x,e,s_0,s_1,s,\lceil\theta q\rceil$, that is $CL$ bits, and $\Vu_F\le3$. By Corollary \ref{use}(c) and \eqref{A} the number of the plays in question from time $e$ on is at most
+\[(1+\eps)\frac3q\cdot\frac{2.1}s\,|A'_e|+CL^2\ \le\ \frac{C\nu q}{\theta s}+CL^2\ \le\ pq .\]
+Together $z_{s_1}(x)\le2pq+1\le3pq$.\end{proof}
+
+\section{Remarks}
+\begin{itemize}
+\item \emph{Comparison with Section A of \texttt{QUARTER.md}.} The short windows $\nu''$ and the claims of $b_0$ pairs per play there are not necessary. If $x$ becomes exposed at time $e$, all partners $k$ that are in $A$ later and are still open at $x$ were already in $A'_e$ at time $e$, because the services come at least once in every $\frac12\theta q$ plays at $k$. So one static set is enough.
+\item \emph{Attacks that we tried.} (1) Many vertices $x$ that are played only with boosted partners. Then Breaker's free claims go to these pairs as well, and \eqref{Xi} says that at most $CL|A|/(pq)$ vertices $x$ can get ahead of them. (2) Vertices $k$ that are boosted very quickly, so that their services come too late. A vertex gets only one play per turn, and the cup game bounds the backlog. (3) A vertex $x$ that becomes exposed just before many $k$ enter $A$. This is Step 3: these $k$ had at least $\frac12\theta q$ plays already, there are at most $8\nu n/\theta$ of them, and from now on the free claims at $x$ follow the plays at $x$ in this fixed set. (4) Many exposed vertices at once by different $\theta,p,s$. Each triple has its own services and its own $R$. We found no attack that works.
+\item \emph{Several uses at the same time.} The theorem can be used for several triples $(\theta,p,s)$ and for overlapping windows at the same time. The numbers $R$ add up. With $R=\lceil\ka q/L^{C}\rceil$ the third condition is $\nu\le c\,\ka q\,\theta^2p/L^{C+2}$. If $\theta,p,s,\nu$ are absolute constants with $\nu\le\theta ps/C_2$, then (F) is true for all large $n$, as soon as $\ka q\ge L^{C+3}$.
+\item \emph{All levels.} At most $2sq+2$ plays at $x$ have a level outside of $[s,1-s]$. So in the situation of the theorem at most $(3p+2s)q+2$ plays $xk$ in the window have $k\in A_t$, for \emph{every} vertex $x$. This replaces Lemma \texttt{fast} of \texttt{part2.tex}. There the window had to be as short as $\nu\approx\ka\theta^2/L$. Now it may be a small constant if $\theta$ and $p$ are constants.
+\item \emph{Blocks of levels.} The level $s$ enters only through $g\le2.1/s$ for admissible claims. The same proof works if $[s,1-s]$ is replaced by a subinterval.
+\end{itemize}
+\end{document}

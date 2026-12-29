@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\br}[1]{\langle #1\rangle}\newcommand{\dd}{\,\mathrm{d}}\newcommand{\one}{\mathbf 1}
+\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}\newcommand{\eb}{\bar e}
+\newcommand{\tD}{\tilde D}\newcommand{\Cl}{\mathrm{Cl}}\newcommand{\Pl}{\mathrm{Pl}}
+\newcommand{\Vd}{V^{\downarrow}}\newcommand{\Vu}{V^{\uparrow}}\newcommand{\bh}{\bar h}\newcommand{\reg}{\mathrm r}
+\newcommand{\av}[1]{\langle\!\langle #1\rangle\!\rangle}\newcommand{\us}{\mathbf u}
+\title{The middle region of the triangle game for $\kappa^2q\ge(\ln n)^C$}\author{}\date{Draft}
+\begin{document}\maketitle\sloppy
+
+\section{Statement}
+We call \texttt{polyrate/sqrt2\_poly.tex} [P], \texttt{o1/robust.tex} [R] and \texttt{o1/part2/part2.tex} [Q]. The middle region of [Q] needs $\ka^4q\ge(\ln n)^C$. Here we show that $\ka^2q\ge(\ln n)^C$ is enough. The corner is not treated. We state what the middle region needs, and what it gives.
+
+\emph{Conventions} (as in [Q]). $L=\ln n$; $q$ is an integer with $2n\le q^2\le2.1n$, and $\beta=\frac{q^2}n$. In turn $t$ Maker plays the pair $e_t$, Breaker claims all threats, and then he makes $f_t=q(1-S_t(e_t))$ free claims by the rule of [Q, Theorem cal]. After that he makes at most $\ka q$ \emph{other claims}. An index $t$ means the state at the start of turn $t$. $N_t(x)$, $O_t(x)$ are the sets of Maker neighbours and open partners, $\la_t(x)=|N_t(x)|/q$, $h(\la)=\frac12\la(1-\la)$,
+\[S_t(x,y)=\tfrac1q\big(|N_t(x)\cap O_t(y)|+|N_t(y)\cap O_t(x)|\big),\qquad g_t=\frac n{qf_t}=\frac1{\beta(1-S_t(e_t))},\]
+and $g(e)=g_T$ for a free claim $e$ of turn $T$. For an open pair $xy$ let
+\[w_t(xy)=1-\max(\la_t(x),\la_t(y)),\qquad\mu_t(xy)=1-S_t(x,y)-\max\big(h(\la_t(x)),h(\la_t(y))\big).\]
+\emph{The time $t^*$.} In this paper $t^*$ is any time such that the game is not over before $t^*$, every turn $t<t^*$ has all its $f_t$ free claims, and for all $t<t^*$
+\begin{equation}\label{hyp}\la_t(x)<1\text{ for all }x\in V,\qquad\mu_t(xy)\ge0\text{ for all open pairs }xy .\end{equation}
+\begin{theorem}\label{mid} For every $w_0\in(0,\frac1{100}]$ there are constants $K_0$ and $n_0$ such that the following is true for all $n\ge n_0$ and $\ka$ with
+\begin{equation}\label{kappa}\ka^2q\ge L^{K_0},\qquad\ka\le L^{-K_0}.\end{equation}
+If the other claims contain the steps \textup{(M1)--(M3)} of Section \ref{sec:steps}, which need at most $\frac14\ka q$ claims per turn, then for all $t\le t^*$
+\[\mu_t(xy)\ \ge\ 10^{-6}w_0\qquad\text{for every open pair $xy$ with }w_t(xy)\ge w_0 .\]\end{theorem}
+So \eqref{hyp} cannot fail first at a pair with $w\ge w_0$. A theorem for the pairs with $w\le w_0$ (the corner) completes the proof of an upper bound for $q^*(n)$ with the error $C\ka q$, if it has the same hypothesis. The rest of the $\ka q$ other claims, and the way in which they are used, are arbitrary. In particular $\ka=L^{C}n^{-1/4}$ is allowed, which means an error of order $n^{1/4}$ up to logarithms in the middle region.
+
+\emph{What is used.} From [Q]: Section 2 (the types, Theorem cal, Corollary use, tests for ordered pairs, row tests, bits) and Proposition pair for the regular types. (If [Q, Theorem cal] is replaced by a version with smaller errors, nothing changes here.) From [R]: Definition approx and Theorem all. Everything else is proved here. Many arguments are those of [Q, Section 8]; the new points are the slowly varying smooth system (Section \ref{sec:slow}), the protection of the flagged vertices, and that pairs are closed by a cup game (Section \ref{sec:steps}).
+
+\emph{Regular turns.} The turns with $g_t>C_1$, where $f_t$ may even be $0$, form one more type, for which there are no tests. A type $i$ is regular if $\gamma_i\le C_1$; turns, plays and free claims are regular if their type is. Every test in this paper vanishes for the types that are not regular. For such tests [Q, Corollary use] with $4e_1$ in place of $\eps$ says: if $F$ has $\Lambda\ge L$ bits, then
+\begin{equation}\label{cal}\begin{aligned}\Cl(F)&\le(1+4e_1)\Pl(F)+CLq(\Lambda+\Vd_F),&\Pl(F)&\le(1+4e_1)\Cl(F)+CLq(\Lambda+\Vu_F),\\\Cl_g(F)&\le(1+4e_1)\Pl_g(F)+CLq(\Lambda+\Vd_F),&\Pl_g(F)&\le(1+4e_1)\Cl_g(F)+CLq(\Lambda+\Vu_F).\end{aligned}\end{equation}
+Recall $\Pl_g(F)=\frac nq\sum F_t(e_t)$ and $\Pl(F)=\sum f_tF_t(e_t)=\beta\,\Pl_g\big(F\cdot(1-S)\big)$. $N^\reg_t(x)$ is the set of the $k$ for which $xk$ was played in a regular turn $<t$.
+
+\emph{Constants.} They are chosen in the order $w_0$; $C_1$, $R$ (large); $\eps_2$, $\xi$, $e_1$, $\eps_0$ (small); $K_1$; $K_0$; $n_0$ (large). $C$ and $c$ may depend on all constants that are chosen before $K_0$. A \emph{coarse error} is a number that is at most $C'(C_1^{-1}+C_1^3R^{-1})$ with an absolute constant $C'$. A \emph{fine error} is a number that is at most $C_*(\eps_2+\xi+e_1+\eps_0)+o(1)$, where $C_*$ depends only on $C_1$ and $R$, and $o(1)$ tends to $0$ for $n\to\infty$, uniformly in $\ka$, if the constants are fixed. We assume $\eps_0\le\eps_2$ and $16e_1\le\xi\le1$. Let
+\[\nu=\rho_0=\ka L^{-6},\qquad\ell=\lceil\ka qL^{-6}\rceil,\qquad\Theta=\frac{K_1L^3}\ka,\qquad b_0=\Big\lceil\frac{\ka q}{100L}\Big\rceil,\qquad m_*=\lceil\ka nL^{-5}\rceil .\]
+The \emph{checkpoints} are the times $r_j=\lceil j\nu nq\rceil$, $j=0,1,2,\dots$.
+
+\emph{The idea.} In [Q] there is a new smooth system at every checkpoint. All exceptional pairs of a checkpoint have to be closed in one short window, so only $\ka^2n/L^2$ exceptional partners per vertex are allowed, and such a system has $\ka^{-2}nL^C$ bits. But a single vertex changes only $O(1)$ times by more than $\eps_0$. So there is \emph{one} smooth system for the whole game that is corrected slowly, and its complete history has only $\ka^{-1}nL^C$ bits. Hence all vertices that are \emph{ever} flagged are together at most $\ka nL^{-5}$. We do not close all pairs at a flagged vertex $x$, for which there would not be enough time. Instead we keep $x$ in the state in which it was good for the last time: whenever another vertex $y$ has changed a little, the pair $xy$ is closed. So all open partners of $x$ remain as they were, and tests with frozen data, which cost only $CL$ bits, are enough for $x$ for the rest of the game.
+
+\section{First consequences}
+\begin{lemma}\label{every} \textup{(a)} There are at most $nq/2$ turns before $t^*$, and all levels are at most $1$ for $t\le t^*$. At most $5q/C_1$ plays at any vertex are not regular. In every turn at most $1.1q$ pairs are closed.
+
+\textup{(b)} Let $\tD_t(x,y)=g(xy)$ if $xy$ is a regular free claim of a turn $<t$, and $\tD_t(x,y)=0$ otherwise, and $\av\psi=\frac1n\sum_{y\in V}\psi(y)$. For $t\le t^*$, up to a fine error, $|\la_t(x)-\av{\tD_t(x,\cdot)}|\le\frac5{C_1}$ and $\av{\tD_t(x,\cdot)}\le1$.
+
+\textup{(c)} Let $x\in V$. For all but $CL^2q$ vertices $y$
+\[\frac1q|N^\reg_{t'}(y)\cap O_t(x)|\le\av{\one_{O_t(x)}\tD_{t'}(y,\cdot)}+\xi\qquad\text{for all }t',t\le t^*.\]
+\textup{(d)} For $X,Y\subset V$ and $t\le t^*$ let $e_t^\reg(X,Y)$ be the number of $(x,y)\in X\times Y$ such that $xy$ was played in a regular turn $<t$. Then $e_t^\reg(X,Y)\le C\big(\frac{|X||Y|}q+L^2(|X|+|Y|)\big)$ for $X,Y\ne\emptyset$.\end{lemma}
+\begin{proof} (a) The number of turns before $t^*$ is $\frac12\sum_xq\la_{t^*}(x)$. If a play at $x$ in turn $t<t^*$ is not regular, then by \eqref{hyp} $\frac{C_1}{1+e_1}<g_t\le\frac1{\beta h(\la_t(x))}$, so $\min(\la_t(x),1-\la_t(x))\le\frac{2.2}{C_1}$. The threats, the free claims and the other claims are at most $(1+\ka)q$ pairs. (b) The row test $F=\one[x\in e]$ has $CL$ bits and does not move. By \eqref{cal} and (a) the claim follows; for the second statement use $\la_t(x)\le1$. (c) Let $Y$ be the set of the exceptional $y$, and $t'_y,t_y$ the times. The test $F_t(y,k)=\one_Y(y)\one[t<t'_y]\one[k\in O_{t_y}(x)]$ for ordered pairs has $nL$ bits and does not increase. So $|Y|\xi\le4e_1\cdot1.1|Y|+CL^2q$, and $16e_1\le\xi$. (d) The test $F(x,y)=\one_X(x)\one_Y(y)$ has $L(|X|+|Y|)$ bits and does not move. $\Cl(F)\le2|X||Y|$, and each regular play counts with $f_t\ge\frac n{qC_1}\ge cq$.\end{proof}
+
+\section{The steps for the middle region}\label{sec:steps}
+\subsection{A cup game}
+\begin{lemma}\label{cup} There are $n$ cups. In every round first the contents grow by at most $A$ in total, and then the $\Gamma$ fullest cups are emptied, $1\le\Gamma<n$. If all cups are empty at the beginning, then after every round each cup contains at most $\frac A\Gamma(\ln n+2)$.\end{lemma}
+\begin{proof} Let $a_k(\rho)$ be the mean content of the $k$ fullest cups after round $\rho$. If $k+\Gamma\le n$, then the $k$ fullest cups after the round had, before the emptying, the places $\Gamma+1,\dots,\Gamma+k$ in the order of the contents. So $a_k(\rho)$ is at most the mean of the $k+\Gamma$ fullest ones at this moment, and $a_k(\rho)\le a_{k+\Gamma}(\rho-1)+\frac A{k+\Gamma}$. Let $k_i=1+i\Gamma$ and let $I$ be the largest $i$ with $k_i\le n$. The total content $W$ after a round satisfies $W(\rho)\le(1-\frac\Gamma n)(W(\rho-1)+A)$, so $W(\rho)\le(\frac n\Gamma-1)A$. As $k_I>n-\Gamma$, $a_{k_I}(\rho)\le\frac{W(\rho)}{k_I}\le\frac A\Gamma$. Together $a_1(\rho)\le\frac A\Gamma+\sum_{i=1}^I\frac A{1+i\Gamma}\le\frac A\Gamma(\ln n+2)$.\end{proof}
+
+\subsection{Clocks}\label{sec:clock}
+For $x\in V$ let
+\[c_x(t)=\frac t{nq}+\la_t(x)+\frac{n-1-|O_t(x)|}n .\]
+This \emph{clock} starts at $0$, grows by at least $\frac1{nq}$ per turn, and is at most $\frac52$ for $t\le t^*$. \emph{In one turn all clocks together grow by at most $\frac{10}q$:} the three terms contribute $\frac1q$, $\frac2q$ and at most $\frac{2\cdot1.1q}n\le\frac5q$. If $c_x(t')-c_x(t)\le\delta$ for $t\le t'$, then $x$ was played at most $\delta q$ times, and at most $\delta n$ pairs at $x$ were closed, in the turns $t,\dots,t'-1$.
+
+\subsection{The steps}
+At every checkpoint $r_j$ some vertices are \emph{flagged}; Definition \ref{flag} says which ones. This is determined by the history before $r_j$, and at $r_0=0$ no vertex is flagged. Once flagged, a vertex remains flagged. Let $\Phi_t$ be the set of the vertices that were flagged at checkpoints $\le t$.
+
+In turn $t<t^*$, after Maker's play $e_t=ab$, the threats and the free claims:
+\begin{itemize}
+\item[(M1)] \emph{Fast pairs.} Let $r_j\le t<r_{j+1}$. A pair is fast if each of its ends was played at least $\eps_0q$ times in the turns $r_j,\dots,t$. For $v=a$ and $v=b$ Breaker claims $b_0$ open fast pairs at $v$ (all, if there are fewer). If $v\in\Phi_t$ was flagged at $r_i$, he also claims $b_0$ open pairs $vk$ with $k\in A_{i-1}$ (all, if there are fewer). Here $A_j$ is the set of the vertices $k$ with $c_k(r_{j+1})-c_k(r_j)>\eps_0$.
+\item[(M2)] \emph{Changes.} Time is divided into rounds of $N=\lceil m_*/b_0\rceil$ turns. At the start $r$ of a round Breaker chooses a vertex $z$ whose clock has grown the most since it was chosen for the last time (or since time $0$). He makes the list of all $y$ such that $zy$ is open at time $r$ and
+\begin{equation}\label{list}y\in\Phi_r,\qquad\text{or}\qquad w_r(zy)\ge\tfrac12w_0\text{ and }\mu_r(zy)<2\cdot10^{-6}w_0 .\end{equation}
+In every turn of the round he claims $b_0$ open pairs of this list (all, if there are fewer). So all pairs of the list are closed at the end of the round. (If the list has more than $m_*$ elements, he takes $m_*$ of them. Lemma \ref{short} says that this does not happen before $t^*$.) At the end of the round $z$ is \emph{treated}.
+\item[(M3)] \emph{Loads.} The load $P(x)$ of a vertex is a set of vertices $y$ for which $xy$ is closed; every closed pair is put into the loads of both ends when it is closed. Let $\Gamma=\lceil10qL/\ell\rceil$. Breaker serves the $\Gamma$ vertices with the largest loads, but only those with $|P(x)|\ge\ell$. To serve $x$ means to do three times in a row: claim all open pairs $xk$ with $|N_{t+1}^\reg(k)\cap P(x)|\ge\Theta$, and then replace $P(x)$ by the set of the $k$ for which $xk$ has just been claimed. The services of a turn use the loads at the start of this step; the pairs claimed in the service of another vertex are put into the loads after all services.
+\end{itemize}
+(M1) and (M2) need at most $5b_0\le\frac1{10}\ka q$ claims, and (M3) at most $\frac18\ka q$ by Lemma \ref{load}. Pairs closed for other reasons, for example by steps for the corner, do no harm. They are put into the loads, too, and they are contained in the $1.1q$ pairs of Lemma \ref{every}(a).
+
+\begin{lemma}[Loads]\label{load} Let $P_t(x)$ be the load at the start of turn $t$, and $O^u_t(x)=O_t(x)\cup P_t(x)$. For all $x$ and $t\le t^*$:
+\begin{itemize}
+\item[(a)] $|O_t^u(x)\setminus O_t(x)|\le4\ell$. Step \textup{(M3)} needs at most $\frac18\ka q$ claims in every turn $t<t^*$.
+\item[(b)] If $x$ is not served in turn $t$, then $O^u_{t+1}(x)=O^u_t(x)$. If $x$ is served and $xk$ is open after turn $t$, then $|N_{t+1}^\reg(k)\cap(O_t^u(x)\setminus O^u_{t+1}(x))|\le3\Theta$.
+\item[(c)] Every $x$ is served in at most $n/\ell$ turns before $t^*$.
+\end{itemize}\end{lemma}
+\begin{proof} (a) Induction on $t$. Let the first claim be true at the start of turn $t<t^*$. At the start of step (M3) every load is at most $4\ell+1.1q\le2q$, and the loads of the served vertices have together at most $4\ell\Gamma+2.2q\le50qL$ elements.
+
+\emph{Cost of a service.} Let $1\le|P|\le2q$, and let $U$ be the set of the $k$ with $|N^\reg_{t+1}(k)\cap P|\ge\Theta$. By Lemma \ref{every}(d) $\Theta|U|\le e^\reg_{t+1}(U,P)\le C_0L^2(|U|+|P|)$, where $C_0$ does not depend on $K_1$. As $\Theta=K_1L^3/\ka$, $|U|\le\alpha|P|$ with $\alpha=\frac{2C_0\ka}{K_1L}$. So the three rounds of a service claim at most $\alpha|P|,\alpha^2|P|,\alpha^3|P|$ pairs, and the step needs at most $2\alpha\cdot50qL\le\frac18\ka q$ claims, if $K_1$ is large.
+
+\emph{Size.} Use Lemma \ref{cup} for the contents $b_t(y)=(|P(y)|-\ell)^+$ after the services of turn $t$, where a served vertex has the load $\emptyset$, and the pairs closed in step (M3) of turn $t$ are not yet counted. Per turn the contents grow by at most $A=2.2q$. So $b_t(y)\le\frac{2.2q}{\Gamma}(L+2)\le\ell$. Hence the loads after turn $t$, without the pairs closed in step (M3), are at most $2\ell$. From the services of the other vertices $x$ gets at most $\Gamma\le11L^7\ka^{-1}\le\ell$ pairs, by \eqref{kappa}. If $x$ is served itself, then its load after its service has at most $\alpha^3\cdot2q\le\ell$ elements, because $\ka\le L^{-K_0}$. So the load at the start of turn $t+1$ is at most $4\ell$.
+
+(b) If $x$ is not served, the pairs closed at $x$ go from $O(x)$ into $P(x)$. If $x$ is served, $O^u_t(x)\setminus O^u_{t+1}(x)$ is contained in the union of the three sets that $P(x)$ was before the three rounds of the service. If $xk$ is open after the turn, it was not claimed in any of these rounds. (c) A service of $x$ removes the first of these sets from $O^u(x)$ for ever. It has at least $\ell$ elements, and these sets are disjoint for different services.\end{proof}
+
+\begin{lemma}[Fast partners]\label{fast} Let $x\in V$ and $r_j<t^*$. Among the plays $xk$ in the turns $r_j\le T<\min(r_{j+1},t^*)$ at most $2\eps_0q$ are such that $k$ was played more than $2\eps_0q$ times in the turns $r_j,\dots,T-1$.\end{lemma}
+\begin{proof} Let $A$ be the set of the vertices that are played at least $\eps_0q$ times in these turns. There are at most $\nu nq+1$ of them, so $|A|\le\frac{3\nu n}{\eps_0}$, and with $E=\lceil|A|/b_0\rceil$ we have $E+3\le\frac{300L^{-5}n}{\eps_0q}+4\le\eps_0q$ for large $n$. Let $xk$ be a play in turn $T$ for which $k$ was played more than $2\eps_0q$ times in the turns $r_j,\dots,T-1$, and suppose that $x$ was played at least $\eps_0q+E+2$ times in these turns. Let $v'$ be the one of the vertices $x,k$ that reaches the number $\lceil\eps_0q\rceil$ of plays later than the other one. From this play on, and before turn $T$, $v'$ is played at least $E+1$ times, because $x$ has at least $\eps_0q+E+2$ and $k$ more than $2\eps_0q$ plays, and $\eps_0q\ge E+3$. After each of these $E+1$ plays the pair $xk$ is fast and open, and it is not claimed. So $b_0$ other open fast pairs at $v'$ are claimed each time. Their other ends are in $A$ and all different. So $|A|\ge(E+1)b_0>|A|$, a contradiction. Hence the plays in question are among the first $\eps_0q+E+3\le2\eps_0q$ plays at $x$ in these turns.\end{proof}
+
+\begin{lemma}[Changes]\label{change} \textup{(a)} For every vertex $y$ and $t\le t^*$ let $a_t(y)$ be the start of the last round before $t$ in which $y$ was treated and which is finished at time $t$, or $0$ if there is no such round. Then $c_y(t)-c_y(a_t(y))\le\eps_0$.
+
+\textup{(b)} In the turns $r_j\le T<\min(r_{j+1},t^*)$ the clocks of at most $\frac{20\nu n}{\eps_0}$ vertices grow by more than $\eps_0$.\end{lemma}
+\begin{proof} (b) There are at most $\nu nq+1$ turns, so together the clocks grow by at most $11\nu n$. (a) Use Lemma \ref{cup} with $\Gamma=1$ for the growth of the clocks since the last choice. In one round this growth is at most
+\[A=\frac{10N}q\le\frac{10}q\Big(\frac{200nL^{-4}}q+2\Big)\le L^{-3}\]
+for large $n$. So after the choice at the start of a round all contents are at most $L^{-3}(L+2)\le2L^{-2}$. In the round that is not yet finished at time $t$ the clock of $y$ grows by at most $L^{-3}$. If $y$ was chosen at its start, then before this the content was at most $2L^{-2}+L^{-3}$. So $c_y(t)-c_y(a_t(y))\le2L^{-2}+2L^{-3}\le\eps_0$.\end{proof}
+
+\section{One smooth system for the whole game}\label{sec:slow}
+\subsection{Rows}
+Let $R_1=3R$, $b_i=\frac iR$, $I_1=[0,b_1]$ and $I_i=(b_{i-1},b_i]$ for $2\le i\le R_1$. For $a<b$ we have the \emph{strip bound}
+\begin{equation}\label{strip}\tfrac1n\#\{y:\ xy\text{ closed in a turn $T<t^*$ with }a<c_x(T)\le b\}\le b-a+\tfrac{4q}n,\end{equation}
+because all but the closings of the last such turn are counted in the third term of the clock; for $a=0$ this is also true with $0\le c_x(T)$. For $s\le t^*$ and $1\le i,j\le R_1$ let
+\begin{itemize}
+\item $D^{ij}_s(x,y)=g(xy)$ if $xy$ is a regular free claim of a turn $T<s$ with $c_x(T)\in I_i$, $c_y(T)\in I_j$, and $0$ otherwise;
+\item $H^i_s(x,y)=0$ if $xy$ was closed in a turn $T<s$ with $c_x(T)\le b_i$, or if $x=y$; otherwise $H^i_s(x,y)=1$;
+\item $\tau^s_x(i)=\frac1{nq}\max\{t\le s:c_x(t)\le b_i\}$ for $i\ge1$, and $\tau^s_x(0)=0$.
+\end{itemize}
+For every such system $D^{\le i}=\sum_{i'\le i}\sum_jD^{i'j}$, $D^{\le0}=0$, $H^0=1$. So $D^{\le R_1}_s(x,\cdot)=\tD_s(x,\cdot)$ and $H_s^{R_1}(x,\cdot)=\one_{O_s(x)}$. Let $w_s(x,\cdot)=(D_s^{ij}(x,\cdot)/C_1,H^i_s(x,\cdot))_{i,j}$; this is the \emph{row} of $x$ at time $s$. Its $m_c=R_1^2+R_1$ components have values in $[0,1]$, and they change only at pairs that are closed. So
+\begin{equation}\label{lip}\av{|w_{s'}(x,\cdot)-w_s(x,\cdot)|_\alpha}\le c_x(s')-c_x(s)\qquad(s\le s'\le t^*,\ \alpha\text{ a component}).\end{equation}
+The cells $i$ of $x$ and $j$ of $y$ are \emph{compatible} at $s$ if $\tau_x^s(i-1)\le\tau_y^s(j)+\frac1R$ and $\tau_y^s(j-1)\le\tau_x^s(i)+\frac1R$. A cell $i$ of $x$ is \emph{reached} at $s$ if $i=1$ or $c_x(s)>b_{i-1}$. Let $\mathcal K_s(x)$ be the set of all tuples $v=(D^{ij}_v/C_1,H_v^i)_{i,j}$ of functions $V\to[0,1]$ with
+\begin{itemize}
+\item[(K1)] $\sum_{i,j}D_v^{ij}\le C_1$, and $H_v^i$ is nonincreasing in $i$;
+\item[(K2)] $\av{\sum_jD_v^{ij}}\le\frac{2C_1}R$ for all $i$;
+\item[(K3)] $D_v^{ij}(y)=0$ if the cells $i$ of $x$ and $j$ of $y$ are not compatible at $s$;
+\end{itemize}
+and $\mathcal K'_s(x)\subset\mathcal K_s(x)$ the set of those $v$ for which also $D^{ij}_v(y)=0$ whenever the cell $i$ of $x$ or the cell $j$ of $y$ is not reached at $s$. These sets are convex and closed.
+\begin{lemma}\label{mono} For $s\le s'\le t^*$ and all $x$: $w_{s'}(x,\cdot)\in\mathcal K_s(x)$, $\ w_s(x,\cdot)\in\mathcal K_s'(x)$, and $\mathcal K_s'(x)\subset\mathcal K'_{s'}(x)$.\end{lemma}
+\begin{proof} (K2) for true rows is \eqref{strip}. Let $xy$ be claimed in turn $T<s'$ with $c_x(T)\in I_i$, $c_y(T)\in I_j$. Then $\tau_x^{s'}(i-1)\le\frac T{nq}\le\tau_y^{s'}(j)$, and the same with $x,y$ exchanged. This remains true for the minima with $\frac s{nq}$, which are $\tau^s_x$ and $\tau_y^s$. So the cells are compatible at $s$. For $s'=s$ they are reached at $s$. For the last claim let the cells $i$ of $x$ and $j$ of $y$ be reached and compatible at $s$. Then they are reached at $s'$. As $c_x(s)>b_{i-1}$ (or $i=1$), $\tau_x^{s'}(i-1)=\tau_x^s(i-1)$, and $\tau_y^{s'}(j)\ge\tau_y^s(j)$; the same holds with $x,y$ exchanged. So they are compatible at $s'$.\end{proof}
+
+\emph{Quantities.} Let $\us=(\us(x,\cdot))_{x\in V}$ with $\us(x,\cdot)\in\mathcal K_s(x)$ for all $x$, and let $v\in\mathcal K_s(x)$ be a tuple for the row of $x$. The rows of the partners are taken from $\us$. Let $\varsigma_1=\frac{20}{C_1}+\frac{20C_1}R$, $\bh(\la)=h(\min(\la,1))$, $\eps'=8e_1$, and
+\begin{gather*}
+S_v(y;i,j)=\av{D_v^{\le i}H_{\us}^j(y,\cdot)+D_{\us}^{\le j}(y,\cdot)H_v^i},\qquad\la_v^i=\av{D_v^{\le i}},\\
+U_v^i(y)=\av{\textstyle\sum_jD_v^{ij}\,D_{\us}^{\le j-1}(\cdot,y)},\qquad\rho_v^{ij}(y)=\big(\max(1-S_v(y;i,j),\bh(\la_v^i))-\varsigma_1\big)^+,\\
+e_v^i(y)=H_v^i(y)-1+\beta\sum_{i'\le i}\Big(\sum_j\rho_v^{i'j}D_v^{i'j}+H_v^{i'}U_v^{i'}\Big)(y),\\
+q_v^i(y)=\av{D_v^{\le i}D_{\us}^{\le j}(y,\cdot)},\qquad j=j(y;i)\text{ the largest $j\ge0$ with }\tau_y^s(j)\le\tau_x^s(i)+\tfrac5R,\\
+P_v^i=\{y:e_v^i(y)>0\},\qquad\hat P_v^i=\{y:H_v^i(y)>e^{-(1-\eps')\beta q_v^i(y)}\}.
+\end{gather*}
+Let $\mathcal X_x(\us,v)$ be the set of the following functions $V\to[0,1]$, for all $y\in V$ and all $i,i',j$:
+\[1,\quad H_{\us}^j(y,\cdot),\quad\tfrac1{C_1}D_{\us}^{\le j}(y,\cdot),\quad\tfrac1{C_1}D_{\us}^{\le j}(\cdot,y);\qquad\one_{P_v^i},\quad\one_{P_v^i}\rho_v^{i'j},\quad\one_{P_v^i}U_v^{i'}/C_1^2,\quad\one_{\hat P_v^i}.\]
+We say that $v$ is \emph{close to} $w\in\mathcal K_s(x)$ at $s$, with respect to $\us$, if $|\av{(w-v)_\alpha\chi}|\le2\eps_2$ for every component $\alpha$ and all $\chi\in\mathcal X_x(\us,v)$. All this depends on $s$ through the numbers $\tau^s$.
+
+\subsection{The slow system}
+At every checkpoint $r_j<t^*$ let $\hat w_j(x,\cdot)$ be the following old row of $x$. $\hat w_0(x,\cdot)=w_0(x,\cdot)$. If the clock of $x$ has grown by more than $\eps_0$ since the last checkpoint at which the row was renewed (or since time $0$), then the row is renewed at $r_j$: $\hat w_j(x,\cdot)=w_{r_j}(x,\cdot)$. Otherwise $\hat w_j(x,\cdot)=\hat w_{j-1}(x,\cdot)$. So every row is renewed at most $3/\eps_0$ times.
+\begin{lemma}\label{slow} There are systems $\us_j$, $j=0,1,\dots$, determined by the history before $r_j$, with $\us_j(x,\cdot)\in\mathcal K'_{r_j}(x)$ for all $x$ and the following properties for $s=r_j$, $\us=\us_j$.
+\begin{itemize}
+\item[(S1)] For every component $\alpha$ and every $\phi:V\to[-1,1]$ at most $\rho_0n$ vertices $x$ have $|\av{(w_s-\us)_\alpha(x,\cdot)\,\phi}|>2\eps_2$.
+\item[(S2)] For every $x\in V$ the row $\us(x,\cdot)$ is close to $w_s(x,\cdot)$ at $s$, with respect to $\us$.
+\item[(S3)] The whole sequence $(\us_j)_j$, together with the numbers $\tau^{t^*}_x(i)$, is given by one of at most $e^\Lambda$ values of a parameter, $\Lambda=nL^7/\ka$.
+\end{itemize}\end{lemma}
+\begin{proof} By \eqref{lip} $\hat w_j(x,\cdot)$ and $w_{r_j}(x,\cdot)$ differ in each component by at most $\eps_0\le\eps_2$ on average. So it is enough to have (S1) and (S2) for $\hat w_j$ with $\eps_2$ in place of $2\eps_2$; we call this (S1$'$), (S2$'$). Let $\mathcal N_j(\us)=\sum_x\sum_\alpha\av{(\hat w_j-\us)_\alpha(x,\cdot)^2}$.
+
+\emph{Construction.} At $r_0$ we start with $\us(x,\cdot)=w_0(x,\cdot)$, and at $r_j$, $j\ge1$, with $\us=\us_{j-1}$, which has $\us(x,\cdot)\in\mathcal K'_{r_{j-1}}(x)\subset\mathcal K'_{r_j}(x)$ by Lemma \ref{mono}. As long as (S1$'$) or (S2$'$) is false, change $\us$ by one of the following steps, chosen by a fixed rule.
+
+If (S1$'$) is false for $\alpha$ and $\phi$, there are a sign $\pm$ and a set $X$ of at least $\frac12\rho_0n$ vertices with $\sum_{x\in X}\pm\av{(\hat w_j-\us)_\alpha(x,\cdot)\phi}\ge\eps_2|X|$. This is linear in $\phi$, so we may assume $\phi:V\to\{-1,1\}$. Add $\pm\eps_2\phi$ to $\us_\alpha(x,\cdot)$ for all $x\in X$, and then replace these rows by the nearest points of $\mathcal K'_{r_j}(x)$. By Lemma \ref{mono} $\hat w_j(x,\cdot)$, which is a row $w_{s'}(x,\cdot)$ with $s'\le r_j$, belongs to the convex set $\mathcal K'_{r_j}(x)$. So the second operation does not increase the distance to it, and $\mathcal N_j$ changes by at most $-2\eps_2^2|X|+\eps_2^2|X|\le-\frac12\eps_2^2\rho_0n$. If (S2$'$) is false for $x$, $\alpha$ and $\chi\in\mathcal X_x(\us,\us(x,\cdot))$, add $\pm\eps_2\chi$ to $\us_\alpha(x,\cdot)$ and go to the nearest point of $\mathcal K'_{r_j}(x)$. This changes $\mathcal N_j$ by at most $-\eps_2^2$.
+
+\emph{Number of steps in the whole game.} At the beginning $\mathcal N_0=0$. From $r_{j-1}$ to $r_j$ $\mathcal N$ grows only by the renewed rows, for each of them by at most $m_c$. So $\mathcal N$ grows by at most $\frac{3m_cn}{\eps_0}$ in the whole game. Hence there are at most $\frac{6m_c}{\eps_0\eps_2^2\rho_0}$ steps of the first kind and $\frac{3m_cn}{\eps_0\eps_2^2}$ of the second kind in the whole game, and at every checkpoint we stop.
+
+\emph{(S3).} The parameter consists of the numbers $nq\tau_x^{t^*}(i)$, which determine all $\tau_x^{r_j}(i)=\min(\tau_x^{t^*}(i),\frac{r_j}{nq})$ and the cells that are reached at $r_j$; and of the list of all steps in their order, each one with the checkpoint at which it is made. A step of the first kind is given by $\alpha$, the sign, $X$ and $\phi$, that is by at most $2n+CL$ bits. A step of the second kind is given by $x$, $\alpha$, the sign and the number of $\chi$, that is by $CL$ bits; the function $\chi$ itself is determined by $\us$ and the numbers $\tau^{r_j}$. These data determine all $\us_j$. Together these are at most $C(\frac n{\rho_0}+nL)\le\Lambda$ bits for large $n$.\end{proof}
+\begin{lemma}\label{single} Let $r_j<t^*$, $s=r_j$, $\us=\us_j$ and $x\in V$. For every $w\in\mathcal K_s(x)$ there is $v\in\mathcal K_s(x)$ that is close to $w$ at $s$ with respect to $\us$, from a list $\mathcal V_j(x)$ that is known at time $s$ and has $\ln|\mathcal V_j(x)|\le CL$.\end{lemma}
+\begin{proof} Start with the element $v$ of $\mathcal K_s(x)$ with the smallest norm. As long as $v$ is not close to $w$, there are $\alpha$ and $\chi\in\mathcal X_x(\us,v)$ with $|\av{(w-v)_\alpha\chi}|>\eps_2$; add $\pm\eps_2\chi$ to $v_\alpha$ and go to the nearest point of $\mathcal K_s(x)$. As before $\sum_\alpha\av{(w-v)_\alpha^2}$ gets smaller by at least $\eps_2^2$. So there are at most $m_c/\eps_2^2$ steps, and each one is given by $CL$ bits.\end{proof}
+We add $\us_j(x,\cdot)$ to the list $\mathcal V_j(x)$.
+
+\section{Flags}
+Let $s=r_j<t^*$ be a checkpoint, $\us=\us_j$, and $\mathcal V_j(x)$ as in Lemma \ref{single}. Let $\mathcal J_j(x)$ be the set of the following subsets of $V$, for $v\in\mathcal V_j(x)$, $1\le i\le R_1$ and $0\le z\le1$:
+\[P_v^i\qquad\text{and}\qquad\{y\in\hat P_v^i:\ e^{-(1-\eps')\beta q_v^i(y)}>z\}.\]
+They are known at time $s$, and there are at most $e^{CL}$ of them, because for fixed $v,i$ at most $n+1$ sets of the second kind are different. For $t,t'\le t^*$ let
+\[\Psi_{t,t'}(x,y)=\exp\big((1-\eps')\beta\av{\tD_t(x,\cdot)\tD_{t'}(y,\cdot)}\big)\in[1,A],\qquad A=e^{3C_1^2},\qquad\Psi_t=\Psi_{t,t}.\]
+For $J\subset V$ and a cell $i$ let, with $T$ the turn of the closing in question,
+\begin{align*}
+\Delta_x^{\mathrm{free}}(J;i)&=\frac1n\sum_{\substack{y\in J:\ xy\text{ a regular}\\\text{free claim, }T<s,\ c_x(T)\in I_i}}\big(1-\beta g(xy)(1-S_T(x,y))\big),\\
+\Delta_x^{\mathrm{hit}}(J;i)&=\frac1n\#\Big\{\begin{array}{@{}l@{}}y\in J:\ xy\text{ an answer to a play}\\\text{at }x,\ T<s,\ c_x(T)\in I_i\end{array}\Big\}\\
+&\qquad-\frac\beta{n}\sum_{\substack{k:\ xk\text{ a regular}\\\text{free claim, }T<s,\ c_x(T)\in I_i}}g(xk)\av{\one_{J\cap O_T(x)}\tD_T(k,\cdot)}.
+\end{align*}
+\begin{definition}\label{flag} A vertex $x$ that has not been flagged before is \emph{flagged} at $s=r_j$ if one of the following is true for some $J\in\mathcal J_j(x)$ and some cell $i$.
+\begin{itemize}
+\item[(F1)] There are more than $\rho_0n$ vertices $y$ with $\frac1q|N^\reg_t(x)\cap O_t(y)|>\av{\one_{O_t(y)}\tD_t(x,\cdot)}+\xi$ for some $t\le s$.
+\item[(F2)] $-\Delta_x^{\mathrm{free}}(J;i)>\xi$ or $-\Delta_x^{\mathrm{hit}}(J;i)>\xi$.
+\item[(F3)] $\frac1n\big(\sum_{y\in J\cap O_t(x)}\Psi_t(x,y)-|J|\big)>\xi$ for some $t\le s$.
+\end{itemize}\end{definition}
+At $s=0$ nothing is flagged, because all numbers in question are $\le0$.
+\begin{lemma}\label{mflag} $|\Phi_{t}|\le\frac12m_*$ for all $t\le t^*$: at most $\frac12\ka nL^{-5}$ vertices are flagged in the whole game before $t^*$.\end{lemma}
+\begin{proof} Let $X\subset\Phi_{t^*}$ be the set of the vertices that are flagged because of one fixed condition and one fixed $i$; there are $C$ possibilities. Let $r(x)$ be the checkpoint at which $x\in X$ is flagged and $J_x$ the set $J$ that occurs. We show $|X|\le C\big(\ka^{-1}L^8q+\ka nL^{-6}\big)$. This is enough for large $n$, because $\ka^{-1}L^{13}q\le C\ka^{-1}L^{13}q^{-1}n\le L^{-1}\ka n$ by \eqref{kappa} with $K_0\ge15$. The parameters of the tests are the sequence $(\us_j)$ and the numbers $\tau^{t^*}$, the checkpoints $r(x)$, and the numbers of the sets $J_x$ in the lists $\mathcal J_j(x)$ with $r_j=r(x)$. By (S3) they have $C\Lambda$ bits. All tests vanish for the types that are not regular. In this proof $C'$ depends only on $C_1$.
+
+(F1) By Lemma \ref{every}(c), applied to each $y\in V$, there are at most $CL^2qn$ pairs $(x,y)$ such that the inequality in (F1) is true for some $t\le t^*$. So $|X|\rho_0n\le CL^2qn$, and $|X|\le CL^8\ka^{-1}q$.
+
+(F2), \emph{free claims.} Let $F_t(x,y)=\one_X(x)\one[y\in J_x]\one[c_x(t)\in I_i,t<r(x)]$ and $F'_t(x,y)=F_t(x,y)(1-S_t(x,y))$ on the open pairs. For every $x$ the indicator $\one[c_x(t)\in I_i,t<r(x)]$ changes at most three times, and on a pair that stays open $S_t$ grows by at most $\frac2q$ per turn. So $\Vu_F,\Vd_{F'}\le4n$. By \eqref{cal} and as $f_t=q(1-S_t(e_t))$,
+\begin{align*}\Cl(F)&\ge(1-4e_1)\Pl(F)-CLq\Lambda=(1-4e_1)\tfrac{q^2}n\Pl_g(F')-CLq\Lambda\\&\ge(1-4e_1)^2\beta\,\Cl_g(F')-CLq\Lambda.\end{align*}
+For ordered pairs this says $\sum_{x\in X}n(-\Delta_x^{\mathrm{free}}(J_x;i))\le C'e_1|X|n+CLq\Lambda$. The left side is at least $\xi n|X|$, and $C'e_1\le\frac\xi4$. So $|X|\le CLq\Lambda/n=CL^8\ka^{-1}q$.
+
+(F2), \emph{hits.} Test for ordered pairs: $F_t(x,k)=\frac1q\one_X(x)\one[c_x(t)\in I_i,t<r(x)]\,|N^\reg_t(k)\cap O^u_t(x)\cap J_x|$. By Lemma \ref{load}(b) $\Vd_F\le3n+\frac{nq}2\cdot\frac{3\Theta}q\le2n\Theta$. The number of the $y\in J_x$ for which $xy$ is an answer to a play at $x$ with $c_x(T)\in I_i$, $T<r(x)$, is at least the sum of $|N^\reg_T(k)\cap O_T^u(x)\cap J_x|-4\ell$ over the regular plays $e_T=xk$ in question. By \eqref{cal}, multiplied by $\frac{q^2}n$, the sum of these numbers over $x\in X$ is at least
+\[(1-4e_1)\frac qn\sum_{x\in X}\ \sum_kg(xk)\,|N^\reg_{T_k}(k)\cap O_{T_k}(x)\cap J_x|-4\ell q|X|-CLq(\Lambda+n\Theta),\]
+where $k$ runs over the regular free claims $xk$ of turns $T_k<r(x)$ with $c_x(T_k)\in I_i$. For each single $x$ use the test $F_t(k,y)=\frac{g(xk)}{C_1}\one[t<T_k]\one[y\in O_{T_k}(x)\cap J_x]$ for ordered pairs, with $nL$ bits and $\Vd_F\le n$. It gives
+\begin{equation}\label{rep}\sum_kg(xk)|N^\reg_{T_k}(k)\cap O_{T_k}(x)\cap J_x|\ge(1-4e_1)\,q\sum_kg(xk)\av{\one_{J_x\cap O_{T_k}(x)}\tD_{T_k}(k,\cdot)}-CL^2n .\end{equation}
+As $\frac{q^2}n=\beta$, together $\sum_{x\in X}n(-\Delta_x^{\mathrm{hit}}(J_x;i))\le C'e_1|X|n+(4\ell q+CL^2q)|X|+CLq(\Lambda+n\Theta)$. The second term is at most $\frac\xi4n|X|$, since $\ell q\le3\ka L^{-6}n+q$. So $|X|\le\frac Cn Lq(\Lambda+n\Theta)\le CL^8\ka^{-1}q$.
+
+(F3) Let $t_x\le r(x)$ be the time in (F3). We use [Q, Proposition pair] with the regular types, $\bar g=C_1$, our $\Theta$, $\pi(x,y)=\one[x\in X,y\in J_x]$, $\Pi=1$, $J_x^i(t)=V$ for all regular $i$, so that all regular claims are selected. (Its proof uses the steps of Breaker only through Lemma \ref{load}(a) and (b), and these are true here.) Then $2Q_T(x,y)=\frac4{q^2}\cdot\frac{\beta^2}4\sum_k\tD_T(x,k)\tD_T(y,k)=\beta\av{\tD_T(x,\cdot)\tD_T(y,\cdot)}\le3C_1^2$. The data have $C\Lambda$ bits, and for each single $x$ at most $CnL$. So $\xi n|X|\le C\big(Lq(\Lambda+n\Theta)+\ell nq+L^2nq\big)$, and $|X|\le C(L^8\ka^{-1}q+\ell q+L^2q)\le C(L^8\ka^{-1}q+\ka nL^{-6})$.\end{proof}
+
+\section{A vertex after its last good checkpoint}
+Let $r$ be the start of a round, $r<t^*$, and $x\in V$. Let $r_j\le r<r_{j+1}$. We define the \emph{base} $s=s(x,r)$ of $x$ at time $r$. If $x\notin\Phi_r$, then $s=r_j$. If $x\in\Phi_r$ was flagged at $r_i$, then $s=r_{i-1}$; here $i\ge1$, because no vertex is flagged at $r_0$. In both cases $x$ is not flagged at $s$ and has not been flagged before, so (F1)--(F3) are false for $x$ at $s$. By induction we assume in this section that \emph{at the starts $r'<r$ of all rounds the list has at most $m_*$ elements}. So the pairs of these lists are closed at the end of the round.
+\begin{lemma}\label{partners} Let $s=s(x,r)$.
+\begin{itemize}
+\item[(a)] For all but $3\eps_0q$ of the plays $e_T=xk$ with $s\le T<r$ we have $|N_T(k)\setminus N_s(k)|\le2\eps_0q$.
+\item[(b)] For all but $\frac{20\nu n}{\eps_0}$ of the vertices $y$ for which $xy$ is open at time $r$ we have $c_y(r)-c_y(s)\le2\eps_0$.
+\end{itemize}\end{lemma}
+\begin{proof} If $x\notin\Phi_r$, then all turns in question belong to one window, and (a) is Lemma \ref{fast}, and (b) is Lemma \ref{change}(b). Let $x$ be flagged at $r_i$, so $s=r_{i-1}$. Let $r_i\le T\le r$ and let $xk$ be open at time $T$. We claim that
+\begin{equation}\label{frozen}c_k(T)-c_k(r_i)\le\eps_0 .\end{equation}
+Otherwise Lemma \ref{change}(a) gives $r':=a_T(k)>r_i$. So $r'$ is the start of a round, $r_i<r'<r$, that is finished at time $T$ and in which $k$ was treated. As $x\in\Phi_{r'}$, the pair $kx$ was on the list of this round if it was open at time $r'$. So it is closed at time $T$, a contradiction.
+
+(b) If $xy$ is open at time $r$, \eqref{frozen} gives $c_y(r)-c_y(r_i)\le\eps_0$, and $c_y(r_i)-c_y(r_{i-1})\le\eps_0$ for all $y\notin A_{i-1}$, where $|A_{i-1}|\le\frac{20\nu n}{\eps_0}$.
+
+(a) For the plays before $r_i$ see Lemma \ref{fast}; there are at most $2\eps_0q$ exceptional ones. Let $e_T=xk$ with $r_i\le T<r$. If $k\notin A_{i-1}$, then by \eqref{frozen} $k$ was played at most $\eps_0q$ times in the window of $r_{i-1}$ and at most $\eps_0q$ times from $r_i$ to $T$. Let $k\in A_{i-1}$. In every earlier turn $T'\ge r_i$ in which $x$ was played, Breaker claimed $b_0$ open pairs $xk'$ with $k'\in A_{i-1}$ in step (M1), because $xk$ was still open after it. These pairs are different. So there are at most $|A_{i-1}|/b_0$ such turns $T'$, and there are at most
+\[1+\frac{20\nu n}{\eps_0b_0}\le1+\frac{2000L^{-5}n}{\eps_0q}\le\eps_0q\]
+such plays $xk$.\end{proof}
+
+For $s\le t\le r$ let
+\[S^{fr}_t(x,k)=\tfrac1q\big(|N_t(x)\cap O_s(k)|+|N_s(k)\cap O_t(x)|\big),\qquad\varrho_t(k)=\max\big(1-S_t^{fr}(x,k),\,h(\la_t(x)),\,0\big).\]
+\begin{lemma}\label{last} Let $s=s(x,r)=r_{j'}$. For all $J\in\mathcal J_{j'}(x)$, all cells $i$ and all $t$ with $s\le t\le r$, up to fine errors:
+\begin{itemize}
+\item[(a)] $\frac1q|(N_t^\reg(x)\setminus N_s^\reg(x))\cap O_s(y)|\le\av{\one_{O_s(y)}(\tD_t-\tD_s)(x,\cdot)}$ for all $y\in V$;
+\item[(b)] $\displaystyle\frac1n\sum\big(1-\beta g(xy)\varrho_T(y)\big)\ge0$, the sum over the $y\in J$ such that $xy$ is a regular free claim of a turn $T$ with $s\le T<r$, $c_x(T)\in I_i$;
+\item[(c)] the number of the $y\in J$ such that $xy$ is an answer to a play at $x$ in a turn $T$ with $s\le T<r$, $c_x(T)\in I_i$, divided by $n$, is at least $\frac\beta n\sum_kg(xk)\av{\one_{J\cap O_{T_k}(x)}\tD_s(k,\cdot)}$, the sum over the regular free claims $xk$ of turns $T_k$ with $s\le T_k<r$, $c_x(T_k)\in I_i$;
+\item[(d)] $\frac1n\sum_{y\in J\cap O_t(x)}\Psi_{t,s}(x,y)\le\frac{|J|}n$.
+\end{itemize}\end{lemma}
+\begin{proof} All tests are row tests at $x$ for the regular types and vanish outside of the turns $s\le T<r$. The sets $J$, $O_s(k)$, $N_s(k)$ and the numbers $\tD_s$ are known at time $s$, and $J$ is given by its number in $\mathcal J_{j'}(x)$. So the tests have $CL$ bits. It does not matter how long ago $s$ is.
+
+(a) $F_T(xk)=\one[k\in O_s(y)]\one[T<t]$. (b) Let $F_T(xk)=\one[k\in J]\one[c_x(T)\in I_i]$ and $F'_T(xk)=F_T(xk)\varrho_T(k)$. The function $\varrho_T(k)$ decreases only if $x$ is played, and then by at most $\frac1q$; closings make $S^{fr}$ smaller. So $\Vu_F,\Vd_{F'}\le4$. The number of the claims in question is $\Cl(F)\ge(1-4e_1)\sum f_TF_T(e_T)-CL^2q$. For a play $e_T=xk$ we have $O_T(k)\subset O_s(k)$, so $S_T(x,k)\le S^{fr}_T(x,k)+\frac1q|N_T(k)\setminus N_s(k)|$. By Lemma \ref{partners}(a) the last term is at most $2\eps_0$ for all but $3\eps_0q$ plays. With \eqref{hyp} $f_T=q(1-S_T(x,k))\ge q(\varrho_T(k)-2\eps_0)$ for these plays. So
+\[\sum f_TF_T(e_T)\ge q\sum F'_T(e_T)-5\eps_0q^2=\beta\,\Pl_g(F')-5\eps_0q^2\ge(1-4e_1)\beta\,\Cl_g(F')-CL^2q-5\eps_0q^2 .\]
+
+(c) $F_T(xk)=\frac1q\one[c_x(T)\in I_i]\,|J\cap O_T^u(x)\cap N_s^\reg(k)|$. By Lemma \ref{load}(b), (c)
+\begin{equation}\label{serv}\Vd_F\le1+\frac n\ell\cdot\frac{3\Theta}q\le CL^9\ka^{-2},\qquad\text{so the error in \eqref{cal} is at most }CL^{10}\ka^{-2}q\le L^{-1}n\end{equation}
+by \eqref{kappa} with $K_0\ge12$. In a play $e_T=xk$ at least $|J\cap O_T(x)\cap N_s^\reg(k)|\ge qF_T(xk)-4\ell$ of the pairs $xy$ in question are closed. As in the proof of Lemma \ref{mflag} the number in question is at least $(1-4e_1)\frac qn\sum_kg(xk)|N^\reg_s(k)\cap O_{T_k}(x)\cap J|$ up to $4\ell q+\frac{Cn}L$. Then use \eqref{rep} with $s$ in place of $T_k$ in $N^\reg$ and $\tD$; in the test for \eqref{rep} write $\one[t<s]$ for $\one[t<T_k]$.
+
+(d) Let $X_t=\sum_{y\in J\cap O_t(x)}\Psi_{t,s}(x,y)$. As (F3) is false at $s$, $X_s\le|J|+\xi n$. In a turn $T\ge s$ with $e_T=xk$ all pairs $xy$ with $y\in N_T(k)\cap O_T(x)$ are closed. So $X$ loses at least the sum of $\Psi_{T,s}(x,y)$ over $y\in J\cap O_T(x)\cap N_s^\reg(k)$. On the other hand let $u_T$ be the number of the free claims $xz$ of turn $T$. The logarithm of $\Psi_{T,s}(x,y)$ grows by $(1-\eps')\frac\beta n\sum_zg(xz)\tD_s(y,z)\le\frac Cnu_T$, the sum over these $z$ in regular turns. So with
+\[c'_T(z)=\sum_{y\in J\cap O_T(x)}\Psi_{T,s}(x,y)\tD_s(z,y)\]
+the gain of $X$ is at most $(1-\eps')\frac\beta n\sum_zg(xz)c'_T(z)+\frac Cnu_T^2$. As $u_T\le q$ and $\sum_Tu_T\le n$, the last terms are together at most $Cq$. Now use the test $F_T(xk)=\frac1{Aq}\sum\Psi_{T,s}(x,y)$, the sum over $y\in J\cap O^u_T(x)\cap N_s^\reg(k)$. For fixed $y$ the numbers $\Psi_{T,s}(x,y)$ do not decrease, so \eqref{serv} is true for this $F$, too. Up to an additive error $C(L^{-1}n+\ell q)$ the loss of $X$ is at least $(1-4e_1)\frac qn\sum_zg(xz)\sum\Psi_{T_z,s}(x,y)$, the inner sum over $y\in J\cap O_{T_z}(x)\cap N^\reg_s(z)$, and $z$ runs over the regular free claims $xz$ of turns $T_z$ with $s\le T_z<t$. We write $\Psi_{T,s}(x,y)$ as an integral over indicators $\one[a_y(z')\le T]$, $0\le z'\le A$, where $a_y(z')$ is the first time $T\ge s$ with $\Psi_{T,s}(x,y)>z'$, and use for each of them the test for ordered pairs
+\[F_t(z,y)=\tfrac{g(xz)}{C_1}\one[t<s]\,\one[y\in J\cap O_{T_z}(x)]\,\one[a_y(z')\le T_z]\]
+with $nL$ bits. This shows that the inner sums are, weighted with $g(xz)$ and added over $z$, at least $(1-4e_1)\frac qn\sum_zg(xz)c'_{T_z}(z)-CL^2n$. So the loss is at least $(1-4e_1)^2\frac\beta n\sum_zg(xz)c'_{T_z}(z)$ minus $C(L^{-1}n+\ell q+L^2q)$, and $(1-4e_1)^2\ge1-\eps'$. Hence $X_t\le|J|+\xi n+C(L^{-1}n+\ell q+L^2q)$.\end{proof}
+
+\section{Every vertex has a smooth row}
+\begin{proposition}\label{rowsb} Let $s=r_j$, $\us=\us_j$, and let $x$ and $v$ be as in one of the following cases:
+\begin{itemize}
+\item[(1)] $x\notin\Phi_s$ and $v=\us(x,\cdot)$; here let $s'=s$;
+\item[(2)] $x\in V$, $r<t^*$ is the start of a round, $s=s(x,r)$, $v$ is an element of $\mathcal V_j(x)$ that is close to $w_r(x,\cdot)$ at $s$ with respect to $\us$, and $s'=r$. (By Lemmas \ref{mono} and \ref{single} there is such a $v$.)
+\end{itemize}
+Then for all $1\le i\le R_1$, with a coarse error $\varsigma_2$,
+\begin{align}
+\av{(e_v^i)^+}&\le\text{a fine error},\tag{M3}\\
+\av{\big(H_v^i-e^{-\beta q_v^i}\big)^+}&\le\varsigma_2+\text{a fine error}.\tag{M4}
+\end{align}\end{proposition}
+\begin{proof} In both cases (F1)--(F3) are false for $x$ at $s$. Let $D^{ij}(y)=D_{s'}^{ij}(x,y)$ and $H^i(y)=H^i_{s'}(x,y)$ be the true row of $x$ at $s'$. In (1) $v$ is close to it by (S2), and $v\in\mathcal V_j(x)$. ``All but few $y$'' means all but $o(n)$ vertices $y$.
+
+\emph{Threats.} Let $xy$ be a regular free claim of a turn $T<s'$ with $c_x(T)\in I_{i'}$, $c_y(T)\in I_{j'}$. Let $S'=S_T(x,y)$ if $T<s$, and $S'=S^{fr}_T(x,y)$ if $T\ge s$. We claim that there are numbers $d_y\ge0$ for $y\in V$ with $\av d\le$ a fine error and
+\begin{equation}\label{thr}S'\ \le\ S_v(y;i',j')+\frac{10}{C_1}+\frac{4C_1}R+d_y .\end{equation}
+For few $y$ we let $d_y=C$. At most $\frac{5q}{C_1}$ plays at $x$, and at $y$, are not regular. So we may take $N^\reg$ in place of $N$. The first part of $S'$ is, up to $\xi$ and a fine error, at most $\av{\one_{O_T(y)}\tD_T(x,\cdot)}$ for $T<s$ and all but few $y$, because (F1) is false, and at most $\av{\one_{O_s(y)}\tD_T(x,\cdot)}$ for $T\ge s$ and all but few $y$, by (F1) at the time $s$ and Lemma \ref{last}(a). Here $\tD_T(x,\cdot)\le D^{\le i'}$. If $T\ge s$, then $\one_{O_s(y)}\le H_s^{j'}(y,\cdot)$ by definition. If $T<s$, then $\one_{O_T(y)}\le H_s^{j'}(y,\cdot)$ except at the $k$ for which $yk$ was closed in a turn $\ge T$ while the clock of $y$ was at most $b_{j'}$; by \eqref{strip} these are at most $\frac nR+4q$. So the first part is at most $\av{D^{\le i'}H_s^{j'}(y,\cdot)}+\frac{2C_1}R+d_y$. The second part is at most $\av{\one_{O_T(x)}\tD_{\min(T,s)}(y,\cdot)}+\xi$ for all but few $y$ by Lemma \ref{every}(c), and in the same way at most $\av{H^{i'}D_s^{\le j'}(y,\cdot)}+\frac{2C_1}R+d_y$. (If $T\ge s$, all claims at $y$ before $s$ were made at clocks $\le c_y(T)\le b_{j'}$.)
+
+Now we go to the smooth rows. $D^{\le j'}$ is $C_1$ times a sum of at most $R_1^2$ components. By (S1) with $\phi=D^{\le i'}/C_1$ and with $\phi=H^{i'}$ we may write $H^{j'}_{\us}(y,\cdot)$ and $D^{\le j'}_{\us}(y,\cdot)$ for $H_s^{j'}(y,\cdot)$ and $D_s^{\le j'}(y,\cdot)$, with a fine error for all but $C\rho_0n$ vertices $y$. As $H_{\us}^{j'}(y,\cdot)$ and $\frac1{C_1}D_{\us}^{\le j'}(y,\cdot)$ are in $\mathcal X_x(\us,v)$, we may then write $D_v^{\le i'}$, $H_v^{i'}$ for $D^{\le i'}$, $H^{i'}$. This proves \eqref{thr}.
+
+\emph{Levels.} By Lemma \ref{every}(b), \eqref{strip} and $1\in\mathcal X_x$ the numbers $\la_T(x)$ and $\la_v^{i'}$ differ by at most $\frac5{C_1}+\frac{2C_1}R$ and a fine error. So by the choice of $\varsigma_1$, in the situation of \eqref{thr}
+\begin{equation}\label{thr2}\max\big(1-S',\,h(\la_T(x))\big)\ \ge\ \rho_v^{i'j'}(y)-d_y ,\end{equation}
+with other numbers $d_y$ of the same kind.
+
+\emph{\textup{(M3)}.} Let $J=P_v^i\in\mathcal J_j(x)$. The $y\in J$ with $H^i(y)=0$ contain the $y\in J$ for which $xy$ is a regular free claim, or an answer to a play at $x$, in a turn $T<s'$ with $c_x(T)\le b_i$. These two sets are disjoint. For the first set use, for each cell $i'\le i$, that (F2) is false at $s$, and \eqref{hyp}, by which $1-S_T(x,y)=\max(1-S_T(x,y),h(\la_T(x)))$ on open pairs, for the turns before $s$, and Lemma \ref{last}(b) for the later ones. With \eqref{thr2} and $\sum_{i',j'}D^{i'j'}\le C_1$ the first set has at least
+\[\beta\sum_{y\in J}\sum_{i'\le i}\sum_{j'}D^{i'j'}(y)\rho_v^{i'j'}(y)-\text{fine}\cdot n\]
+elements, and by the self-tests $\one_J\rho_v^{i'j'}$ we may write $D_v^{i'j'}$ for $D^{i'j'}$. For the second set use (F2) and Lemma \ref{last}(c). If $xk$ is a regular free claim with $c_x(T_k)\in I_{i'}$, $c_k(T_k)\in I_{j'}$, then $\tD_{\min(T_k,s)}(k,\cdot)\ge D_s^{\le j'-1}(k,\cdot)$, because the claims at $k$ with a clock $\le b_{j'-1}<c_k(T_k)$ were made before $T_k$. And $\one_{O_{T_k}(x)}\ge H^{i'}$. So the second set has at least
+\[\beta\sum_{i'\le i}\sum_{y\in J}H^{i'}(y)\ \av{\textstyle\sum_{j'}D^{i'j'}\,D_s^{\le j'-1}(\cdot,y)}-\text{fine}\cdot n\]
+elements. By (S1) with $\phi=\one_JH^{i'}$ we may write $D_{\us}^{\le j'-1}(k,y)$ for $D_s^{\le j'-1}(k,y)$: the error, summed over $y\in J$, is fine for all but few $k$. Since $\frac1{C_1}D_{\us}^{\le j'-1}(\cdot,y)\in\mathcal X_x(\us,v)$, we may write $D_v^{i'j'}$ for $D^{i'j'}$. This gives $U_v^{i'}(y)$, and the self-test $\one_JU_v^{i'}/C_1^2$ replaces $H^{i'}$ by $H_v^{i'}$. Finally $\sum_J(1-H^i)\le\sum_J(1-H_v^i)+2\eps_2n$ by the self-test $\one_J$. Together $\sum_{y\in J}e_v^i(y)\le\text{fine}\cdot n$. This is (M3).
+
+\emph{\textup{(M4)}.} Fix $i$ and let $\hat P=\hat P_v^i$, $\varpi=e^{-(1-\eps')\beta q_v^i}$. Let $t_x=nq\,\tau_x^{s'}(i)$, the last time $\le s'$ at which the clock of $x$ is at most $b_i$, and $t_x'=\min(t_x,s)$. If $H^i(y)=1$, then $xy$ was not closed in a turn $<t_x$, so $y\in O_{t_x}(x)$. For every $z\in[0,1]$ the set $\{y\in\hat P:\varpi(y)>z\}$ is in $\mathcal J_j(x)$. So (F3), which is false at $s$, if $t_x\le s$, and Lemma \ref{last}(d) if $t_x>s$, integrated over $z$, give
+\[\sum_{y\in\hat P}\varpi(y)H^i(y)\Psi_{t_x,t_x'}(x,y)\ \le\ \sum_{y\in\hat P}\varpi(y)+\text{fine}\cdot n .\]
+We compare $\av{\tD_{t_x}(x,\cdot)\tD_{t'_x}(y,\cdot)}$ with $q'(y)=\av{D^{\le i}D_s^{\le j'}(y,\cdot)}$, $j'=j(y;i)$. In $D^{\le i}$ there are at most the claims of turn $t_x$ in addition, which contribute $o(1)$. In $D_s^{\le j'}(y,\cdot)$ there may be claims that were made at $y$ from the turn $t_x'$ on. But they were made before $s$ and at clocks of $y$ that are at most $b_{j'}$, so in turns $\le nq\,\tau_y^s(j')\le nq(\tau_x^s(i)+\frac5R)=t_x'+\frac{5nq}R$. In so many turns at most $\frac{10nq^2}R$ pairs are closed. So the difference $q'(y)-\av{\tD_{t_x}(x,\cdot)\tD_{t_x'}(y,\cdot)}$ is at most $d'_y$ with $\av{d'}\le\frac{CC_1^2}R+o(1)$. As above (S1) and closeness show that $q'(y)$ differs from $q_v^i(y)$ by a fine error for all but few $y$. So $\varpi(y)\Psi_{t_x,t_x'}(x,y)\ge e^{-3d''_y}\ge1-3d''_y$ with $\av{d''}\le\frac{CC_1^2}R+{}$fine. Hence $\sum_{\hat P}H^i\le\sum_{\hat P}\varpi+(\frac{CC_1^2}R+\text{fine})n$, and by the self-test $\one_{\hat P}$ we may write $H_v^i$ for $H^i$. Outside of $\hat P$ we have $H_v^i\le\varpi$. Finally $\varpi\le e^{-\beta q_v^i}+\eps'$, because $e^{-(1-\eps')z}-e^{-z}\le\eps'z\,e^{-(1-\eps')z}\le2\eps'$ for $z\ge0$. In this part $C$ is absolute.\end{proof}
+
+\section{From the tuples to rows}\label{sec:rows}
+\begin{proposition}\label{rows} Let $s=r_j$, $\us=\us_j$, let $x$ and $v$ be as in Proposition \ref{rowsb}, let $y\ne x$, $y\notin\Phi_s$, $v'=\us(y,\cdot)$, and let $i$ be a cell with $\tau_x^s(i)=\frac s{nq}$. There are numbers $\la,\la'\in[0,1]$ with $|\la-\la_v^i|+|\la'-\la_{v'}^{R_1}|\le$ a fine error, such that the following is true. If $\bar w=1-\max(\la,\la')\ge\frac13w_0$, then up to a coarse and a fine error
+\[1-\av{D_v^{\le i}H_{v'}^{R_1}+D_{v'}^{\le R_1}H_v^i}\ \ge\ \max(h(\la),h(\la'))+6\cdot10^{-6}\,\bar w.\]\end{proposition}
+\begin{proof} Let $B=\Phi_s$; so $|B|=o(n)$ by Lemma \ref{mflag}. For $a\notin B$ let $v_a=\us(a,\cdot)$. By Proposition \ref{rowsb}(1) it satisfies (M3), (M4). The row of $x$ is formed with $v_x=v$, also if $x\in B$. (If $x$ occurs as a partner, its tuple is $\us(x,\cdot)$; [R] allows this.) The numbers $\tau_a(i)=\tau_a^s(i)$ belong to the time $s$ for all $a$.
+
+\emph{The space.} $\Omega=V\cup\{o\}$, where every vertex has the mass $\frac2{q^2}$ and $o$ has the mass $1-\frac2\beta\ge0$. So $\br\psi=\frac2\beta\av\psi$ for functions with $\psi(o)=0$. By Lemma \ref{every}(b) and closeness with $\chi=1$ all numbers $\la_{v_a}^i$ are at most $1$ up to a fine error. So there is a fine error $\ka_5$ with $(1-\ka_5)\la^i_{v_a}\le1$ for all these $a$ and all $i$. Let
+\[\mathbf D^{ij}(a,Z)=(1-\ka_5)\tfrac\beta2D_{v_a}^{ij}(Z)\quad(Z\in V\setminus B),\qquad\mathbf D^{ij}(a,Z)=0\quad(Z\in B\cup\{o\}),\]
+$\mathbf H^i(a,Z)=H^i_{v_a}(Z)$ for $Z\in V$, $\mathbf H^i(a,o)=0$ for $i\ge1$ and $\mathbf H^0=1$. As before $\mathbf D^{\le i}=\sum_{i'\le i}\sum_j\mathbf D^{i'j}$. Then $\br{\mathbf D^{\le i}(a,\cdot)}\le(1-\ka_5)\la^i_{v_a}\le1$, and the difference to $\la^i_{v_a}$ is a fine error.
+
+\emph{The plays.} Let $0\le i_0\le R_1$. The row of $a$ up to the cell $i_0$ has one block for each triple $(K;i,j)$ with $i\le i_0$, $K\in V\setminus B$ and $D_{v_a}^{ij}(K)>0$. This is an interval of levels of the length $\frac2{q^2}\mathbf D^{ij}(a,K)=\frac{1-\ka_5}nD^{ij}_{v_a}(K)$. The blocks are ordered by $i$, and in any fixed way inside one $i$. For a level $t$ in the block $(K;i,j)$ let $k(t)=K$, $H_a^t=\mathbf H^i(a,\cdot)$,
+\[E_t=\mathbf D^{\le j-1}(K,\cdot),\qquad G_t(Z)=\min\Big(\mathbf H^j(K,Z),\ \min\big\{e^{-2\br{E_{t'},E_t}}:\ t'<t,\ k(t')=Z\big\}\Big),\]
+where the tuple of the partner $K$ is $\us(K,\cdot)$. (Inside a block $G_t$ is constant except at its first point.) $D_a^t$ is defined by (R1) of [P]. So $D_a^t=\mathbf D^{\le i_0}(a,\cdot)$ at the end, and $D_a^t\ge\mathbf D^{\le i-1}(a,\cdot)$ in the block $(K;i,j)$. For the last state we allow every function $f$ with $0\le f\le\mathbf H^{i_0}(a,\cdot)$. By (K1) $H_a^t$ is nonincreasing in $t$. All levels are in $[0,1]$, and $\br{E_t}\le1$.
+
+\emph{The order of the plays.} $\tau_a(i)\le\tau_a(i-1)+\frac2R$ for all $a$ and $i$, because the clock grows by at least $\frac1{nq}$ per turn. Let $t$ be in the block $(K;i,j)$ of the row of $a$, and let $t'<t$ be in the block $(Z;i_1,l)$. Then $i_1\le i$, and by (K3) for the two blocks
+\begin{equation}\label{ord}\tau_Z(l-1)\le\tau_a(i_1)+\tfrac1R\le\tau_a(i)+\tfrac1R\le\tau_a(i-1)+\tfrac3R\le\tau_K(j)+\tfrac4R .\end{equation}
+So $l-1$ is at most the number $j(Z;j)$ in the definition of $q^j_{v_K}(Z)$. Hence
+\[2\br{E_{t'},E_t}\le2\cdot\tfrac2\beta\cdot\tfrac{\beta^2}4\av{D_{\us}^{\le l-1}(Z,\cdot)D_{\us}^{\le j-1}(K,\cdot)}\le\beta\,q^j_{v_K}(Z).\]
+So $G_t\ge\min\big(H^j_{v_K},e^{-\beta q^j_{v_K}}\big)$ on $V$, and (M4) for $K\notin B$ gives
+\begin{equation}\label{Glow}\av{H_{v_K}^j-G_t}\le\varsigma_2+\text{a fine error}.\end{equation}
+
+\emph{The threats.} In the block $(K;i,j)$ of the row of $a$ we have, with $A_t=\br{D_a^t,G_t}$ and $C_t=\br{E_t,H_a^t}$,
+\begin{equation}\label{chg}A_t+C_t\ \ge\ S_{v_a}(K;i,j)-\varsigma_3-\text{a fine error},\qquad\varsigma_3\text{ a coarse error}.\end{equation}
+Indeed $D_a^t$ may be smaller than $\mathbf D^{\le i}(a,\cdot)$, and $E_t$ is $\mathbf D^{\le j-1}$ and not $\mathbf D^{\le j}$: by (K2) this costs at most $\frac{4C_1}R$. The factor $1-\ka_5$ and the set $B$ cost a fine error. And $G_t$ in place of $H^j_{v_K}$ costs at most $C_1$ times \eqref{Glow}, because $D^{\le i}_{v_a}\le C_1$, and $C_1\varsigma_2\le CC_1^3/R$ is coarse.
+
+\emph{\textup{(R2$_e$)}.} Let $\rho_t=\max(1-A_t-C_t,h(t))$. In the block $(K;i,j)$ the level $t$ differs from $\la^i_{v_a}$ by at most $\frac{2C_1}R$ plus a fine error. So by \eqref{chg}
+\[\rho_t\le\rho_{v_a}^{ij}(K)+\varsigma_4+\text{a fine error},\qquad\varsigma_4=\varsigma_1+\varsigma_3+\tfrac{2C_1}R .\]
+Let $Z\in V\setminus B$ and let $t$ be a level in a block $(K;i,j)$. The density of the free claims at $Z$ is
+\[r_a^t(Z)\ \le\ \sum_{i'\le i}\sum_{j'}2\max\rho\cdot\mathbf D^{i'j'}(a,Z)\ \le\ \beta\sum_{i'\le i}\sum_{j'}\big(\rho_{v_a}^{i'j'}D_{v_a}^{i'j'}\big)(Z)+\beta(\varsigma_4+\text{fine})D^{\le R_1}_{v_a}(Z),\]
+where $\max\rho$ is the largest $\rho$ in the block $(Z;i',j')$. The density of the hits is
+\[\int_0^t2E_{t'}H_a^{t'}\dd t'\,(Z)\ \le\ \sum_{i'\le i}\sum_{j'}\sum_{K'\in V}\frac2nD_{v_a}^{i'j'}(K')\cdot\frac\beta2D_{\us}^{\le j'-1}(K',Z)\cdot H_{v_a}^{i'}(Z)=\beta\sum_{i'\le i}\big(H_{v_a}^{i'}U_{v_a}^{i'}\big)(Z).\]
+By the definition of $e_{v_a}^i$ therefore
+\[H_a^t(Z)=H_{v_a}^i(Z)\ \le\ 1-r_a^t(Z)-\int_0^t2E_{t'}H_a^{t'}\dd t'\,(Z)+\eta_a(Z),\quad\eta_a=\sum_{i'=1}^{R_1}(e^{i'}_{v_a})^++\beta(\varsigma_4+\text{fine})D^{\le R_1}_{v_a}.\]
+For $Z\in B\cup\{o\}$ this is true with $\eta_a(Z)=0$, because there are no plays with the partner $Z$ and $E_{t'}(Z)=0$. By (M3) $\br{\eta_a}\le e$, where $e$ is a coarse error plus a fine error.
+
+\emph{\textup{(R3$_e$)}.} Let $t$ be in the block $(K;i,j)$. $E_t$ is the density of the partners in the row of $K\notin B$ up to the cell $j-1$, and $G_t\le\mathbf H^j(K,\cdot)\le\mathbf H^{j-1}(K,\cdot)$. (For $j=1$ this is a row of level $0$.) So $(E_t,G_t)$ is the last state of a sequence of plays with (R1) and (R2$_e$). The second condition holds without error by the definition of $G_t$. So we have $(e,0)$-rows in the sense of [R, Definition approx].
+
+\emph{\textup{(R4$_e$)}.} Take the row of $x$ with $v$ up to the cell $i$ and the row of $y$ up to the cell $R_1$; a prime belongs to the second one. For the last states let $p=\mathbf D^{\le i}(x,\cdot)$, $p'=\mathbf D^{\le R_1}(y,\cdot)$ and
+\begin{align*}f'(Z)&=\min\big(\mathbf H^{R_1}(y,Z),\ \min\{e^{-2\br{p',E_t}}:k(t)=Z\}\big),\\f(Z)&=\min\big(\mathbf H^i(x,Z),\ \min\{e^{-2\br{p,E'_t}}:k'(t)=Z\}\big).\end{align*}
+Then (R4$_e$) is true with the error $0$. For a block $(Z;i_1,l)$ of any of the two rows $\tau_Z(l-1)\le\frac s{nq}$, and this is equal to $\tau_x(i)$ and to $\tau_y(R_1)$, because clocks are at most $\frac52<b_{R_1}$. So $l-1$ is at most the number $j(Z;R_1)$ for $y$ and the number $j(Z;i)$ for $x$. As in \eqref{Glow}, (M4) for $v'$ and for $v$ shows that $f'$ and $f$ are smaller than $H_{v'}^{R_1}$ and $H_v^i$ by at most $\varsigma_2$ plus a fine error on average. Hence
+\[\br{p,f'}+\br{p',f}\ \ge\ \av{D_v^{\le i}H_{v'}^{R_1}+D_{v'}^{\le R_1}H_v^i}-\text{a coarse and a fine error}.\]
+Let $\la,\la'$ be the levels of the two rows. By the choice of the constants $e\le10^{-14}(\frac13w_0)^2\le10^{-14}\bar w^2$. So [R, Theorem all] says that $1-\br{p,f'}-\br{p',f}\ge\max(h(\la),h(\la'))+6\cdot10^{-6}\,\bar w$.\end{proof}
+
+\section{The lists are short, and the end of the proof}
+Now we fix the constants. First choose $C_1$ and $R$, and then $\eps_2,\xi,e_1,\eps_0$, such that all coarse and all fine errors that occur in this paper (without the $o(1)$), and their sums, are smaller than $10^{-8}w_0$, and $e$ as in the last proof. This is possible, because the coarse errors do not depend on the other constants, and the constants $C_*$ depend on $C_1$ and $R$ only. We also take $\eps_0\le10^{-7}w_0$. Then choose $K_1$, and then $K_0$ and $n_0$.
+\begin{lemma}\label{short} At the start $r<t^*$ of every round the list \eqref{list} has at most $m_*$ elements.\end{lemma}
+\begin{proof} Induction on the rounds. For $r=0$ the list is empty, because $\Phi_0=\emptyset$ and $\mu_0=1$. Let the claim be true for the earlier rounds. Then all statements of the last three sections are true at $r$. By Lemma \ref{mflag} at most $\frac12m_*$ of the elements are in $\Phi_r$. Let $Y$ be the set of the other ones: $zy$ is open at time $r$, $y\notin\Phi_r$, $w_r(zy)\ge\frac12w_0$ and $\mu_r(zy)<2\cdot10^{-6}w_0$. We show $|Y|\le\frac12m_*$.
+
+Let $s=s(z,r)=r_j$, $\us=\us_j$, let $v$ be the tuple of Proposition \ref{rowsb}(2) for $x=z$, and $c_z(r)\in I_i$. Then $\tau_z^s(i)=\frac s{nq}$, $\tD_r(z,\cdot)=D_r^{\le i}(z,\cdot)$ and $\one_{O_r(z)}=H_r^i(z,\cdot)$, because all turns $T<r$ have $c_z(T)\le c_z(r)\le b_i$. For $y\in Y$ let $v'=\us(y,\cdot)$; note that $y\notin\Phi_s$. We leave out the following $y$: those of Lemma \ref{partners}(b); the at most $\rho_0n$ ones in (F1) for $x=z$ at $s$; the at most $CL^2q$ ones in Lemma \ref{every}(c) for $x=z$; and the at most $C\rho_0n$ ones, for which (S1) at $s$ fails for a component and $\phi=D_r^{\le i}(z,\cdot)/C_1$ or $\phi=H^i_r(z,\cdot)$. Since $\nu=\rho_0=\ka L^{-6}$ and $L^2q\le\ka nL^{-6}$, these are together at most $C\ka nL^{-6}\le\frac12m_*$ vertices. Suppose that there is another $y\in Y$.
+
+By Lemma \ref{partners}(b) $|N_r(y)\setminus N_s(y)|\le2\eps_0q$. Hence, up to $\frac{10}{C_1}+2\eps_0$,
+\[S_r(z,y)\le\tfrac1q\big(|N^\reg_r(z)\cap O_s(y)|+|N_s^\reg(y)\cap O_r(z)|\big).\]
+By (F1) at $s$ and Lemma \ref{last}(a) the first term is at most $\av{\one_{O_s(y)}\tD_r(z,\cdot)}=\av{H_s^{R_1}(y,\cdot)D_r^{\le i}(z,\cdot)}$, up to a fine error. By Lemma \ref{every}(c) the second one is at most $\av{H_r^i(z,\cdot)D_s^{\le R_1}(y,\cdot)}+\xi$. By (S1) we may write $H_{v'}^{R_1}$ and $D_{v'}^{\le R_1}$ for the functions of $y$, and then $D_v^{\le i}$ and $H_v^i$ for those of $z$, because $v$ is close to $w_r(z,\cdot)$. So, up to a coarse and a fine error,
+\[S_r(z,y)\le\av{D_v^{\le i}H_{v'}^{R_1}+D_{v'}^{\le R_1}H_v^i} .\]
+In the same sense $\la_r(z)=\la_v^i$, and $\la_r(y)=\la_s(y)=\la_{v'}^{R_1}$, by Lemma \ref{every}(b) and closeness with $\chi=1$. So $\bar w\ge\frac12w_0-10^{-7}w_0$ in Proposition \ref{rows}, and
+\[\mu_r(zy)=1-S_r(z,y)-\max\big(h(\la_r(z)),h(\la_r(y))\big)\ge6\cdot10^{-6}\cdot\tfrac{49}{100}w_0-10^{-7}w_0>2\cdot10^{-6}w_0 .\]
+This is a contradiction. So $|Y|\le\frac12m_*$.\end{proof}
+\begin{proof}[Proof of Theorem \ref{mid}] The number of claims was counted in Section \ref{sec:steps}. Let $xy$ be open at time $t\le t^*$ with $w_t(xy)\ge w_0$. Let $a=\max(a_t(x),a_t(y))$. By Lemma \ref{change}(a) the clocks of $x$ and $y$ grow by at most $\eps_0$ from time $a$ to time $t$. So their levels grow by at most $\eps_0$. The function $S(x,y)$ grows only by plays at $x$ or $y$, together by at most $2\eps_0$, and $|h'|\le\frac12$. Hence
+\[\mu_t(xy)\ge\mu_a(xy)-3\eps_0 ,\qquad w_a(xy)\ge w_t(xy)\ge w_0 .\]
+If $a=0$, then $\mu_a(xy)=1$. Otherwise $a$ is the start of a round in which, say, $x$ was treated and which is finished at time $t$. By Lemma \ref{short} all pairs of its list are closed at time $t$. So $xy$ was not on the list, and $\mu_a(xy)\ge2\cdot10^{-6}w_0$. As $3\eps_0\le3\cdot10^{-7}w_0$, the claim follows.\end{proof}
+
+\section{Remarks}
+\emph{Where $\ka^2q\ge L^{K_0}$ is used.} (i) Lemma \ref{mflag}: the parameters have $\Lambda=nL^7/\ka$ bits, so there are $L^8q/\ka$ flagged vertices, and this must be at most $\ka n$ up to logarithms. (ii) \eqref{serv}: the loads. (iii) $\Gamma\le\ell$ in Lemma \ref{load}. All other conditions are of the form $\ka q\ge L^C$ or $\ka\le L^{-C}$.
+
+\emph{Constant $w_0$.} The constants $C_1,R,\dots$ depend on $w_0$, because [R, Theorem all] needs $e\le10^{-14}\bar w^2$ in the corner. For a power of $\ln n$ in place of $w_0$ one would have to follow the dependence on $C_1$, for example in $e^{3C_1^2}$; this is not done here.
+\end{document}

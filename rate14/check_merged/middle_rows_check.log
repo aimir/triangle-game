@@ -1,0 +1,12 @@
+tau^s=min(tau^s2,s/nq)                     180 tests  min slack +1.000e-12 ok
+K'_s subset K'_s2 (allowed cells)          180 tests  min slack +0.000e+00 ok
+reached iff s>nq tau^{t*}(i-1)             180 tests  min slack +0.000e+00 ok
+w_s2 in K_s                             144322 tests  min slack +0.000e+00 ok
+w_s in K'_s                              74854 tests  min slack +0.000e+00 ok
+lip                                        180 tests  min slack +1.000e-12 ok
+sum of clock steps <=10/q                   60 tests  min slack +5.000e-02 ok
+S<=S^fr+new plays/q                        480 tests  min slack +9.999e-13 ok
+T>=s: first part                          3331 tests  min slack +1.000e-12 ok
+T>=s: second part                         3331 tests  min slack +1.539e+00 ok
+T>=s: D_s(k)>=D_s^{<=j-1}(k)              3331 tests  min slack +1.000e-12 ok
+cases in which the cells of K_s are NOT contained in those of K_s2 (so the restriction to reached cells is needed): 19

@@ -1,0 +1,25 @@
+Gamma                     kappa^-1 q^0 L^13
+movement in (serv)        kappa^-2 q^0 L^15   -> with n=q^2/2:  L^15 kappa^-2
+error in (serv), times q  kappa^-2 q^1 L^16
+flagged: (F1) kappa^-1 q^1 L^8; (F2),(F3) bits kappa^-1 q^1 L^8; (F3) theta kappa^-1 q^1 L^4; (F3) ell kappa^1 q^2 L^-12
+  Lemma 12: Gamma <= ell                                     (kappa^2 q)^1 >= C L^25
+  Lemma 12: rho^3 2q <= ell, rho = C kappa/L                 kappa^-2 q^0 >= C L^9
+  Lemma 12: cost rho q L <= kappa q                          L^0 >= C
+  Lemma 12: L^2 << Theta                                     kappa^-1 q^0 >= C L^-1
+  Lemma 13(a): (n/q^2) L^-4 (L+4) <= eps_0                   L^3 >= C
+  Lemma 14 and 22(a): nu n/b_0 <= eps_0 q                    L^5 >= C
+  Lemma 18: n/nu <= Lambda_*                                 L^1 >= C
+  Lemma 18: nL <= Lambda_*                                   kappa^-1 q^0 >= C L^-6
+  Lemma 21: n Theta <= Lambda_*                              L^4 >= C
+  Lemma 21 (F1): L^2 q/nu <= m_ch                            (kappa^2 q)^1 >= C L^13
+  Lemma 21 (F2),(F3): L q Lambda_*/n <= m_ch                 (kappa^2 q)^1 >= C L^13
+  Lemma 21 (F3): q L Theta <= m_ch                           (kappa^2 q)^1 >= C L^9
+  Lemma 21 (F3): q ell <= m_ch                               L^7 >= C
+  Lemma 21 (F3): q/kappa <= m_ch   (new term 1/kappa)        (kappa^2 q)^1 >= C L^5
+  Lemma 21 (F3): q L^2/sqrt(kappa) <= q L^8/kappa             kappa <= 1  (new term L^2/sqrt(kappa))
+  (serv): error <= n/L                                       (kappa^2 q)^1 >= C L^17
+  Lemma 23: ell q <= o(n)                                    kappa^-1 q^0 >= C L^-12
+  Lemma 23: L^2 q <= o(n)                                    kappa^0 q^1 >= C L^2
+  Lemma 26: nu n <= m_ch                                     L^1 >= C
+  Lemma 26: L^2 q <= kappa n L^-6                            (kappa^1 q)^1 >= C L^8
+  Section 4.6: (4L+2) b_1 <= kappa q/L                       L^1 >= C

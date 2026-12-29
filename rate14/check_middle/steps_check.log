@@ -1,0 +1,27 @@
+== cup
+cup: max <= (A/G)(ln n+2)                                    25925 tests  min slack +1.406e-01 ok
+== load
+  late claims after the load step: False  l=5 Gamma=7 Theta=3  largest load at the start of a turn: 5
+  late claims after the load step: True  l=3 Gamma=6 Theta=1  largest load at the start of a turn: 33
+  late claims after the load step: False  l=6 Gamma=7 Theta=1  largest load at the start of a turn: 16
+  late claims after the load step: True  l=6 Gamma=8 Theta=3  largest load at the start of a turn: 19
+  late claims after the load step: False  l=5 Gamma=5 Theta=2  largest load at the start of a turn: 9
+  late claims after the load step: True  l=5 Gamma=9 Theta=2  largest load at the start of a turn: 19
+load(b): O^u unchanged if not served                         81635 tests  min slack +0.000e+00 ok
+O^u is decreasing                                            87480 tests  min slack +0.000e+00 ok
+load(b): <=3 Theta                                          249576 tests  min slack +3.000e+00 ok
+load(c): the first set leaves O^u                             5845 tests  min slack +0.000e+00 ok
+load(c): services <= n/l                                         6 tests  min slack +1.000e+00 ok
+  n=235 q=22 turns=276 window=76 round=2 b0=8 flagged=6  max drift since last finished treatment 0.58
+  n=286 q=25 turns=625 window=99 round=2 b0=8 flagged=12  max drift since last finished treatment 0.61
+  n=304 q=25 turns=329 window=73 round=2 b0=5 flagged=8  max drift since last finished treatment 0.44
+  n=271 q=24 turns=419 window=96 round=2 b0=3 flagged=8  max drift since last finished treatment 0.55
+  n=182 q=20 turns=409 window=56 round=1 b0=3 flagged=14  max drift since last finished treatment 0.50
+frozen: clock change of open partners <= max drift            1352 tests  min slack +1.011e-01 ok
+partners(a): plays with k in A_{i-1} <= 1+|A|/b0                48 tests  min slack +2.000e+00 ok
+fast: exceptional plays <= th+E+3 (if th>=E+3)                  29 tests  min slack +0.000e+00 ok
+change(b): #{growth>eps} <= total growth/eps                     5 tests  min slack +0.000e+00 ok
+
+real	0m0.944s
+user	0m1.277s
+sys	0m0.048s

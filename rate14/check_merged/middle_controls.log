@@ -1,0 +1,6 @@
+growth: factor 1-eps replaced by 0.4                                     1 line(s) VIOLATED
+delta Q: 3 beta/2n replaced by 0.2 beta/n                                1 line(s) VIOLATED
+threats at least 1.5 (Loss+Loss)                                         1 line(s) VIOLATED
+Psi with 2 beta in place of beta                                         1 line(s) VIOLATED
+loads (b): 3(Theta-1) replaced by Theta-1                                1 line(s) VIOLATED
+loads (b): only the first of the three sets                              1 line(s) VIOLATED

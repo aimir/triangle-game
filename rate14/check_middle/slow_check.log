@@ -1,0 +1,12 @@
+seed 1 n=25 q=8 turns=30 checkpoints=16 renewals=81 (bound 217)
+  steps of kind 1: 614 (bound 126000), kind 2: 128 (bound 236250); smallest (decrease of N) - (claimed decrease): 3.50e-03
+  replay from tau^{t*} and the steps alone gives the same u_j for all j: True
+seed 2 n=28 q=8 turns=12 checkpoints=7 renewals=22 (bound 243)
+  steps of kind 1: 111 (bound 30556), kind 2: 78 (bound 64167); smallest (decrease of N) - (claimed decrease): 6.25e-03
+  replay from tau^{t*} and the steps alone gives the same u_j for all j: True
+seed 3 n=28 q=8 turns=37 checkpoints=19 renewals=95 (bound 243)
+  steps of kind 1: 592 (bound 131944), kind 2: 162 (bound 277083); smallest (decrease of N) - (claimed decrease): 8.17e-04
+  replay from tau^{t*} and the steps alone gives the same u_j for all j: True
+seed 4 n=27 q=8 turns=35 checkpoints=18 renewals=93 (bound 234)
+  steps of kind 1: 551 (bound 133951), kind 2: 162 (bound 271250); smallest (decrease of N) - (claimed decrease): 3.06e-03
+  replay from tau^{t*} and the steps alone gives the same u_j for all j: True

@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\one}{\mathbf 1}\newcommand{\dd}{\,\mathrm{d}}\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}\newcommand{\G}{\mathcal G}
+\newcommand{\Cl}{\mathrm{Cl}}\newcommand{\Pl}{\mathrm{Pl}}\newcommand{\Vd}{V^{\downarrow}}\newcommand{\Vu}{V^{\uparrow}}\newcommand{\sel}{\mathrm{sel}}
+\newcommand{\NN}{\mathcal N}\newcommand{\bl}{\mathfrak b}
+\title{The corner of the triangle game for $\kappa^2q\ge(\ln n)^C$}\author{}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+\noindent\emph{This text was written by AI agents. No person has checked it.}
+
+\section{Statement}\label{sec:state}
+We call \texttt{part2/part2.tex} [Q], \texttt{middle/middle.tex} [M] and \texttt{corner310/fast.tex} [F]. This text replaces Section 7 of [Q] (``The corner on the board''). It treats the open pairs for which one end is almost finished. Section 7 of [Q] needs $\ka^4q\ge L^C$; here $\ka^2q\ge L^C$ is enough.
+
+\subsection{Setting}
+$L=\ln n$. The numbers $q$ and $\ka$ satisfy
+\begin{equation}\label{kappa}\ka^2q\ge L^{K_0},\qquad\ka\le L^{-K_0},\qquad q=\lceil\sqrt{(2+\ka)n}\,\rceil,\qquad\beta=\frac{q^2}n\in[2+\ka,2+2\ka].\end{equation}
+In turn $t=0,1,\dots$ Maker plays the pair $e_t$. Breaker claims all threats, then he makes $f_t=q(1-S_t(e_t))$ free claims, and then at most $\ka q$ other claims. An index $t$ means the state at the start of turn $t$. $N_t(x)$, $O_t(x)$, $C_t(x)=V\setminus O_t(x)$ are the Maker neighbours, the open partners and the closed partners of $x$ (with $x\in C_t(x)$), $\la_t(x)=|N_t(x)|/q$, $h(\la)=\frac12\la(1-\la)$,
+\[S_t(x,y)=\tfrac1q\big(|N_t(x)\cap O_t(y)|+|N_t(y)\cap O_t(x)|\big),\qquad\mu_t(xy)=1-S_t(x,y)-\max\big(h(\la_t(x)),h(\la_t(y))\big).\]
+\emph{The time $t^*$.} As in [M], $t^*$ is any time such that the game is not over before $t^*$, every turn $t<t^*$ has all its $f_t$ free claims, some pair is open after it, and for all $t<t^*$
+\begin{equation}\label{hyp}\la_t(x)<1\text{ for all }x\in V,\qquad\mu_t(xy)\ge0\text{ for all open pairs }xy .\end{equation}
+\begin{theorem}\label{main} There is an absolute constant $w_0\in(0,\frac1{100}]$, and for every $e_1\in(0,\frac14\cdot10^{-4}]$ there are constants $K_1$, $K_0$ and $n_0$, such that the following is true for $n\ge n_0$ and $\ka,q$ with \eqref{kappa}. If the free claims are made by the rule of \textup{[F, Theorem cal]} with this $e_1$, for a family that contains the tests of this text, and if the other claims contain the steps \textup{(K1)--(K3)} of Section \ref{sec:steps}, which need at most $\frac14\ka q$ claims per turn, then for all $t\le t^*$ all levels are at most $1-\frac12\sqrt\ka$, and
+\[\mu_t(xy)\ \ge\ \tfrac1{10}\max\big(w,\,y\big)\]
+for every open pair $xy$ with the levels $1-w\ge y$ and $w\le w_0$.\end{theorem}
+Together with [M, Theorem mid] for this $w_0$ this gives $\mu_t(xy)>0$ for \emph{all} open pairs and all levels $<1$ at every time $t\le t^*$. So \eqref{hyp} can never fail, Section \ref{sec:end}. The result is conditional: [M] was written by another AI agent at the same time, and I have not checked it.
+
+\subsection{What is needed from the common strategy}\label{sec:need}
+\begin{itemize}
+\item[(N1)] In every turn $t<t^*$ all threats are claimed, and exactly $f_t$ free claims are made by the rule of [F, Theorem cal]. The family of tests may contain all tests for [M]; the weights are chosen such that their sum is at most $1$. The types of the turns depend on $e_1$, so \emph{one} $e_1$ must be used for both texts. This is possible: $w_0$ of Theorem \ref{main} does not depend on $e_1$; [M] chooses $e_1$ small in terms of $w_0$, and one takes it at most $\frac14\cdot10^{-4}$. The same holds for $K_1$, which must be large enough for both texts, and is chosen after $e_1$.
+\item[(N2)] The steps (K1)--(K3) are made in every turn, with at most $\frac14\ka q$ claims. Breaker may close other pairs, too, but all other claims of a turn together are at most $\ka q$. So at most $1.1q$ pairs are closed in one turn, including Maker's play.
+\item[(N3)] (K1) is the last step of the turn. The step (M3) of [M] has the same purpose, and two such steps in one turn would disturb each other, since each one closes pairs after the other one. So there must be \emph{one} common step of loads, and (K1) can be used for both: it has the same $\Theta$ as (M3), it uses $N_{t+1}(k)$ in place of the smaller set $N_{t+1}^{\mathrm r}(k)$, and $\ell=\lceil\ka q/L^{12}\rceil$ in place of $\lceil\ka q/L^6\rceil$. Lemma \ref{load} contains the three statements that [M] uses about loads. In [M] only the powers of $L$ change, which means a larger $K_0$.
+\end{itemize}
+Nothing else is needed. In particular there are no flags and no exceptional vertices, and the statement holds for every single open pair at every time.
+
+\subsection{Conventions}
+The \emph{types} of the turns, the numbers $\phi_i$, $\gamma_i$, $g_t=\frac n{qf_t}$, $g(e)$, tests, $\Vd_F$, $\Vu_F$, $\Cl$, $\Pl$, $\Cl_g$, $\NN$, bits, tests for ordered pairs and \emph{admissible} claims are as in [F, Sections 1 and 2], and $\eps=10^{-4}$, $4e_1\le\eps$. Recall [F, Corollary use] for a test $F$ with values in $[0,1]$ and $\Lambda\ge L$ bits:
+\begin{align}&\Cl(F)\le(1+\eps)\Pl(F)+Cq(\Lambda+\Vd_F),&&\Pl(F)\le(1+\eps)\Cl(F)+Cq(\Lambda+\Vu_F),\label{cb}\\
+&\tfrac qn\Cl_g(F)\le(1+\eps)\NN(F)+CL(\Lambda+\Vd_F),&&\NN(F)\le(1+\eps)\tfrac qn\Cl_g(F)+CL(\Lambda+\Vu_F),\label{cc}\end{align}
+where $\Cl(F)=\sum F_T(e)$ and $\Cl_g(F)=\sum g(e)F_T(e)$ are sums over the free claims $e$ ($T$ is the turn of $e$), $\Pl(F)=\sum f_tF_t(e_t)$ and $\NN(F)=\sum F_t(e_t)$. In \eqref{cb} there is also the form with the error $C(q\Lambda A)^{1/2}+Cq(\Lambda+V)$ and without the factor $1+\eps$, if $\Cl(F)+\Pl(F)\le A$. A \emph{row test} at $x$ vanishes on all pairs that do not contain $x$. The numbers $\Vd_F,\Vu_F$ are the largest value over the types $i$ of the movement of $F^i$. In all tests below that are used with \eqref{cc} the factor
+\begin{equation}\label{ad}\mathrm{ad}^i_t(x)=\one\big[\gamma_i\beta h(\la_t(x))\le1+\eps\big]\end{equation}
+may occur. It is $1$ for both ends of Maker's plays, and for fixed $i,x$ it increases at most once and decreases at most once. A free claim $xk$ of turn $T$ is admissible at $x$ if this factor is $1$, and then $g(xk)\le\frac{1+\eps}{\beta h(\la_T(x))}$.
+
+\emph{Constants.} $C\ge1$ and $c>0$ are constants that may change from line to line. They may depend on $e_1$ and on the absolute constant $c_5=10^{-7}$, but not on the constants chosen later. \emph{The constants with a number, $C_3,c_5,C_5,C_6$, and the constants $\eta$ and $w_0$ do not depend on $e_1$.} The order is: $c_5$, $C_5$, $C_6$ (large), $\eta$ (small), $w_0=\eta^2$, $e_1$, $K_1$ (large), $K_0$, $n_0$ (large). In the error terms every $C$ stands together with a power of $L$ that can be spared, so for $n\ge n_0$ it can be absorbed; we often do this without saying it, and also with $K_1$. Statements with $n$ are meant for $n\ge n_0$.
+
+\section{First consequences}\label{sec:first}
+The \emph{waste} of $x$ is $W_t(x)=\sum|N_T(x)\cap C_T(k)|$, the sum over all plays $e_T=xk$ with $T<t$.
+\begin{lemma}[Counts]\label{count} Let $x\in V$, $t\le t^*$ and $w=1-\la_t(x)$.
+\begin{itemize}
+\item[(a)] For $s\le t$ there are at least $\sum f_T-\ka n/L^{10}$ free claims at $x$ in the turns $s\le T<t$, the sum over the plays $e_T\ni x$ in these turns.
+\item[(b)] Let $\mathrm{Ans}_t(x)$ be the set of the $j$ such that $xj$ was claimed as an answer to a play at $x$ before turn $t$. It is disjoint from the set $F_t(x)$ of the free claims at $x$ before turn $t$, and
+\[|F_t(x)|+|\mathrm{Ans}_t(x)|\ \ge\ \tfrac{q^2}2(1-w^2)+W_t(x)-\ka n/L^{10} .\]
+\item[(c)] $|O_t(x)|\le\frac{q^2}2w^2-W_t(x)-\frac\ka2n+\ka n/L^{10}$. In particular $|O_t(x)|\le\frac{q^2}2w^2$ and $W_t(x)\le\frac{q^2}2w^2$.
+\item[(d)] $w\ge\frac12\sqrt\ka$. For $t<t^*$ we have $f_t\ge\frac1{16}\sqrt\ka\,q$ and $g_t\le C_0:=8\ka^{-1/2}$. There are at most $nq/2$ turns before $t^*$.
+\item[(e)] If $x$ is played $m$ times in the turns $s\le T<t$, then at least $mqw-\ka n/L^{10}$ pairs at $x$ are closed in these turns.
+\end{itemize}\end{lemma}
+\begin{proof} (a) We have $f_T\ge1$ for $T<t^*$: if both ends of $e_T$ have the level $0$, then $f_T=q$, and otherwise $h>0$ for one end and $f_T\ge qh>0$ by \eqref{hyp}. So every turn has a type. Row test $F_T(xk)=\one[s\le T<t]$ with $CL$ bits. It moves only at $s$ and $t$, so $\Vd_F,\Vu_F\le1$. $\Cl(F)\le n$, so $\Pl(F)\le2n+CLq\le3n$ by \eqref{cb}, and then $\Pl(F)-\Cl(F)\le C(Lqn)^{1/2}+CLq$. Now $(Lqn)^{1/2}\le n(3L/q)^{1/2}$ and $q^{-1/2}\le L^{-K_0/2}\ka$ by \eqref{kappa}. So the error is at most $\ka n/L^{10}$.
+
+(b) Let $x$ have been played $m=q\la_t(x)$ times. In the $j$-th play, $j=0,\dots,m-1$, say $e_T=xk$, we have $|N_T(x)|=j$, and the answers $xy$ with $y\in N_T(k)\cap O_T(x)$ and the free claims of the turn are together
+\begin{equation}\label{turn}f_T+|N_T(k)\cap O_T(x)|=q-|N_T(x)\cap O_T(k)|=q-j+|N_T(x)\cap C_T(k)| .\end{equation}
+Sum over $j$, use (a) with $s=0$ and $mq-\frac{m(m-1)}2\ge\frac{q^2}2(1-w^2)$. An open pair is claimed only once, so the sets are disjoint.
+
+(c) The $m$ partners in $N_t(x)$, $x$ itself, $F_t(x)$, $\mathrm{Ans}_t(x)$ and $O_t(x)$ are disjoint, and $n-\frac{q^2}2\le-\frac\ka2n$.
+
+(d) By (c) $\frac{q^2}2w^2\ge\frac\ka2n(1-2L^{-10})$, and $q^2\le(2+2\ka)n$. So $w^2\ge\frac\ka4$. (Levels are at most $1$ for $t\le t^*$, because they were less than $1$ before and grow by steps $\frac1q$.) Now let $t<t^*$ and let $1-w\ge y$ be the levels of the ends of $e_t$. If $1-w\ge\frac14$, then $f_t\ge qh(1-w)\ge\frac q8\min(w,\frac34)\ge\frac1{16}\sqrt\ka\,q$. If $1-w<\frac14$, then $S_t(e_t)\le1-w+y\le\frac12$ and $f_t\ge\frac q2$. And $g_t=\frac{n}{q^2}\cdot\frac q{f_t}\le\frac12\cdot16\ka^{-1/2}$. The number of turns is $\frac12\sum_xq\la_t(x)$.
+
+(e) In a play of these turns with $|N_T(x)|=j$ we have $j<q(1-w)$, so by \eqref{turn} $f_T$ and the answers at $x$ are together at least $qw$. Use (a).\end{proof}
+Hence there are at most $CL$ types, and $\max(w,y)\ge\frac12\sqrt\ka$ for every pair of levels $1-w\ge y$.
+
+\begin{lemma}[Closed pairs]\label{closed} For $b\in V$ let $C'_t(b)$ be the set of the $j$ for which $bj$ was, before turn $t$, played, or claimed as an answer to a threat, or a free claim. Let $y=\la_t(b)$, $t\le t^*$. Then
+\[|C'_t(b)|\ge\tfrac{q^2}2(2y-y^2)-\ka n/L^{10}\qquad\text{and}\qquad|C'_t(b)|\le5\max(y,\sqrt\ka)\,n .\]\end{lemma}
+\begin{proof} The first bound is Lemma \ref{count}(b) with $w=1-y$. For the second one count: the $yq$ partners; the free claims at $b$ and the answers $bj$ to plays at $b$; the answers $bj$ to plays $e_T=ij$ with $i\in N_T(b)$. By \eqref{cb} for the test $\one[b\in e]$ the free claims at $b$ are at most $(1+\eps)\sum f_T+CLq$, the sum over the plays at $b$, and by \eqref{turn} the free claims and answers of the second kind are together at most $(1+\eps)yq^2+CLq$. The third kind has at most $\sum_{i\in N_t(b)}q\la_t(i)\le yq\cdot q$ elements. Together this is at most $(2+\eps)yq^2+yq+CLq\le5\max(y,\sqrt\ka)n$, because $q^2\le2.01n$ and $Lq$ is much smaller than $\sqrt\ka\,n$.\end{proof}
+So $C'_t(b)$ is $C_t(b)$ without the partners that were lost by other claims (and without $b$). Other claims may close many pairs at $b$, for example if $b$ is on many lists. They must not enter the tests, but they do not harm: only a lower bound for $|C'_t(b)|$ and $C'_t(b)\subset C_t(b)$ will be used at the end.
+
+\begin{lemma}[Levels]\label{lev} Let $x\in V$, $t\le t^*$ and $0\le s\le s'\le1$. All sums are over free claims $xk$ of turns $T<t$.
+\begin{itemize}
+\item[(a)] $\frac1n\sum_{s\le\la_T(x)<s'}g(xk)\le(1+\eps)(s'-s)+CL^2/q$, also with $s'=1$ and $s\le\la_T(x)\leq 1$.
+\item[(b)] $\frac1n\sum g(xk)\le CL^2/q$, if the sum is over the claims that are not admissible at $x$.
+\end{itemize}\end{lemma}
+\begin{proof} Row tests with $CL$ bits and $\Vd_F\le1$. (a) $F_T(xk)=\one[s\le\la_T(x)<s']$, and at most $(s'-s)q+1$ plays at $x$ have such a level. (b) $F^i_T(xk)=1-\mathrm{ad}_T^i(x)$, which is $0$ on all plays. Use \eqref{cc}, divided by $q$.\end{proof}
+
+\begin{lemma}[Edges between sets]\label{sets} For nonempty $X,Y\subset V$ and $t\le t^*$ let $e_t(X,Y)$ be the number of $(x,y)\in X\times Y$ such that $xy$ was played before turn $t$. Then
+\[e_t(X,Y)\le C\Big(\frac{|X||Y|}{\sqrt\ka\,q}+L^2(|X|+|Y|)\Big).\]\end{lemma}
+\begin{proof} The test $\one_X(x)\one_Y(y)$ for ordered pairs has $CL(|X|+|Y|)$ bits and does not move. The free claims $g(e)$ in question have the sum at most $2C_0|X||Y|$. Use \eqref{cc}.\end{proof}
+
+\section{Breaker's steps for the corner}\label{sec:steps}
+\subsection{Blocks of levels}
+For $l\ge1$ and $s=2^{-l}$ there are two \emph{blocks}, the sets of levels $\la\in[\frac s2,s)$ and of levels with $1-\la\in(\frac s2,s]$. They cover $(0,1)$ without overlap. We write $\bl$ for a block and $s_\bl$ for its $s$, and we use only the blocks with
+\begin{equation}\label{small}s_\bl\ge\ka^{1/4}/L .\end{equation}
+These are at most $L$ blocks for large $n$. (There are at most $2\log_2(L\ka^{-1/4})$ of them, and $\ka\ge q^{-1/2}\geq n^{-1/4}/2$.) For $\la\in\bl$ we have $h(\la)\ge\frac{s_\bl}8$. So an admissible claim $xk$ in a turn $T$ with $\la_T(x)\in\bl$ has
+\begin{equation}\label{gbl}g(xk)\ \le\ \frac{8(1+\eps)}{\beta s_\bl}\ \le\ \frac5{s_\bl}.\end{equation}
+Let $F^\bl_t(x)$ be the set of the $k$ such that $xk$ is a free claim of a turn $T<t$ with $\la_T(x)\in\bl$ that is admissible at $x$, and $N^\bl_t(x)$ the set of the $k$ such that $xk$ was played in a turn $T<t$ with $\la_T(x)\in\bl$. Then for $t\le t^*$
+\begin{equation}\label{mass}|N_t^\bl(x)|\le\tfrac12s_\bl q+1\le s_\bl q,\qquad\frac1n\sum_{k\in F_t^\bl(x)}g(xk)\le s_\bl .\end{equation}
+The second inequality is Lemma \ref{lev}(a).
+
+\subsection{Services}
+Let $b_1=\lceil\ka q/L^3\rceil$. There are several \emph{kinds} of services, one for each of the following: the kind $\mathsf B$, the kind $\mathsf A$, and for every block with \eqref{small} a kind $\mathsf K_\bl$. A kind has a number $m$, and its \emph{rounds} have $r=\lceil m/b_1\rceil$ turns each, beginning at time $0$. At the start $\sigma$ of a round Breaker chooses a vertex $u$ for which the number of the pairs at $u$ that were closed since the start of the last service of $u$ of this kind (or since time $0$) is as large as possible. He writes down a list of pairs at $u$ that are open at time $\sigma$; the list depends only on the history before $\sigma$. During the round he claims in every turn $b_1$ open pairs of the list, or all, if there are fewer. This is the \emph{service of $u$}, and $\sigma$ is its \emph{start}. We shall see in Lemma \ref{short} that the lists have at most $m$ elements at all times $\sigma\le t^*$. (If a list is longer, he takes $m$ pairs of it.) So at the end of the round all pairs of the list are closed. The numbers are
+\[m_{\mathsf B}=L^{10}q,\qquad m_{\mathsf A}=L^3q,\qquad m_\bl=\frac{L^{10}s_\bl\,q}{\sqrt\ka}\ \text{ for the kind }\mathsf K_\bl .\]
+For a vertex $u$, a time $t\le t^*$ and a kind let $\sigma(u,t)$ be the start of the last service of $u$ of this kind whose round is over at time $t$, and $\sigma(u,t)=0$ if there is none.
+\begin{lemma}\label{since} In the turns $\sigma(u,t)\le T<t$ at most $CL^4m/\ka$ pairs at $u$ are closed.\end{lemma}
+\begin{proof} In one turn at most $1.1q$ pairs are closed. So the numbers of closed pairs at all vertices grow together by at most $2.2q$ per turn. By [F, Section 3] (the lemma on cups and its use, with $\varpi=2.2q$) at most $2.2qr(L+3)$ pairs at $u$ are closed in the turns in question. And $r\le\frac{2m}{b_1}\leq \frac{2mL^3}{\ka q}$, because $m\ge b_1$.\end{proof}
+We write $D_{\mathsf B},D_{\mathsf A},D_\bl$ for the three bounds of the lemma. So
+\begin{equation}\label{D}D_{\mathsf B}\le\frac{CL^{14}q}\ka,\qquad D_{\mathsf A}\le\frac{CL^7q}\ka,\qquad D_\bl\le\frac{CL^{14}s_\bl\,q}{\ka^{3/2}} .\end{equation}
+
+\subsection{The lists of the services}\label{sec:lists}
+Let $\eps_1=10^{-5}$ and $C_3=50$. In (B1)--(B3) let $\sigma$ be the start of a service of $b$ of the kind $\mathsf B$, and
+\begin{equation}\label{frozen}y_\sigma=\max(\la_\sigma(b),\sqrt\ka),\qquad G=C'_\sigma(b),\qquad\chi_T(k)=\min\Big(1,\frac{|N_T(k)\cap G|}{C_3\sqrt{y_\sigma}\,q}\Big)\quad(T\le t^*).\end{equation}
+By Lemma \ref{closed} $|G|\le5y_\sigma n$. The numbers $\chi_T(k)$ do not decrease in $T$.
+
+\medskip\noindent\emph{Kind $\mathsf B$, owner $b$.} The list contains all pairs $ab$ that are open at time $\sigma$ and for which one of the following inequalities is true:
+\begin{align}
+&|F_\sigma(a)\cap G|>(1+\eps)\sum f_T\one[k\in G]+\eps_1y_\sigma n,\tag{B1}\\
+&|N_\sigma(a)\cap G|>2\,\frac qn\sum_{j\in F_\sigma(a)\cap G}g(aj)+\sqrt{y_\sigma}\,q,\tag{B2}\\
+&\sum_{\la_T(a)\in\bl}\chi_T(k)>2\,\frac qn\sum_{k\in F_\sigma^\bl(a)}g(ak)\chi_{T_k}(k)+\frac{\sqrt{y_\sigma}\,q}{L^3}\qquad\text{for some block $\bl$ with \eqref{small}.}\tag{B3}
+\end{align}
+The sums over $T$ are over the plays $e_T=ak$ with $T<\sigma$, and $T_k$ is the turn of the free claim $ak$.
+
+\medskip\noindent\emph{Kind $\mathsf A$, owner $a$.} Let $\sigma$ be the start of a service of $a$ of this kind, $w_\sigma=1-\la_\sigma(a)$ and $\bar O=O_\sigma(a)$. The list contains all pairs $ab$ that are open at time $\sigma$ and satisfy, with the sum over the plays $e_T=bk'$, $T<\sigma$,
+\begin{equation}\tag{A}|F_\sigma(b)\cap\bar O|<(1-\eps)\sum f_T\one[k'\in\bar O]-\eps_1w_\sigma^2n .\end{equation}
+
+\medskip\noindent\emph{Kind $\mathsf K_\bl$, owner $k$.} Let $\sigma$ be the start of a service of $k$ of this kind. The list contains all pairs $ak$ that are open at time $\sigma$ and satisfy
+\begin{equation}\tag{K}|N^\bl_\sigma(a)\cap C_\sigma(k)|<(1-\eps)\frac qn\sum_{k'\in F^\bl_\sigma(a)\cap C_\sigma(k)}g(ak')-\varsigma_\bl q,\qquad\varsigma_\bl=\frac{\sqrt\ka}{s_\bl L^6} .\end{equation}
+
+\subsection{Windows of all dyadic lengths}
+For $p=0,1,\dots,P$, where $2^P$ is the first power of $2$ that is at least $nq$, time is divided into the windows $[r2^p,(r+1)2^p)$, $r=0,1,\dots$. So $P+1\le3L$ for large $n$. At the end $e=(r+1)2^p\le t^*$ of a window $\mathcal W=[r2^p,e)$ Breaker writes down the list $\mathcal L_{p,r}$ of all ordered pairs $(a,b)$ such that $ab$ is open at time $e$, and that there are a block $\bl$ with \eqref{small} and one of the last two services of $b$ of the kind $\mathsf B$ that started at times $\sigma\le r2^p$, with
+\begin{equation}\tag{W}\sum_{T\in\mathcal W,\ \la_T(a)\in\bl}\chi_T(k)\ >\ 2\,\frac qn\sum_{k\in F^\bl_e(a),\ T_k\in\mathcal W}g(ak)\chi_{T_k}(k)+\frac{\sqrt{y_\sigma}\,q}{L^5} ,\end{equation}
+where the first sum is over the plays $e_T=ak$, and $y_\sigma$, $\chi$ belong to this $\sigma$ by \eqref{frozen}. \emph{The set $G=C'_\sigma(b)$ in $\chi$ was fixed before the window began.} In the turns $e\le t<e+2^p$ he claims $b_1$ open pairs of this list in every turn, or all, if there are fewer.
+
+\subsection{The turn}
+After the threats and the free claims Breaker makes the following claims in every turn $t<t^*$, first (K2), (K3) and all claims for other purposes, and (K1) as the \emph{last} step of the turn.
+\begin{itemize}
+\item[(K1)] \emph{Loads.} The load $P(x)$ of a vertex is a set of vertices $j$ for which $xj$ is closed; every closed pair is put into the loads of both ends when it is closed. Let
+\[\ell=\Big\lceil\frac{\ka q}{L^{12}}\Big\rceil,\qquad\Gamma=\Big\lceil\frac{10qL}\ell\Big\rceil,\qquad\Theta=\frac{K_1L^3}\ka .\]
+At this step he serves the $\Gamma$ vertices with the largest loads, but only those with $|P(x)|\ge\ell$. To serve $x$ means to do the following three times in a row: claim all open pairs $xk$ with $|N_{t+1}(k)\cap P(x)|\ge\Theta$, and then replace $P(x)$ by the set of the $k$ for which $xk$ has just been claimed. The services of a turn use the loads at the start of this step. The pairs claimed in the service of another vertex are put into the loads after all these services.
+\item[(K2)] For every kind $\mathsf B,\mathsf A,\mathsf K_\bl$: $b_1$ open pairs of the list of the present round.
+\item[(K3)] For every $p\le P$: $b_1$ open pairs of the list of the last window of length $2^p$ that is over.
+\end{itemize}
+The steps (K2), (K3) need at most $(L+2+3L)b_1\le\ka q/L$ claims. By the next lemma (K1) needs at most $\frac18\ka q$. Together this is at most $\frac14\ka q$.
+\begin{lemma}[Loads]\label{load} Let $P_t(x)$ be the load at the start of turn $t$, and $O^u_t(x)=O_t(x)\cup P_t(x)$. For all $x$ and $t\le t^*$:
+\begin{itemize}
+\item[(a)] $|O^u_t(x)\setminus O_t(x)|\le4\ell$, and \textup{(K1)} needs at most $\frac18\ka q$ claims in every turn $t<t^*$;
+\item[(b)] if $x$ is not served in \textup{(K1)} of turn $t$, then $O^u_{t+1}(x)=O^u_t(x)$; if it is served and $xk$ is open after turn $t$, then $|N_{t+1}(k)\cap(O_t^u(x)\setminus O^u_{t+1}(x))|\le3\Theta$;
+\item[(c)] every $x$ is served in at most $n/\ell$ turns before $t^*$.
+\end{itemize}\end{lemma}
+\begin{proof} This is Lemma \texttt{load} of [Q] with one threshold $\Theta$ for all plays, which is possible because of Lemma \ref{sets}. (a) Induction on $t$. At the start of the step every load has at most $4\ell+1.1q\le2q$ elements, and the loads of the served vertices have together at most $4\ell\Gamma+2.2q\le50qL$ elements. Let $1\le|P|\le2q$ and let $U$ be the set of the $k$ with $|N_{t+1}(k)\cap P|\ge\Theta$. By Lemma \ref{sets}, and since turn $t$ adds at most $2$ to $e(U,P)$,
+\[\Theta|U|\le e_{t+1}(U,P)\le C\big(2\ka^{-1/2}|U|+L^2|U|+L^2|P|\big)+2 .\]
+As $\Theta=K_1L^3/\ka$ is much larger than $C(\ka^{-1/2}+L^2)$, this gives $|U|\le\alpha|P|$ with $\alpha=\frac{C\ka}{K_1L}$. So the three rounds of a service claim at most $\alpha|P|$, $\alpha^2|P|$, $\alpha^3|P|$ pairs, and (K1) needs at most $2\alpha\cdot50qL\le\frac18\ka q$ claims, if $K_1$ is large.
+
+Let $b_t(x)=(|P(x)|-\ell)^+$ after the services of turn $t$, where a served vertex has the load $\emptyset$ and the pairs closed in (K1) of this turn are not yet counted. From $b_{t-1}$ to the start of (K1) in turn $t$ the numbers grow by at most $2\cdot1.1q+2\cdot\frac18\ka q\leq 5q$ in total, and then the $\Gamma$ largest ones are replaced by $0$. As in the proof of Lemma B:load(a) of \texttt{polyrate/sqrt2\_poly.tex} (or by [M, Lemma cup]) this gives $\max b_t\le\frac{5q}\Gamma(L+3)\le\ell$. So the loads after turn $t$ without the pairs closed in (K1) are at most $2\ell$. From the services of the other vertices $x$ gets at most $\Gamma\le11L^{13}/\ka\le\ell$ pairs, by \eqref{kappa}. If $x$ is served itself, its load after the service has at most $\alpha^3\cdot2q\le\ell$ elements. So the load at the start of turn $t+1$ is at most $4\ell$.
+
+(b) If $x$ is not served, the pairs closed at $x$ go from $O(x)$ into $P(x)$. If $x$ is served, $O_t^u(x)\setminus O_{t+1}^u(x)$ is contained in the union of the three sets that $P(x)$ was during the service before each round. If $xk$ is open after the turn, it was not claimed in any of the three rounds. (c) A service of $x$ removes the first of these sets from $O^u(x)$ for ever. It has at least $\ell$ elements, and these sets are disjoint for different services.\end{proof}
+
+\section{A pair is closed by its common neighbours}\label{sec:pair}
+This is Proposition \texttt{pair} of [Q] with a smaller error. In the exponent we write $Q$ in place of $2(1-\eps')Q$, because we do not need a good constant. The \emph{data} are weights $\pi(x,y)\in[0,\Pi]$ for the ordered pairs, $\pi(x,x)=0$, times $t_x\le t^*$ for $x\in V$, and \emph{selections} $J^i_x(t)\subset V$ for $x\in V$, all types $i$ and all turns $t$, which are determined by the data and the history before turn $t$, such that for every $x$ and $i$ there are at most $CL$ turns with $J_x^i(t)\not\subset J_x^i(t+1)$. A free claim $xk$ of a turn $T$ of type $i$ is \emph{selected in the row of $x$} if $k\in J_x^i(T)$. Let $E_T(x,k)=\frac\beta2g(xk)$ if $xk$ is a free claim of a turn $<T$ that is selected in the row of $x$, and $E_T(x,k)=0$ otherwise, and
+\[Q_T(x,y)=\frac2{q^2}\sum_kE_T(x,k)E_T(y,k) .\]
+\begin{proposition}\label{pair} Let the data have $\Lambda\ge nL$ bits, and suppose that for each single $x$ the numbers $\pi(x,y),\pi(y,x),t_y$ $(y\in V)$ and the selections have at most $e^{CnL}$ possible values. Let $B\ge1$ be an absolute constant with $Q_{t_x}(x,y)\le B$ whenever $\pi(x,y)>0$. Then
+\[\sum_{x,y}\pi(x,y)\,\one[y\in O_{t_x}(x)]\,e^{Q_{t_x}(x,y)}\ \le\ \sum_{x,y}\pi(x,y)+C\,\Pi\,nq\Big(\frac{L\Lambda}n+L\Theta+\ell+\frac1\ka+\frac{L^2}{\sqrt\ka}\Big),\]
+where $C$ depends on $B$.\end{proposition}
+\begin{proof} Let $A=e^{B}$, $\varphi(Q)=\min(e^Q,A)$, $T_x=\min(T,t_x)$ and
+\[\begin{aligned}\Phi_T&=\sum_{x\ne y}\pi(x,y)\,\one[y\in O_{T_x}(x)]\,\varphi(Q_{T_x}(x,y)),\\w_T(x,y)&=\big(\pi(x,y)\one[T<t_x]+\pi(y,x)\one[T<t_y]\big)\varphi(Q_T(x,y)) .\end{aligned}\]
+So $\Phi_0\le\sum\pi$, the left side of the claim is $\Phi_{t^*}$, and $w_T\le2\Pi A$ is symmetric. In turn $T$ only the terms with $T<t_x$ change. Hence, with sums over unordered pairs,
+\begin{equation}\label{p1}\begin{aligned}\Phi_{T+1}-\Phi_T\le&-\sum_{xy\text{ a threat of turn }T}w_T(x,y)\\&+\sum_{xy\text{ open at time }T}\frac{w_T(x,y)}{\varphi(Q_T(x,y))}\big(\varphi(Q_{T+1}(x,y))-\varphi(Q_T(x,y))\big).\end{aligned}\end{equation}
+
+\emph{The threats.} Let $N_T^\sel(k)$ be the set of the $y$ such that $yk$ was played in a turn $T'<T$ of a type $i$ with $k\in J_y^i(T')$, and
+\[c^u_T(x,k)=\sum_{y\in O_T^u(x)\cap N^\sel_T(k)}w_T(x,y) .\]
+If $e_T=xk$, all pairs $xy$ with $y\in O_T(x)\cap N_T(k)$ and all pairs $ky$ with $y\in O_T(k)\cap N_T(x)$ are threats. So by Lemma \ref{load}(a) the sum over the threats is at least $c^u_T(x,k)+c^u_T(k,x)-16\ell\Pi A$. Test for ordered pairs: $F_T(x,k)=c^u_T(x,k)/(2\Pi Aq)$, cut off at $1$; for the true data it is at most $1$ because $|N_T(k)|\le q$. It has $C\Lambda$ bits. The sets $N^\sel_T(k)$ and the numbers $Q_T$ do not decrease. So $F$ decreases only when one of the times $t_x$ has come, in at most $n$ turns, or by the services of loads. By Lemma \ref{load}(b) the second reason lowers $F$ on pairs that remain open by at most $3\Theta/q$ in each of the at most $nq/2$ turns. So $\Vd_F\le n+2n\Theta$. By \eqref{cc}, multiplied by $2\Pi Aq$,
+\begin{equation}\label{p2}\sum_T(\text{sum over the threats of turn }T)\ \ge\ (1-\eps)\frac qn\sum_{(x,k)}g(xk)\,c^u_{T}(x,k)-C\Pi qL(\Lambda+n+n\Theta)-C\Pi\ell nq ,\end{equation}
+where $(x,k)$ runs over the ordered pairs for which $xk$ is a free claim, and $T=T(xk)$ is its turn.
+
+\emph{From Maker's edges to free claims.} Fix $x$, and let $T_k=T(xk)$ for the free claims $xk$. We have $c^u_{T_k}(x,k)\ge\sum w_{T_k}(x,y)$ over the $y\in O_{T_k}(x)\cap N^\sel_{T_k}(k)$. Take the first of the two terms of $w$ and write
+\[\pi(x,y)\,\one[y\in O_T(x)]\,\one[T<t_x]\,\varphi(Q_T(x,y))=\int_0^A\pi(x,y)\,\one[a_y(u)\le T<r_y]\dd u ,\]
+where $a_y(u)$ is the first time with $\varphi(Q_T(x,y))>u$, and $r_y$ is the minimum of $t_x$ and $1+{}$the turn in which $xy$ is closed. For fixed $u$ use the test for ordered pairs
+\[F_t^i(k,y)=\frac{g(xk)}{C_0}\cdot\frac{\pi(x,y)}\Pi\,\one[t<T_k]\,\one[a_y(u)\le T_k<r_y]\,\one[k\in J_y^i(t)] .\]
+It has $CnL$ bits, and it decreases at most at the $n$ times $T_k$ and in $CLn$ turns in which a selection loses an element. By \eqref{cc}, multiplied by $C_0\Pi$,
+\begin{align*}&\sum_kg(xk)\sum_{y\in N^\sel_{T_k}(k)}\pi(x,y)\,\one[a_y(u)\le T_k<r_y]\\&\qquad\ge\ (1-\eps)\frac qn\sum_kg(xk)\sum_y\pi(x,y)\,\one[a_y(u)\le T_k<r_y]\,\tfrac2\beta E_{T_k}(y,k)-C\Pi C_0L^2n .\end{align*}
+Integrate over $u\in[0,A]$, and treat the second term of $w$ in the same way. With $c'_T(x,k)=\sum_{y\in O_T(x)}w_T(x,y)E_T(y,k)$ this gives $\sum_kg(xk)c^u_{T_k}(x,k)\ge(1-\eps)\frac{2q}{\beta n}\sum_kg(xk)c'_{T_k}(x,k)-C\Pi C_0L^2n$. Sum over $x$ and put this into \eqref{p2}. As $\frac{q^2}{\beta n^2}=\frac1n$ and $C_0\le8\ka^{-1/2}$, the sum over all threats of all turns is at least
+\begin{equation}\label{p3}(1-\eps)^2\,\frac2n\sum_{(x,k)}g(xk)\,c'_T(x,k)-C\Pi nq\Big(\frac{L\Lambda}n+L\Theta+\ell+\frac{L^2}{\sqrt\ka}\Big) .\end{equation}
+
+\emph{The growth of the weights.} Fix a turn $T$, let $\Delta E=E_{T+1}-E_T$, and let $u(x)$ be the number of free claims at $x$ in this turn. So $u(x)\le f_T$, $\sum_xu(x)=2f_T$, $\Delta E\le\frac\beta2g_T$, $E\le\frac\beta2C_0$, and $g_Tf_T=\frac nq$. The growth of $Q(x,y)$ is
+\begin{align*}\Delta Q(x,y)&=\frac2{q^2}\sum_k\big(\Delta E(x,k)E_T(y,k)+E_T(x,k)\Delta E(y,k)+\Delta E(x,k)\Delta E(y,k)\big)\\&\le\ \frac{CC_0}{q^2}\,g_T\big(u(x)+u(y)\big)\ \le\ \frac{CC_0}q\ \le1 .\end{align*}
+For growths $\Delta Q\le1$ we have $\varphi(Q+\Delta Q)-\varphi(Q)\le\varphi(Q)(\Delta Q+\Delta Q^2)$. Now
+\begin{align*}\sum_{x,y}\Delta Q^2&\le\frac{CC_0^2}{q^4}g_T^2\,n\sum_xu(x)^2\le\frac{CC_0^2}{q^4}\,n\,(g_Tf_T)^2\le CC_0^2,\\\frac2{q^2}\sum_{x,y,k}\Delta E(x,k)\Delta E(y,k)&\le\frac{Cg_T^2}{q^2}\sum_ku(k)^2\le C .\end{align*}
+\emph{Here $g_Tf_T=\frac nq$ was used; with $g_T\le C_0$ and $u(x)\le q$ alone one gets $C_0^4$, which would be too much.} The first two products contribute to $\sum w_T\Delta Q$, over the open unordered pairs, together
+\[\frac2{q^2}\sum_{(x,k)}\Delta E(x,k)\,c_T'(x,k)\ \le\ \frac{g_T}n\sum_{(x,k)}c'_T(x,k),\]
+the last sum over the ordered pairs for which $xk$ is a free claim of turn $T$. So the second sum in \eqref{p1}, added over the at most $nq/2$ turns, is at most $\frac1n\sum_{(x,k)}g(xk)c'_T(x,k)+C\Pi C_0^2nq$. As $2(1-\eps)^2\ge1$, the main term is not larger than the one in \eqref{p3}. This proves the claim for $\Phi_{t^*}$, and there $\varphi(Q)=e^Q$ because $Q\le B$.\end{proof}
+
+\section{The lists are short}\label{sec:short}
+\begin{lemma}\label{short} For all times $\le t^*$: the list of a service of the kind $\mathsf B$, $\mathsf A$, $\mathsf K_\bl$ has at most $m_{\mathsf B}$, $m_{\mathsf A}$, $m_\bl$ elements, and the list $\mathcal L_{p,r}$ has at most $b_12^p$ elements. So every list is closed completely at the end of its round, or of the next window of the same length.\end{lemma}
+\begin{proof} In each case let $X$ be the set of the vertices $a$ (in (A) the vertices $b$) that are on the list because of one fixed inequality, and add up what the inequality says for all of them. All tests are for ordered pairs. We use $\sqrt\ka\,q\ge L^{20}$ and $y_\sigma\ge\sqrt\ka$.
+
+\emph{\textup{(B1)}.} Test $F_t(a,k)=\one_X(a)\,\one[t<\sigma]\,\one[k\in G]$. The set $G$ is a parameter, so $F$ has $CL(|X|+|G|+1)$ bits, and it decreases only at $\sigma$. By \eqref{cb} $|X|\eps_1y_\sigma n\le CLq(|X|+y_\sigma n)$. As $Lq$ is much smaller than $\eps_1y_\sigma n$, this gives $|X|\le CLq$.
+
+\emph{\textup{(B2)}.} Test $\one_X(a)\,\one[t<\sigma]\,\one[j\in G]$. By \eqref{cc} $|X|\sqrt{y_\sigma}\,q\le CL^2(|X|+y_\sigma n)$, so $|X|\le CL^2q$.
+
+\emph{\textup{(B3)}, for one block.} Test $F^i_t(a,k)=\one_X(a)\,\one[t<\sigma]\,\one[\la_t(a)\in\bl]\,\mathrm{ad}^i_t(a)\,\chi_t(k)$ with $CL(|X|+|G|+1)$ bits. For fixed $i$ the first four factors increase in at most $2|X|$ turns. $\chi$ increases only in turns in which Maker plays a pair with an end in $G$, and then by at most $(C_3\sqrt{y_\sigma}\,q)^{-1}$. There are at most $|G|q\le5y_\sigma nq$ such turns, because every vertex has at most $q$ plays. So $\Vu_F\le2|X|+C\sqrt{y_\sigma}\,n$, and \eqref{cc} gives
+\[|X|\,\sqrt{y_\sigma}\,q\,L^{-3}\ \le\ CL\big(L|X|+Ly_\sigma n+\sqrt{y_\sigma}\,n\big),\qquad\text{so}\quad|X|\le CL^5q .\]
+There are at most $L$ blocks. Together the list has at most $CL^6q\le m_{\mathsf B}$ elements.
+
+\emph{\textup{(A)}.} $|\bar O|\le\frac{q^2}2w_\sigma^2\le1.01w_\sigma^2n$ and $w_\sigma^2\ge\frac\ka4$ by Lemma \ref{count}. Test $F_t(b,k')=\one_X(b)\,\one[t<\sigma]\,\one[k'\in\bar O]$ with $CL(|X|+|\bar O|)$ bits, $\Vu_F=0$ except for the start. From \eqref{cb} $\Cl(F)\ge(1-\eps)\Pl(F)-CLq(|X|+|\bar O|)$. So $|X|\eps_1w_\sigma^2n\le CLq(|X|+w_\sigma^2n)$ and $|X|\le CLq\le m_{\mathsf A}$, because $Lq$ is much smaller than $\ka n$.
+
+\emph{\textup{(K)}.} Test $F^i_t(a,k')=\one_X(a)\,\one[t<\sigma]\,\one[\la_t(a)\in\bl]\,\mathrm{ad}_t^i(a)\,\one[k'\in C_\sigma(k)]$ with $CnL$ bits. For fixed $i$ it decreases in at most $3n$ turns. So $|X|\varsigma_\bl q\le CL^2n$ by \eqref{cc}, and $|X|\le\frac{CL^2n}{\varsigma_\bl q}=\frac{CL^8s_\bl n}{\sqrt\ka\,q}\le m_\bl$.
+
+\emph{\textup{(W)}.} Fix a window $\mathcal W$ of length $2^p$, the vertex $b$, one of the two services of $b$ and a block. Test
+\[F_t^i(a,k)=\one_X(a)\,\one[t\in\mathcal W]\,\one[\la_t(a)\in\bl]\,\mathrm{ad}^i_t(a)\,\chi_t(k) .\]
+\emph{Now $G=C'_\sigma(b)$ is known before the window begins. So for the turns in $\mathcal W$ the function is determined by the history before turn $t$ and the parameters $X,\mathcal W,b,\sigma,\bl$. These are only $CL(|X|+1)$ bits.} As in (B3), $\Vu_F\le1+2|X|+\frac{2^p}{C_3\sqrt{y_\sigma}\,q}$. By \eqref{cc}
+\[|X|\,\sqrt{y_\sigma}\,q\,L^{-5}\ \le\ CL\Big(L|X|+L+\frac{2^p}{\sqrt{y_\sigma}\,q}\Big),\qquad\text{so}\quad|X|\ \le\ \frac{CL^7}{\sqrt{y_\sigma}\,q}+\frac{CL^62^p}{y_\sigma q^2} .\]
+The first term is less than $\frac12$. If $X\ne\emptyset$, the second one is therefore at least $\frac12|X|$, and $|X|\le\frac{CL^62^p}{\sqrt\ka\,q^2}$. This is true for $X=\emptyset$, too. There are $n$ vertices $b$, two services and at most $L$ blocks. So the list has at most $\frac{CL^72^pn}{\sqrt\ka\,q^2}\le\frac{CL^72^p}{\sqrt\ka}\le\frac{\ka q}{L^3}2^p$ elements, because $\ka^{3/2}q\geq\ka^2 q\ge L^{K_0}$.\end{proof}
+In (W) the number of the bad pairs is proportional to the length of the window, and this is why arbitrarily short windows are possible. In [Q] and in the first plan for this text (\texttt{BETTER.md}) the set $G$ was a parameter with about $y\,nL$ bits; then at least $q$ vertices per owner and window must be allowed, and this is only possible for $\ka^{5/2}q\ge L^C$.
+
+\begin{lemma}\label{dyad} Let $0\le s<t$ be integers. All integers $T$ with $s\le T\le t-2$ can be covered by disjoint windows $[r2^p,(r+1)2^p)$ with $s\le r2^p$ and $(r+2)2^p\le t$, such that every $p\ge0$ occurs at most four times.\end{lemma}
+\begin{proof} Take all maximal windows with the two properties. Two dyadic windows are disjoint or one contains the other. The window $\{T\}$ with $p=0$ has the two properties for $s\le T\le t-2$, so these $T$ are covered. Let $\mathcal W$ be a maximal window of length $2^p$, and $\mathcal W'\supset\mathcal W$ the window of length $2^{p+1}$. $\mathcal W'$ does not have both properties. If it begins before $s$, then it contains $s$, because $\mathcal W$ begins at $s$ or later. So it is determined by $s$ and $p$, and $\mathcal W$ is its right half. Otherwise the end of $\mathcal W'$ is larger than $t-2^{p+1}$. Then $\mathcal W'$, and also $\mathcal W$, begins after $t-2^{p+2}$, and $\mathcal W$ ends at $t-2^p$ or before. In $(t-2^{p+2},t-2^p]$ there is room for at most three disjoint windows of length $2^p$.\end{proof}
+
+\section{What is true for an open pair}\label{sec:open}
+In this section $ab$ is a pair that is open at a time $t\le t^*$, with the levels $1-w\ge y$ of $a$ and $b$, and
+\begin{equation}\label{yw}y\ge\tfrac w4 .\end{equation}
+As $w\ge\frac12\sqrt\ka$, we have $y\ge\frac18\sqrt\ka$. Let $\sigma=\sigma(b,t)$ be the start of the last completed service of $b$ of the kind $\mathsf B$, and $y_\sigma,G,\chi$ as in \eqref{frozen}. Then $\la_\sigma(b)\le y$, so
+\begin{equation}\label{ys}y_\sigma\le8y,\qquad|G|\le40yn,\qquad G\subset C'_t(b),\qquad|C'_t(b)\setminus G|\le D_{\mathsf B} .\end{equation}
+If $\sigma=0$ because there is no completed service, then $G=\emptyset$ and $\chi=0$, and everything that we use below about the time before $\sigma$ is trivial. The same holds for the other kinds.
+
+\begin{proposition}\label{five} \textup{(P1)} $|F_t(a)\cap C_t'(b)|\le(1+\eps)\sum f_T\one[k\in C_t(b)]+10^{-4}yn$, the sum over the plays $e_T=ak$ with $T<t$.
+
+\textup{(P2)} For every $k$ such that $kb$ is open at time $t$, and all $T\le t$: $|N_T(k)\cap G|\le C_3\sqrt{y_\sigma}\,q$.
+
+\textup{(P3)} For every block $\bl$ with \eqref{small}
+\[\sum_{T<t,\ \la_T(a)\in\bl}\chi_T(k)\ \le\ 2\,\frac qn\sum_{k\in F_t^\bl(a)}g(ak)\chi_{T_k}(k)+\frac{\sqrt{y_\sigma}\,q}{L^2},\]
+where the first sum is over the plays $e_T=ak$.
+
+\textup{(P4)} There is a set $\bar O\supset O_t(a)$ with $|\bar O|\le\frac{q^2}2w^2$ and $|F_t(b)\cap\bar O|\ge(1-\eps)\sum f_T\one[k'\in\bar O]-2\eps_1w^2n$, the sum over the plays $e_T=bk'$ with $T<t$.\end{proposition}
+\begin{proof} The main point is always the same. The pair in question is open at time $t$. So it was open at the start of the last completed service, and it was not on the list of this service, because otherwise it would have been closed in that round.
+
+(P1) $ab$ was not on the list at $\sigma$, so (B1) is false: this bounds $|F_\sigma(a)\cap G|$. For the claims from $\sigma$ on use the row test $F_T(ak)=\one[\sigma\le T<t]\one[k\in G]$ at $a$. The set $G$ is known at time $\sigma$, so the test has the parameters $a,b,\sigma,t$, that is $CL$ bits, and $\Vd_F\le1$. By \eqref{cb} its error is $CLq$. As $G\subset C_t(b)$, we get
+\[|F_t(a)\cap C'_t(b)|\le(1+\eps)\sum f_T\one[k\in C_t(b)]+\eps_1y_\sigma n+CLq+D_{\mathsf B} .\]
+Here $\eps_1y_\sigma n\le8\cdot10^{-5}yn$, and $D_{\mathsf B}\le CL^{14}q/\ka$ is much smaller than $\sqrt\ka\,n$ by \eqref{kappa}.
+
+(P2) As $N_T(k)$ grows with $T$, let $T=t$. The pair $kb$ is open at time $t$, so it was not on the list of $b$ at $\sigma$, and (B2) is false for $k$ in the place of $a$. For the plays from $\sigma$ on use the row test $\one[\sigma\le T<t]\one[j\in G]$ at $k$ and \eqref{cc}. Together
+\[|N_t(k)\cap G|\le2\,\frac qn\sum_{j\in F_t(k)\cap G}g(kj)+\sqrt{y_\sigma}\,q+CL^2 .\]
+Let $s_1=\min(\sqrt{y_\sigma},\frac12)$. The claims $kj$ made at levels of $k$ below $s_1$, or at least $1-s_1$, contribute at most $2(1+\eps)s_1n+CL^2n/q$ to the sum, and those that are not admissible at $k$ at most $CL^2n/q$, by Lemma \ref{lev}. For the other ones $h\ge h(s_1)\ge\frac{s_1}4$, so $g(kj)\le\frac{4(1+\eps)}{\beta s_1}\le\frac{2.1}{s_1}$. They contribute at most $\frac{2.1}{s_1}\cdot5y_\sigma n\le21\sqrt{y_\sigma}\,n$. (If $s_1=\frac12$, then $y_\sigma\geq\frac14$ and $21y_\sigma\le21\sqrt{y_\sigma}$.) So the sum is at most $23.1\sqrt{y_\sigma}\,n$, and with $\frac{q\cdot n}{n}=q$ the claim follows, since $2\cdot23.1+1+o(1)\le50=C_3$.
+
+(P3) For the plays with $T<\sigma$ use that (B3) is false. For $\sigma\le T\le t-2$ use Lemma \ref{dyad} with $s=\sigma$. Let $\mathcal W=[r2^p,e)$ be one of its windows, $e=(r+1)2^p$. So $\sigma\le r2^p$ and $e+2^p\le t$. After $\sigma$ at most one service of $b$ of the kind $\mathsf B$ has begun before $t$, because the rounds of this kind follow each other, and only one of them can have begun and not be over at time $t$. So $\sigma$ is the start of one of the last two services of $b$ that began at times $\le r2^p$. The pair $ab$ is open at time $t\ge e+2^p$. So it was open at time $e$, and it was not on the list $\mathcal L_{p,r}$, because this list is closed completely at time $e+2^p$. Hence (W) is false for this $\sigma$ and all blocks. The windows are disjoint and there are at most $4\cdot3L$ of them. Add (B3) and (W), and at most $1$ for the turn $t-1$. The errors are at most $\sqrt{y_\sigma}\,q\,(L^{-3}+12L\cdot L^{-5})+1\le\sqrt{y_\sigma}\,q/L^2$, and the sets of free claims $\{k\in F_t^\bl(a):T_k<\sigma\}$ and $\{k\in F_t^\bl(a):T_k\in\mathcal W\}$ are disjoint.
+
+(P4) Let $\sigma'=\sigma(a,t)$ for the kind $\mathsf A$, and $\bar O=O_{\sigma'}(a)\supset O_t(a)$. At most $D_{\mathsf A}\le CL^7q/\ka\le\ka n/L^{10}$ pairs at $a$ were closed in the turns $\sigma'\le T<t$. So by Lemma \ref{count}(c) $|\bar O|\le\frac{q^2}2w^2-\frac\ka2n+2\ka n/L^{10}\le\frac{q^2}2w^2$. By Lemma \ref{count}(e) $a$ was played at most $m$ times in these turns with $mqw\le2\ka n/L^{10}$. So $w_{\sigma'}-w=\frac mq\le\frac{\ka}{L^{10}w}\le\frac{4w}{L^{10}}$, because $\ka\le4w^2$, and $w_{\sigma'}^2\le1.01w^2$. As $ab$ was not on the list at $\sigma'$, (A) is false. For the claims from $\sigma'$ on use the row test $\one[\sigma'\le T<t]\one[k'\in\bar O]$ at $b$, with $CL$ bits and $\Vu_F\le1$. By \eqref{cb} this costs $CLq$. So the total error is at most $1.01\eps_1w^2n+CLq\le2\eps_1w^2n$.\end{proof}
+
+The kind $\mathsf K_\bl$ is used for pairs $ak$ that Maker plays. This statement is not about $ab$, but about $a$ alone.
+\begin{lemma}\label{wk} Let $a\in V$, let $\bl$ be a block with \eqref{small} and $e_T=ak$ a play with $T<t^*$ and $\la_T(a)\in\bl$. Then
+\[|N_T^\bl(a)\cap C_T(k)|\ \ge\ (1-\eps)\,R_T(k)-E_\bl,\qquad R_T(k)=\frac qn\sum_{k'\in F^\bl_T(a)\cap C_T(k)}g(ak'),\]
+where $s_\bl q\,E_\bl\le\sqrt\ka\,q^2/L^5$.\end{lemma}
+\begin{proof} The pair $ak$ is open at time $T$. Let $\sigma''=\sigma(k,T)$ for the kind $\mathsf K_\bl$, with the owner $k$. The pair $ak$ was not on the list at $\sigma''$, so (K) is false. For the claims and plays from $\sigma''$ on use the row test $F^i_{T'}(ak')=\one[\sigma''\le T'<T]\,\one[\la_{T'}(a)\in\bl]\,\mathrm{ad}^i_{T'}(a)\,\one[k'\in C_{\sigma''}(k)]$ at $a$. It has the parameters $a,k,\sigma'',T,\bl$, so $CL$ bits, and $\Vd_F\le3$. By \eqref{cc}
+\[|N^\bl_T(a)\cap C_{\sigma''}(k)|\ \ge\ (1-\eps)\frac qn\sum_{k'\in F^\bl_T(a)\cap C_{\sigma''}(k)}g(ak')-\varsigma_\bl q-CL^2 .\]
+Finally $C_T(k)\setminus C_{\sigma''}(k)$ has at most $D_\bl$ elements, and $g(ak')\le5/s_\bl$ by \eqref{gbl}. So we may take $E_\bl=\varsigma_\bl q+CL^2+\frac{C}{q\,s_\bl}D_\bl$. With \eqref{D}
+\[s_\bl q\,E_\bl\le\frac{\sqrt\ka\,q^2}{L^6}+CL^2q+\frac{CL^{14}q}{\ka^{3/2}}\ \le\ \frac{\sqrt\ka\,q^2}{L^5},\]
+because the last term is at most $\sqrt\ka\,q^2\cdot CL^{14}/(\ka^2q)$.\end{proof}
+
+\section{Hits cost waste}\label{sec:hits}
+For $\psi:V\to\mathbb R$ let $\br\psi=\frac2{q^2}\sum_{j\in V}\psi(j)$.
+\begin{lemma}\label{pay} Let $C_5=29$. Let $a\in V$, $t\le t^*$, $w=1-\la_t(a)$, $\frac18\sqrt\ka\le y\le1$, $\G\subset V$ with $|\G|\le40yn$, and let $\bl$ be a block with $s_\bl\ge c_5\sqrt y$. Then
+\[\frac qn\sum_{k\in F^\bl_t(a)}g(ak)\,|N_{T_k}(k)\cap\G|\ \le\ q^2\Big(C_5\sqrt y\,w+\frac y{L^2}\Big).\]
+\end{lemma}
+\begin{proof} Let $s=s_\bl$ and $\mathbb F=F^\bl_t(a)$. Then $s\ge\frac{c_5}3\ka^{1/4}$, so \eqref{small} is true. We have $g(ak)\le\frac5s$ for $k\in\mathbb F$ by \eqref{gbl}, and $\frac1n\sum_{\mathbb F}g(ak)\le s$ by \eqref{mass}.
+
+\emph{The rows of the partners.} For $k\in\mathbb F$ consider the free claims $kj$ of turns $<T_k$ with $j\in\G$ that are admissible at $k$. Let $m_k$ be the sum of $\frac1ng(kj)$ over them. Test for ordered pairs:
+\[F^i_T(k,j)=\tfrac s5g(ak)\,\one[k\in\mathbb F]\,\one[T<T_k]\,\one[j\in\G]\,\mathrm{ad}^i_T(k) .\]
+It has $CnL$ bits, and for each $i$ it increases at most once for each $k$. So by \eqref{cc}, multiplied by $\frac5s$,
+\begin{equation}\label{c1}\sum_{k\in\mathbb F}g(ak)|N_{T_k}(k)\cap\G|\ \le\ (1+\eps)q\sum_{k\in\mathbb F}g(ak)m_k+\frac{CL^2n}s .\end{equation}
+
+\emph{Cutting.} Order the claims in the row of $k$ by the turn, and those of the same turn by the number of $j$. Give to $j$ an interval $I_j$ of length $\frac1ng(kj)$, such that these intervals fill $[0,m_k]$ in this order. Let $\hat E_k(j)=\frac\beta2g(kj)$ if $m_k\ge\ka$ and $I_j\subset[\frac{m_k}{10},\frac{9m_k}{10}]$, and $\hat E_k(j)=0$ otherwise. As $|I_j|=\frac2{q^2}\cdot\frac\beta2g(kj)$, we have $\br{\hat E_k}\ge\frac45m_k-\frac{2C_0}n-\ka$. We claim
+\begin{equation}\label{c2}\br{\hat E_k^2}\le B:=5 .\end{equation}
+Let $m=m_k\ge\ka$, $\hat E_k(j)>0$, $\nu\in I_j$, and let $\la$ be the level of $k$ at the start of the turn in which $kj$ was claimed. The claims up to $kj$ in the row were made at levels $\le\la$, and those from $kj$ on at levels $\ge\la$. So Lemma \ref{lev}(a) gives $\nu\le(1+\eps)\la+CL^2/q$ and $m-\nu\le(1+\eps)(1-\la)+CL^2/q$. Both left sides are at least $\frac\ka{10}$, and $\ka q$ is much larger than $L^2$. So $\la$ and $1-\la$ are at least $\mu:=(1-2\eps)\min(\nu,m-\nu)$, and since $kj$ is admissible at $k$, $\hat E_k(j)\le\frac{1+\eps}{2h(\la)}\le\frac{1+\eps}{\mu(1-\mu)}$. Hence
+\[\br{\hat E_k^2}=\sum_j|I_j|\hat E_k(j)\le2(1+\eps)\int_{m/10}^{m/2}\frac{\dd\nu}{\mu(1-\mu)}=\frac{2(1+\eps)}{1-2\eps}\ln\frac{5(1-m'/10)}{1-m'/2},\qquad m'=(1-2\eps)m .\]
+By Lemma \ref{lev}(a) $m\le1+\eps+CL^2/q$, so $m'\le1$, and the logarithm is at most $\ln9$. This proves \eqref{c2}.
+
+\emph{Pairs of partners.} For $k,k'\in\mathbb F$ with $T_{k'}<T_k$ let $\pi(k,k')=g(ak)g(ak')\le\Pi:=\frac{25}{s^2}$, and $\pi=0$ for all other pairs. Let $\mathcal O$, $\mathcal D$ be the sets of these pairs $(k,k')$ with $k'\in O_{T_k}(k)$, or $k'\in C_{T_k}(k)$. Use Proposition \ref{pair} with $t_k=T_k$ for $k\in\mathbb F$ and $t_k=0$ for the other $k$. The claim $kj$ of a turn $T$ is selected in the row of $k$ if $\hat E_k(j)>0$. This is a selection as in Section \ref{sec:pair}: $J_k^i(T)$ consists of the $j\in\G$ such that $(T,j)$ lies between the first and the last of the claims with $\hat E_k>0$ in the order from above, if $\mathrm{ad}^i_T(k)=1$ and $T<T_k$; otherwise it is empty. For each $i$ it loses elements in at most $5$ turns. The data are determined by $a,t,\bl,\G$ and, for each $k$, by $T_k$, $g(ak)$ and the first and the last claim. So they have $CnL$ bits. If $\pi(k,k')>0$, then $T_{k'}<T_k$ and $Q_{T_k}(k,k')=\br{\hat E_k\hat E_{k'}}\le B$ by \eqref{c2}. As $e^Q\ge1+Q$, Proposition \ref{pair} gives
+\[\sum_{\mathcal O}\pi\,\br{\hat E_k\hat E_{k'}}\ \le\ \sum_{\mathcal D}\pi+\mathrm{Err},\qquad\mathrm{Err}=\frac C{s^2}\,nq\Big(\frac{L^5}\ka+\frac{\ka q}{L^{12}}\Big),\]
+because $\Theta=K_1L^3/\ka$ and $K_1\le L$. On $\mathcal D$ use $\br{\hat E_k\hat E_{k'}}\le B$. So
+\begin{equation}\label{c3}\sum_{\mathcal O\cup\mathcal D}\pi(k,k')\br{\hat E_k\hat E_{k'}}\ \le\ 6\sum_{\mathcal D}\pi+\mathrm{Err}.\end{equation}
+Since $s^2\ge c_5^2y$, $y^2\ge\frac\ka{64}$ and $n\ge\frac{q^2}3$,
+\begin{equation}\label{err}\frac{\mathrm{Err}}{n^2}\ \le\ \frac Cy\Big(\frac{L^5}{\ka q}+\frac\ka{L^{12}}\Big)\ \le\ Cy\Big(\frac{L^5}{\ka^2q}+\frac1{L^{12}}\Big)\ \le\ \frac y{L^6} .\end{equation}
+
+\emph{The waste.} The waste of $a$ is at least the sum of $|N_T^\bl(a)\cap C_T(k)|$ over the plays $e_T=ak$ with $T<t$, $\la_T(a)\in\bl$. By Lemma \ref{wk} and \eqref{mass}
+\[W_t(a)\ \ge\ (1-\eps)\sum_{T<t,\ \la_T(a)\in\bl}R_T(k)-\frac{\sqrt\ka\,q^2}{L^5} .\]
+The function $R_T(k)=\frac qn\sum_{k'\in F_T^\bl(a)\cap C_T(k)}g(ak')$ does not decrease in $T$, because $F_T^\bl(a)$ and $C_T(k)$ grow. By \eqref{mass} it is at most $sq$. Use the row test at $a$
+\[F_T^i(ak)=\one[T<t]\,\one[\la_T(a)\in\bl]\,\mathrm{ad}^i_T(a)\,\min\big(1,R_T(k)/(sq)\big)\]
+with $CL$ bits and $\Vd_F\le3$. By \eqref{cc}, multiplied by $sq$,
+\[\sum_{T<t,\ \la_T(a)\in\bl}R_T(k)\ \ge\ (1-\eps)\frac qn\sum_{k\in\mathbb F}g(ak)R_{T_k}(k)-CL^2sq\ =\ (1-\eps)\frac{q^2}{n^2}\sum_{\mathcal D}\pi-CL^2sq,\]
+since for $k\in\mathbb F$ the set $F^\bl_{T_k}(a)\cap C_{T_k}(k)$ consists of the $k'\in\mathbb F$ with $T_{k'}<T_k$ and $k'\in C_{T_k}(k)$. Hence
+\begin{equation}\label{c4}\frac1{n^2}\sum_{\mathcal D}\pi\ \le\ 2\,\frac{W_t(a)}{q^2}+\frac{C\sqrt\ka}{L^5}\ \le\ w^2+\frac{Cy}{L^5}.\end{equation}
+In the last step we used $W_t(a)\le\frac{q^2}2w^2$ from Lemma \ref{count}(c).
+
+\emph{Adding up.} Let $X=\frac1n\sum_{k\in\mathbb F}g(ak)\hat E_k$. This is a function on $\G$. The pairs $k,k'\in\mathbb F$ with $T_k=T_{k'}$ contribute to $\br{X^2}$ at most
+\[\frac B{n^2}\sum_T\Big(\sum_{k\in\mathbb F,\,T_k=T}g(ak)\Big)^2\ \le\ \frac B{n^2}\cdot\frac nq\sum_{k\in\mathbb F}g(ak)\ \le\ \frac Bq,\]
+because $\sum_{T_k=T}g(ak)\le g_Tf_T=\frac nq$. The other pairs contribute twice the sum in \eqref{c3}, divided by $n^2$. So by \eqref{c3}, \eqref{err}, \eqref{c4} $\br{X^2}\le12w^2+\frac{Cy}{L^5}$. By the Cauchy--Schwarz inequality $\br X^2\le\frac{2|\G|}{q^2}\br{X^2}\le40y\,\br{X^2}$. Moreover
+\[\frac1n\sum_{k\in\mathbb F}g(ak)m_k\ \le\ \frac54\br X+2\Big(\ka+\frac{2C_0}n\Big)\ \le\ 28\sqrt y\,w+\frac{Cy}{L^{5/2}}+3\ka .\]
+Here $\ka\le8\sqrt\ka\,y\le y/L^3$. Put this into \eqref{c1} and multiply by $\frac qn$. So $C_5=29$ is enough. (The constant $c_5$ enters only through the number of blocks in Lemma \ref{hits} and through the error terms.) The last term of \eqref{c1} becomes $\frac{CL^2q}s\le q^2y/L^3$, because $sy\ge cy^{3/2}\ge c\ka^{3/4}$ and $\ka^{3/4}q\geq\ka^2q\ge L^{K_0}$.\end{proof}
+
+\begin{lemma}[Few hits]\label{hits} There is an absolute constant $C_6$, not depending on $e_1$, with the following property. Let $ab$ be open at time $t\le t^*$, with the levels $1-w\ge y\ge\frac w4$. Then
+\[H:=\sum|N_T(k)\cap O_T(a)\cap C'_t(b)|\ \le\ q^2\Big(C_6\sqrt y\,\ln\frac{\mathrm e}y\,w+2\cdot10^{-4}y\Big),\]
+the sum over the plays $e_T=ak$ with $T<t$ for which $kb$ is open at time $t$.\end{lemma}
+\begin{proof} We use $\sigma,y_\sigma,G,\chi$ of Section \ref{sec:open}, and $c_5=10^{-7}$. By \eqref{ys} and Lemma \ref{sets} the part of $C'_t(b)$ outside of $G$ contributes at most
+\[e_t\big(N_t(a),C'_t(b)\setminus G\big)\le C\big(\ka^{-1/2}D_{\mathsf B}+L^2q+L^2D_{\mathsf B}\big)\le\frac{CL^{16}q}{\ka^{3/2}}\ \le\ \frac{\sqrt\ka\,q^2}L\ \le\ \frac{8yq^2}L .\]
+It remains to bound the sum of $|N_T(k)\cap O_T(a)\cap G|$ over the same plays. By (P2) $|N_T(k)\cap G|\le C_3\sqrt{y_\sigma}\,q\le142\sqrt y\,q$ in all of them. In particular $\chi_T(k)=\frac{|N_T(k)\cap G|}{C_3\sqrt{y_\sigma}\,q}$ is not cut off.
+
+\emph{Early plays.} The plays with $\la_T(a)<s_0:=\max(w,c_5\sqrt y)$ are at most $s_0q+1$. They contribute at most $142\sqrt y\,q\,(s_0q+1)\le q^2(142\sqrt y\,w+143c_5y)$.
+
+\emph{Late plays.} Consider the plays with $1-\la_T(a)<c_5\sqrt y$. The pairs $aj$ with $j\in N_T(k)\cap O_T(a)$ are claimed in turn $T$. So these sets are disjoint, and they are contained in $O_{T_0}(a)$ for the first such turn $T_0$. By Lemma \ref{count}(c) they have together at most $\frac{q^2}2c_5^2y$ elements.
+
+\emph{The other plays.} All plays have $1-\la_T(a)\ge w$. So the remaining ones have $\la_T(a)\ge s_0$ and $1-\la_T(a)\ge s_0$, and they belong to blocks with $s_\bl\ge s_0\ge c_5\sqrt y$. These blocks satisfy \eqref{small}, and there are at most $2\log_2\frac1{c_5\sqrt y}+2\le50\ln\frac{\mathrm e}y$ of them, and at most $L$. For each of them (P3), multiplied by $C_3\sqrt{y_\sigma}\,q$, and Lemma \ref{pay} with $\G=G$ give
+\[\sum_{\la_T(a)\in\bl}|N_T(k)\cap G|\ \le\ 2\,\frac qn\sum_{k\in F_t^\bl(a)}g(ak)|N_{T_k}(k)\cap G|+\frac{C_3y_\sigma q^2}{L^2}\ \le\ q^2\Big(2C_5\sqrt y\,w+\frac{Cy}{L^2}\Big),\]
+where the sum on the left is over the plays that we consider. Add this over the blocks. With $C_6=142+100C_5$ we get together
+\[H\le q^2\Big(C_6\sqrt y\,\ln\frac{\mathrm e}y\,w+\big(143c_5+c_5^2\big)y+\frac{Cy}L\Big),\]
+and $143c_5+c_5^2\le1.5\cdot10^{-5}$.\end{proof}
+So Breaker does not need the good constants of [Q] here, and he does not need that the waste is \emph{paid back} by a smaller number of open pairs at $a$. It is enough that the waste is at most $\frac{q^2}2w^2$. The price is that the corner must be small: $\sqrt y\,\ln\frac{\mathrm e}y$ or $\frac wy$ must be small in terms of $C_6$.
+
+\section{Proof of Theorem \ref{main}}\label{sec:proof}
+The levels are at most $1-\frac12\sqrt\ka$ by Lemma \ref{count}(d). The number of claims is counted in Section \ref{sec:steps}. Let $\eta>0$ be a small constant with
+\begin{equation}\label{eta}\eta\le10^{-4},\qquad4C_6\sqrt\eta\,\ln\frac{\mathrm e}\eta\le10^{-4},\qquad2C_6\,\eta\le10^{-4},\end{equation}
+and such that $\sqrt y\ln\frac{\mathrm e}y$ increases on $(0,\eta]$. Let $w_0=\eta^2$. Let $ab$ be open at time $t\le t^*$ with the levels $1-w\ge y$ and $w\le w_0$. We write $S=S_t(a,b)$.
+
+If $y<\frac w4$, then $S\le1-w+y$, so $1-S\ge\frac34w$, and $h(1-w)\le\frac w2$, $h(y)\le\frac y2\le\frac w8$. So $\mu_t(ab)\ge\frac w4$.
+
+Let $y\ge\frac w4$. If $y\le\eta$, then $w\le4y$, and by \eqref{eta} $C_6\sqrt y\ln\frac{\mathrm e}y\,w\le10^{-4}y$. If $y>\eta$, then $w\le\eta^2\le\eta y$, and as $\sqrt y\ln\frac{\mathrm e}y\le2$ on $(0,1]$, again $C_6\sqrt y\ln\frac{\mathrm e}y\,w\le10^{-4}y$. So Lemma \ref{hits} gives in both cases
+\begin{equation}\label{H}H\le3\cdot10^{-4}\,yq^2 .\end{equation}
+
+\emph{Maker's partners that are lost for him.} Let $\mathsf N=|N_t(a)\cap C_t(b)|$. The set $F_t(a)\cup\mathrm{Ans}_t(a)$ contains by Lemma \ref{count}(b) all but at most $n-\frac{q^2}2(1-w^2)+\ka n/L^{10}\le\frac{q^2}2w^2$ vertices. So by Lemma \ref{closed}
+\[|F_t(a)\cap C'_t(b)|+|\mathrm{Ans}_t(a)\cap C_t'(b)|\ \ge\ \frac{q^2}2(2y-y^2-w^2)-\ka n/L^{10} .\]
+For the first set use (P1). A pair $aj$ with $j\in\mathrm{Ans}_t(a)$ was claimed after a play $e_T=ak$ with $j\in N_T(k)\cap O_T(a)$. If $kb$ is open at time $t$, then this play is counted in $H$. If $k\in C_t(b)$, then $k\in N_t(a)\cap C_t(b)$, and by \eqref{turn} the turn has at most $q-f_T$ answers at $a$. So
+\begin{align*}|F_t(a)\cap C'_t(b)|+|\mathrm{Ans}_t(a)\cap C'_t(b)|&\le(1+\eps)\sum_{k\in C_t(b)}f_T+10^{-4}yn+\sum_{k\in C_t(b)}(q-f_T)+H\\&\le(1+\eps)\,q\,\mathsf N+4\cdot10^{-4}yq^2 .\end{align*}
+Hence, as $\ka n/L^{10}$ is much smaller than $yq^2$, and $\frac1{1+\eps}\geq1-10^{-4}$,
+\begin{equation}\label{loss}\frac{\mathsf N}q\ \ge\ y-\frac{y^2+w^2}2-6\cdot10^{-4}y .\end{equation}
+
+\emph{Partners of $b$ that are still open at $a$.} Let $\bar O$ be the set of (P4) and $I=\frac1q|N_t(b)\cap\bar O|$. We claim
+\begin{equation}\label{gain}I\le y\qquad\text{and}\qquad I^2\le\frac{2.01\,w^2}{1-y} .\end{equation}
+The first inequality is trivial. In the $j$-th play $e_T$ at $b$, $j=0,\dots,yq-1$, we have $f_T\ge qh(\frac jq)\ge\frac{1-y}2j$ by \eqref{hyp}. So the sum of the $f_T$ over the $Iq$ plays $bk'$ with $k'\in\bar O$ is at least $\frac{1-y}2\cdot\frac{Iq(Iq-1)}2$. By (P4)
+\[\frac{q^2}2w^2\ \ge\ |\bar O|\ \ge\ |F_t(b)\cap\bar O|\ \ge\ (1-\eps)\frac{1-y}4\,q^2\Big(I^2-\frac Iq\Big)-2\eps_1w^2n .\]
+So $I^2-\frac1q\le\frac{2w^2(1+2\eps_1)}{(1-\eps)(1-y)}\leq\frac{2.001w^2}{1-y}$. And $\frac1q\le\ka^2\le16w^4\le10^{-3}w^2$. This is \eqref{gain}.
+
+\emph{Conclusion.} $|N_t(a)\cap O_t(b)|=q(1-w)-\mathsf N$ and $|N_t(b)\cap O_t(a)|\le qI$. So by \eqref{loss}
+\begin{equation}\label{concl}1-S\ \ge\ w+\frac{\mathsf N}q-I\ \ge\ w+y-\frac{y^2+w^2}2-6\cdot10^{-4}y-I .\end{equation}
+We go through the cases. Recall $\eta\le10^{-4}$.
+
+\emph{Case 1: $y\le\eta$, $\frac w4\le y\le w$.} Use $I\le y$. Then $1-S\ge w-w^2-6\cdot10^{-4}w\ge.99w$, and both values of $h$ are at most $\frac w2$. So $\mu_t(ab)\ge.49w$.
+
+\emph{Case 2: $y\le\eta$, $y\ge w$.} Both values of $h$ are at most $\frac y2$, and $I\le\min(y,1.42w)$ by \eqref{gain}. By \eqref{concl} $1-S-\frac y2\ge w+\frac y2-I-10^{-3}y$. If $y\le1.42w$, then this is at least $w-\frac y2-10^{-3}y\ge(\frac1{1.42}-\frac12-10^{-3})y\ge.2y$. If $y\ge1.42w$, it is at least $\frac y2-.42w-10^{-3}y\ge(\frac12-\frac{.42}{1.42}-10^{-3})y\ge.2y$.
+
+\emph{Case 3: $\eta<y\le\frac9{10}$.} Then $w\le\eta y$, and $I\le\sqrt{20.1}\,w\le4.5\eta y\le10^{-3}y$. Moreover $h(1-w)\le\frac w2\le h(y)=\frac{y-y^2}2$. So $\mu_t(ab)\ge y-\frac{y^2}2-\frac{y-y^2}2-\frac{w^2}2-2\cdot10^{-3}y\ge.49y$.
+
+\emph{Case 4: $y>\frac9{10}$.} As $y\le1-w$, \eqref{gain} gives $I\le1.42\sqrt w\le1.42\eta$. Here $y-\frac{y^2}2\ge.495$, and both values of $h$ are at most $.05$. So $\mu_t(ab)\ge.4$.
+
+In all cases $\mu_t(ab)\ge\frac1{10}\max(w,y)$.\qed
+
+\section{Together with the middle region}\label{sec:end}
+\begin{proposition}\label{together} Suppose that \textup{[M, Theorem mid]} is true for the constant $w_0$ of Theorem \ref{main}, for a strategy with the common step \textup{(K1)} in place of \textup{(M3)}. Then there is an absolute constant $C$ with $q^*(n)\le\sqrt{2n}+C\,n^{1/4}(\ln n)^C$ for all $n\ge3$.\end{proposition}
+\begin{proof} Choose first $w_0$ by Theorem \ref{main}, then the constants of [M] for this $w_0$, with $e_1\le\frac14\cdot10^{-4}$, and then $K_1$, $K_0$, $n_0$ large enough for both theorems. We may assume $n\ge n_0$. Let $\ka=L^{K_0}n^{-1/4}$ with a large $K_0$, and let $q$ be as in \eqref{kappa}; then $\ka^2q\ge L^{K_0}$. Breaker may claim $(1+\ka)q\le\sqrt{2n}+C\ka\sqrt n$ pairs per turn (the integer part of this number). The threats and the free claims of a turn are $q$ pairs, the steps for the middle and for the corner need at most $\frac12\ka q$ further ones.
+
+Let $t^*$ be the largest time as in Section \ref{sec:state}: the game is not over before $t^*$, the turns $t<t^*$ have all their free claims and leave an open pair, and \eqref{hyp} is true for all $t<t^*$. (The time $0$ has these properties.) By Theorem \ref{main} all levels are less than $1$ at time $t^*$. By Theorem \ref{main} for $w\le w_0$ and by [M, Theorem mid] for $w\ge w_0$, $\mu_{t^*}(xy)>0$ for every open pair $xy$. So \eqref{hyp} is true at time $t^*$, too. In particular $S_{t^*}(e_{t^*})\le1$, and Breaker can answer all threats of the turn $t^*$. If he can also make all $f_{t^*}$ free claims, and a pair is open after them, then $t^*+1$ has the same properties, a contradiction. So all pairs that are not needed for threats are claimed in turn $t^*$, and the game is over. In every turn all threats were answered. So Maker never had a triangle.\end{proof}
+
+\section{Remarks}\label{sec:rem}
+\subsection{How this differs from the first plans}
+\begin{itemize}
+\item The first plan (\texttt{part2/BETTER.md}) had one bottleneck, the comparison (P3) of the plays of $a$ with the free claims at $a$, if the function $\chi$ moves because Maker plays pairs $kj$ with $j\in C'(b)$. With windows of one length it needed $\ka^{5/2}q\ge L^C$. The lists (W) remove it. Two things are used: $C'(b)$ is known before the window, and then the bad rows are as few as Maker's plays in the window allow; and windows of all dyadic lengths cover the time up to $t-2$, so that every list has had the time to be closed.
+\item \texttt{QUARTER.md} removes the same bottleneck in another way, with protected pairs. This works, too: its Section A is Theorem \texttt{fast} of [F], and I have found no error in its Section B. The way with the lists (W) needs fewer parameters.
+\item Only $W_t(a)\le\frac{q^2}2w^2$ is used about the waste. So the terms with $\Delta$ in the corner theorems of [R] and [Q] are not needed any more, and the numerical part becomes a few lines.
+\end{itemize}
+
+\subsection{What limits the method}
+The condition $\ka^2q\ge L^C$ is needed at several places: in the count at one vertex (Lemma \ref{count}(a), an error $(Lqn)^{1/2}$ against $\ka n$); for the frozen set $O_\sigma(a)$ in (P4), where $D_{\mathsf A}\approx q/\ka$ must be less than $\ka n$; in Lemma \ref{wk}, where $D_\bl\approx q\ka^{-3/2}$ must be less than $\sqrt\ka\,q^2$; for the loads, where $\Gamma\le\ell$; for the error of Proposition \ref{pair} at $s^2\approx y\approx\sqrt\ka$; and in Lemma \ref{hits} for the new closings $D_{\mathsf B}$ at $b$. So the exponent $\frac14$ is the natural limit of this method, and not only of the count at one vertex.
+
+\subsection{Attacks that were tried}
+\begin{itemize}
+\item \emph{Other claims that enlarge $C(b)$.} If $b$ is on many lists, $C_t(b)$ may be much larger than $5yn$. Therefore the tests use $C'_t(b)$. In \eqref{loss} the larger set $C_t(b)$ helps Breaker.
+\item \emph{Closings at vertices that are not played.} They are counted in the cups, and $|C'_t(b)|\le5\max(y,\sqrt\ka)n$ contains the answers $bj$ to plays at neighbours of $b$.
+\item \emph{A pair that becomes bad while its list is being closed.} One uses only services whose rounds are over. Later changes are controlled by tests with $CL$ bits that start at $\sigma$, and by the bounds $D$ for the closings since $\sigma$.
+\item \emph{Partners $k$ that are boosted just before Maker plays $ak$.} This is what (W) is made for. A boost of all partners of $a$ into $C'(b)$ that matters needs about $yq^2$ plays, and in a window of this length only about $L^C$ vertices $a$ per owner $b$ can be bad.
+\item \emph{Boosts for many owners $b$ at the same time.} One play $kj$ changes $\chi$ for all $b$ with $j\in C'(b)$, that is for up to $n$ owners. The bound in Lemma \ref{short} for (W) takes this into account: it counts for every $b$ all plays of the window.
+\item \emph{Vertices $b$ that are played a lot between $\sigma$ and $t$.} The level $y_\sigma$ is then smaller than $y$, and all tolerances were measured with $y_\sigma$. As $y_\sigma\le8y$, this is harmless.
+\end{itemize}
+
+\subsection{What was checked}
+All proofs were read a second time by the agent that wrote them. Short programs confirmed the case distinction at the end of Section \ref{sec:proof} (on a grid the smallest value of $\mu/\max(w,y)$ is $.207$), Lemma \ref{dyad} (all $s<t<140$), the bound $4.4\le B$ for \eqref{c2}, and the number of blocks in Lemma \ref{hits}. No independent check of this text has been made, and nobody has simulated the strategy.
+
+\subsection{What the middle region needs}
+Theorem \ref{main} leaves the open pairs with $w\ge w_0$, where $w_0$ is a constant. There constant precision is enough. The budget is a fixed share of $\ka q$ claims per turn. A list of $L^Cq$ pairs per owner is possible for all $n$ owners as often as every $L^Cn/\ka$ turns, that is in windows of length $\nu nq$ with $\ka\nu\ge L^C/q$.
+\end{document}

@@ -4,7 +4,7 @@
 
     sqrt(2n-2) - 3/2  <=  q*(n)  <=  sqrt(2n) + C * n^(1/2 - c).
 
-Both bounds are improved by now: see `rate38/` (upper bound with n^(3/8)) and `lower/lower3.pdf` (lower bound with ln n).
+Both bounds are improved by now: see `rate14/` (upper bound with n^(1/4)) and `lower/lower3.pdf` (lower bound with ln n).
 
 This is stronger than `rate/sqrt2_rate.pdf`, where the relative error is a power of 1/ln n, and than `paper/sqrt2.pdf`, which has
 q*(n) = (√2 + o(1))·√n. The theorem in Peter Graham's independent paper

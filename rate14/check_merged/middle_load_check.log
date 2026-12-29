@@ -1,0 +1,8 @@
+cup bound (M/Gamma)(ln n+2)                              944 tests  min slack +0.00e+00 ok
+other vertices add at most Gamma to a load               944 tests  min slack +0.00e+00 ok
+size: load <= l + cup + Gamma + own third set            944 tests  min slack +0.00e+00 ok
+(b) lost partners lie in the three sets                 4821 tests  min slack +0.00e+00 ok
+(b) |N(k) cap lost| <= 3(Theta-1)                     203897 tests  min slack +0.00e+00 ok
+(c) the first set leaves O^u                            4821 tests  min slack +0.00e+00 ok
+(b) O^u unchanged if x is not relieved                 68962 tests  min slack +0.00e+00 ok
+(c) relieved at most n/l times                            14 tests  min slack +3.33e-01 ok

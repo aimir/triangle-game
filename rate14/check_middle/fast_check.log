@@ -1,0 +1,5 @@
+runs with th>=E+3: 293 (others: 7); smallest (th+E+3)-(exceptional plays): 4; largest ratio 0.80, median 0.64
+
+real	0m2.478s
+user	0m2.760s
+sys	0m0.044s

@@ -24,8 +24,8 @@ So Maker can play y against some w in W, then against another one, and so on. Ea
 grow, then y overtakes W after a few turns. If he stops y by closing it to all of W, then these |W| claims are missing at the vertex that was just played, and its lead grows by |W|/q.
 In both cases Maker gains a fixed amount, and he can repeat this as often as he likes.
 
-**What is missing.** The constant 1/250 is small, so the bound says nothing for values of n that occur in practice. The best upper bound that we have is √(2n) + C·n^(3/8)·(ln n)^C
-(`rate38/`). The truth lies somewhere between.
+**What is missing.** The constant 1/250 is small, so the bound says nothing for values of n that occur in practice. The best upper bound that we have is √(2n) + C·n^(1/4)·(ln n)^C
+(`rate14/`). The truth lies somewhere between.
 
 **How far to trust this.** Written by AI agents. No person has checked the texts yet. **The theorem above and the older theorem q*(n) − √(2n) → ∞ are proved in Lean** (`formal/TriangleGame/Lead/`, how to check it: `formal/README.md`).
 The Lean proof of the theorem above follows the idea of `lower3.pdf` with other numbers, so it confirms the theorem, but not every number in the text.

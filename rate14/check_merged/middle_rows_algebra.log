@@ -1,0 +1,26 @@
+seed 41
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +1.000e-09 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +1.755e-03 ok
+R2_e                         min slack +1.000e-09 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +4.930e-05 ok
+seed 42
+level<=1                     min slack +1.000e-09 ok
+ord: l-1<=j(Z;j)             min slack +1.000e+00 ok
+2<E,E> <= beta q             min slack +1.000e-09 ok
+G>=min(H,exp(-bq))           min slack +1.000e-09 ok
+G<=H^{j-1}                   min slack +1.000e-09 ok
+D^t>=D^{<=i-1}               min slack +1.000e-09 ok
+chg                          min slack +2.092e-03 ok
+R2_e                         min slack +1.000e-09 ok
+D at end                     min slack +1.000e-09 ok
+f2>=min                      min slack +1.000e-09 ok
+f>=min                       min slack +1.000e-09 ok
+final S                      min slack +1.000e-09 ok

@@ -1,0 +1,27 @@
+ok   C4 = 3042
+ok   (eta) second number 5.72525108231031e-05
+ok   (eta) third number
+ok   sqrt(u)ln(e/u) <= 2 on (0,1]
+ok   sqrt(u)ln(e/u) increases on (0,u0]
+ok   number of blocks <= 50 ln(e/u)
+ok   C2 sqrt 8 <= 142 and 2*23.1+1 <= 50
+ok   C3: (5/4) sqrt(40*12) < 28 27.386127875258307
+ok   (c2): 2 ln 9 < 4.4
+ok   min of mu/max(w,u) >= 1/10 in all cases {0: 0.25, 1: 0.499, 2: 0.207, 3: 0.499, 4: 0.499}
+ok   Lemma 6, largest quotient content/bound 0.697
+ok   Lemma 7, largest quotient growth/bound 0.604
+ok   sum w dQ = (beta/2n) sum dD Gain + third product, exact, 300 cases
+ok   e^z-1 <= 2(1-e')d+4d^2 for z = 2(1-e')d, d <= 1/2
+ok   (1-4x)^2 >= 1-8x
+ok   power of L to spare: count(a): (Lqn)^1/2 <= kappa n/L^10 2.5
+ok   power of L to spare: loads: L^13/kappa <= l 1
+ok   power of L to spare: (serv): L^16 q/kappa^2 <= n/L 9
+ok   power of L to spare: d_op <= kappa n/L^10 9
+ok   power of L to spare: d_cl <= sqrt(kappa) n/L 24.0
+ok   power of L to spare: waste error 7.0
+ok   power of L to spare: hits outside of G 9.0
+ok   power of L to spare: Err of Lemma 31, first term 15
+ok   power of L to spare: window list 29.0
+ok   power of L to spare: waste list 2.0
+ok   power of L to spare: flags L^8 q/kappa <= kappa n L^-5 13
+ok   power of L to spare: Lemma 22(a) q^2 L^-5/q <= q 5

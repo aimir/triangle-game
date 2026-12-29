@@ -1,0 +1,22 @@
+B = (3/2) C_1^2 is large enough (C_1>=1)                                   60 tests  min slack +1.24e+00 ok
+Upsilon_0 <= sum pi                                                        60 tests  min slack +1.00e-09 ok
+w symmetric                                                              1323 tests  min slack +1.00e-09 ok
+(p1)                                                                     1323 tests  min slack +1.00e-08 ok
+threats >= Loss(x,k)+Loss(k,x)                                           1323 tests  min slack +1.00e-09 ok
+Q does not decrease                                                      1323 tests  min slack +1.00e-12 ok
+delta Q <= (3 beta/2n) g-bar g_T (f(x)+f(y))                             1323 tests  min slack +1.00e-12 ok
+ex(Q+d)-ex(Q) <= ex(Q)(2(1-eps)d+4d^2)                                   1323 tests  min slack +1.00e-09 ok
+sum f_T(x)^2 <= 2 f_T^2                                                  1323 tests  min slack +0.00e+00 ok
+third product summed <= (beta/2n) 2 (g f)^2                              1323 tests  min slack +1.00e-09 ok
+first two products = (beta/2n) sum dD Gain                               1323 tests  min slack +1.00e-08 ok
+growth <= (1-eps)(beta/n) sum g Gain + 2 sum w third + 4 sum w dQ^2      1323 tests  min slack +1.00e-08 ok
+integral formula                                                         6538 tests  min slack +1.00e-09 ok
+e^{2(1-eps)Q} = Psi_T                                                      60 tests  min slack +1.00e-09 ok
+eps'=0.0002: max of e^{-(1-eps')z}-e^{-z} divided by eps' = 0.3679
+eps'=0.001: max of e^{-(1-eps')z}-e^{-z} divided by eps' = 0.3681
+eps'=0.05: max of e^{-(1-eps')z}-e^{-z} divided by eps' = 0.3774
+eps'=0.2: max of e^{-(1-eps')z}-e^{-z} divided by eps' = 0.4096
+
+real	0m0.832s
+user	0m1.116s
+sys	0m0.053s
