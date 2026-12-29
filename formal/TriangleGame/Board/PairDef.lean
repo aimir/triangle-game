@@ -1,10 +1,14 @@
-import TriangleGame.Board.Core
+module
+
+public import TriangleGame.Board.Core
 
 /-!
 # Preparations for Proposition 2 (`p:pair`) of `part2/finite.tex`
 
 The weights of the free claims `D̃`, the exponents `Q` and the weights `W`: bounds, symmetry, monotonicity.
 -/
+
+@[expose] public section
 
 open Finset
 

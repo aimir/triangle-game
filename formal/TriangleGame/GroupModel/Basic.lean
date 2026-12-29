@@ -1,8 +1,10 @@
-import TriangleGame.GroupModel.Calc
-import TriangleGame.GroupModel.Defs
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import TriangleGame.GroupModel.Calc
+public import TriangleGame.GroupModel.Defs
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Order.IntermediateValue
 
 /-!
 # Elementary facts about the group model (normalised to `β = 2`)
@@ -11,6 +13,8 @@ import Mathlib.Topology.Order.IntermediateValue
 `1 - ∑ m k = ζ²` is the "untouched group" of the paper.) All statements are proved by looking at the
 derivative of a suitable continuous function of the time.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

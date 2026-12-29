@@ -1,5 +1,7 @@
-import TriangleGame.Play.Breaker
-import TriangleGame.Play.Statements
+module
+
+public import TriangleGame.Play.Breaker
+public import TriangleGame.Play.Statements
 
 /-!
 # The lower bound
@@ -8,6 +10,8 @@ Maker builds a star at a vertex `v`. As soon as a pair of leaves is open he take
 pair of leaves and no pair at `v` is open, Breaker owns at least `i(i-1)/2 + (n-1-i)` pairs after `i` turns, which
 is more than `i q` if `q < √(2n-2) - 3/2`.
 -/
+
+@[expose] public section
 
 open Finset Erdos778
 

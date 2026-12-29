@@ -1,4 +1,6 @@
-import TriangleGame.Board.PairDef
+module
+
+public import TriangleGame.Board.PairDef
 
 /-!
 # Proposition 2 (`p:pair`) of `part2/finite.tex`: one turn
@@ -6,6 +8,8 @@ import TriangleGame.Board.PairDef
 The sum of the weights `W_t(x,y)` over the open pairs `xy` with `x ∈ X`, `y ∈ Y`, `t < t_x` loses in turn `t` the
 weights of the threats (`pairA`), and it grows with the free claims (`pairB`).
 -/
+
+@[expose] public section
 
 open Finset
 

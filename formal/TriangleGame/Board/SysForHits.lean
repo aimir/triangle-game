@@ -1,8 +1,12 @@
-import TriangleGame.Board.SysForFree
+module
+
+public import TriangleGame.Board.SysForFree
 
 /-!
 # (S3): the lower bound for the hits
 -/
+
+@[expose] public section
 
 open Finset
 

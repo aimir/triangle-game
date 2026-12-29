@@ -1,4 +1,6 @@
-import TriangleGame.Board.Core
+module
+
+public import TriangleGame.Board.Core
 
 /-!
 # Simple facts about positions
@@ -6,6 +8,8 @@ import TriangleGame.Board.Core
 Open and closed pairs, Maker's neighbours, sums over the free claims. The facts in the first part hold for every
 course; the others need that the turns before `T` are legal.
 -/
+
+@[expose] public section
 
 open Finset
 

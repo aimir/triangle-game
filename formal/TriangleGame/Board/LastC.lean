@@ -1,8 +1,12 @@
-import TriangleGame.Board.LastRep
+module
+
+public import TriangleGame.Board.LastRep
 
 /-!
 # Lemma 6(c) (`l:last`): the pairs closed by plays at `x`
 -/
+
+@[expose] public section
 
 open Finset
 

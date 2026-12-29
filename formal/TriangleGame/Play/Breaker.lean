@@ -1,5 +1,7 @@
-import TriangleGame.Game
-import TriangleGame.Board.Turn
+module
+
+public import TriangleGame.Game
+public import TriangleGame.Board.Turn
 
 /-!
 # A strategy that keeps an invariant beats Maker
@@ -9,6 +11,8 @@ position and fills up his turn with arbitrary pairs, because the rules demand ex
 pairs. So the tracked position may have fewer blue pairs than the real one, and extra claims never hurt
 (this is used at the end of Section `B:secend` of the text).
 -/
+
+@[expose] public section
 
 open Finset Erdos778
 

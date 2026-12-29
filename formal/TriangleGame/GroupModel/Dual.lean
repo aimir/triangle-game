@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.Pay
+module
+
+public import TriangleGame.GroupModel.Pay
 
 /-!
 # The dual bound for one row
@@ -13,6 +15,8 @@ two static quantities:
 
 This replaces Lemma "ext" of the paper (the enumeration of extreme histories).
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

@@ -1,8 +1,12 @@
-import TriangleGame.Board.StratTurn
+module
+
+public import TriangleGame.Board.StratTurn
 
 /-!
 # The answer obeys the rules of the strategy
 -/
+
+@[expose] public section
 
 open Finset
 

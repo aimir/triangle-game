@@ -1,6 +1,8 @@
-import TriangleGame.Board.Flags
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import TriangleGame.Board.Flags
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.Chebyshev
 
 /-!
 # Weak regularity with several kernels and a start partition (Lemma `l:fk` of `part2/finite.tex`)
@@ -8,6 +10,8 @@ import Mathlib.Algebra.Order.Chebyshev
 A partition of `V` is given by a map `f` from `V` to a finite type; its classes are the fibres. The proof is the usual
 one: if the cut norm is large for the sets `X`, `Y`, divide all classes by `X` and by `Y`; this increases the energy.
 -/
+
+@[expose] public section
 
 open Finset
 

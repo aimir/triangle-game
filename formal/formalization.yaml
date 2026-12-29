@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The threshold bias of the Maker–Breaker triangle game"
+  description: >-
+    In the triangle game two players claim edges of the complete graph on n vertices. Maker moves first, claims one edge
+    per turn and wants a triangle. Breaker claims q edges per turn and wants to prevent it; edges that he does not claim
+    cannot be saved for later turns. Let q*(n) be the least q with which Breaker wins. Chvátal and Erdős showed in 1978
+    that q*(n) lies between about √2·√n and 2√n. This project proves in Lean that q*(n)/√n tends to √2. The theorem has
+    three parts: for every ε > 0 and all large n Breaker wins if q ≥ (√2 + ε)√n; Maker wins if n ≥ 4 and
+    q < √(2n − 2) − 3/2; and therefore q*(n)/√n tends to √2. Peter Graham proved the same theorem independently and
+    published a proof first.
+  authors:
+    - name: "Amir Sarid"
+      orcid: "0000-0002-8352-1500"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Amir Sarid"
+      orcid: "0000-0002-8352-1500"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C57", "91A43", "91A46"]
+
+sources:
+  - title: "The sharp threshold bias of the Maker–Breaker triangle game"
+    authors:
+      - name: "Amir Sarid"
+        orcid: "0000-0002-8352-1500"
+    type: "paper"
+    id: "https://github.com/aimir/triangle-game/blob/main/paper/sqrt2.pdf"
+    location: "paper/sqrt2.pdf in this repository"
+    relationship: "adapts"
+    note: >-
+      The written proof that belongs to this project. The Lean proof follows an earlier version of it
+      (simplify/v2/sqrt2.tex, with Part II as in formal/part2/finite.tex). Some steps on the board are different in the
+      present text; formal/part2/notes.md lists them.
+    author_endorsement: "participated"
+  - title: "Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n"
+    authors:
+      - "Peter Graham"
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.25735000"
+    relationship: "independently-proves"
+    note: >-
+      Parallel work with the same theorem, published on 29 December 2026, before this repository was public. The two proofs
+      were found independently. TIMELINE.md in the repository root says when the proofs here were finished.
+    author_endorsement: "not-contacted"
+  - title: "Biased positional games"
+    authors:
+      - "V. Chvátal"
+      - "P. Erdős"
+    type: "paper"
+    id: "https://doi.org/10.1016/S0167-5060(08)70335-2"
+    location: "Annals of Discrete Mathematics 2 (1978), 221–229"
+    relationship: "adapts"
+    note: >-
+      Source of the game and of the lower bound (part 2 of the theorem). In the paper Breaker moves first and the bound
+      reads √(2n + 2) − 5/2. Here Maker moves first, which gives √(2n − 2) − 3/2.
+    author_endorsement: "n/a"
+  - title: "Maker Breaker games on a budget"
+    authors:
+      - "Sebastian Lüderssen"
+      - "Fabien Nießen"
+      - "Silas Rathke"
+    type: "paper"
+    id: "https://arxiv.org/abs/2609.38138"
+    relationship: "background"
+    note: >-
+      Has the lower bound in the form used here, and the constant √2 for the variant in which Breaker may save claims for
+      later turns.
+  - title: "On the Chvátal–Erdős triangle game"
+    authors:
+      - "József Balogh"
+      - "Wojciech Samotij"
+    type: "paper"
+    location: "Electronic Journal of Combinatorics 18 (2011), P72"
+    relationship: "background"
+    note: "Upper bound (2 − 1/24)√n."
+  - title: "A new bound for the Maker–Breaker triangle game"
+    authors:
+      - "Christian Glazik"
+      - "Anand Srivastav"
+    type: "paper"
+    id: "https://arxiv.org/abs/1812.01382"
+    location: "European Journal of Combinatorics 104 (2022), 103536"
+    relationship: "background"
+    note: "Upper bound (√(8/3) + o(1))√n."
+
+related_formalizations:
+  - id: "https://github.com/6/clank-lab/tree/triangle-game-v1/results/triangle-game"
+    relationship: "independent"
+    note: >-
+      Peter Graham's Lean proof of the same theorem, as linked from the Zenodo record above. Nothing from it was used here,
+      and we have not checked it.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eaef1164e46409d504791834b49da8428f8b0db0/FormalConjectures/ErdosProblems/778.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions boardEdges, FirstWins, BiasedFirstWins and graphOf are copied verbatim from this file (Apache-2.0),
+      which states Erdős Problem 778, a different question about the same kind of game.
+
+status:
+  scope: >-
+    The compared theorem is complete, with no hypothesis beyond those in its statement. Part 1 says that some N exists
+    for every ε, but the proof gives no explicit N. The exact value of q*(n) is not determined. In the formal game a player claims
+    exactly the given number of edges, or all remaining ones if there are fewer. The repository also has a proof of Theorem A of
+    an older, longer version of the argument (Challenge.lean, Solution.lean, comparator.json); it is not part of
+    this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents found the mathematical proof, wrote the paper and wrote all Lean files and certificates, under the
+        direction of Amir Sarid.
+      cost:
+        wall_time: "about two days for the proof and the formalization together"
+        spend_usd: "not tracked"
+        hardware: "cloud containers"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Other AI agents, which had not taken part in the writing, refereed the written proof; the reports are in paper/check. The
+    multipliers in the computer-assisted part were found by numerical programs (gen/rows) and are checked by the kernel of
+    Lean in rational arithmetic. native_decide is not used.
+
+fidelity:
+  divergences: >-
+    None known in the statement. The proof differs in some steps from the present text of the paper, see
+    formal/part2/notes.md.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    No person has checked the written proof yet, and no expert has reviewed the formal statement. AI agents compared the definitions with the source from which
+    they are copied, and tested that the comparison of statement and proof fails if one changes the constant, lets Maker claim two
+    edges per turn, or puts sorry in place of the upper bound.
+
+alignment:
+  namespace: "TriangleGame"
+  statements:
+    - source: "Theorem 1 of paper/sqrt2.pdf, q*(n) = (√2 + o(1))√n, together with the lower bound of Chvátal and Erdős"
+      lean: "TriangleGame.triangle_game_threshold"
+      module: "SolutionGame"
+      status: "proved"
+      note: >-
+        MakerWins n q says that Maker, who moves first and claims one edge per turn, can force a triangle against q edges per
+        turn. qStar n is the least q for which this fails.
+
+acknowledgements: >-
+  Mathlib; the authors of formal-conjectures for the encoding of biased games; lake comparator with the kernels NanoDa and
+  con-ron; the formal proofs at github.com/YeiSimon/erdos-778-variants, whose set-up for the independent check was a model for
+  the one here.

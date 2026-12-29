@@ -1,9 +1,13 @@
-import TriangleGame.Board.LastBase
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TriangleGame.Board.LastBase
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Common part of the proof of Lemma 6 (`l:last`): numbers, and counting of claims at one vertex
 -/
+
+@[expose] public section
 
 open Finset Filter
 

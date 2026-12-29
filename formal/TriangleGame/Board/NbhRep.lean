@@ -1,8 +1,12 @@
-import TriangleGame.Board.NbhTools
+module
+
+public import TriangleGame.Board.NbhTools
 
 /-!
 # The tests for Maker's neighbourhoods (Lemma `l:rep` of `part2/finite.tex`)
 -/
+
+@[expose] public section
 
 open Finset
 

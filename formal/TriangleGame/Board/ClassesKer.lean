@@ -1,5 +1,7 @@
-import TriangleGame.Board.FK
-import TriangleGame.Board.ClassesUse
+module
+
+public import TriangleGame.Board.FK
+public import TriangleGame.Board.ClassesUse
 
 /-!
 # The kernels `D^{ij}`, `D^{≤i}`, `H^i` and the times `τ` at two times `s0 ≤ T`
@@ -7,6 +9,8 @@ import TriangleGame.Board.ClassesUse
 Bounds for the kernels, and the change between `s0` and `T`: it happens only at the pairs that are closed in the turns
 `s0, …, T - 1`.
 -/
+
+@[expose] public section
 
 open Finset
 

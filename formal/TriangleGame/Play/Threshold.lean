@@ -1,10 +1,14 @@
-import TriangleGame.Play.Final
-import TriangleGame.Row.Main
-import TriangleGame.Board.End
+module
+
+public import TriangleGame.Play.Final
+public import TriangleGame.Row.Main
+public import TriangleGame.Board.End
 
 /-!
 # The result: `q*(n) = (√2 + o(1)) √n`
 -/
+
+@[expose] public section
 
 namespace TriangleGame
 

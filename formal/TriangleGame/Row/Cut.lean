@@ -1,6 +1,8 @@
-import TriangleGame.Row.Tools
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import TriangleGame.Row.Tools
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # Cutting the density of a partner (for Lemma `A:pay`)
@@ -10,6 +12,8 @@ into a set. Here we use the function `cut φ E = c · min (E, 4 / M)` with a fac
 it depends measurably on `E`, and it works for functions `φ` with values in `[0, 1]`, not only for sets.
 It satisfies `⟨cut, φ⟩ = 2/3 ⟨E, φ⟩` and `⟨φ cut²⟩ ≤ 8/3`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

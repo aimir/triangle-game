@@ -1,18 +1,22 @@
-import TriangleGame.GroupModel.Quad
-import TriangleGame.GroupModel.Cert.Part0
-import TriangleGame.GroupModel.Cert.Part1
-import TriangleGame.GroupModel.Cert.Part2
-import TriangleGame.GroupModel.Cert.Part3
-import TriangleGame.GroupModel.Cert.Part4
-import TriangleGame.GroupModel.Cert.Part5
-import TriangleGame.GroupModel.Cert.Part6
-import TriangleGame.GroupModel.Cert.Part7
-import TriangleGame.GroupModel.Cert.Part8
-import TriangleGame.GroupModel.Cert.Part9
-import TriangleGame.GroupModel.Cert.Part10
-import TriangleGame.GroupModel.Cert.Part11
+module
+
+public import TriangleGame.GroupModel.Quad
+public import TriangleGame.GroupModel.Cert.Part0
+public import TriangleGame.GroupModel.Cert.Part1
+public import TriangleGame.GroupModel.Cert.Part2
+public import TriangleGame.GroupModel.Cert.Part3
+public import TriangleGame.GroupModel.Cert.Part4
+public import TriangleGame.GroupModel.Cert.Part5
+public import TriangleGame.GroupModel.Cert.Part6
+public import TriangleGame.GroupModel.Cert.Part7
+public import TriangleGame.GroupModel.Cert.Part8
+public import TriangleGame.GroupModel.Cert.Part9
+public import TriangleGame.GroupModel.Cert.Part10
+public import TriangleGame.GroupModel.Cert.Part11
 
 /-! The squares of the certificate cover everything. Written by `gen/emit.py`. -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel.Cert
 

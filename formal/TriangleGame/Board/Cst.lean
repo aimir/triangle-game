@@ -1,11 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # The constants of Part II
 -/
+
+@[expose] public section
 
 namespace TriangleGame
 

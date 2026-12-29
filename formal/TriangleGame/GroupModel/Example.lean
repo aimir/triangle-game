@@ -1,7 +1,9 @@
-import TriangleGame.GroupModel.Defs
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.Linarith
+module
+
+public import TriangleGame.GroupModel.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Tactic.Linarith
 
 /-!
 # A play that can be written down
@@ -10,6 +12,8 @@ A test of the definitions: with a single group, Maker can only play the pair `(a
 `S = 2 t H` and the two kinds of claims add up to `H' = -β`, so `H = 1 - β t`. This play goes on until
 everything is closed at the time `1 / β`. The file is not used in the proof of the theorem.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

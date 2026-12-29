@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.Axis
+module
+
+public import TriangleGame.GroupModel.Axis
 
 /-!
 # Near the axes: the numbers
@@ -6,6 +8,8 @@ import TriangleGame.GroupModel.Axis
 The explicit lower bound `axF` for `(1 - S) / e` with free multipliers, and the choice of the
 multipliers on six boxes.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

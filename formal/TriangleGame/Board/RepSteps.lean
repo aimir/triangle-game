@@ -1,6 +1,8 @@
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # Step functions with finitely many blocks
@@ -8,6 +10,8 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 `n` blocks with the lengths `ℓ 0, …, ℓ (n - 1)` are put next to each other, starting at the level `0`. `idx t` is
 the number of the block that contains the level `t`; it is `n` for the levels after the last block.
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory
 

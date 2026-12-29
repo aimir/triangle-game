@@ -1,8 +1,12 @@
-import TriangleGame.Board.RepRows
+module
+
+public import TriangleGame.Board.RepRows
 
 /-!
 # From approximate rows to rows
 -/
+
+@[expose] public section
 
 open Finset
 

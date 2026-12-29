@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.Sound5
+module
+
+public import TriangleGame.GroupModel.Sound5
 
 /-!
 # Near the axes
@@ -11,6 +13,8 @@ root is written with a free multiplier (`2xy ≤ μ x² + y²/μ`), and `1 - exp
 its tangents. For fixed multipliers the bound is concave in each variable, so its minimum over a box
 is at a corner. Six boxes are enough.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

@@ -1,4 +1,6 @@
-import TriangleGame.Board.SysForRows
+module
+
+public import TriangleGame.Board.SysForRows
 
 /-!
 # (S5), and the numbers `Z` in terms of the table
@@ -7,6 +9,8 @@ The errors of (S3) and (S4) are added up. `g` is the quality of the classes at t
 `ξ`, `ν^{1/4}`, `ε` and `1/n`. The result is `A₁/R + A₂ g + A₃ θ`, where `A₂` depends on the number `N` of the cells and
 `A₃` on `N` and the number `M` of the classes.
 -/
+
+@[expose] public section
 
 open Finset
 

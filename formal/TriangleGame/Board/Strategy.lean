@@ -1,9 +1,13 @@
-import TriangleGame.Board.StratRules
-import TriangleGame.Board.TestFam50
+module
+
+public import TriangleGame.Board.StratRules
+public import TriangleGame.Board.TestFam50
 
 /-!
 # Breaker's strategy exists
 -/
+
+@[expose] public section
 
 open Finset
 

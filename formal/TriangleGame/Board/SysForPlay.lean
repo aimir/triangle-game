@@ -1,4 +1,6 @@
-import TriangleGame.Board.Flags
+module
+
+public import TriangleGame.Board.Flags
 
 /-!
 # Clocks and kernels of a play, for the averages over the classes
@@ -6,6 +8,8 @@ import TriangleGame.Board.Flags
 Elementary facts about a play with `Basic K P T`: every pair is closed at most once, the clocks grow, few pairs at a
 vertex are closed in one cell (strip bound), and the kernels `D` are sums over sets of turns.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,21 +1,25 @@
-import TriangleGame.Board.EndLarge
-import TriangleGame.Board.EndCst
-import TriangleGame.Board.SysFor
-import TriangleGame.Board.Repair
-import TriangleGame.Board.Strategy
-import TriangleGame.Board.Fast
-import TriangleGame.Board.Sup
-import TriangleGame.Board.Last
-import TriangleGame.Board.Classes
-import TriangleGame.Board.Pair
-import TriangleGame.Board.Nbh
-import TriangleGame.Board.Loads
-import TriangleGame.Board.Sets
-import TriangleGame.Play.Final
+module
+
+public import TriangleGame.Board.EndLarge
+public import TriangleGame.Board.EndCst
+public import TriangleGame.Board.SysFor
+public import TriangleGame.Board.Repair
+public import TriangleGame.Board.Strategy
+public import TriangleGame.Board.Fast
+public import TriangleGame.Board.Sup
+public import TriangleGame.Board.Last
+public import TriangleGame.Board.Classes
+public import TriangleGame.Board.Pair
+public import TriangleGame.Board.Nbh
+public import TriangleGame.Board.Loads
+public import TriangleGame.Board.Sets
+public import TriangleGame.Play.Final
 
 /-!
 # Conclusion
 -/
+
+@[expose] public section
 
 open Finset
 

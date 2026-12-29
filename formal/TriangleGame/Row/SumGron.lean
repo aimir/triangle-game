@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # Two tools for the sum: bounded measurable functions, and an inequality of Gronwall type
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Filter Topology
 

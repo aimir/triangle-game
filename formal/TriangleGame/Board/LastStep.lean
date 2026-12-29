@@ -1,8 +1,12 @@
-import TriangleGame.Board.LastNum
+module
+
+public import TriangleGame.Board.LastNum
 
 /-!
 # Lemma 6 (`l:last`): the movement of the tests (b), (c) in one turn
 -/
+
+@[expose] public section
 
 open Finset
 

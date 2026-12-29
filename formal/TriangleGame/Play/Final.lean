@@ -1,8 +1,12 @@
-import TriangleGame.Play.Lower
+module
+
+public import TriangleGame.Play.Lower
 
 /-!
 # From the two bounds to the threshold
 -/
+
+@[expose] public section
 
 open Erdos778 Filter Topology
 

@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.Cert.Tree
+module
+
+public import TriangleGame.GroupModel.Cert.Tree
 
 /-!
 # The theorem of Part I
@@ -8,6 +10,8 @@ certificate `Cert.sq_all` gives the same for all other pairs. Here both are comb
 argument shows that the hypothesis (H) holds during the whole play, and a change of the units of
 mass and time reduces every `β > 2` to `β = 2` with total mass `2 / β < 1`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

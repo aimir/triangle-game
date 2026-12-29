@@ -1,5 +1,7 @@
-import TriangleGame.Board.Err
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import TriangleGame.Board.Err
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Tools for tests that are given by a function of ordered pairs of vertices
@@ -7,6 +9,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 A test for unordered pairs is made from a function `g` of ordered pairs by `nbhSym`: the mean of `g x y` and `g y x`.
 The sums of the calibration theorem then become sums over ordered pairs.
 -/
+
+@[expose] public section
 
 open Finset
 

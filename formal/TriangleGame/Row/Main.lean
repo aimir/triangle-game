@@ -1,10 +1,14 @@
-import TriangleGame.Row.Facts
-import TriangleGame.Row.Cert
-import TriangleGame.Row.SumOne
+module
+
+public import TriangleGame.Row.Facts
+public import TriangleGame.Row.Cert
+public import TriangleGame.Row.SumOne
 
 /-!
 # Adding up the four facts, and the theorem on two rows
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

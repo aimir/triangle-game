@@ -1,8 +1,12 @@
-import TriangleGame.Board.SupCells
+module
+
+public import TriangleGame.Board.SupCells
 
 /-!
 # Limits in `n`, and errors that do not depend on the times
 -/
+
+@[expose] public section
 
 open Finset
 

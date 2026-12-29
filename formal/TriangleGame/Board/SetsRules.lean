@@ -1,11 +1,15 @@
-import TriangleGame.Board.PosBasic
-import TriangleGame.Board.ErrLim
+module
+
+public import TriangleGame.Board.PosBasic
+public import TriangleGame.Board.ErrLim
 
 /-!
 # Consequences of the rules that need no tests
 
 The inequality (`B:hyp`), the number of the free claims, and the bounds for the number of the turns (Lemma 10(a)).
 -/
+
+@[expose] public section
 
 open Finset
 

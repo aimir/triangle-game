@@ -1,5 +1,7 @@
-import TriangleGame.Row.CertCheck
-import TriangleGame.GroupModel.Sound1
+module
+
+public import TriangleGame.Row.CertCheck
+public import TriangleGame.GroupModel.Sound1
 
 /-!
 # Soundness of the checker for `KindBound`
@@ -7,6 +9,8 @@ import TriangleGame.GroupModel.Sound1
 Each function of `CertCheck.lean` gets a lemma that says which real number it bounds. `kindBound_of_lineOk` is the
 result.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.Row.Cert
 

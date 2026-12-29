@@ -1,11 +1,15 @@
-import TriangleGame.Board.Err
-import TriangleGame.Board.SetsRules
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import TriangleGame.Board.Err
+public import TriangleGame.Board.SetsRules
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # Lemma 10 of the text, and the levels
 -/
+
+@[expose] public section
 
 open Finset Filter
 

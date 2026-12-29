@@ -13,23 +13,23 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # The statement that is checked: the threshold of the triangle game
 
-This file contains all that a reader has to trust about the meaning of the result: the definition of the game and the
-statement of the theorem, without the proof (`sorry`). It imports only Mathlib and nothing from the library
-`TriangleGame`. `SolutionGame.lean` contains the same statement with the proof, and
-`scripts/verify-comparator.sh comparator-game.json` compares the two and lets several independent kernels check the proof.
-
-The definitions in the namespace `Erdos778` are copied verbatim from `FormalConjectures/ErdosProblems/778.lean` in
-`google-deepmind/formal-conjectures` (commit `eaef1164e46409d504791834b49da8428f8b0db0`). They are the encoding of
-biased games that is used there for Erdős Problem 778.
+All that a reader has to trust: the definition of the game and the theorem, without its proof (`sorry`). `SolutionGame.lean` has the
+same statement with the proof, and `scripts/verify-comparator.sh comparator-game.json` compares the two.
+The namespace `Erdos778` is copied verbatim from `FormalConjectures/ErdosProblems/778.lean` in
+`google-deepmind/formal-conjectures` (commit `eaef1164e46409d504791834b49da8428f8b0db0`).
 -/
+
+@[expose] public section
 
 namespace Erdos778
 

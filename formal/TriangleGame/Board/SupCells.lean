@@ -1,4 +1,6 @@
-import TriangleGame.Board.Flags
+module
+
+public import TriangleGame.Board.Flags
 
 /-!
 # Clocks and cells
@@ -7,6 +9,8 @@ The facts about the clocks `c_x(t)`, the cells and the kernels `D̃`, `D^{≤i}`
 clocks grow, few pairs at `x` are closed while the clock of `x` is in one cell (the strip bound), a pair is claimed at
 most once, and the kernels at the time `T` describe the position at a time `t ≤ T`.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,9 +1,13 @@
-import TriangleGame.Board.Flags
-import TriangleGame.Board.Err
+module
+
+public import TriangleGame.Board.Flags
+public import TriangleGame.Board.Err
 
 /-!
 # Common part of the proof of Lemma 6 (`l:last`): tests of one row, and what depends only on the past
 -/
+
+@[expose] public section
 
 open Finset
 

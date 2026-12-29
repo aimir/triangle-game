@@ -1,4 +1,6 @@
-import TriangleGame.Board.SysForReq
+module
+
+public import TriangleGame.Board.SysForReq
 
 /-!
 # The two kinds of rows
@@ -6,6 +8,8 @@ import TriangleGame.Board.SysForReq
 For a class the balances come from Lemma 14 of the text and Proposition `p:pair`, for the vertex `x₀` from the flags
 at the checkpoint `s0` and from Lemma `l:last`.
 -/
+
+@[expose] public section
 
 open Finset
 

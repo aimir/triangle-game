@@ -1,7 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Turns, plays, tests
@@ -11,6 +13,8 @@ he makes before the services at the end of the turn (steps (1)-(5) of the strate
 sequence of turns; after the end of the game its values have no meaning. `opn B P t` is the set of the pairs
 of the board `B` that are open at the start of turn `t`.
 -/
+
+@[expose] public section
 
 open Finset
 

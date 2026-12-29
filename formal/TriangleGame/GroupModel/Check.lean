@@ -1,5 +1,7 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Cast.Order.Basic
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Cast.Order.Basic
 
 /-!
 # The certificate checker
@@ -10,6 +12,8 @@ functions `Nat.add`, `Nat.mul`, ... that the kernel evaluates with its fast arit
 recursors, so that `decide +kernel` works. Nothing is claimed here; the meaning of the program is proved
 in `Sound.lean`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel.Chk
 

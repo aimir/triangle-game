@@ -1,9 +1,13 @@
-import TriangleGame.Row.SumSide
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import TriangleGame.Row.SumSide
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The bound for one half of the threats (Appendix `A:dual`, Steps 1-3)
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

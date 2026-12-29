@@ -1,9 +1,13 @@
-import TriangleGame.Board.NbhRep
-import TriangleGame.Board.Bulk
+module
+
+public import TriangleGame.Board.NbhRep
+public import TriangleGame.Board.Bulk
 
 /-!
 # Lemma 13 (with weights) and Lemma 14 of the text
 -/
+
+@[expose] public section
 
 namespace TriangleGame
 

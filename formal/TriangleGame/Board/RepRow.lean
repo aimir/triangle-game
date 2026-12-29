@@ -1,5 +1,7 @@
-import TriangleGame.Board.RepDef
-import TriangleGame.Board.RepSteps
+module
+
+public import TriangleGame.Board.RepDef
+public import TriangleGame.Board.RepSteps
 
 /-!
 # From approximate rows to rows: the row of a good vertex
@@ -7,6 +9,8 @@ import TriangleGame.Board.RepSteps
 For a good row `a` of the table, a last cell `i₀` and a last state `f` this file builds the row with the blocks
 `(K; i, j)`, `i ≤ i₀`, and proves (R1) and (R2) for it.
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory TriangleGame.Steps
 

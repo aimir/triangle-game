@@ -1,10 +1,14 @@
-import TriangleGame.Row.Cut
-import TriangleGame.Row.Corner
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import TriangleGame.Row.Cut
+public import TriangleGame.Row.Corner
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # Four facts about a row (Section 3 of the text)
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

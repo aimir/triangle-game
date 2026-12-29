@@ -1,6 +1,10 @@
-import TriangleGame.GroupModel.Leaf
+module
+
+public import TriangleGame.GroupModel.Leaf
 
 /-! Part of the certificate, written by `gen/emit.py`. The kernel of Lean checks the numbers. -/
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

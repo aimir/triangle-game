@@ -1,10 +1,14 @@
-import TriangleGame.Board.Flags
+module
+
+public import TriangleGame.Board.Flags
 
 /-!
 # The use of the cut norm (the parts (a) and (b) of Lemma `l:avg` of `part2/finite.tex`)
 
 General consequences of `CutLe γ W W'`. The kernels are functions on `Fin n × Fin n`; `n` may be `0`.
 -/
+
+@[expose] public section
 
 open Finset
 

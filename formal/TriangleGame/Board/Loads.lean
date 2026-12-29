@@ -1,10 +1,14 @@
-import TriangleGame.Board.Core
-import TriangleGame.Board.LoadsBack
-import TriangleGame.Board.LoadsSix
+module
+
+public import TriangleGame.Board.Core
+public import TriangleGame.Board.LoadsBack
+public import TriangleGame.Board.LoadsSix
 
 /-!
 # Lemma 11 of the text: loads
 -/
+
+@[expose] public section
 
 open Finset
 

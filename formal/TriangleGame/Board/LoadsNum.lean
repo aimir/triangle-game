@@ -1,11 +1,15 @@
-import TriangleGame.Board.Cst
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TriangleGame.Board.Cst
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Loads: the numbers
 
 The inequalities between `ln n`, `ℓ` and `q` that are used in the proof of Lemma 11 (`B:load`) of the text.
 -/
+
+@[expose] public section
 
 open Filter
 

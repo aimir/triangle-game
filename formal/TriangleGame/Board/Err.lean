@@ -1,12 +1,16 @@
-import TriangleGame.Board.Core
-import TriangleGame.Board.PosBasic
-import TriangleGame.Board.ErrLim
+module
+
+public import TriangleGame.Board.Core
+public import TriangleGame.Board.PosBasic
+public import TriangleGame.Board.ErrLim
 
 /-!
 # The error of the calibration theorem for bulk tests and for row tests
 
 This is the paragraph "Use" after the calibration theorem of the text.
 -/
+
+@[expose] public section
 
 open Finset
 

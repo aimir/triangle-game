@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # The group model with the pair rule
@@ -12,6 +14,8 @@ While Maker plays the pair `ab`, `D a b` grows at unit speed, every `H k l` gets
 `exp (-β d(D²) k l)` (forced claims), and in addition `H a b` falls at the rate `β (1 - S a b)⁺`
 (free claims, the pair rule).
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

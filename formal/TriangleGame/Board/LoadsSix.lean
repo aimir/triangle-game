@@ -1,5 +1,7 @@
-import TriangleGame.Board.Core
-import TriangleGame.Board.LoadsNum
+module
+
+public import TriangleGame.Board.Core
+public import TriangleGame.Board.LoadsNum
 
 /-!
 # Loads: the cost of step (6)
@@ -7,6 +9,8 @@ import TriangleGame.Board.LoadsNum
 The first part of the proof of Lemma 11 (`B:load`) of the text: how many pairs are claimed in step (6) of one turn if
 the loads are small.
 -/
+
+@[expose] public section
 
 open Finset
 

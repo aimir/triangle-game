@@ -1,6 +1,8 @@
-import TriangleGame.Play.Breaker
-import TriangleGame.Board.CalibUse
-import TriangleGame.Board.Cst
+module
+
+public import TriangleGame.Play.Breaker
+public import TriangleGame.Board.CalibUse
+public import TriangleGame.Board.Cst
 
 /-!
 # The position on the board during a play
@@ -8,6 +10,8 @@ import TriangleGame.Board.Cst
 Everything here is a function of the play `P` and the time `t`; it depends only on the turns before `t` (unless the
 docstring says something else). The vertices are the elements of `Fin n`, the pairs those of `Sym2 (Fin n)`.
 -/
+
+@[expose] public section
 
 open Finset
 

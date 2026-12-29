@@ -1,10 +1,14 @@
-import TriangleGame.Board.Flags
+module
+
+public import TriangleGame.Board.Flags
 
 /-!
 # The position at time `t` depends only on the turns before `t`
 
 Two courses that agree in the turns before `t` have the same open pairs, loads, classes and flags at time `t`.
 -/
+
+@[expose] public section
 
 open Finset
 

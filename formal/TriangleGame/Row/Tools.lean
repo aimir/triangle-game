@@ -1,6 +1,9 @@
-import TriangleGame.Row.Defs
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import TriangleGame.Row.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Tools for rows
@@ -8,6 +11,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 Measurable, locally bounded functions of the level, the exchange of the mean over `Ω` with the integral over the
 levels, and the elementary properties of the functions `D`, `A`, `C`, `ρ` of a row.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

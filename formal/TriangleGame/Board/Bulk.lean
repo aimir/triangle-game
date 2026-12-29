@@ -1,8 +1,12 @@
-import TriangleGame.Board.BulkTests
+module
+
+public import TriangleGame.Board.BulkTests
 
 /-!
 # The bulk statements for the free claims and for the threats (Lemma `B:bulk` of the text)
 -/
+
+@[expose] public section
 
 open Finset
 

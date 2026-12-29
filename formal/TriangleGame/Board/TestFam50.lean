@@ -1,4 +1,6 @@
-import TriangleGame.Board.Core
+module
+
+public import TriangleGame.Board.Core
 
 /-!
 # The union of families of tests
@@ -6,6 +8,8 @@ import TriangleGame.Board.Core
 The parts have weights with the sum at most `1`. A union of up to fifty parts has the sum at most `50`, and with the
 factor `1/100` (and both signs of every test) this is what the calibration theorem allows.
 -/
+
+@[expose] public section
 
 open Finset
 

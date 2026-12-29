@@ -1,8 +1,12 @@
-import TriangleGame.Board.SysFor
+module
+
+public import TriangleGame.Board.SysFor
 
 /-!
 # The predicates for large sets are monotone in the errors, and the last step of the conclusion
 -/
+
+@[expose] public section
 
 open Finset
 

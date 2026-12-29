@@ -1,4 +1,6 @@
-import TriangleGame.Row.Defs
+module
+
+public import TriangleGame.Row.Defs
 
 /-!
 # Approximate rows: the finite table of averages
@@ -7,6 +9,8 @@ This is Definition 8 (`d:sys`) and Proposition 10 (`p:rep`) of `part2/finite.tex
 finite type `κ`; the index `none` stands for the critical vertex `*`, and `some A` for the class `A`. The cells of
 the clocks are the numbers `1, …, N`.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,9 +1,13 @@
-import TriangleGame.Board.FastFull
-import TriangleGame.Board.FastFlag
+module
+
+public import TriangleGame.Board.FastFull
+public import TriangleGame.Board.FastFlag
 
 /-!
 # Fast partners, and flagged vertices are killed
 -/
+
+@[expose] public section
 
 open Finset
 

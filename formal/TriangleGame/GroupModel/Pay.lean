@@ -1,9 +1,13 @@
-import TriangleGame.GroupModel.Rows
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import TriangleGame.GroupModel.Rows
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # The "pay" inequality and the coupling of two rows
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

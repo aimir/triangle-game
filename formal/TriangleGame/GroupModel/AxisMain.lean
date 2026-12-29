@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.AxisNum
+module
+
+public import TriangleGame.GroupModel.AxisNum
 
 /-!
 # Near the axes: the lemma
@@ -6,6 +8,8 @@ import TriangleGame.GroupModel.AxisNum
 `Core.axis_sum` adds up the estimates for the single vertices, `Core.axis_F` puts in the bound for
 `⟨D_b, H_a⟩`, and `Core.axis` is Lemma "axis" of the paper.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

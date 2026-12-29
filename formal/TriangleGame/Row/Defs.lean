@@ -1,5 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Rows (Part I of the shorter proof)
@@ -10,6 +12,8 @@ densities `D` and `H` of the partner at this moment. The last state of a row `r`
 
 `h` is a parameter. The text uses `h x = x (1 - x) / 2`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

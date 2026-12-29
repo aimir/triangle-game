@@ -1,5 +1,7 @@
-import TriangleGame.Board.SysForHits
-import TriangleGame.Board.SysForExp
+module
+
+public import TriangleGame.Board.SysForHits
+public import TriangleGame.Board.SysForExp
 
 /-!
 # (S3) and (S4) for the table of the averages, with explicit errors
@@ -8,6 +10,8 @@ The proofs are the same for the row of a class and for the row of the vertex `x�
 hypotheses `RowIn`: the number `m` that the balance of the free claims contains, the density `F` that the balance of
 the hits contains, and the errors `E₀`, `E₁`, `E₄` of the balances.
 -/
+
+@[expose] public section
 
 open Finset
 

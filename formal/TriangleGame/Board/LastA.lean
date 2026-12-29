@@ -1,8 +1,12 @@
-import TriangleGame.Board.LastNum
+module
+
+public import TriangleGame.Board.LastNum
 
 /-!
 # Lemma 6(a) (`l:last`): the new Maker neighbours of `x`
 -/
+
+@[expose] public section
 
 open Finset
 

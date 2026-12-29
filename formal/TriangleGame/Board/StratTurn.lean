@@ -1,4 +1,6 @@
-import TriangleGame.Board.StratCongr
+module
+
+public import TriangleGame.Board.StratCongr
 
 /-!
 # Breaker's answer to one play of Maker
@@ -7,6 +9,8 @@ import TriangleGame.Board.StratCongr
 In the steps (3)-(5) Breaker chooses among all pairs that were open after Maker's play, so a pair may be chosen in
 several steps; this only makes the number of claims smaller.
 -/
+
+@[expose] public section
 
 open Finset
 

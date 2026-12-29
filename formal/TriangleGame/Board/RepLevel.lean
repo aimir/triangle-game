@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import TriangleGame.Board.RepValid
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import TriangleGame.Board.RepValid
 
 /-!
 # From approximate rows to rows: the bound `x ≤ 1 - ζ` for the level, and (R1)-(R3)
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory TriangleGame.Steps
 

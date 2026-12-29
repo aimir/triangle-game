@@ -1,10 +1,14 @@
-import TriangleGame.Board.Cst
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import TriangleGame.Board.Cst
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # The size of `q`, `j` and of the error terms for large `n`
 -/
+
+@[expose] public section
 
 open Filter
 

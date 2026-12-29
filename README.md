@@ -7,7 +7,8 @@ Full proof: `paper/sqrt2.pdf` (28 pages, one step by computer: `paper/check/`). 
 
 **The theorem is also proved in Lean**, see `formal/README.md`.
 
-**Who did this, and parallel work.** This proof is the work of Amir Sarid, who directed the AI agents that wrote the proof and the Lean
+**Who did this, and parallel work.** This proof is the work of Amir Sarid
+([ORCID 0000-0002-8352-1500](https://orcid.org/0000-0002-8352-1500)), who directed the AI agents that wrote the proof and the Lean
 code. At the same time and independently, Peter Graham proved the same theorem, also with AI models and also checked in Lean. Graham's
 proof was published first, on 29 December 2026: *Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n*,
 [doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000). `TIMELINE.md` says when the proofs in this repository were finished
@@ -15,6 +16,9 @@ and how to check that. Graham's paper also cites a preprint by S. Nesan of 27 De
 
 **How far to trust this.** The proof was written by AI agents and refereed several times by AI agents that had not written it (see item 39; items 35 to 37 are about the older proof).
 **No person has checked the present text yet.** Before it is announced anywhere, an expert should read it.
+
+**License.** Everything here is under the Apache License 2.0, see `LICENSE`. The definitions of the game in the Lean files are copied from
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures), which has the same license.
 
 The rest of this file is a log in the order of the work. Older items call √2 open; item 39 is the current state.
 

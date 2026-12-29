@@ -1,8 +1,12 @@
-import TriangleGame.GroupModel.Sound4
+module
+
+public import TriangleGame.GroupModel.Sound4
 
 /-!
 # Soundness of the checker, fifth part: the constants `ν`, `κ` and the bound for one pair
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel.Chk
 

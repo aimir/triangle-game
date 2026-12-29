@@ -38,8 +38,8 @@ for i in sorted(text, key=lambda i: -len(text[i])):
     parts[k].append(i)
     size[k] += len(text[i])
 for k, p in enumerate(parts):
-    o = 'import TriangleGame.GroupModel.Leaf\n\n'
-    o += '/-! Part of the certificate, written by `gen/emit.py`. The kernel of Lean checks the numbers. -/\n\n'
+    o = 'module\n\npublic import TriangleGame.GroupModel.Leaf\n\n'
+    o += '/-! Part of the certificate, written by `gen/emit.py`. The kernel of Lean checks the numbers. -/\n\n@[expose] public section\n\n'
     o += 'set_option maxRecDepth 100000\nset_option maxHeartbeats 0\nset_option linter.style.longLine false\n\n'
     o += 'namespace TriangleGame.GroupModel.Cert\n\nopen Chk Chk.Tr\n\n'
     o += ''.join(text[i] for i in sorted(p)) + 'end TriangleGame.GroupModel.Cert\n'
@@ -63,8 +63,8 @@ def term(t, ind):
     return p + '(Sq.split (a := %d) (b := %d) (w := %d)\n%s)' % (
         a, b, w // 2, '\n'.join(term(x, ind + 1) for x in c))
 
-o = 'import TriangleGame.GroupModel.Quad\n' + ''.join('import %s.Part%d\n' % (MOD, k) for k in range(PARTS))
-o += '\n/-! The squares of the certificate cover everything. Written by `gen/emit.py`. -/\n\n'
+o = 'module\n\npublic import TriangleGame.GroupModel.Quad\n' + ''.join('public import %s.Part%d\n' % (MOD, k) for k in range(PARTS))
+o += '\n/-! The squares of the certificate cover everything. Written by `gen/emit.py`. -/\n\n@[expose] public section\n\n'
 o += 'namespace TriangleGame.GroupModel.Cert\n\ntheorem sq_all : Sq 0 0 512 :=\n'
 o += term(tree, 1) + '\n\nend TriangleGame.GroupModel.Cert\n'
 open(os.path.join(out, 'Tree.lean'), 'w').write(o)

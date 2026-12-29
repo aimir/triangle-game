@@ -1,9 +1,13 @@
-import TriangleGame.GroupModel.Sound3
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import TriangleGame.GroupModel.Sound3
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # Soundness of the checker, fourth part: class borders, cells and subdivisions
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel.Chk
 

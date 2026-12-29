@@ -1,11 +1,15 @@
-import TriangleGame.Row.Defs
-import Mathlib.Tactic.Linarith
+module
+
+public import TriangleGame.Row.Defs
+public import Mathlib.Tactic.Linarith
 
 /-!
 # The numbers in Lemma `A:cor`
 
 `w = 1 - x`, `P = ⟨p, f'⟩`, `Q = ⟨p', f⟩`, `Δ` is the waste of the row `a`, and `Z` bounds the forced claims.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.Row
 

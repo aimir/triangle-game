@@ -1,8 +1,12 @@
-import TriangleGame.Board.PairTurn
+module
+
+public import TriangleGame.Board.PairTurn
 
 /-!
 # Proposition 2 (`p:pair`) of `part2/finite.tex`: the test and its movement
 -/
+
+@[expose] public section
 
 open Finset
 

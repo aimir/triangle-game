@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.Leaf
+module
+
+public import TriangleGame.GroupModel.Leaf
 
 /-!
 # The subdivision of the square of the levels
@@ -6,6 +8,8 @@ import TriangleGame.GroupModel.Leaf
 `Sq a b w` for a large square follows from the four parts (`Sq.split`). Some squares need no
 certificate, because there the bound is easy.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

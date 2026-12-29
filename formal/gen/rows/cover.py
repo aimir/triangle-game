@@ -49,13 +49,17 @@ t = tree(F(0), F(0), F(1), 0)
 print('leaves %d, inner nodes %d' % tuple(count))
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '../../TriangleGame/Row')
 with open(os.path.join(out, 'CertCover.lean'), 'w') as f:
-    f.write('''import TriangleGame.Row.CertCoverCheck
+    f.write('''module
+
+public import TriangleGame.Row.CertCoverCheck
 
 /-!
 # The bounds cover all pairs of levels
 
 Part (b) of Proposition `A:cert`. The subdivision is written by `gen/rows/cover.py`; the kernel of Lean checks it.
 -/
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 set_option linter.style.longLine false

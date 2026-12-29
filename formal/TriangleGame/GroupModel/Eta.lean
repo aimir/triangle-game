@@ -1,11 +1,15 @@
-import TriangleGame.GroupModel.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import TriangleGame.GroupModel.Defs
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # The function `η` and the density bound `ν`
 
 `Nfun r x = ∫_0^x (1 - η (min s (1-s)) / r)⁺ ds`. Its value at `x = 1` is the constant `ν` of the paper.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

@@ -1,4 +1,6 @@
-import TriangleGame.Board.System
+module
+
+public import TriangleGame.Board.System
 
 /-!
 # From approximate rows to rows: the changed table and its estimates
@@ -7,6 +9,8 @@ The space is `Option κ`. The point `some K` has the weight `(2 / b) m K`, the p
 the weight `1 - 2 / b`. The states of the rows are `DD` and `HH`, or `GG` where (R3) or (R4) asks for less.
 The numbers `ν`, `θ` are `μ₂`, `μ₃` of the text, so `μ = ν ^ 4`, and `q` is the `κ` of the text: `β = (1 + q) b`.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,5 +1,7 @@
-import TriangleGame.Board.Play
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import TriangleGame.Board.Play
+public import Mathlib.NumberTheory.Harmonic.Bounds
 
 /-!
 # Loads: the argument backwards in time
@@ -8,6 +10,8 @@ The main step in the proof of Lemma 11 (`B:load`) of the text, for plain numbers
 turn `s - 1` (without the pairs of step (6)), `b s` the loads at the start of step (6) of turn `s`, and `B s` are the
 vertices served in turn `s`.
 -/
+
+@[expose] public section
 
 open Finset
 

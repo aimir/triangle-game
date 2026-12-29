@@ -1,8 +1,12 @@
-import TriangleGame.Board.SysForErr
+module
+
+public import TriangleGame.Board.SysForErr
 
 /-!
 # The requirements (S1) and (S2) for the table of the averages
 -/
+
+@[expose] public section
 
 open Finset
 

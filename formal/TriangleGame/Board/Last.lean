@@ -1,13 +1,17 @@
-import TriangleGame.Board.LastA
-import TriangleGame.Board.LastB
-import TriangleGame.Board.LastC
-import TriangleGame.Board.LastD
+module
+
+public import TriangleGame.Board.LastA
+public import TriangleGame.Board.LastB
+public import TriangleGame.Board.LastC
+public import TriangleGame.Board.LastD
 
 /-!
 # The last two windows of one row
 
 Here the tests of the parts (a)-(d) are put into one family. The parts are proved in `LastA`, `LastB`, `LastC`, `LastD`.
 -/
+
+@[expose] public section
 
 open Finset Filter
 

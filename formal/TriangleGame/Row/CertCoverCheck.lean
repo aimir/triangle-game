@@ -1,4 +1,6 @@
-import TriangleGame.Row.Kind
+module
+
+public import TriangleGame.Row.Kind
 
 /-!
 # The conditions on the multipliers, and the checker for `cover`
@@ -6,6 +8,8 @@ import TriangleGame.Row.Kind
 Two small programs with rational numbers and their soundness: the conditions (`A:cond`), and the subdivision of the
 square of the levels `(x, y)` in part (b) of Proposition `A:cert`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.Row
 

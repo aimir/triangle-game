@@ -1,5 +1,7 @@
-import TriangleGame.Row.Kind
-import TriangleGame.GroupModel.Check
+module
+
+public import TriangleGame.Row.Kind
+public import TriangleGame.GroupModel.Check
 
 /-!
 # The checker for `KindBound`
@@ -9,6 +11,8 @@ A program with rational numbers that the Lean kernel can run. A certificate is a
 of the same form; the first one depends on `(q, f)` only, the second one on `(p, g)` only. Nothing is claimed here,
 the meaning of the program is proved in `CertSound.lean`. An interval `[a, ∞)` is written with `none`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.Row.Cert
 

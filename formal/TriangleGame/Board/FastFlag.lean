@@ -1,8 +1,12 @@
-import TriangleGame.Board.FastAux
+module
+
+public import TriangleGame.Board.FastAux
 
 /-!
 # Few vertices are flagged, and their pairs are closed within a window
 -/
+
+@[expose] public section
 
 open Finset
 

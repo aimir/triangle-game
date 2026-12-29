@@ -1,8 +1,12 @@
-import TriangleGame.Board.ClassesKer
+module
+
+public import TriangleGame.Board.ClassesKer
 
 /-!
 # Classes of vertices (Section 5 of `part2/finite.tex`)
 -/
+
+@[expose] public section
 
 open Finset
 

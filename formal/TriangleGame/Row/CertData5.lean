@@ -1,7 +1,11 @@
-import TriangleGame.Row.CertCheck
+module
+
+public import TriangleGame.Row.CertCheck
 
 /-! Part of the certificate for `KindBound`: lines 14 to 19 of the table. Written by `gen/rows/emit.py`. The kernel of
 Lean checks the numbers. -/
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 set_option linter.style.longLine false

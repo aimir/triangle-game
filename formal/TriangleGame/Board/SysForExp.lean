@@ -1,8 +1,12 @@
-import TriangleGame.Board.SysForTab
+module
+
+public import TriangleGame.Board.SysForTab
 
 /-!
 # (S4): the share of the open pairs and the common neighbours
 -/
+
+@[expose] public section
 
 open Finset
 

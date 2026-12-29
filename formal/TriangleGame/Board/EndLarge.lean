@@ -1,10 +1,14 @@
-import TriangleGame.Board.EndMono
+module
+
+public import TriangleGame.Board.EndMono
 
 /-!
 # From one pair with a large `Z` to many
 
 This is the paragraph with `t₁` and `x*` in the last section of the text.
 -/
+
+@[expose] public section
 
 open Finset
 

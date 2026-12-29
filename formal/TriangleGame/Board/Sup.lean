@@ -1,8 +1,12 @@
-import TriangleGame.Board.SupLim
+module
+
+public import TriangleGame.Board.SupLim
 
 /-!
 # `S` in terms of the kernels
 -/
+
+@[expose] public section
 
 open Finset
 

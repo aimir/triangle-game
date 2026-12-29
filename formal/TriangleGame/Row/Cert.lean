@@ -1,10 +1,12 @@
-import TriangleGame.Row.CertSound
-import TriangleGame.Row.CertCover
-import TriangleGame.Row.CertData1
-import TriangleGame.Row.CertData2
-import TriangleGame.Row.CertData3
-import TriangleGame.Row.CertData4
-import TriangleGame.Row.CertData5
+module
+
+public import TriangleGame.Row.CertSound
+public import TriangleGame.Row.CertCover
+public import TriangleGame.Row.CertData1
+public import TriangleGame.Row.CertData2
+public import TriangleGame.Row.CertData3
+public import TriangleGame.Row.CertData4
+public import TriangleGame.Row.CertData5
 
 /-!
 # The inequality for one kind
@@ -12,6 +14,8 @@ import TriangleGame.Row.CertData5
 The three theorems on the table of `Kind.lean`: `kindBound_table` (here), `cond_table` (`CertCoverCheck.lean`) and
 `cover` (`CertCover.lean`).
 -/
+
+@[expose] public section
 
 namespace TriangleGame.Row
 

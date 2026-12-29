@@ -1,5 +1,7 @@
-import TriangleGame.GroupModel.AxisMain
-import TriangleGame.GroupModel.Main
+module
+
+public import TriangleGame.GroupModel.AxisMain
+public import TriangleGame.GroupModel.Main
 
 /-!
 # Part I: the pair rule in the group model
@@ -7,6 +9,8 @@ import TriangleGame.GroupModel.Main
 The final theorem. Near the axes it uses `Core.axis`, elsewhere the certificate `Cert.sq_all`; both
 are put together in `Main.lean`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

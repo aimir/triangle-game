@@ -1,8 +1,12 @@
-import TriangleGame.Board.FastAux
+module
+
+public import TriangleGame.Board.FastAux
 
 /-!
 # Fast partners: the proof of Lemma `B:fast`
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,10 +1,14 @@
-import TriangleGame.Game
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import TriangleGame.Game
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # The statement about the game
 -/
+
+@[expose] public section
 
 open Erdos778 Filter Topology
 

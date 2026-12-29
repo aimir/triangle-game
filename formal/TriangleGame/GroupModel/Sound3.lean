@@ -1,8 +1,12 @@
-import TriangleGame.GroupModel.Sound2
+module
+
+public import TriangleGame.GroupModel.Sound2
 
 /-!
 # Soundness of the checker, third part: the corners and the classes
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel.Chk
 

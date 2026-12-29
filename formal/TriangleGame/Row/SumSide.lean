@@ -1,8 +1,12 @@
-import TriangleGame.Row.SumTools
+module
+
+public import TriangleGame.Row.SumTools
 
 /-!
 # The sum for one of the two rows (Appendix `A:dual`, the normalisation and Steps 1-3)
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

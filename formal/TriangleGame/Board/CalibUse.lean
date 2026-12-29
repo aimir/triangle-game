@@ -1,10 +1,14 @@
-import TriangleGame.Board.Calibration
+module
+
+public import TriangleGame.Board.Calibration
 
 /-!
 # Calibration of families without signs, and of several families at once
 
 Corollaries of the calibration theorem in the form in which the tests of the text are used.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,11 +1,15 @@
-import TriangleGame.Board.Flags
-import TriangleGame.Board.System
-import TriangleGame.Board.SysForSum
-import TriangleGame.Board.ErrLim
+module
+
+public import TriangleGame.Board.Flags
+public import TriangleGame.Board.System
+public import TriangleGame.Board.SysForSum
+public import TriangleGame.Board.ErrLim
 
 /-!
 # The averages over the classes form a system (Section 7 of `part2/finite.tex`)
 -/
+
+@[expose] public section
 
 open Finset
 

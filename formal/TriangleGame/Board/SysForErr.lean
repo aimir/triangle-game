@@ -1,4 +1,6 @@
-import TriangleGame.Board.SysForAvg
+module
+
+public import TriangleGame.Board.SysForAvg
 
 /-!
 # Errors in total, and the errors of the averages
@@ -7,6 +9,8 @@ An error is a function `w a x y` of the row and of the pair. `Tot w c` says that
 a single vertex the average over `y` is at most `c`, for the classes the average over all pairs. The errors that come
 from the step to the averages (`dS`, `dL`, `dU`, `dQ`) are small in this sense, by Lemma `l:avg`.
 -/
+
+@[expose] public section
 
 open Finset
 

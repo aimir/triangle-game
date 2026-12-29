@@ -1,4 +1,6 @@
-import TriangleGame.Board.Play
+module
+
+public import TriangleGame.Board.Play
 
 /-!
 # The rules of the strategy that do not depend on windows and flags, and the first consequences
@@ -9,6 +11,8 @@ All statements of Part II are about such plays. The calibration theorem enters t
 a statement that needs tests says which ones, `TestFam`, and assumes that the free claims are calibrated for them,
 `TestFam.Cal`. At the end all these families are put together.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -13,8 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Finite
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Finite
 
 /-!
 # The biased game on the edges of `K_n`
@@ -24,6 +26,8 @@ The definitions `boardEdges`, `FirstWins`, `BiasedFirstWins` and `graphOf` are c
 (commit `eaef1164e46409d504791834b49da8428f8b0db0`), so that the triangle game is an instance of the
 encoding that is already used for Erdős Problem 778.
 -/
+
+@[expose] public section
 
 namespace Erdos778
 

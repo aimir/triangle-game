@@ -1,8 +1,12 @@
-import TriangleGame.Board.LastRep
+module
+
+public import TriangleGame.Board.LastRep
 
 /-!
 # Lemma 6(d) (`l:last`): the weights `W^{fr}` and their movement
 -/
+
+@[expose] public section
 
 open Finset
 

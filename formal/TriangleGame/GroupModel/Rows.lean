@@ -1,5 +1,7 @@
-import TriangleGame.GroupModel.Basic
-import TriangleGame.GroupModel.Eta
+module
+
+public import TriangleGame.GroupModel.Basic
+public import TriangleGame.GroupModel.Eta
 
 /-!
 # One row of the group model
@@ -7,6 +9,8 @@ import TriangleGame.GroupModel.Eta
 The inequalities of the sections "One row" and "What the hypothesis gives" of the paper, as statements
 about functions of the time.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

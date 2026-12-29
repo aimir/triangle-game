@@ -1,11 +1,15 @@
-import TriangleGame.Board.Err
-import TriangleGame.Board.PairRep
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import TriangleGame.Board.Err
+public import TriangleGame.Board.PairRep
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Proposition 2 of `part2/finite.tex`: a pair is closed by its common neighbours
 -/
+
+@[expose] public section
 
 open Finset
 

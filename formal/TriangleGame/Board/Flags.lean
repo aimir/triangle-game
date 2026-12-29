@@ -1,8 +1,12 @@
-import TriangleGame.Board.Core
+module
+
+public import TriangleGame.Board.Core
 
 /-!
 # Classes, flags, and the steps (3)-(5) of the strategy
 -/
+
+@[expose] public section
 
 open Finset
 

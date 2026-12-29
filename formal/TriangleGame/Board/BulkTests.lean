@@ -1,10 +1,14 @@
-import TriangleGame.Board.NbhTools
+module
+
+public import TriangleGame.Board.NbhTools
 
 /-!
 # The tests for the bulk statements (Lemma `B:bulk` of the text)
 
 The three tests, the family, and the bound for their movement.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,8 +1,12 @@
-import TriangleGame.Board.RepLevel
+module
+
+public import TriangleGame.Board.RepLevel
 
 /-!
 # From approximate rows to rows: (R3), (R4) and the inequality of the row theorem
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory
 

@@ -1,4 +1,6 @@
-import TriangleGame.Board.PairTest
+module
+
+public import TriangleGame.Board.PairTest
 
 /-!
 # Proposition 2 (`p:pair`) of `part2/finite.tex`: threats and free claims
@@ -6,6 +8,8 @@ import TriangleGame.Board.PairTest
 For a fixed vertex `x`, Lemma 1 (`l:rep`) replaces the sums `pairA / q` over Maker's neighbourhoods by the sums
 `pairB / n` over the free claims.
 -/
+
+@[expose] public section
 
 open Finset
 

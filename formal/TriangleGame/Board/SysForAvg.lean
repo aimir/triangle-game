@@ -1,6 +1,8 @@
-import TriangleGame.Board.ClassesUse
-import TriangleGame.Board.SysForPlay
-import TriangleGame.Board.System
+module
+
+public import TriangleGame.Board.ClassesUse
+public import TriangleGame.Board.SysForPlay
+public import TriangleGame.Board.System
 
 /-!
 # The table of the averages over the classes
@@ -9,6 +11,8 @@ The classes of a partition `f` are the elements of `Kp f`; the row `none` belong
 `tab` is the table (`avg`) of `part2/finite.tex`; its errors `e`, `e'`, `eh` are arguments. The numbers `S`, `λ`, `U`
 of the table are written as sums over the vertices.
 -/
+
+@[expose] public section
 
 open Finset
 

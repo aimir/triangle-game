@@ -121,9 +121,9 @@ def main():
     print('total', total)
     for i, (l0, l1) in enumerate(FILES, 1):
         with open(os.path.join(out, 'CertData%d.lean' % i), 'w') as f:
-            f.write('import TriangleGame.Row.CertCheck\n\n')
+            f.write('module\n\npublic import TriangleGame.Row.CertCheck\n\n')
             f.write('/-! Part of the certificate for `KindBound`: lines %d to %d of the table. Written by `gen/rows/emit.py`. The kernel of\n' % (l0, l1))
-            f.write('Lean checks the numbers. -/\n\nset_option maxRecDepth 100000\nset_option linter.style.longLine false\n\n')
+            f.write('Lean checks the numbers. -/\n\n@[expose] public section\n\nset_option maxRecDepth 100000\nset_option linter.style.longLine false\n\n')
             f.write('namespace TriangleGame.Row.Cert\n')
             for n in range(l0, l1 + 1):
                 ea, eb, s = text[n]

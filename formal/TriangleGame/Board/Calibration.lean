@@ -1,8 +1,10 @@
-import TriangleGame.Board.Turn
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import TriangleGame.Board.Turn
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 /-!
 # The calibration theorem (Theorem 9 of the text)
@@ -11,6 +13,8 @@ For every class `k` of turns there is a potential `pot = ∑ lam`. Its derivativ
 at the pair `e` is `grad e`. The rule claims the pairs with the smallest `grad`. The invariant of the proof is
 `pot ≤ 1 + q * grad e` for all open pairs `e` (`pot_le`).
 -/
+
+@[expose] public section
 
 open Finset
 

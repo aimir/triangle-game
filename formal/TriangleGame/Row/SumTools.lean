@@ -1,10 +1,14 @@
-import TriangleGame.Row.Facts
-import TriangleGame.Row.Kind
-import TriangleGame.Row.SumGron
+module
+
+public import TriangleGame.Row.Facts
+public import TriangleGame.Row.Kind
+public import TriangleGame.Row.SumGron
 
 /-!
 # Bounded measurable functions on `[0, x]`, and three pointwise inequalities
 -/
+
+@[expose] public section
 
 open MeasureTheory Set
 

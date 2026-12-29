@@ -1,11 +1,15 @@
-import TriangleGame.GroupModel.Check
-import TriangleGame.GroupModel.Dual
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import TriangleGame.GroupModel.Check
+public import TriangleGame.GroupModel.Dual
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # Soundness of the checker, first part: logarithms, areas, and the bound `W`
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel.Chk
 

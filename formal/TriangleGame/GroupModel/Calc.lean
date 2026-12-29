@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Calculus with finitely many exceptional times
@@ -8,6 +10,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 * `exists_acc`: an integrand that is bounded, and continuous outside a finite set, has a continuous
   primitive that starts at `0`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

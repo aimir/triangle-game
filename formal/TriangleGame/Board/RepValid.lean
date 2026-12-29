@@ -1,10 +1,14 @@
-import TriangleGame.Board.RepRow
+module
+
+public import TriangleGame.Board.RepRow
 
 /-!
 # From approximate rows to rows: (R2) and the bound for the level
 
 The proof of (R2) first uses `hb` in place of `h`. It gives `x ≤ 1 - ζ`, and there `hb = h`.
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory TriangleGame.Steps
 

@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.Sound5
+module
+
+public import TriangleGame.GroupModel.Sound5
 
 /-!
 # One square of the certificate
@@ -7,6 +9,8 @@ import TriangleGame.GroupModel.Sound5
 `1/512`) of the levels `(x_i, x_j)`. If the check succeeds, no pair of vertices with levels in this
 square violates the bound of the theorem (`leaf_sound`).
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

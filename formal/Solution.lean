@@ -1,4 +1,6 @@
-import TriangleGame.GroupModel.PairRule
+module
+
+public import TriangleGame.GroupModel.PairRule
 
 /-!
 # The proof for `Challenge.lean`
@@ -6,6 +8,8 @@ import TriangleGame.GroupModel.PairRule
 The theorem has the same name and the same statement as in `Challenge.lean`. The definitions come from
 `TriangleGame/GroupModel/Defs.lean`, and the proof is the theorem `pairRule` of the library.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.GroupModel
 

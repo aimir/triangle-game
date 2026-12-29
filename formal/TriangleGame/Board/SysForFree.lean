@@ -1,8 +1,12 @@
-import TriangleGame.Board.SysForTab
+module
+
+public import TriangleGame.Board.SysForTab
 
 /-!
 # (S3): counting the free claims and the hits, and the lower bound for the free claims
 -/
+
+@[expose] public section
 
 open Finset
 

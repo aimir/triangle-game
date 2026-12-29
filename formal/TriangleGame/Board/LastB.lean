@@ -1,8 +1,12 @@
-import TriangleGame.Board.LastStep
+module
+
+public import TriangleGame.Board.LastStep
 
 /-!
 # Lemma 6(b) (`l:last`): the free claims at `x`
 -/
+
+@[expose] public section
 
 open Finset
 

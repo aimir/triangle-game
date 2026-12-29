@@ -1,4 +1,6 @@
-import TriangleGame.Play.Threshold
+module
+
+public import TriangleGame.Play.Threshold
 
 /-!
 # The proof for `ChallengeGame.lean`
@@ -6,6 +8,8 @@ import TriangleGame.Play.Threshold
 The theorem has the same name and the same statement as in `ChallengeGame.lean`. The definitions come from
 `TriangleGame/Game.lean` and `TriangleGame/Play/Statements.lean`.
 -/
+
+@[expose] public section
 
 namespace TriangleGame
 

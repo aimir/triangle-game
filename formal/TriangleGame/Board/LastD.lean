@@ -1,8 +1,12 @@
-import TriangleGame.Board.LastW
+module
+
+public import TriangleGame.Board.LastW
 
 /-!
 # Lemma 6(d) (`l:last`): the open pairs at `x` with the weights `W`
 -/
+
+@[expose] public section
 
 open Finset
 

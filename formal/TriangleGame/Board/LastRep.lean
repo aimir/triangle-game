@@ -1,11 +1,15 @@
-import TriangleGame.Board.LastStep
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import TriangleGame.Board.LastStep
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Lemma 6 (`l:last`): the threats at `x` with frozen Maker neighbourhoods, with weights
 
 This is the common part of (c) and (d).
 -/
+
+@[expose] public section
 
 open Finset
 

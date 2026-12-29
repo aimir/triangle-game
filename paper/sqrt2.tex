@@ -8,9 +8,9 @@
 \newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}
 \newcommand{\one}{\mathbf 1}\newcommand{\tD}{\tilde D}\newcommand{\cT}{\mathcal T}
 \title{The sharp threshold bias of the Maker--Breaker triangle game}
-\author{written and refereed by AI agents}\date{}
+\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}\\[4pt] \small written and refereed by AI agents under the author's direction}\date{29 December 2026}
 \begin{document}\maketitle\sloppy
-\begin{abstract} In the triangle game on $K_n$ Maker claims one edge per turn and Breaker claims $q$. We prove that Breaker can prevent a triangle if $q\ge(\sqrt2+o(1))\sqrt n$. This matches the lower bound of Chv\'atal and Erd\H os from 1978. The proof is computer-assisted.\end{abstract}
+\begin{abstract} In the triangle game on $K_n$ Maker claims one edge per turn and Breaker claims $q$. We prove that Breaker can prevent a triangle if $q\ge(\sqrt2+o(1))\sqrt n$. This matches the lower bound of Chv\'atal and Erd\H os from 1978. The proof is computer-assisted. Peter Graham proved the same theorem independently and at the same time. The theorem is also proved in Lean.\end{abstract}
 \section{Introduction}
 \subsection{The game and the result}
 Two players, Maker and Breaker, play on the edges of the complete graph $K_n$. In each turn Maker claims one unclaimed edge, and then Breaker claims up to $q$ unclaimed edges. Claims that are not used cannot be saved for later. Maker wins if he owns all three edges of a triangle. Let $q^*(n)$ be the smallest $q$ for which Breaker can prevent this.
@@ -20,6 +20,9 @@ Chv\'atal and Erd\H os \cite{CE} introduced this game in 1978 and proved $\sqrt{
 \begin{theorem}\label{T}$q^*(n)=(\sqrt2+o(1))\sqrt n$.\end{theorem}
 
 The lower bound is the one of \cite{CE}. What is proved here is the upper bound: for every $\eps>0$ and all large $n$ Breaker wins with $q\ge(\sqrt2+\eps)\sqrt n$.
+
+\subsection{Parallel work}
+Peter Graham \cite{G} proved Theorem \ref{T} independently and at the same time. Graham's proof was published first, on 29 December 2026, while the present proof was still in a private repository. Like ours, it was found with the help of AI models and is, as \cite{G} says, checked in Lean. According to \cite{G}, S. Nesan \cite{N} had shown two days earlier that the constant is at most about $1.6125$.
 
 \subsection{Where $\sqrt2$ comes from}
 A \emph{threat} is an unclaimed edge that would complete a triangle for Maker. Breaker has to claim every threat at once. He survives as long as Maker never creates more than $q$ threats in one turn.
@@ -43,11 +46,13 @@ Each of these has a short proof (Section \ref{A:facts}). In Section \ref{A:corne
 In Part I we speak about densities, as if there were many vertices of every kind. Part II connects this with the real board. ``Next to the edge just played'' has no obvious meaning there. Breaker chooses his free claims with the help of a potential function such that they look like Maker's graph for a huge number of tests at the same time. So his claims, with suitable weights, form a dense graph that looks like Maker's sparse graph, up to the scaling. By the weak regularity lemma the vertices fall into a bounded number of classes between which this dense graph looks constant, and the classes behave like the kinds of vertices in Part I, up to small errors. If $\beta>2$, Breaker has a small surplus of free claims, and it pays for the errors. One vertex, the one at which \eqref{hyp} is about to fail, needs extra care, because the classes say nothing about single vertices. From Part I, Part II uses only Theorem \ref{A:main} and, once, the short computation of Fact 1.
 
 \subsection{Status}
-This text was written by AI agents. It replaces a longer version of the proof (\texttt{sqrt2\_long.pdf}), which other AI agents had refereed several times. No person has checked the present version yet. The proof gives no explicit bound for $n$.
+This text was written by AI agents under the direction of the author. It replaces a longer version of the proof (\texttt{paper/sqrt2\_long.pdf}), which other AI agents had refereed several times. No person has checked the present version yet. The proof gives no explicit bound for $n$. All files that are named here are in the repository \texttt{https://github.com/aimir/triangle-game}.
 
-All parts were refereed by AI agents that had not taken part in writing them. They found no serious error, and their corrections are made. The reports are in the folder \texttt{check}; some of them speak about slightly older texts. An earlier version of Part II took a limit $n\to\infty$. The idea how to avoid the limit (Proposition \ref{B:pair} and Sections \ref{B:seccls}--\ref{B:secrows}) comes from the AI agent that works on a formal proof.
+Theorem \ref{T}, with the lower bound, is also proved in Lean (folder \texttt{formal}), and three independent programs accept this proof. It follows a slightly older version of the present text: some steps on the board are different, for example steps (3) and (6) of Breaker's strategy. So Lean confirms the theorem, but not every sentence of this text.
 
-The computer step was done by two programs that were written independently, both with rigorous rounding (\texttt{check/README.md}).
+All parts were refereed by AI agents that had not taken part in writing them. They found no serious error, and their corrections are made. The reports are in the folder \texttt{paper/check}; some of them speak about slightly older texts. An earlier version of Part II took a limit $n\to\infty$. The idea how to avoid the limit (Proposition \ref{B:pair} and Sections \ref{B:seccls}--\ref{B:secrows}) comes from the AI agent that works on a formal proof.
+
+The computer step was done by two programs that were written independently, both with rigorous rounding (\texttt{paper/check/README.md}).
 
 \part*{Part I. One inequality for two rows}
 
@@ -618,7 +623,7 @@ and the same expression with $a$ and $b$ exchanged. Here $T$ and $\tau$ belong t
 
 \emph{Second way.} Keep $V$ and $V'$. For type A the best $t$ is explicit: with $\kappa=K-\alpha$ and $Q=N(g)+\gamma'V'$ the largest value of $\frac\kappa2t-\frac Q{2(1-t)}$ is $\frac\kappa2-\sqrt{\kappa Q}$ if $Q\le\kappa$, and $-\frac Q2$ otherwise. After that the terms with $e^{-U}$ are concave in $e^{-U}$, so the best $U$ is explicit, too. Only the four variables $f,f',V,V'$ remain.
 
-Two programs that were written independently of each other do this, one in the first way and one in the second (folders \texttt{check/first} and \texttt{check/second}). They divide the cube of the variables into boxes, and on each box they estimate $M$ with interval arithmetic and the mean value theorem, all operations rounded outwards. (In the first way $M$ is singular at $t=1$. But the terms with the singular factor are never positive, so the upper bounds for $M$ are finite on all boxes.)
+Two programs that were written independently of each other do this, one in the first way and one in the second (folders \texttt{paper/check/first} and \texttt{paper/check/second}). They divide the cube of the variables into boxes, and on each box they estimate $M$ with interval arithmetic and the mean value theorem, all operations rounded outwards. (In the first way $M$ is singular at $t=1$. But the terms with the singular factor are never positive, so the upper bounds for $M$ are finite on all boxes.)
 
 Both sets of programs also check \eqref{A:cond} and part (b): they divide the unit square into smaller and smaller squares until for each square that meets the triangle $y\le x$ one of the listed bounds works on the whole square. For this they use that $\Phi$ is convex; its second derivative is at least $2\sigma-(K-\alpha)\ge0$. This proves Proposition \ref{A:cert}.\qed
 
@@ -645,7 +650,7 @@ $y_0$&$K$&$\omega$&$\alpha$&$\alpha_1$&$\gamma$&$\ell$&$z$&$K$&$\omega$&$\alpha$
 11.89189&11.89159&11.88546&11.88751&0.00003&0.00000&0.00000&0.02343&2.27374&0.00000&0.78292&0.23940&0.52119&0.09185&0.06428\\
 75.47412&75.47379&75.47183&75.47372&0.00188&0.00000&0.00000&0.00437&2.51977&0.00000&0.88206&0.24811&0.50377&0.14350&0.14828\\
 \end{tabular}}
-\caption{The multipliers (left: row $a$, right: row $b$). The file is \texttt{check/table.txt}.}\label{A:table}
+\caption{The multipliers (left: row $a$, right: row $b$). The file is \texttt{paper/check/table.txt}.}\label{A:table}
 \end{table}
 
 \begin{thebibliography}{9}
@@ -653,5 +658,7 @@ $y_0$&$K$&$\omega$&$\alpha$&$\alpha_1$&$\gamma$&$\ell$&$z$&$K$&$\omega$&$\alpha$
 \bibitem{BS} J. Balogh, W. Samotij, On the Chv\'atal--Erd\H os triangle game, Electronic Journal of Combinatorics 18 (2011), P72.
 \bibitem{GS} C. Glazik, A. Srivastav, A new bound for the Maker--Breaker triangle game, European Journal of Combinatorics 104 (2022), 103536; arXiv:1812.01382.
 \bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
+\bibitem{G} P. Graham, Breaker wins the Chv\'atal--Erd\H os triangle game once the bias passes about $\sqrt2\cdot\sqrt n$, Zenodo (2026), doi:10.5281/zenodo.25735000.
+\bibitem{N} S. Nesan, Two stars and a cut in the Maker--Breaker triangle game, GitHub preprint, 27 December 2026; cited from \cite{G}.
 \end{thebibliography}
 \end{document}

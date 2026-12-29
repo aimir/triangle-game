@@ -14,6 +14,11 @@ If you only want to know what is proved, read `ChallengeGame.lean`. It has the d
 and it needs only Mathlib. The game is encoded as in
 [formal-conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/778.lean).
 
+Peter Graham proved the same theorem independently, also with a proof in Lean, and published it first
+([doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000)). The proof here belongs to the work of Amir Sarid.
+`formalization.yaml` has the authors, sources and limits of this project in the form that the
+[Palomar registry](https://palomar-registry.org) asks for.
+
 ## Which text is formalized
 
 The proof is a version of `paper/sqrt2.tex`. It was started from the earlier draft `simplify/v2/sqrt2.tex`, with Part II as

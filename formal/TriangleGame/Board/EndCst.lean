@@ -1,9 +1,13 @@
-import TriangleGame.Board.Cst
-import TriangleGame.Board.System
+module
+
+public import TriangleGame.Board.Cst
+public import TriangleGame.Board.System
 
 /-!
 # The choice of the constants that do not depend on `n`
 -/
+
+@[expose] public section
 
 namespace TriangleGame.EndPart
 

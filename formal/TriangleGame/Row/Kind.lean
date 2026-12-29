@@ -1,5 +1,7 @@
-import TriangleGame.Row.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import TriangleGame.Row.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # The multipliers and the inequality for one kind (Appendix A of the text)
@@ -8,6 +10,8 @@ The numbers are those of `simplify/v2/check/table.txt`. `KindBound L` is the ine
 check for a line `L` of the table; the proof is in `Cert.lean`. It is stated with a multiplier `w` for the balance `r + f = e^{-U}` of the free
 claims of the row `a`, and `w'` for the row `b`. So the plays may be distributed over the levels in any way.
 -/
+
+@[expose] public section
 
 namespace TriangleGame.Row
 

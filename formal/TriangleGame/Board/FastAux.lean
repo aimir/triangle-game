@@ -1,8 +1,12 @@
-import TriangleGame.Board.Flags
+module
+
+public import TriangleGame.Board.Flags
 
 /-!
 # Simple facts about open pairs, checkpoints and numbers of plays
 -/
+
+@[expose] public section
 
 open Finset
 

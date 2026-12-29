@@ -1,10 +1,14 @@
-import TriangleGame.Row.CertCoverCheck
+module
+
+public import TriangleGame.Row.CertCoverCheck
 
 /-!
 # The bounds cover all pairs of levels
 
 Part (b) of Proposition `A:cert`. The subdivision is written by `gen/rows/cover.py`; the kernel of Lean checks it.
 -/
+
+@[expose] public section
 
 set_option maxRecDepth 100000
 set_option linter.style.longLine false
