@@ -91,3 +91,13 @@ with a C++ program. `gen/` turns each of them into a list of multipliers that `C
     python3 gen/emit.py TriangleGame/GroupModel/Cert data.0.pkl … data.7.pkl
 
 `gen/axis.py` finds the multipliers for the six boxes in `AxisNum.lean`.
+
+## Work in progress: Part II of the shorter proof
+
+The folders `TriangleGame/Play`, `TriangleGame/Row` and `TriangleGame/Board` formalize `simplify/v2/sqrt2.tex`, with Part II
+in the version of `part2/finite.pdf`. The aim is the theorem `ThresholdTheorem` in `Play/Statements.lean`: `q*(n)/√n → √2`.
+Many files still contain `sorry`; `grep -rl sorry TriangleGame` lists them. Nothing in Part I above depends on them.
+
+* `Play`: facts about the game, the lower bound, and the step from a strategy to the threshold.
+* `Row`: the theorem on two rows (Part I of the text) for finite probability spaces.
+* `Board`: calibration, the strategy, and everything about the board.
