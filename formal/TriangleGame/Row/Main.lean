@@ -1,5 +1,5 @@
 import TriangleGame.Row.Facts
-import TriangleGame.Row.Kind
+import TriangleGame.Row.Cert
 import TriangleGame.Row.SumOne
 
 /-!

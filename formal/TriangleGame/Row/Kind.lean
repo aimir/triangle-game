@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 # The multipliers and the inequality for one kind (Appendix A of the text)
 
 The numbers are those of `simplify/v2/check/table.txt`. `KindBound L` is the inequality that a computer has to
-check for a line `L` of the table. It is stated with a multiplier `w` for the balance `r + f = e^{-U}` of the free
+check for a line `L` of the table; the proof is in `Cert.lean`. It is stated with a multiplier `w` for the balance `r + f = e^{-U}` of the free
 claims of the row `a`, and `w'` for the row `b`. So the plays may be distributed over the levels in any way.
 -/
 
@@ -115,22 +115,8 @@ def table : List Line := [
   ⟨7547387/100000, ⟨7547379/100000, 7547183/100000, 7547372/100000, 188/100000, 0, 0, 437/100000⟩,
     ⟨251977/100000, 0, 88206/100000, 24811/100000, 50377/100000, 14350/100000, 14828/100000⟩⟩]
 
-/-- The computer-assisted inequality for one kind. -/
-theorem kindBound_table : ∀ L ∈ table, KindBound L := by
-  sorry
-
-theorem cond_table : ∀ L ∈ table, L.a.Cond ∧ L.b.Cond := by
-  sorry
-
 /-- The pairs of levels that Lemma `A:cor` treats. -/
 def Corner (x y : ℝ) : Prop :=
   (1 - x ≤ 1 / 100 ∧ y ≤ 1 / 100) ∨ (y ≤ 9 / 10 ∧ 1 - x ≤ y / 10)
-
-/-- Part (b) of Proposition `A:cert`: one of the bounds works for every other pair of levels. -/
-theorem cover : ∀ x y : ℝ, 0 ≤ y → y ≤ x → x ≤ 1 → Corner x y ∨
-    x + y ≤ 1 - max (hfun x) (hfun y) - 1 / 100000 ∨
-    √6 * (2 - x - y) ≤ 1 - max (hfun x) (hfun y) - 1 / 100000 ∨
-    ∃ L ∈ table, L.y0 + L.a.Phi x + L.b.Phi y ≤ 1 - max (hfun x) (hfun y) - 1 / 100000 := by
-  sorry
 
 end TriangleGame.Row
