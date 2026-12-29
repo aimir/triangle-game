@@ -1,0 +1,14 @@
+literal (2, 9, 47, 113, 113, 113) log10 of the factors a_i: [-7.75, -35.5, -182.75, 439.75, 440.25, 442.75]
+   factors on the grid down to 1e-400: [-7.75, -35.5, -182.75, 439.75, 440.25, 442.75]
+   exponent no. 1 lowered by 1: impossible
+   exponent no. 2 lowered by 1: impossible
+   exponent no. 3 lowered by 1: impossible
+   exponent no. 4 lowered by 1: impossible
+   exponent no. 0 lowered by 1: impossible
+refined (2, 3, 21, 49, 49, 49) log10 of the factors a_i: [-7.75, -12.5, -84.75, 197.75, 198.25, 200.75]
+   factors on the grid down to 1e-400: [-7.75, -12.5, -84.75, 197.75, 198.25, 200.75]
+   exponent no. 1 lowered by 1: impossible
+   exponent no. 2 lowered by 1: impossible
+   exponent no. 3 lowered by 1: impossible
+   exponent no. 4 lowered by 1: impossible
+   exponent no. 0 lowered by 1: impossible
