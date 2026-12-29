@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem*{remark}{Remark}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\dev}{\mathrm{dev}}
+\newcommand{\1}{\mathbf 1}
+\newcounter{fact}
+\newenvironment{facts}[1]{\begin{list}{(#1\arabic{fact})}{\usecounter{fact}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{4pt}\setlength{\leftmargin}{2.6em}\setlength{\labelwidth}{2.1em}}}{\end{list}}
+\title{A short proof for the triangle game}
+\author{Working draft, incomplete: Lemma~\ref{calc} is not proved yet}
+\date{29 December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\paragraph{Status.} This is a draft, written by AI agents and not checked by a person. \textbf{It is not a complete proof:} Lemma~\ref{calc}, an inequality in four real variables, has only been tested numerically. Everything else in the proof of the upper bound is proved here. Theorem~\ref{main} itself does not depend on this draft: it is proved in \cite{S} and in \cite{G}, the first of them also in Lean in this repository, and the second one, as \cite{G} says, in Lean as well.
+
+\section{The result and the idea}
+
+Maker and Breaker take edges of $K_n$. In each turn Maker takes one free edge and then Breaker takes $q$ free edges (all of them, if fewer are left). Maker wins with a triangle. Let $q^*(n)$ be the least $q$ for which Breaker wins.
+
+\begin{theorem}\label{main}
+$q^*(n)=(\sqrt2+o(1))\sqrt n$.
+\end{theorem}
+
+Chv\'atal and Erd\H os \cite{CE} proved the lower bound: Maker plays all edges at one vertex. The upper bounds were $2\sqrt n$ in \cite{CE}, then $(2-\frac1{24})\sqrt n$ \cite{BS} and $(\sqrt{8/3}+o(1))\sqrt n$ \cite{GS}. L\"uderssen, Nie\ss en and Rathke \cite{LNR} proved the theorem for the game in which Breaker may save moves for later turns. We prove the upper bound: for every $a\in(0,1)$ and all large $n$, Breaker wins for some $q$ with $q^2\le\frac{2n}{1-a}(1+o(1))$.
+
+\paragraph{Where $\sqrt2$ comes from.} We measure degrees in units of $q$ and sets of vertices in units of $q^2$, so $V$ has size at most $\frac{1-a}2$. Suppose Maker plays only at one vertex $w$. When $w$ has degree $i$, a new edge at $w$ creates up to $i$ threats, and Breaker has at least $1-i$ free moves left, his \emph{claims}, which he spends at $w$. Up to degree $1-s$ these are $\int_0^{1-s}(1-i)\dd i=\frac12(1-s^2)$ claims. So at this time at most $\frac{1-a}2-\frac12(1-s^2)=\frac12(s^2-a)$ vertices are still free to $w$. For $s=0$ this is negative. So the star dies in time, and Maker has to gain something from the other edges. The bound $\frac12(s^2-a)$ for the free neighbours of a vertex of degree $1-s$ will hold for all vertices; it is the reason for all squares below.
+
+\paragraph{The idea.} Suppose that a pair $uw$ becomes dangerous, that is, playing it would create almost $q$ threats. Breaker plays so that there are then very many such pairs at $u$, and we may choose an \emph{ordinary} partner $w$ and look only at the star of $w$. Breaker's free claims at $w$ have imitated Maker's edges at $w$. This gives four facts about the star (Section~\ref{sec:star}), and they contradict each other. Nothing else about the board is needed.
+
+\paragraph{Sources.} There are two earlier proofs, found independently by Sarid \cite{S} and by Graham \cite{G}. In both, Breaker's free claims imitate Maker's edges on all pairs of sets at once, and the claims are then charged to the room that they need. The present text follows the architecture of Graham's proof. From it come the step to an ordinary partner (Section~\ref{sec:direct}), the tests (T4), fact (F4) with the logarithm, and in the proof of Proposition~\ref{star} the choice of $J$ (there as a weight function), the factor $K$ and Lemma~\ref{chord}. The use of special tests for single vertices and single pairs, which stop at a time that depends on the play, is close to the flags and windows in Sarid's proof.
+
+The following is new. The table $e_{ij}$ records exactly which pairs of leaves are open. So it is symmetric by definition, and the equality \eqref{x} replaces a comparison of densities at different times. The tests (T1)--(T3) give (F1)--(F3) without a partition of the vertices. A partition is needed only for (F4), and only for Maker's graph; we prove the regularity lemma for it in the form in which it is used. Finally, with a smaller $K$ the final inequality, Lemma~\ref{calc}, has room to spare. We hope that this makes a proof by hand possible.
+
+\section{The star at an ordinary vertex}\label{sec:star}
+
+Let $w$ be a vertex, and let $z_1,z_2,\dots$ be its Maker neighbours, its \emph{leaves}, in the order in which they joined $w$. We often write $i$ for $z_i$. Every leaf has mass $\frac1q$. So an integral over leaves is a finite sum with this weight, a double integral is a sum over all ordered pairs, also with $i=j$, with weight $\frac1{q^2}$, and $|J|$ is the mass of a set $J$ of leaves. Let $D\le1$ be the total mass, so $D$ is the degree of $w$. We look at the position just before $z_j$ joined $w$ and write
+\begin{itemize}
+\item $1-s_j$ for the degree of $z_j$ at that time, so $0\le s_j\le1$;
+\item $x_j$ for the mass of earlier leaves $z_i$ such that $z_iz_j$ is still free. Each of them gives a threat;
+\item $m_j$ for the number, in units of $q$, of Maker neighbours of $z_j$ that are still free to $w$. Each of them also gives a threat, at $w$, and we call them \emph{hits};
+\item $c_j=1-x_j-m_j\ge0$ for Breaker's claims in this turn.
+\end{itemize}
+For two leaves $i<j$ let $e_{ij}=e_{ji}=1$ if $z_iz_j$ was still free just before $z_j$ joined $w$, and $e_{ij}=0$ otherwise; let $e_{ii}=0$. We call the pair $ij$ \emph{open} if $e_{ij}=1$ and \emph{missing} otherwise. Then exactly
+\begin{equation}\label{x}
+x_j=\int_{i<j}e_{ij}\dd i ,\qquad c_j+m_j+x_j=1 .
+\end{equation}
+For $k\ge1$ let $L_k(p)=\frac12\sum_{l=1}^k\frac{(2p)^l}l$, a partial sum of $L(p)=-\frac12\log(1-2p)$; we put $L(p)=\infty$ for $p\ge\frac12$.
+
+Let $a,\kappa\in(0,1)$ and $k\in\mathbb N$. The four facts are:
+\begin{facts}{F}
+\item \emph{Room at $w$.} $\displaystyle\int(c_j+m_j)\dd j\le\frac12-\frac a4$.
+\item \emph{Inner leaves.} There is a set $I$ of leaves with $\displaystyle\int_Ic_i\dd i\le\frac12|I|^2-\frac a4$.
+\item \emph{Room at the leaves.} $\displaystyle s_j^2\ge2\int e_{ij}c_i\dd i$ for all leaves $j$ outside a set of mass at most $\kappa$.
+\item \emph{Hits cost degree.} $\displaystyle\int_J(1-s_j)\dd j\ge L_k\Bigl(\int_Jm_j\dd j\Bigr)-\kappa$ for every set $J$ of leaves.
+\end{facts}
+The first three say that Breaker's claims at $w$ need room. In (F1) this is the whole set $V$. In (F2) it is the free neighbourhood of $u$, where $uw$ is the dangerous pair: if $u$ has degree $1-S$, its free neighbourhood has size about $\frac12S^2$, and $w$ has about $S$ leaves in it, since almost $q$ edges at $u$ and $w$ together give threats. In (F3) it is the free neighbourhood of $z_j$. In (F4) the bound $1-s_j\ge m_j$ is trivial, because hits are neighbours of $z_j$. The gain is of second order: vertices that were hit before are no longer free to $w$, and later leaves cannot avoid them.
+
+\begin{proposition}\label{star}
+For every $a\in(0,1)$ there are $\kappa>0$ and $k$ such that no star satisfies \textup{(F1)--(F4)}.
+\end{proposition}
+
+The proof needs two elementary statements. The second one is pure calculus, and it is \emph{not proved yet}.
+
+\begin{lemma}\label{chord}
+Let $0\le Q\le z\le D$, $R=\sqrt{D^2-Q^2}$ and $\Omega=D-\frac{z+Q}2>0$. If $0\le O\le D-z$ and $0\le X\le z$, then
+\[\sqrt{O^2+2zO+(X^2-Q^2)_+}\ \ge\ \frac R\Omega\Bigl(O+\frac{X-Q}2\Bigr).\]
+\end{lemma}
+\begin{proof}
+We may assume $X\ge Q$ and put $v=\frac{X-Q}2$, so $X^2-Q^2=4v(Q+v)$. Let $P=O^2+2zO+4v(Q+v)$ and $O_1=D-z$, $v_1=\frac{z-Q}2$. Since $O_1+v_1=\Omega$ and $P(O_1,v_1)=R^2$, we have to show that $P/(O+v)^2$ is smallest at $(O_1,v_1)$. On a ray $O=(1-p)r$, $v=pr$ it equals $(1-p)^2+4p^2+(2z(1-p)+4pQ)/r$ and decreases in $r$, so we may assume $O=O_1$ or $v=v_1$. If $O=O_1$, the derivative in $v$ has the sign of
+\[(4Q+8v)(O_1+v)-2P=-2O_1^2-4Qv-4O_1(z-Q-2v)\le0 .\]
+If $v=v_1$, then $P=(O+z)^2-Q^2$, and the derivative in $O$ has the sign of $(O+z)(v_1-z)+Q^2=Q^2-(O+z)\frac{z+Q}2\le0$.
+\end{proof}
+
+\begin{lemma}[not proved yet, only tested numerically]\label{calc}
+Put $K=1+\frac t8$ for $0<t<\frac15$ and $K=1$ for $\frac15\le t<1$. Let $D=1-t$, $0<Q\le z\le D$, $0\le y\le1$, and $R=\sqrt{D^2-Q^2}$, $\Omega=D-\frac{z+Q}2$. If $2yz\Omega\le t^2$, then
+\begin{equation}\label{final}
+L(\nu)>z\bigl(1-KR(1-y)\bigr),\qquad \nu=zt+\tfrac12K^2Q^2-\tfrac12(K^2-1)z^2+yz\Omega .
+\end{equation}
+\textup{(}At $t=\frac15$ this holds with both values of $K$.\textup{)}
+\end{lemma}
+The factor $K$ is needed for small $z$. If $K=1$ and $Q$ and $t$ are small, missing pairs can raise the right side by about $\frac14t^2z$ more than the left, but the second order gain in $L$ is only about $z^2t^2$. With $K>1$ we win in addition about $(K-1)z(D-z)$.
+
+\begin{proof}[Proof of Proposition~\ref{star}]
+Let $t=1-D\ge0$. By \eqref{x} and (F1),
+\begin{equation}\label{missing}
+\iint(1-e_{ij})\dd i\dd j=D^2-2\int x_j\dd j=D^2-2D+2\int(c_j+m_j)\dd j\le t^2-\frac a2 .
+\end{equation}
+The left side is not negative, so $t^2\ge\frac a2$; and the mass of missing pairs is at most $t^2$.
+
+\emph{The set $J$.} Take $K$ from Lemma~\ref{calc}. Choose a set $J$ of leaves such that $\alpha=\frac12K^2|J|^2-\int_Jc$ is as large as possible. Put $z=|J|$ and $Q=\sqrt{2\alpha}/K$, so
+\begin{equation}\label{cJ}
+\int_Jc_i\dd i=\tfrac12K^2(z^2-Q^2)
+\end{equation}
+and $Q\le z\le D$. By (F2) we have $\alpha\ge\frac a4$.
+
+\emph{Degrees of the leaves.} For a leaf $j$ let $E_j=\{i:e_{ij}=1\}$, $X_j=|E_j\cap J|\le z$ and $O_j=|E_j\setminus J|\le D-z$. The sets $E_j\cap J$ and $J\cup E_j$ give at most the value $\alpha$. With \eqref{cJ} this means
+\[2\int_{E_j\cap J}c_i\dd i\ge K^2(X_j^2-Q^2)_+,\qquad 2\int_{E_j\setminus J}c_i\dd i\ge K^2\bigl((z+O_j)^2-z^2\bigr).\]
+Let $R,\Omega$ be as in Lemma~\ref{chord}. If $\Omega>0$, then by (F3) and Lemma~\ref{chord}, for all $j$ outside a set of mass $\kappa$,
+\begin{equation}\label{degree}
+s_j\ \ge\ K\sqrt{O_j^2+2zO_j+(X_j^2-Q^2)_+}\ \ge\ KR\Bigl(1-\frac{\omega_j}\Omega\Bigr),\qquad \omega_j=(D-z-O_j)+\tfrac12(z-X_j) .
+\end{equation}
+Here $\omega_j$ counts the leaves $i$ for which $ij$ is missing, those in $J$ only half. So
+\[W=\int_J\omega_j\dd j\]
+is the mass of the \emph{unordered} missing pairs that meet $J$, where the pairs $jj$ count half. By \eqref{missing}, $W\le\frac{t^2}2$. Let $y=\min\{1,W/(z\Omega)\}$, and $y=0$ if $\Omega=0$. This is the part of the main term $KRz$ that is lost through missing pairs: we have
+\begin{equation}\label{cost}
+\int_J(1-s_j)\dd j\le z-KRz(1-y)+2\kappa .
+\end{equation}
+Indeed, for $W\ge z\Omega$ or $\Omega=0$ this is trivial, since $s_j\ge0$, and $R=0$ if $\Omega=0$. In the other case we integrate \eqref{degree}; the exceptional leaves cost at most $KR\kappa\le2\kappa$. Also $2yz\Omega\le2W\le t^2$.
+
+\emph{Hits.} In $\int_Jx_j\dd j=\iint_{i<j,\,j\in J}e_{ij}\dd i\dd j$ every open pair that meets $J$ is counted at most once. All unordered pairs that meet $J$ have mass $z(D-z)+\frac12z^2$, and so $\int_Jx\le zD-\frac12z^2-W$. By \eqref{x} and \eqref{cJ},
+\[\int_Jm=z-\int_Jc-\int_Jx\ \ge\ zt+\tfrac12z^2-\tfrac12K^2(z^2-Q^2)+W\ \ge\ \nu\]
+with $\nu$ from \eqref{final}.
+
+\emph{Contradiction.} We have $\nu\ge zt-\frac12(K^2-1)z^2\ge0$, and $L_k$ is increasing on $[0,\infty)$. So (F4) and \eqref{cost} give $L_k(\nu)\le z(1-KR(1-y))+3\kappa$. But the numbers $(t,z,Q,y)$ lie in the compact set given by $t\ge\sqrt{a/2}$, $\frac{\sqrt{a}}2\le Q\le z\le D$, $0\le y\le1$, $2yz\Omega\le t^2$ (treat $t\le\frac15$ and $t\ge\frac15$ separately). There $L(\nu)-z(1-KR(1-y))>0$ by Lemma~\ref{calc}. The functions $L_k$ are continuous and increase to $L$, so by compactness there are $k$ and $\xi>0$, depending only on $a$, with $L_k(\nu)-z(1-KR(1-y))\ge\xi$ on this set. So every $\kappa<\frac\xi3$ gives a contradiction.
+\end{proof}
+
+From now on $a$ is fixed, and $\kappa,k$ are the numbers from Proposition~\ref{star}. We may assume that $\kappa\le\frac a{16}$.
+
+\section{How Breaker plays}\label{sec:play}
+
+The theorem for some $a$ follows from the theorem for any smaller $a$, so let $a\le\frac14$. Since $q^*(n)$ is the least $q$ for which Breaker wins, it is enough to consider $q=\lceil\sqrt{2n/(1-a)}\,\rceil$. So $2n\le(1-a)q^2$, and $q^2\le4n$ for large $n$. Let $N(x)$ and $F(x)$ be the sets of Maker neighbours and of free neighbours of $x$, and $d(x)=|N(x)|/q$. If Maker takes $xy$, the edges that now complete a triangle are the free edges from $x$ to $N(y)$ and from $y$ to $N(x)$; their number is
+\[T(x,y)=|N(x)\cap F(y)|+|N(y)\cap F(x)| ,\]
+counted before the move. Breaker takes them. If this is always possible he wins. He then makes $C=q-T(x,y)$ further moves, his \emph{claims}. Put $c=C/q$.
+
+\paragraph{Constants.} Let $\mu=\frac{\kappa\sqrt a}{40k}$, $c_0=\eta=\frac\mu4$, $h=\frac2{c_0}$. We choose further constants in the order $\lambda,\delta',\delta,b,\varepsilon$, each small in terms of the earlier ones, and finally $n$ large in terms of all of them. We choose $\lambda$ in Lemma~\ref{direct}, $\delta'$ in Proposition~\ref{ordinary}, $\delta$ and $b$ in Lemma~\ref{typical}, and $\varepsilon$ after them.
+
+If Breaker always takes all threats, no free edge completes a triangle at the beginning of a turn, so Maker cannot win in this turn. We study the play as long as every free pair satisfies $T<(1-c_0)q$ at the beginning of each turn, and call this the \emph{main phase}. In it $c\ge c_0$ in every turn, and there are at most $n^2/2q$ turns. If the main phase never ends, Breaker wins. All times below are beginnings of turns in the main phase. A turn in which fewer than $q$ free edges are left for Breaker ends the game; so before every time at which there is still a free edge, all turns were complete.
+
+\paragraph{Claims.} In each turn Breaker first makes $\lfloor\frac\eta4C\rfloor$ \emph{direct claims} at each of the two ends $x$ of Maker's edge: he takes the free edges $xv$ with the largest $T(x,v)$, one after the other. If there are not enough free edges at $x$, he takes all of them. All other claims follow a potential function.
+
+\paragraph{Tests.} A \emph{test} $g$ is a rule, fixed before the game, that gives in every turn a weight $g(f)\in[0,1]$ to every edge $f$. The weights in a turn depend only on the play up to the beginning of the turn. A test is \emph{decreasing} if weights never grow, and \emph{$\Lambda$-slow} if a weight grows by at most $\Lambda/q$ from one turn to the next.
+
+\begin{lemma}\label{potential}
+Let $A,\Lambda,\varepsilon>0$, and let $n$ be large in terms of $A,\Lambda,\varepsilon$ and $c_0$. Given at most $n^3$ decreasing tests \textup{(}\emph{local} tests\textup{)} and at most $e^{An}$ $\Lambda$-slow tests \textup{(}\emph{global} tests\textup{)}, Breaker can choose his other claims, whatever the direct claims are, such that at every time of the main phase
+\begin{equation}\label{count}
+(1-\eta)\sum_{e\text{ Maker}}C(e)\,g(e)\ \le\sum_{f\text{ claim}}g(f)+\varepsilon n^2
+\end{equation}
+for all global tests; for local tests the error is $\varepsilon q^2$, and the inequality holds for the turns of every time interval. Here $C(e)$ is the number of claims in the turn of $e$, and $g(e),g(f)$ are the weights in the turn in which the edge is taken.
+\end{lemma}
+\begin{proof}
+Every test has a \emph{debt} $P_g$, at first $0$. In a turn with Maker's edge $e$ it grows by $(1-\eta)Cg(e)$, and every claim $f$ lowers it by $g(f)$. At the end of the turn negative debts are set to $0$. So the debt at time $t_2$ is at least the difference of the two sums in \eqref{count} over the turns between $t_1$ and $t_2$, for every $t_1\le t_2$, and it is enough to bound the debts.
+
+Let $\rho_g=\rho_1=\frac{8\log n}{\varepsilon q^2}$ for local tests and $\rho_g=\rho_2=\frac{4A}{\varepsilon n}$ for global tests, and $\rho=\max(\rho_1,\rho_2)$; then $\rho q\to0$. Let $\Phi=\sum_gw_ge^{\rho_gP_g}$ with $w_g=1$ for local tests; for global tests $w_g=e^{-An}$ at first, and $w_g$ is multiplied by $1-2\Lambda\rho_2$ after each turn. Let $\Gamma(f)=\sum_gw_g\rho_ge^{\rho_gP_g}g(f)$; to first order this is the amount by which a claim $f$ lowers $\Phi$. Let $M$ be the maximum of $\Gamma$ over the free edges. Breaker's non-direct claims always take a free edge with maximal $\Gamma$. This maximum may be smaller at the end of a turn than at the beginning, and we shall see that $\Phi+qM$ pays for this.
+
+Consider a turn; let $M$ be the maximum at the beginning and $M'$ at the end, before debts are reset. Maker's edge raises $\Phi$ by at most $(1-\eta)C(1+\rho q)M$, since $e^x\le1+x+x^2$ for $0\le x\le1$. It raises $\Gamma$ by a factor of at most $1+2\rho q$. During the reply $\Gamma$ only falls. Each of the at least $(1-\frac\eta2)C$ non-direct claims lowers $\Phi$ by at least $(1-\rho)M'$. So $\Phi+qM$ changes by at most
+\[\bigl[(1-\eta)C(1+\rho q)-q\bigr]M+\bigl[q-(1-\tfrac\eta2)(1-\rho)C\bigr]M'\le\bigl[-\tfrac\eta2C+6\rho q^2\bigr]M\le0 ,\]
+where we used $M'\le(1+2\rho q)M$ and $C\ge c_0q$. Resetting the debts raises $\Phi+qM$ by at most $(1+\rho q)(n^3+1)$. The new weights for the next turn raise $qM$ by at most $\Lambda\rho_2\Phi_2$, where $\Phi_2$ is the part of the global tests in $\Phi$, and the new $w_g$ lower $\Phi$ by $2\Lambda\rho_2\Phi_2$. So $\Phi\le n^7$ at all times. For local tests this gives $\rho_1P_g\le7\log n$, so $P_g\le\varepsilon q^2$. For global tests $\rho_2P_g\le7\log n+An+4\Lambda\rho_2\frac{n^2}{2q}$, so $P_g\le\varepsilon n^2$ for large $n$.
+\end{proof}
+
+\paragraph{The tests that Breaker uses.} For a Maker edge $wz$ let $c(wz)=\frac{C(wz)}q$, where $C(wz)$ is the number of claims in its turn. For a set $Y$ and a vertex $w$ let $\cl_\tau(w,Y)$ be the number of claims $wv$ with $v\in Y$ before time $\tau$, and
+\[\dev_\tau(w,Y)=\frac{1-\eta}q\sum_{z\in N_\tau(w)\cap Y}c(wz)-\frac{\cl_\tau(w,Y)}{q^2} .\]
+So $\dev_\tau(w,Y)\le\mu$ says that Breaker's claims from $w$ to $Y$ have kept up with Maker's edges from $w$ to $Y$, each edge $wz$ with the weight $c(wz)$. Let $\varphi:\mathbb R\to[0,1]$ be $0$ up to $2\mu$, $1$ from $3\mu$ on, and linear between.
+What the tests are for: (T1) controls the claims at one vertex and gives (F1) and the later leaves in (F3). (T2) gives (F2) and an upper bound for Maker's edges between two sets. The second kind of (T2) is needed because $\dev(w,Y)$ may exceed $\mu$ at different times for different $w$; if every $w$ stops at its own time, one test catches all of them. (T3) gives the earlier leaves in (F3), and (T4) gives (F4). The last two work as follows. Only few pairs $wz$ ever get a positive weight, as we shall see, and every pair can absorb only one claim. So by \eqref{count} Maker can play only few pairs of large weight. The sets, vertices and partitions that we need are chosen after the play. This is allowed, because Breaker uses the tests for all of them.
+\begin{facts}{T}
+\item Local tests. For every vertex $x$: weight $1$ on the edges at $x$. For every ordered pair $(w,z)$: weight $1$ on the edges $wv$ with $v\in F_\tau(z)$ in the turn at time $\tau$; from the turn on in which Maker takes $wz$ (if he does), the set $F_\tau(z)$ in this rule is no longer changed.
+\item For all $X,Y\subseteq V$: the weight of $ab$ is $\frac12(\1[a\in X,b\in Y]+\1[b\in X,a\in Y])$. A second test is the same, except that a vertex $w\in X$ no longer counts in $X$ from the first time $\tau$ on at which $\dev_\tau(w,Y)>\mu$.
+\item One test with weight $\frac12\bigl(\varphi(\dev_\tau(w,F_\tau(z)))+\varphi(\dev_\tau(z,F_\tau(w)))\bigr)$ on $wz$.
+\item For every partition $V=V_0\cup B_1\cup\dots\cup B_r$ with $|B_j|\ge bn$ for all $j\ge1$ (so $r\le\frac1b$) one test with weight $\frac12\bigl(\varphi(\mathrm{ex}_\tau(w,z))+\varphi(\mathrm{ex}_\tau(z,w))\bigr)$ on $wz$, where
+\[\mathrm{ex}_\tau(w,z)=\frac1q\sum_{j\ge1}\Bigl(|N_\tau(z)\cap B_j\cap F_\tau(w)|-|N_\tau(z)\cap B_j|\frac{|F_\tau(w)\cap B_j|}{|B_j|}\Bigr)_+ .\]
+\end{facts}
+In (T4) only the first $q$ Maker neighbours of $z$ are counted; by \eqref{free} below there are never more. The tests (T1) and (T2) are decreasing. In (T3), one turn raises $\dev_\tau(w,F_\tau(z))$ by at most $\frac3q$: by $\frac1q$ through a new edge at $w$, and by $\frac{q+1}{q^2}$ because $F(z)$ loses vertices. In (T4), one turn raises $\mathrm{ex}$ by at most $\frac1q\bigl(1+\frac{q(q+1)}{bn}\bigr)\le\frac1q(1+\frac8b)$. So (T2)--(T4) are $\Lambda$-slow with $\Lambda=\frac1\mu(3+\frac8b)$, and there are at most $e^{An}$ of them with $A=\log(\frac1b+10)$. We use Lemma~\ref{potential} for all of them. A join $wz$ is \emph{bad} if one of the four numbers $\dev,\mathrm{ex}$ in (T3) and (T4) (for the partition chosen later) is at least $3\mu$ when Maker takes $wz$.
+
+\paragraph{First consequences.} At the $i$-th Maker edge $xz$ at $x$, at most $i-1$ of the threats are not at $x$. So the threats at $x$ and all $C$ claims of this turn together number at least $q-i+1$. By the first test in (T1), all but at most $(\eta+\varepsilon)q^2$ of these claims are matched by claims at $x$. So all of Breaker's edges at $x$ together number at least $q^2(d-\frac{d^2}2)-(\eta+\varepsilon)q^2$ with $d=d(x)$. So, with $v(Y)=|Y|/q^2$,
+\begin{equation}\label{free}
+v(F(x))\le\tfrac12\bigl((1-d(x))^2-a\bigr)+\mu\qquad\text{as long as }d(x)\le1 .
+\end{equation}
+The right side is negative at $d(x)=1$, so $d(x)<1$ throughout the main phase. By the first test in (T2), the number of pairs $(x,y)\in X\times Y$ such that $xy$ is a Maker edge satisfies
+\begin{equation}\label{upper}
+e(X,Y)\le\frac hq\bigl(|X||Y|+2\varepsilon n^2\bigr)\qquad\text{for all }X,Y\subseteq V .
+\end{equation}
+
+\section{Few dangerous pairs are harmless}\label{sec:direct}
+
+Call $w$ a \emph{dangerous partner} of $u$ at some time if $uw$ is free and $T(u,w)\ge(1-\mu)q$.
+
+\begin{lemma}\label{direct}
+There is $\lambda=\lambda(\mu)>0$ such that the following holds for large $n$. If at all times of the main phase every vertex has fewer than $\lambda n$ dangerous partners, then the main phase does not end, and Breaker wins.
+\end{lemma}
+\begin{proof}
+The idea: if a pair stays dangerous for a while, then many vertices are visited often in at most half of this time. This cannot be iterated many times.
+
+A \emph{visit} to $x$ is a Maker edge at $x$. As long as $xy$ is free, $T(x,y)$ grows by at most $1$ with each visit to $x$ or $y$, and does not grow otherwise. After each visit to $x$ Breaker makes at least $H=\lceil pq\rceil$ direct claims at $x$, where $p=\frac{\eta c_0}8$, unless he runs out of free edges at $x$. Choose an integer $\ell$ with $2^\ell>\frac{32(\ell+2)^2}{\mu^2p}$ and put $\gamma=\frac\mu{8(\ell+2)}$, $g=\lfloor\gamma q\rfloor$, $\lambda=\frac{\gamma p}4$. For large $n$,
+\begin{equation}\label{ghk}
+\tfrac12gH\ge\lambda n,\qquad 2^\ell g^2H>\tfrac{n^2}{2q},\qquad (\ell+1)(3g+1)+4g+1\le(\mu-c_0)q .
+\end{equation}
+Let $\theta_0=\lceil(1-\mu)q\rceil$ and $\theta_i=\theta_0+i(3g+1)$. For two times $\tau_1<\tau_2$ we call the interval $[\tau_1,\tau_2]$ \emph{hot of level $i$ at $x$} if there are at least $2g$ visits to $x$ in the turns that begin at times $\tau$ with $\tau_1\le\tau<\tau_2$, and for some $y$ the pair $xy$ is free with $T(x,y)\ge\theta_i$ at all times in $[\tau_1,\tau_2]$, including $\tau_2$.
+
+Suppose that the main phase ends because $T(u,w)\ge(1-c_0)q$ for a free pair $uw$. (This time is not in the main phase any more, but all earlier ones are.) Since $T(u,w)$ was last below $\theta_{\ell+1}$, there have been at least $4g$ visits to $u$ or $w$. So there is a hot interval of level $\ell+1$.
+
+We show: \emph{a hot interval of level $i+1$ has at least $g^2H$ turns, and it contains a hot interval of level $i$ with at most half as many turns.} Take two disjoint parts with $g$ visits to $x$ each, and let $J$ be the shorter one. At each of the $g$ visits in $J$ Breaker takes $H$ edges $xv$ with $T(x,v)\ge T(x,y)\ge\theta_{i+1}$ at the moment of the claim, since $xy$ stays free. In this turn $T(x,v)$ has grown by at most $1$ before, so at the beginning of the turn $T(x,v)\ge\theta_{i+1}-1=\theta_i+3g$. Fewer than $\lambda n\le\frac12gH$ of these $gH$ vertices $v$ had $T(x,v)\ge\theta_i$ at the beginning of $J$, by assumption. For each of the others, $T(x,v)$ passed $\theta_i$ during $J$ for a last time and then grew by $3g$. At most $g$ of these steps belong to visits to $x$, so there were at least $2g$ visits to $v$. This gives a hot interval of level $i$ at $v$ inside $J$. Moreover, $\frac12gH$ vertices with $2g$ visits each need at least $\frac12g^2H$ turns, so $J$ has at least $\frac12g^2H$ turns, and the whole interval at least $g^2H$.
+
+Starting from level $\ell+1$ we reach after $\ell$ steps a hot interval of level $1$ with at most $2^{-\ell}\frac{n^2}{2q}<g^2H$ turns, a contradiction.
+\end{proof}
+
+So we have to exclude that a vertex $u$ has at least $\lambda n$ dangerous partners. The next section shows that then one of them has a star with (F1)--(F4).
+
+\section{An ordinary partner}\label{sec:ordinary}
+
+Let $\sigma$ be a time in the main phase and $u$ a vertex with at least $\lambda n$ dangerous partners at time $\sigma$. We look at the play up to time $\sigma$.
+
+\begin{lemma}\label{keepup}
+\textup{(a)} For every $Y\subseteq V$ there are at most $\frac\varepsilon\mu n$ vertices $w$ with $\dev_\tau(w,Y)>\mu$ at some time $\tau\le\sigma$.\\
+\textup{(b)} There are at most $\frac{2\varepsilon}{\mu^2}n^2$ ordered pairs $(w,z)$ with $\dev_\tau(w,F_\tau(z))>2\mu$ at some time $\tau\le\sigma$.
+\end{lemma}
+\begin{proof}
+(a) Let $X$ be the set of these vertices. In the second test (T2) for $X,Y$ every $w\in X$ counts until its $\dev$ exceeds $\mu$. The difference of the two sums in \eqref{count} is then $\frac12\sum_{w\in X}q^2\dev(w,Y)>\frac12|X|\mu q^2$, with $\dev$ at the time when $w$ stops. So $|X|\mu q^2\le2\varepsilon n^2$, and $2n\le q^2$.
+
+(b) Fix $z$. The set $F_\tau(z)$ only shrinks. Take the first set to be $V$, and whenever $F_\tau(z)$ has lost more than $\mu q^2$ vertices compared with the last chosen set, choose it as the next one. This gives at most $1+\frac1{2\mu}\le\frac1\mu$ sets. If $Y$ is the set chosen last before or at time $\tau$, then $F_\tau(z)\subseteq Y$ and $|Y\setminus F_\tau(z)|\le\mu q^2$, so $\dev_\tau(w,F_\tau(z))\le\dev_\tau(w,Y)+\mu$. Now use (a) for the at most $\frac1\mu$ sets $Y$.
+\end{proof}
+
+For (T4) we need a regularity lemma for sparse graphs. We state it in the form in which it is used. For a directed graph $G$ and a partition as in (T4), let $P_z$ be the set of out-neighbours of $z$, let $d_{AB}=e_G(A,B)/|A||B|$ for two classes, and for $z$ in the class $A$ and $Y\subseteq V$ let
+\[U_z(Y)=\sum_{B}\Bigl(|P_z\cap B\cap Y|-|P_z\cap B|\frac{|B\cap Y|}{|B|}\Bigr)_+,\qquad U'_z=\sum_{B}\bigl(|P_z\cap B|-d_{AB}|B|\bigr)_+ ,\]
+where $B$ runs through the classes $B_1,\dots,B_r$. So $U_z(Y)$ says how far $P_z$ prefers $Y$ inside the classes, and $U'_z$ how far $P_z$ exceeds the average density. The partition in the next lemma depends only on the graphs and works for all sets $Y$ at once.
+
+\begin{lemma}\label{regularity}
+For all $h\ge1$, $g\in\mathbb N$ and $\delta\in(0,1)$ there are $b,\varepsilon_1>0$ such that the following holds. Let $G_1,\dots,G_g$ be directed graphs on $V$ with $e(X,Y)\le\frac hq(|X||Y|+\varepsilon_1n^2)$ for all $X,Y$. Then there is a partition $V=V_0\cup B_1\cup\dots\cup B_r$ with $|V_0|\le\delta n$ and $|B_j|\ge bn$ for $j\ge1$ such that $\sum_{z\notin V_0}(U_z(Y)+U'_z)\le\delta\frac{n^2}q$ for every $G_l$ and every $Y$.
+\end{lemma}
+\begin{proof}
+We construct a sequence of partitions, starting with one class. If all classes have at least $b'n$ vertices and $\varepsilon_1\le b'^2$, all densities are at most $\frac{2h}q$, and the \emph{energy} $\frac{q^2}{n^2}\sum_l\sum_{A,B}|A||B|d_{AB}^2$ is at most $4h^2g$. Suppose that the present partition does not have the property for some $G=G_l$ and $Y$. We show that there is a refinement, up to few vertices that are moved to $V_0$, whose energy is larger by at least $\frac{\delta^2}{32}$. So the procedure stops after at most $128h^2g/\delta^2$ steps. The number $\varepsilon_1$ is chosen last, as the smallest value of $b'^2$ in all these steps.
+
+One of the sums $\sum U_z(Y)$, $\sum U'_z$ is larger than $\frac\delta2\frac{n^2}q$. For classes $A,B$ let $J_{AB}$ be the set of $z\in A$ with a positive term for $B$ in this sum. Divide every class $B$ by $Y$ and by all the sets $J_{BB'}$. The number of parts is bounded in terms of the number of classes. Move all parts with fewer than $b''n$ vertices to $V_0$, where $b''$ is so small that altogether at most $\beta n$ vertices are moved, with $b''\le\beta$ and $\beta$ very small in terms of $\delta,h,g$. By the assumption on $e(X,Y)$ at most $\frac{2h}q(\beta+\varepsilon_1)n^2\le\frac{4h}q\beta n^2$ edges of each graph have a moved end. We call such numbers small errors.
+
+Consider functions on $V\times V$ with the usual scalar product. Let $f$ be the function with value $d_{A'B'}$ on $A'\times B'$ for the new classes and $0$ elsewhere, $\bar f$ the function that comes from $f$ by averaging in the second variable over each old class $B$, and $f_0$ the function belonging to the old partition. In the first case
+\[\sum_{A,B}\Bigl(e(J_{AB},B\cap Y)-e(J_{AB},B)\frac{|B\cap Y|}{|B|}\Bigr)>\frac\delta2\cdot\frac{n^2}q ,\]
+and up to a small error the left side is the scalar product of $f-\bar f$ with the indicator of $\bigcup J_{AB}\times(B\cap Y)$. If the error is at most $\frac\delta8\frac{n^2}q$, then $\|f-\bar f\|^2\ge\frac{\delta^2}8\frac{n^2}{q^2}$ by Cauchy--Schwarz. In the second case we get the same bound for $\|\bar f-f_0\|^2$.
+
+Now $\bar f$ is an orthogonal projection of $f$. Let $f_1$ be the orthogonal projection of $\bar f$, and so of $f$, to the functions that are constant on the products $A\times B$ of old classes. On $A\times B$ the value of $f_1$ differs from $d_{AB}$ only by the edges with a moved end, divided by $|A||B|$. Hence $0\le f_0-f_1\le\frac{2h}q$, and the integral of $f_0-f_1$ is a small error; so $\|f_0-f_1\|^2\le\frac{8h^2}{q^2}\beta n^2$. By Pythagoras $\|f\|^2=\|f-\bar f\|^2+\|\bar f-f_1\|^2+\|f_1\|^2$, and this is at least $\|f_0\|^2+\frac{\delta^2}{16}\frac{n^2}{q^2}$ if $\beta$ is small. For the other graphs we use only $\|f\|^2\ge\|f_1\|^2$ and see that their energies fall by small amounts, together less than $\frac{\delta^2}{32}$. So the total energy grows by at least $\frac{\delta^2}{32}$. If $\beta\le\delta^3/(128h^2g)$, then $|V_0|\le\delta n$ at the end.
+\end{proof}
+
+\begin{lemma}\label{typical}
+For every $\delta'>0$, if $\delta$ and then $b,\varepsilon$ are chosen suitably and $n$ is large, there is a partition as in \textup{(T4)} with $|V_0|\le\delta n$ such that at most $\delta'n^2$ ordered pairs $(w,z)$ have $\mathrm{ex}_\tau(w,z)>2\mu$ at some time $\tau\le\sigma$.
+\end{lemma}
+\begin{proof}
+For $0\le l\le\frac2\mu+1$ let $G_l$ be the directed graph in which $P_z$ consists of the first $\lfloor\frac12l\mu q\rfloor$ Maker neighbours of $z$ up to time $\sigma$ (all of them, if there are fewer). By \eqref{upper} we can use Lemma~\ref{regularity} with $2\varepsilon\le\varepsilon_1$. We fix this partition. If $\varepsilon$ is small, $d_{AB}\le\frac{2h}q$ for all classes.
+
+Fix $w$. As in Lemma~\ref{keepup}(b), choose at most $1+\frac1\beta$ of the sets $F_\tau(w)$ such that at each time $\tau$ the last chosen set $Y$ contains $F_\tau(w)$ and $|Y\setminus F_\tau(w)|\le\beta n$, where $\beta=\frac\mu{4h}$. At time $\tau$ let $l$ be maximal such that in $G_l$ $P_z\subseteq N_\tau(z)$ and $|P_z|=\lfloor\frac12l\mu q\rfloor$. Since $|N_\tau(z)|<q$, this is not the largest $l$ of all, and so $|N_\tau(z)\setminus P_z|\le\frac12\mu q+1$. With $\Delta=Y\setminus F_\tau(w)$ we get, for $z\notin V_0$ in the class $A$,
+\[q\,\mathrm{ex}_\tau(w,z)\le\tfrac12\mu q+1+U_z(Y)+\sum_B|P_z\cap B|\frac{|\Delta\cap B|}{|B|}\le\tfrac12\mu q+1+U_z(Y)+U'_z+\frac{2h}q|\Delta| .\]
+The last term is at most $\frac14\mu q$. So $\mathrm{ex}_\tau(w,z)>2\mu$ implies $z\in V_0$ or $U_z(Y)+U'_z>\mu q$ for one of at most $(\frac2\mu+2)(1+\frac1\beta)$ choices of $l$ and $Y$. For each choice this holds for at most $\frac{\delta n^2}{\mu q^2}\le\frac{\delta n}{\mu}$ vertices $z$. So for each $w$ there are at most $\delta'n$ such $z$ if $\delta$ is small enough.
+\end{proof}
+
+\begin{proposition}\label{ordinary}
+If the constants are chosen suitably, some dangerous partner $w$ of $u$ has a star at time $\sigma$ that satisfies \textup{(F1)--(F4)}.
+\end{proposition}
+\begin{proof}
+\emph{Choice of $w$.} Let $E$ be the number of unordered pairs that have positive weight at some time up to $\sigma$ in (T3) or in (T4) for the partition of Lemma~\ref{typical}. By Lemmas~\ref{keepup}(b) and \ref{typical}, $E\le(\frac{2\varepsilon}{\mu^2}+\delta')n^2$. A claim of positive weight uses up such a pair. A bad join has weight at least $\frac12$. So by \eqref{count}, applied to the two tests separately, the number of bad joins is at most $2\cdot\frac4{c_0q}(E+\varepsilon n^2)$. If $\delta'$ and $\varepsilon$ are small in terms of $\lambda$ and $\mu$, fewer than $\frac12\lambda n$ vertices are in more than $\mu q$ bad joins. By Lemma~\ref{keepup}(a), fewer than $\frac12\lambda n$ vertices $w$ have $\dev_\sigma(w,F)>\mu$ for $F=F_\sigma(u)$. So there is a dangerous partner $w$ which has at most $\mu q$ bad joins and $\dev_\sigma(w,F)\le\mu$. We use the notation of Section~\ref{sec:star} for the star of $w$ at time $\sigma$; the leaf $z_j$ joins in the turn at time $t_j$. By \eqref{free}, $D=d(w)<1$. Leaves of bad joins are called bad; their mass is at most $\mu$.
+
+\emph{(F1).} When $z_j$ joins, Breaker takes $m_jq$ edges $wv$ with $v\in N(z_j)$. They are different from the claims, and there are at most $n$ edges at $w$. By the first test in (T1), $\int m+(1-\eta)\int c-\varepsilon\le\frac{1-a}2$, and $\frac{1-a}2+\eta+\varepsilon\le\frac12-\frac a4$.
+
+\emph{(F2).} Let $S=\sqrt{a+2v(F)}\le1$ and let $I$ be the set of leaves in $F$. By \eqref{free} for $u$, $1-d(u)\ge\sqrt{S^2-2\mu}\ge S-\frac{2\mu}{\sqrt a}$. Since $w$ is dangerous, $|N(w)\cap F|\ge(1-\mu)q-|N(u)|$, so $|I|\ge S-\frac{2\mu}{\sqrt a}-\mu$. And $\dev_\sigma(w,F)\le\mu$ gives $(1-\eta)\int_Ic\le v(F)+\mu$, since the claims from $w$ to $F$ go to different vertices of $F$. So
+\[\int_Ic\le\frac{S^2-a}2+\mu+\eta\le\frac12|I|^2-\frac a2+\frac{2\mu}{\sqrt a}+2\mu+\eta\le\frac12|I|^2-\frac a4 .\]
+
+\emph{(F3).} Let $j$ be a leaf that is not bad, and $Y=F_{t_j}(z_j)$. If $i<j$, then $e_{ij}=1$ means $z_i\in Y$. If $i>j$ and $e_{ij}=1$, then $z_iz_j$ is free at time $t_i$, so it was free at time $t_j$, and again $z_i\in Y$. For the leaves $i<j$ we have $\dev_{t_j}(w,Y)<3\mu$, because the join is not bad:
+\[(1-\eta)\int_{i<j,\,z_i\in Y}c_i\dd i\le\frac{\cl_{t_j}(w,Y)}{q^2}+3\mu .\]
+The leaves $i>j$ are not controlled by (T3), which looks only at the moment at which $z_j$ joins. For them we use the local test (T1) for the pair $(w,z_j)$ in the time from $t_j$ to $\sigma$; its set is now always $Y$:
+\[(1-\eta)\int_{i>j,\,z_i\in Y}c_i\dd i\le\frac{\cl_\sigma(w,Y)-\cl_{t_j}(w,Y)}{q^2}+\varepsilon .\]
+Together, $\int e_{ij}c_i\dd i\le v(Y)+3\mu+\varepsilon+\eta$. By \eqref{free} $v(Y)\le\frac12(s_j^2-a)+\mu$, because $z_j$ has degree $1-s_j$ at time $t_j$. Since $4\mu+\varepsilon+\eta\le\frac a2$, we get (F3) for all leaves that are not bad.
+
+\emph{(F4).} Let $B$ run through the classes $B_1,\dots,B_r$ of the partition and let $v_B=v(B)$. At time $t_i$ let $f_{iB}=\frac1q|N(z_i)\cap B|$, $n_{iB}=\frac1q|N(z_i)\cap B\cap F(w)|$, and let $u_{iB}$ be the fraction of $B$ that is free to $w$. If $i$ is not bad, then $\sum_B(n_{iB}-f_{iB}u_{iB})_+<3\mu$. Let $J'$ be the set of the leaves in $J$ that are not bad, and
+\[\varrho_{iB}=\frac1{v_B}\int_{j<i,\,j\in J'}n_{jB}\dd j\le1-u_{iB} .\]
+The inequality holds because the vertices of $B$ that were hit are different and no longer free to $w$. Let $\psi(r)=1+r+\dots+r^{k-1}$. Since $u_{iB}\psi(\varrho_{iB})\le(1-\varrho_{iB})\psi(\varrho_{iB})\le1$ and $\psi\le k$, we have $f_{iB}\ge f_{iB}u_{iB}\psi(\varrho_{iB})\ge n_{iB}\psi(\varrho_{iB})-k(n_{iB}-f_{iB}u_{iB})_+$. So here we use only that Maker's edges are spread evenly, and no claims of Breaker. Summing over $B$ and $i$,
+\[\int_J(1-s_i)\dd i\ge\int_{J'}\sum_Bf_{iB}\dd i\ge\sum_Bv_B\int_{J'}\psi(\varrho_{iB})\frac{n_{iB}}{v_B}\dd i-3k\mu .\]
+Since $v_B\ge\frac{bn}{q^2}\ge\frac b4$, the numbers $\varrho_{iB}$ grow in steps of at most $\frac4{bq}\to0$, so the last integral is $\Psi(\varrho_B)-o(1)$ with $\Psi(r)=\sum_{l=1}^k\frac{r^l}l$, where $\varrho_B$ is the final value. Since $\sum_Bv_B\le\frac12$ and $\Psi$ is convex with $\Psi(0)=0$, Jensen's inequality gives $\sum_Bv_B\Psi(\varrho_B)\ge\frac12\Psi\bigl(2\sum_Bv_B\varrho_B\bigr)=L_k\bigl(\sum_Bv_B\varrho_B\bigr)$. Finally, $\sum_Bv_B\varrho_B$ differs from $\int_Jm$ only by hits of bad leaves, of mass at most $\mu$, and by hits in $V_0$, of which there are at most $|V_0|\le\delta n$; and $L_k'\le k$ on $[0,\frac12]$. So (F4) holds with error $3k\mu+k(\mu+\delta)+o(1)\le\kappa$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Propositions~\ref{star} and \ref{ordinary}, no vertex ever has $\lambda n$ dangerous partners in the main phase. By Lemma~\ref{direct}, Breaker wins.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{CE} V. Chv\'atal, P. Erd\H os, Biased positional games, Annals of Discrete Mathematics 2 (1978), 221--229.
+\bibitem{BS} J. Balogh, W. Samotij, On the Chv\'atal--Erd\H os triangle game, Electronic Journal of Combinatorics 18 (2011), P72.
+\bibitem{GS} C. Glazik, A. Srivastav, A new bound for the Maker--Breaker triangle game, European Journal of Combinatorics 104 (2022), 103536; arXiv:1812.01382.
+\bibitem{G} P. Graham, Breaker wins the Chv\'atal--Erd\H os triangle game once the bias passes about $\sqrt2\cdot\sqrt n$, Zenodo (2026), doi:10.5281/zenodo.25735000.
+\bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
+\bibitem{S} A. Sarid, The sharp threshold bias of the Maker--Breaker triangle game, \texttt{github.com/aimir/triangle-game} (2026).
+\end{thebibliography}
+
+\end{document}
