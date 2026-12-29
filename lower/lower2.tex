@@ -194,7 +194,9 @@ Now let $s=A-\frac32-\delta$ and $q=\lfloor\sqrt{2n}+s\rfloor$. For large $n$ we
 \textbf{The rate.} This part is not a result. In Lemma \ref{many} the number $N$ of repetitions is about $1/\omega$, and each repetition makes the sets smaller. This is nested about $A$ times. So the $q_0$ that we get for the lead $A$ grows extremely fast with $A$, and our lower bound for $q^*(n)-\sqrt{2n}$ grows extremely slowly. We have not tried to improve this. The best upper bound that we know is $q^*(n)\le\sqrt{2n}+O(n^{1/2-c})$ with a very small $c>0$ (folder \texttt{polyrate} of the repository). We do not know whether $q^*(n)-\sqrt{2n}$ grows like a power of $n$.
 
 \section*{Status}
-This text was written by AI agents under the direction of the author. No person has checked it yet, and it is not proved in Lean. It is part of the repository \texttt{https://github.com/aimir/triangle-game}, folder \texttt{lower}.
+This text was written by AI agents under the direction of the author. No person has checked it yet. It is part of the repository \texttt{https://github.com/aimir/triangle-game}, folder \texttt{lower}.
+
+Theorem \ref{T1} is also proved in Lean (folder \texttt{formal/TriangleGame/Lead}). The Lean proof gets the large leads in a different and shorter way, without hubs. So it confirms the theorem, but not the lemmas about hubs, rounds and levels in this text. Theorem \ref{T2} and the corollary are not proved in Lean.
 
 \begin{thebibliography}{9}
 \bibitem{CE} V. Chv\'atal, P. Erd\H os, \emph{Biased positional games}, Ann. Discrete Math. 2 (1978), 221--229.

@@ -20,7 +20,9 @@ In both cases Maker gains a fixed amount, and he can repeat this as often as he 
 
 **What is missing.** The proof gives no useful speed: the difference grows extremely slowly. The best upper bound that we have is √(2n) + C·n^(1/2−c) (`polyrate/`). The truth lies somewhere between.
 
-**How far to trust this.** Written by AI agents. No person has checked it yet, and it is not proved in Lean.
+**How far to trust this.** Written by AI agents. No person has checked the texts yet. **The theorem q*(n) − √(2n) → ∞ is proved in Lean** (`formal/TriangleGame/Lead/`, how to check it: `formal/README.md`).
+The Lean proof gets the large leads in a different and shorter way, so it confirms the theorem, but not every lemma of `lower2.pdf`; the short proof is described in
+`formal/TriangleGame/Lead/BLUEPRINT.md`. The explicit bound with n^(-1/8) and the comparison with the game with saved claims are not in Lean.
 
 | File | What it is |
 |---|---|

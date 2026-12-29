@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeGap",
+  "solution_module": "SolutionGap",
+  "theorem_names": [
+    "TriangleGame.triangle_game_gap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

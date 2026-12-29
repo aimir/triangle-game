@@ -10,8 +10,11 @@ The theorem is `TriangleGame.triangle_game_threshold`:
 2. Maker wins if `n ≥ 4` and `q < √(2n - 2) - 3/2` (the bound of Chvátal and Erdős).
 3. So `q*(n) / √n` tends to `√2`.
 
-If you only want to know what is proved, read `ChallengeGame.lean`. It has the definition of the game and this statement,
-and it needs only Mathlib. The game is encoded as in
+There is a second theorem, `TriangleGame.triangle_game_gap`: **`q*(n) - √(2n)` tends to infinity.** So for every constant `A` and all large
+`n` Maker still wins with `q = √(2n) + A`, and no upper bound `√(2n) + O(1)` is possible. See the section "The gap" below.
+
+If you only want to know what is proved, read `ChallengeGame.lean` and `ChallengeGap.lean`. They have the definition of the game and these statements,
+and they need only Mathlib. The game is encoded as in
 [formal-conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/778.lean).
 
 The proof here belongs to the work of Amir Sarid. Peter Graham proved the same theorem independently, also with a proof in Lean
@@ -88,6 +91,23 @@ files in this folder were written by AI agents.
 
 The certificate for the table was found by the programs in `gen/rows`; the comment at the top of `search.cpp` says how to
 run them. They are not needed to check the proof.
+
+## The gap
+
+The folder `TriangleGame/Lead/` proves that `q*(n) - √(2n)` tends to infinity. It needs only the definitions of the game, not the proof of the threshold.
+`BLUEPRINT.md` in that folder explains the proof on two pages. In short: Maker can force a vertex at which Breaker is `A q` claims behind, for every
+constant `A`, after a small number of turns; and then he plays a star there. The theorem is Theorem 1 of `lower/lower2.pdf`, but the way to the large lead is different and shorter here.
+
+- `Force.lean`: positions, and what Maker can force; the connection with the definition of the game.
+- `Star.lean`: the star that starts with a lead.
+- `Count.lean`, `Levels.lean`: how Maker gets the lead.
+- `Main.lean`: the theorem.
+
+To build only this part: `lake build TriangleGame.Lead.Main` (about one minute after `lake exe cache get`). The independent check is
+
+    scripts/verify-comparator.sh comparator-gap.json
+
+with `ChallengeGap.lean` and `SolutionGap.lean`. All three kernels accept it (about one minute), and the check fails if one changes the constant in the statement.
 
 ## Theorem A of the longer proof
 

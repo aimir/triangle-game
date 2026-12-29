@@ -27,7 +27,7 @@ The rest of this file is a log in the order of the work. Older items call √2 o
 | File | What it is |
 |---|---|
 | `paper/sqrt2.pdf` (`.tex`) | **The complete proof of the sharp constant √2** |
-| `lower/lower2.pdf` (`.tex`) | **No bounded error term is possible:** q*(n) − √(2n) → ∞. The star of Chvátal and Erdős (1978) gives √(2n−2) − 3/2, and this is exact if Breaker may save claims; so without saving Breaker does worse, by more and more. Ten pages. Not checked by a person, and not in Lean. See `lower/README.md`, also for a shorter first version |
+| `lower/lower2.pdf` (`.tex`) | **No bounded error term is possible:** q*(n) − √(2n) → ∞. The star of Chvátal and Erdős (1978) gives √(2n−2) − 3/2, and this is exact if Breaker may save claims; so without saving Breaker does worse, by more and more. **Also proved in Lean** (`formal/TriangleGame/Lead/`). The text (ten pages) is not checked by a person. See `lower/README.md`, also for a shorter first version |
 | `polyrate/sqrt2_poly.pdf` (`.tex`) | **The same theorem with a polynomial error term:** √(2n−2) − 3/2 ≤ q*(n) ≤ √(2n) + C·n^(1/2−c) with an absolute (tiny) c > 0. Not checked by a person, and not in Lean. See `polyrate/README.md` |
 | `rate/sqrt2_rate.pdf` (`.tex`) | **The same theorem with an explicit rate:** q*(n) ≤ (1 + C/(ln n)^c)·√(2n). Not checked by a person, and not in Lean. See `rate/README.md` |
 | `paper/check/` | Its computer step: table, two independent programs, how to run them |

@@ -38,3 +38,14 @@ warn.sorry = false
 [[lean_lib]]
 name = "SolutionGame"
 roots = ["SolutionGame"]
+
+# The same for the theorem that `q*(n) - √(2n)` tends to infinity.
+[[lean_lib]]
+name = "ChallengeGap"
+roots = ["ChallengeGap"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "SolutionGap"
+roots = ["SolutionGap"]
