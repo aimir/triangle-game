@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # The group model with the pair rule
 
-This is the model of Part I of `paper/sqrt2.tex` (Section "Model and result").
+This is the model of Part I of `paper/sqrt2_long.tex` (Section "Model and result").
 
 There are finitely many groups `k : ι` with masses `m k > 0`, `∑ m k = 1`. The state is given by two
 symmetric matrices `D` (density of Maker's edges) and `H` (share of the pairs that are still open).
