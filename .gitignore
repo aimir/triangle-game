@@ -16,4 +16,6 @@ __pycache__/
 */obstacle.log
 # Lean
 !formal/lean-toolchain
+# License
+!/LICENSE
 formal/.lake/
