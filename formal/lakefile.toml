@@ -27,3 +27,14 @@ warn.sorry = false
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+# The same for the theorem about the game (Part II).
+[[lean_lib]]
+name = "ChallengeGame"
+roots = ["ChallengeGame"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "SolutionGame"
+roots = ["SolutionGame"]
