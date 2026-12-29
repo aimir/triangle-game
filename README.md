@@ -16,7 +16,7 @@ was private at that time. `TIMELINE.md` shows how to check this. Graham's proof 
 [doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000) (29 December 2026).
 Graham's paper also cites a preprint by S. Nesan of 27 December 2026 with the constant ≈ 1.6125.
 
-**How far to trust this.** The proof was written by AI agents and refereed several times by AI agents that had not written it (see item 39; items 35 to 37 are about the older proof).
+**How far to trust this.** The proof was written by AI agents. The theorem is also proved in Lean.
 **No person has checked the present text yet.** Before it is announced anywhere, an expert should read it.
 
 **License.** Everything here is under the Apache License 2.0, see `LICENSE`. The definitions of the game in the Lean files are copied from
@@ -28,9 +28,9 @@ The rest of this file is a log in the order of the work. Older items call √2 o
 |---|---|
 | `paper/sqrt2.pdf` (`.tex`) | **The complete proof of the sharp constant √2** |
 | `lower/lower.pdf` (`.tex`) | **A better lower bound:** q*(n) ≥ √(2n) − 1/2 − o(1); the star of Chvátal and Erdős (1978) gives √(2n−2) − 3/2. So saving claims really helps Breaker. Four pages. Not checked by a person, and not in Lean. See `lower/README.md` |
-| `polyrate/sqrt2_poly.pdf` (`.tex`) | **The same theorem with a polynomial error term:** √(2n−2) − 3/2 ≤ q*(n) ≤ √(2n) + C·n^(1/2−c) with an absolute (tiny) c > 0. Checked by two AI referees, not by a person, and not in Lean. See `polyrate/README.md` |
-| `rate/sqrt2_rate.pdf` (`.tex`) | **The same theorem with an explicit rate:** q*(n) ≤ (1 + C/(ln n)^c)·√(2n). Checked by one AI referee, not by a person, and not in Lean. See `rate/README.md` |
-| `paper/check/` | Its computer step: table, two independent programs, how to run them; and the referee reports |
+| `polyrate/sqrt2_poly.pdf` (`.tex`) | **The same theorem with a polynomial error term:** √(2n−2) − 3/2 ≤ q*(n) ≤ √(2n) + C·n^(1/2−c) with an absolute (tiny) c > 0. Not checked by a person, and not in Lean. See `polyrate/README.md` |
+| `rate/sqrt2_rate.pdf` (`.tex`) | **The same theorem with an explicit rate:** q*(n) ≤ (1 + C/(ln n)^c)·√(2n). Not checked by a person, and not in Lean. See `rate/README.md` |
+| `paper/check/` | Its computer step: table, two independent programs, how to run them |
 | `paper/sqrt2_long.pdf` (`.tex`) | The first complete proof of √2, longer and more complicated. Items 35 to 37 speak about it |
 | `simplify/` | Drafts and referee reports on the way from the long proof to the present one. See items 38 and 39 |
 | `paper/theorem3.pdf` (`.tex`) | Earlier result with a different method: the constant 1.452. Builds on the strategy and lemmas of theorem 2 |
@@ -197,4 +197,4 @@ Compiled programs are not stored. Rebuild one with, for example, `g++ -O2 -o loc
     Further simplifications: a row in Part I has finitely many blocks of equal plays, and random partners are gone; all slowly growing sequences are gone; Breaker's steps (3) and (6) are simpler; the proofs of the load lemma and of the pair inequality are much shorter. In the table the bounds of lines 16 to 19 were raised by 0.00025, so that their margins are not so thin; both programs confirm all 19 lines (`paper/check/`).
     Three AI referees read this version. The first two divided it (Sections 2 to 10 with the appendix, Sections 11 to 15), and the third one checked the corrections and read the whole paper once more. None of them found a serious error. Reports: `paper/check/`. After the last report only its small corrections were made, and Lemma 14 is now stated for sets instead of functions.
 
-**Status of the proofs.** All proofs here were written and refereed by AI agents; every gap that the referees found in the √2 proof was small and is repaired. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).
+**Status of the proofs.** All proofs here were written by AI agents. No person has checked them. The method of theorem 3 cannot reach √2 (numerically it stops near 1.451).

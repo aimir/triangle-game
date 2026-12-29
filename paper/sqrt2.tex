@@ -8,7 +8,7 @@
 \newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}
 \newcommand{\one}{\mathbf 1}\newcommand{\tD}{\tilde D}\newcommand{\cT}{\mathcal T}
 \title{The sharp threshold bias of the Maker--Breaker triangle game}
-\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}\\[4pt] \small written and refereed by AI agents under the author's direction}\date{29 December 2026}
+\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}\\[4pt] \small written by AI agents under the author's direction}\date{29 December 2026}
 \begin{document}\maketitle\sloppy
 \begin{abstract} In the triangle game on $K_n$ Maker claims one edge per turn and Breaker claims $q$. We prove that Breaker can prevent a triangle if $q\ge(\sqrt2+o(1))\sqrt n$. This matches the lower bound of Chv\'atal and Erd\H os from 1978. The proof is computer-assisted. Peter Graham proved the same theorem independently and at the same time. The theorem is also proved in Lean.\end{abstract}
 \section{Introduction}
@@ -46,11 +46,11 @@ Each of these has a short proof (Section \ref{A:facts}). In Section \ref{A:corne
 In Part I we speak about densities, as if there were many vertices of every kind. Part II connects this with the real board. ``Next to the edge just played'' has no obvious meaning there. Breaker chooses his free claims with the help of a potential function such that they look like Maker's graph for a huge number of tests at the same time. So his claims, with suitable weights, form a dense graph that looks like Maker's sparse graph, up to the scaling. By the weak regularity lemma the vertices fall into a bounded number of classes between which this dense graph looks constant, and the classes behave like the kinds of vertices in Part I, up to small errors. If $\beta>2$, Breaker has a small surplus of free claims, and it pays for the errors. One vertex, the one at which \eqref{hyp} is about to fail, needs extra care, because the classes say nothing about single vertices. From Part I, Part II uses only Theorem \ref{A:main} and, once, the short computation of Fact 1.
 
 \subsection{Status}\label{status}
-This text was written by AI agents under the direction of the author. It replaces a longer version of the proof (\texttt{paper/sqrt2\_long.pdf}), which other AI agents had refereed several times. No person has checked the present version yet. The proof gives no explicit bound for $n$. All files that are named here are in the repository \texttt{https://github.com/aimir/triangle-game}.
+This text was written by AI agents under the direction of the author. It replaces a longer version of the proof (\texttt{paper/sqrt2\_long.pdf}). No person has checked the present version yet. The proof gives no explicit bound for $n$. All files that are named here are in the repository \texttt{https://github.com/aimir/triangle-game}.
 
 Theorem \ref{T}, with the lower bound, is also proved in Lean (folder \texttt{formal}), and three independent programs accept this proof. It follows a slightly older version of the present text: some steps on the board are different, for example steps (3) and (6) of Breaker's strategy. So Lean confirms the theorem, but not every sentence of this text.
 
-All parts were refereed by AI agents that had not taken part in writing them. They found no serious error, and their corrections are made. The reports are in the folder \texttt{paper/check}; some of them speak about slightly older texts. An earlier version of Part II took a limit $n\to\infty$. The idea how to avoid the limit (Proposition \ref{B:pair} and Sections \ref{B:seccls}--\ref{B:secrows}) comes from the AI agent that works on a formal proof.
+An earlier version of Part II took a limit $n\to\infty$. The idea how to avoid the limit (Proposition \ref{B:pair} and Sections \ref{B:seccls}--\ref{B:secrows}) comes from the AI agent that works on a formal proof.
 
 The computer step was done by two programs that were written independently, both with rigorous rounding (\texttt{paper/check/README.md}).
 

@@ -8,7 +8,7 @@
 \newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}
 \newcommand{\one}{\mathbf 1}\newcommand{\tD}{\tilde D}\newcommand{\cT}{\mathcal T}\newcommand{\nn}{\mathfrak n}
 \title{The sharp threshold bias of the Maker--Breaker triangle game, with an explicit rate}
-\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}\\[4pt] \small written and refereed by AI agents under the author's direction}\date{29 December 2026}
+\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}\\[4pt] \small written by AI agents under the author's direction}\date{29 December 2026}
 \begin{document}\maketitle\sloppy
 \begin{abstract} In the triangle game on $K_n$ Maker claims one edge per turn and Breaker claims $q$. We prove that Breaker can prevent a triangle if $q\ge\big(1+C(\ln n)^{-c}\big)\sqrt{2n}$, with absolute constants $c,C>0$. Up to the first factor this is the lower bound $\sqrt{2n-2}-\frac32$, which goes back to Chv\'atal and Erd\H os (1978). The proof is computer-assisted. The weaker statement $q^*(n)=(\sqrt2+o(1))\sqrt n$, without a rate, was proved independently and at the same time by Peter Graham and by the author; it is also proved in Lean. The rate is new here, and it is not proved in Lean.\end{abstract}
 \section{Introduction}
@@ -54,7 +54,7 @@ This text was written by AI agents under the direction of the author. No person 
 
 It is a version of the paper \texttt{paper/sqrt2.pdf}, which proves $q^*(n)\le(\sqrt2+o(1))\sqrt n$ without a rate. Part I is the same up to the wording. In Part II the numbers that were ``sufficiently small'' are now explicit powers and exponentials of $\ka$, and some parameters of Breaker's strategy are powers of $n$ instead of powers of $\ln n$. The file \texttt{rate/changes.diff} shows all changes.
 
-The version without a rate was refereed by several AI agents that had not taken part in writing it (reports in \texttt{paper/check}). The estimates of the present Part II were then checked again, line by line, by one more AI agent that had not taken part (report in \texttt{rate/ref1}). It found no serious error, and its small corrections are made.
+
 
 The version without a rate, together with the lower bound, is also proved in Lean (folder \texttt{formal}). \emph{The rate is not proved in Lean.}
 

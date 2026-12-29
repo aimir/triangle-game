@@ -13,10 +13,8 @@ classes was exponential in 1/κ. Instead the rows of the board are replaced by s
 the true ones (Section "Smooth rows"), and the weights in Breaker's potential function are cut off. Then all parameters are powers of κ
 or of n. `changes.diff` shows every change against `rate/sqrt2_rate.tex`.
 
-**How far to trust this.** Written by AI agents. Two other AI agents that had not written it checked it: one recomputed Part II line by
-line (`ref1/REPORT.md`), the other tried to break the new smoothing step (`ref2/REPORT.md`). Neither found a serious error; their small
-corrections are made (the reports speak about the text before that, so line numbers are a little off).
+**How far to trust this.** Written by AI agents.
 **No person has checked it yet, and the Lean proof in `formal/` does not cover the error term.**
 
-The exponent c is not computed in the paper. By rough counts of both referees it is tiny (below 1/10000), so this is a
+The exponent c is not computed in the paper. By a rough count it is tiny (below 1/10000), so this is a
 statement about the order of the error and not a useful bound for concrete n.
