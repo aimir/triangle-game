@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=1.05in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem*{remark}{Remark}
+\newcommand{\G}{\Gamma}
+\title{A better lower bound for the Maker--Breaker triangle game}\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}\\[4pt] \small written by AI agents under the author's direction}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+Maker claims one edge of $K_n$ per turn and starts, Breaker answers with at most $q$ edges. Maker wants a triangle. Let $q^*(n)$ be the smallest $q$ for which Breaker wins. Chv\'atal and Erd\H os \cite{CE} noticed in 1978 that Maker can simply play a star. This gives $q^*(n)\ge\sqrt{2n-2}-\frac32$, and as far as we know this was the best lower bound until now. The constant $\sqrt2$ is right: $q^*(n)=(\sqrt2+o(1))\sqrt n$ \cite{G,S}. L\"uderssen, Nie\ss en and Rathke \cite{LNR} study the version in which Breaker may save claims for later turns. There the star is the exact answer: the threshold is $\big\lceil\sqrt{2n-2}-\frac32\big\rceil$ for all $n$. We show that in the original game Maker can do better.
+
+\begin{theorem}\label{T} There is a constant $C$ such that for all $n\ge2$
+\[q^*(n)\ \ge\ \sqrt{2n}-\tfrac12-C\,n^{-1/6}(\ln n)^{2/3}.\]
+More precisely, let $q\ge150$, $T=\lceil\log_2q\rceil$, and
+\begin{equation}\label{cond}n-1\ \ge\ \frac{q^2+q}2+2+\frac{T^2}2+10\,(Tq)^{2/3}.\end{equation}
+Then Maker wins.\end{theorem}
+
+So Maker gains almost $1$ compared with the star. The idea is this. If Maker is going to play a star, Breaker must put all his free claims at the centre. But after the first edge $ab$ Breaker does not know whether $a$ or $b$ will be the centre. One of them gets at most $\frac q2$ claims, and Maker goes on there. He can repeat this with new vertices. After a few turns he has a vertex that is almost $q$ claims behind, and there he plays the star. A Breaker who may save claims would wait until he sees the centre. (That Breaker does not know the centre, and that saving helps him with this, is the motivation for the game with saving in \cite{LNR}. Here we turn it into a better bound.)
+
+\section*{Falling behind}
+For a vertex $x$ let $d(x)$ be the number of Maker's edges and $c(x)$ the number of Breaker's edges at $x$. A pair is \emph{open} if nobody has claimed it.
+
+\begin{lemma}\label{L1} Let $T\ge1$ and $n>2T(q+1)$. Maker can play such that after $T$ turns there is a vertex $x$ with $d(x)\le T$ and $c(x)\le q\,(d(x)-1+2^{-T})$ (or he has won before).\end{lemma}
+\begin{proof} Let $z(x)=d(x)-c(x)/q$. We want $z(x)\ge1-2^{-T}$. Maker starts with any edge $ab$. No claim of Breaker contains both $a$ and $b$. So $c(a)+c(b)\le q$, and one of them has $z\ge\frac12$. Suppose that after $i<T$ turns there is an $x$ with $z(x)\ge1-2^{-i}$. At most $2i(q+1)<n$ vertices are in a claimed edge. Maker plays $xy$, where $y$ is a vertex without claimed edges. If Breaker answers with $\alpha$ edges at $x$ and $\alpha'$ edges at $y$, then $\alpha+\alpha'\le q$. The new values satisfy
+\[z(x)+z(y)\ \ge\ \big(1-2^{-i}+1-\tfrac\alpha q\big)+\big(1-\tfrac{\alpha'}q\big)\ \ge\ 2-2^{-i}.\]
+So one of them is at least $1-2^{-(i+1)}$. Each vertex gets at most one Maker edge per turn, so $d\le T$.\end{proof}
+
+\section*{The star}
+Now Maker plays a star with the centre $x$. If $y_1,\dots,y_d$ are the neighbours of $x$ and Maker plays $xy$, then Breaker must claim all pairs $yy_i$ that are still open. If all of them are open, he has $q-d$ free claims. But some of them may have been closed before. Then the play $xy$ is less dangerous; we call the number of these pairs the \emph{waste} of the play. Breaker can try to leave to Maker only plays with much waste. The next lemma says that this does not help him much.
+
+\begin{lemma}\label{L2} Suppose that it is Maker's turn, that Breaker has claimed at most $A$ pairs so far, where $A\ge150$, and that no open pair completes a triangle of Maker. Let $x$ be a vertex with $d(x)=d_0$, and suppose that the number $L$ of the open pairs at $x$ satisfies
+\[L\ \ge\ \frac{(q+1-d_0)(q+2-d_0)}2+\G,\qquad \G=10A^{2/3}.\]
+Then Maker wins.\end{lemma}
+\begin{proof} Maker plays only pairs at $x$. Count these turns by $j=1,2,\dots$. Before turn $j$ let $N_j$ be the set of the Maker neighbours of $x$, $d_j=|N_j|=d_0+j-1$, $R_j$ the set of the $y$ for which $xy$ is open, $L_j=|R_j|$, and $u_j=q+1-d_j$. The waste of $y\in R_j$ is the number of the $v\in N_j$ for which Breaker has claimed $yv$. If $R_j\neq\emptyset$, Maker plays $xy_j$ with a $y_j\in R_j$ of smallest waste; let $w_j$ be this waste. If some pair $y_jv$ with $v\in N_j$ belonged to Maker, he would have a triangle. So there are $d_j-w_j$ threats at $y_j$, and Breaker loses if he does not claim all these pairs at once. (If $y_j$ has other Maker neighbours, there are more threats, at $x$. We do not need them; the answers to them are claims at $x$.) Let $g_j$ be the number of his other claims in this turn that do not contain $x$. Then he makes at most $q-(d_j-w_j)-g_j$ claims at $x$, and
+\begin{equation}\label{step}L_{j+1}\ \ge\ L_j-1-(q-d_j+w_j-g_j)=L_j-u_j-w_j+g_j .\end{equation}
+Let $X_j=L_j-\frac{u_j(u_j+1)}2$. As $u_{j+1}=u_j-1$, \eqref{step} says $X_{j+1}\ge X_j-w_j+g_j$. With $W_j=\sum_{i<j}w_i$ and $G_j=\sum_{i<j}g_i$ and the assumption $X_1\ge\G$ we get
+\begin{equation}\label{X}X_j\ \ge\ \G+G_j-W_j .\end{equation}
+
+\emph{Bound for the waste.} Which pairs between $R_j$ and $N_j$ has Breaker claimed? At most $A$ of them before the star began, and at most $G_j$ of them were counted by the $g_i$. The answers to threats in turn $i<j$ are pairs $y_iv$ with $v\in N_i$; both ends are in $N_j$. So there are at most $A+G_j$ such pairs, and the vertex of $R_j$ with the smallest waste has
+\begin{equation}\label{w}w_j\ \le\ \frac{A+G_j}{L_j}.\end{equation}
+
+\emph{Claim:} $W_j\le\frac12(\G+G_j)$ for all $j$ such that Breaker has answered all threats in the turns before. This is clear for $j=1$. Suppose that it is true for all $i\le j$. By \eqref{X}, $X_i\ge\frac12(\G+G_i)$. So $L_i\ge\frac12\big(\G+G_i+u_i(u_i+1)\big)$; this is positive, since $u(u+1)\ge0$ for every integer $u$. By \eqref{w}, and as $\frac{t}{t+s}$ increases with $t$,
+\[w_i\ \le\ \frac{2A}{\G+u_i(u_i+1)}+\frac{2G_i}{G_i+\G+u_i(u_i+1)}\ \le\ \frac{2A}{\G+u_i(u_i+1)}+\frac{2G_j}{G_j+\G+u_i(u_i+1)} .\]
+The $u_i$ are different integers. For $s\ge4$ we have
+\[\sum_{u\in\mathbb Z}\frac1{s+u(u+1)}\ =\ 2\sum_{u\ge0}\frac1{s-\frac14+(u+\frac12)^2}\ \le\ \frac2s+2\int_{0}^\infty\frac{dt}{s-\frac14+t^2}\ =\ \frac2s+\frac{\pi}{\sqrt{s-\frac14}}\ \le\ \frac5{\sqrt s}.\]
+We use this with $s=\G$ and with $s=G_j+\G$, and get
+\[W_{j+1}=\sum_{i\le j}w_i\ \le\ \frac{10A}{\sqrt\G}+\frac{10\,G_j}{\sqrt{G_j+\G}}\ \le\ \frac{10A}{\sqrt\G}+10\sqrt{G_j}\ \le\ \frac{10A}{\sqrt\G}+50+\frac{G_j}2 .\]
+Here $\frac{10A}{\sqrt\G}=\sqrt{10}\,A^{2/3}$, and $\sqrt{10}\,A^{2/3}+50\le5A^{2/3}=\frac\G2$, because $A^{2/3}\ge150^{2/3}>28$. As $G_j\le G_{j+1}$, the claim is true for $j+1$.
+
+\emph{End.} So $L_j>0$ in every turn: Maker can always continue the star. This cannot go on for ever. Hence in some turn Breaker does not claim all threats, and Maker wins.\end{proof}
+
+\section*{Proof of Theorem \ref{T}}
+Let $q\ge150$, $T=\lceil\log_2q\rceil$, and assume \eqref{cond}. We have $n>\frac{q^2}2+10(Tq)^{2/3}>2T(q+1)$. (For $q\ge150$ is $\frac{q^2}2\ge75q$, and $2T(q+1)\le2.02\,Tq$. This is enough for $T\le37$, and for larger $T$ it is clear.) By Lemma \ref{L1} there is after $T$ turns a vertex $x$ with $d_0=d(x)\le T$ and $c(x)\le q(d_0-1)+1$, since $q\,2^{-T}\le1$. The number of the open pairs at $x$ is
+\[L=n-1-d_0-c(x)\ \ge\ n-1-d_0-qd_0+q-1 .\]
+On the other hand
+\[\frac{(q+1-d_0)(q+2-d_0)}2=\frac{q^2+3q+2}2-qd_0-\frac{3d_0}2+\frac{d_0^2}2 .\]
+So the condition of Lemma \ref{L2} is satisfied if
+\[n-1\ \ge\ \frac{q^2+q}2+2-\frac{d_0}2+\frac{d_0^2}2+\G .\]
+Breaker has made at most $A=Tq\ge150$ claims, so $\G=10(Tq)^{2/3}$, and this follows from \eqref{cond}. (If there is an open pair that completes a triangle, Maker wins at once.) So Maker wins.
+
+For the first statement let $\eta=C\,n^{-1/6}(\ln n)^{2/3}$. We first fix $C$ and $n_0$ such that for $n\ge n_0$ we have $\eta\le1$ and the following works. Let $q=\big\lfloor\sqrt{2n}-\frac12-\eta\big\rfloor$. Then $q^2+q\le(q+\frac12)^2\le(\sqrt{2n}-\eta)^2\le2n-\eta\sqrt{2n}$, so
+\[n-1-\frac{q^2+q}2\ \ge\ \eta\sqrt{\tfrac n2}-1 .\]
+The right side is $\frac C{\sqrt2}\,n^{1/3}(\ln n)^{2/3}-1$, and $\frac{T^2}2+10(Tq)^{2/3}+2$ is at most a constant times $n^{1/3}(\ln n)^{2/3}$. So \eqref{cond} is true if $C$ is large enough. Hence Maker wins for this $q$, and then also for all smaller ones, and $q^*(n)\ge q+1>\sqrt{2n}-\frac12-\eta$. Finally we enlarge $C$ such that the right side of the theorem is negative for the finitely many $n<n_0$.\qed
+
+\begin{corollary} For all $n$ outside a set of density $0$ the threshold of the original game is larger than the one of the game in which Breaker may save claims.\end{corollary}
+\begin{proof} The second threshold is $b(n)=\big\lceil\sqrt{2n-2}-\frac32\big\rceil$ \textup{(L\"uderssen, Nie\ss en, Rathke)}. If $q^*(n)\le b(n)$, then $\sqrt{2n}-\frac12-\eta\le b(n)<\sqrt{2n-2}-\frac12$. So the integer $b(n)$ has a distance of at most $\eta\to0$ from $\sqrt{2n}-\frac12$. This happens only for a share of the $n$ that tends to $0$.\end{proof}
+
+\begin{remark} The error term is not small for moderate $n$: with the constants in \eqref{cond} the theorem is better than the star only for $q>3.6\cdot10^5$. For $n\le9$ the star bound is the exact value; we checked this by computer.
+
+We do not know whether Maker can gain more with a longer first phase, and in particular whether $q^*(n)-\sqrt{2n}$ is bounded. The best upper bound that we know is $q^*(n)\le\sqrt{2n}+O(n^{1/2-c})$ with a very small $c>0$ (folder \texttt{polyrate} of the repository).
+\end{remark}
+\section*{Status}
+This text was written by AI agents under the direction of the author. No person has checked it yet, and it is not proved in Lean. It is part of the repository \texttt{https://github.com/aimir/triangle-game}, folder \texttt{lower}.
+
+\begin{thebibliography}{9}
+\bibitem{CE} V. Chv\'atal, P. Erd\H os, \emph{Biased positional games}, Ann. Discrete Math. 2 (1978), 221--229.
+\bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
+\bibitem{G} P. Graham, Breaker wins the Chv\'atal--Erd\H os triangle game once the bias passes about $\sqrt2\cdot\sqrt n$, Zenodo (2026), doi:10.5281/zenodo.25735000.
+\bibitem{S} A. Sarid, \emph{The sharp threshold bias of the Maker--Breaker triangle game}, 2026, \texttt{paper/sqrt2.pdf} in the same repository.
+\end{thebibliography}
+\end{document}
