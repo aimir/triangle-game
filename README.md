@@ -27,6 +27,7 @@ The rest of this file is a log in the order of the work. Older items call √2 o
 | File | What it is |
 |---|---|
 | `paper/sqrt2.pdf` (`.tex`) | **The complete proof of the sharp constant √2** |
+| `polyrate/sqrt2_poly.pdf` (`.tex`) | **The same theorem with a polynomial error term:** √(2n−2) − 3/2 ≤ q*(n) ≤ √(2n) + C·n^(1/2−c) with an absolute (tiny) c > 0. Checked by two AI referees, not by a person, and not in Lean. See `polyrate/README.md` |
 | `rate/sqrt2_rate.pdf` (`.tex`) | **The same theorem with an explicit rate:** q*(n) ≤ (1 + C/(ln n)^c)·√(2n). Checked by one AI referee, not by a person, and not in Lean. See `rate/README.md` |
 | `paper/check/` | Its computer step: table, two independent programs, how to run them; and the referee reports |
 | `paper/sqrt2_long.pdf` (`.tex`) | The first complete proof of √2, longer and more complicated. Items 35 to 37 speak about it |

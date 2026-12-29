@@ -1,0 +1,24 @@
+(1) number of steps against the bound m/eps^2; 'excess' = max over steps of (energy change + eps^2), must be <= 0
+  noise  eps=0.10 order=max : worst steps   31 (self-tests    1)  start energy/eps^2     332  bound m/eps^2   1200  largest move of P in one step 0.92  excess -6.5e-03
+  noise  eps=0.10 order=self: worst steps   28 (self-tests    7)  start energy/eps^2     265  bound m/eps^2   1200  largest move of P in one step 0.20  excess -7.5e-04
+  noise  eps=0.05 order=max : worst steps  112 (self-tests   30)  start energy/eps^2     710  bound m/eps^2   4800  largest move of P in one step 0.07  excess -6.2e-04
+  noise  eps=0.05 order=self: worst steps  134 (self-tests   51)  start energy/eps^2    1030  bound m/eps^2   4800  largest move of P in one step 0.12  excess -4.2e-05
+  blocks eps=0.10 order=max : worst steps   27 (self-tests    1)  start energy/eps^2     297  bound m/eps^2   1200  largest move of P in one step 0.67  excess -2.0e-03
+  blocks eps=0.10 order=self: worst steps   29 (self-tests    3)  start energy/eps^2     345  bound m/eps^2   1200  largest move of P in one step 0.23  excess -3.5e-03
+  blocks eps=0.05 order=max : worst steps   71 (self-tests    1)  start energy/eps^2    1360  bound m/eps^2   4800  largest move of P in one step 0.33  excess -1.7e-16
+  blocks eps=0.05 order=self: worst steps   76 (self-tests   27)  start energy/eps^2    1410  bound m/eps^2   4800  largest move of P in one step 0.43  excess -1.7e-16
+(2) mass of the violation set P^i_v (largest over i), true 0/1 rows with (R2) on average; eps = 0.04, mu = 0.06, n grows
+  noise  n= 125 1/sqrt(n)=0.089: steps   72  |P|/n with self-tests 0.004, without 0.004;  mean of e*1_P: smooth row +0.0007, true row +0.0008
+  noise  n= 250 1/sqrt(n)=0.063: steps   53  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+  noise  n= 500 1/sqrt(n)=0.045: steps   42  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+  noise  n=1000 1/sqrt(n)=0.032: steps   40  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+  blocks n= 125 1/sqrt(n)=0.089: steps   42  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+  blocks n= 250 1/sqrt(n)=0.063: steps   36  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+  blocks n= 500 1/sqrt(n)=0.045: steps   39  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+  blocks n=1000 1/sqrt(n)=0.032: steps   38  |P|/n with self-tests 0.000, without 0.000;  mean of e*1_P: smooth row +0.0000, true row +0.0000
+(3) row built against the lemma; e = 0 at every point for the true row; mu = 0.04; mass of P^i_v (largest over i)
+  K=  9 eps=0.015: max|e| true row 2.2e-16;  with self-tests |P|/n 0.109 (224 steps, bound 53333), mean e*1_P 0.0214;  without |P|/n 0.219 (230 steps), mean e*1_P 0.0188
+  K= 16 eps=0.011: max|e| true row 1.1e-16;  with self-tests |P|/n 0.086 (320 steps, bound 94815), mean e*1_P 0.0216;  without |P|/n 0.172 (370 steps), mean e*1_P 0.0181
+  K= 36 eps=0.007: max|e| true row 2.2e-16;  with self-tests |P|/n 0.047 (563 steps, bound 213333), mean e*1_P 0.0124;  without |P|/n 0.125 (631 steps), mean e*1_P 0.0111
+  K= 64 eps=0.006: max|e| true row 1.1e-16;  with self-tests |P|/n 0.039 (752 steps, bound 379259), mean e*1_P 0.0113;  without |P|/n 0.102 (852 steps), mean e*1_P 0.0083
+  K=144 eps=0.004: max|e| true row 1.1e-16;  with self-tests |P|/n 0.025 (759 steps, bound 853333), mean e*1_P 0.0029;  without |P|/n 0.037 (801 steps), mean e*1_P 0.0025

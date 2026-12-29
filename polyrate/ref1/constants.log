@@ -1,0 +1,5 @@
+Part 1. slopes d log(parameter)/d log(kappa): mu, 1/R, eps, nu=xi, 1/n
+  kappa ~ 1e-50: ['2.0', '3.0', '34.0', '69.0', '14450.0']
+  kappa ~ 1e-200: ['2.0', '3.0', '34.0', '69.0', '14450.0']
+Part 2. literal powers of kappa/2
+  K1..K4, K0 = 27 43 461 948 200172  (steps of 2 percent); all requirements hold for 12 values of kappa

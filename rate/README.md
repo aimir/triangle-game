@@ -16,3 +16,5 @@ line numbers are a little off.) **No person has checked it yet, and the Lean pro
 
 The constants are not computed in the paper. According to the referee the proof gives c = 1/113, or safely 1/200, but this is not written out, and
 the bound is better than the older ones only for astronomically large n.
+
+A later version with a much better error term is in `polyrate/`.
