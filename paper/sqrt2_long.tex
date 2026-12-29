@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\br}[1]{\langle #1\rangle}\newcommand{\dd}{\,\mathrm{d}}\newcommand{\pen}{\mathrm{pen}}
+\newcommand{\ka}{\kappa}\newcommand{\la}{\lambda}\newcommand{\om}{\omega}\newcommand{\eps}{\varepsilon}\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}\newcommand{\tD}{\tilde D}\newcommand{\cT}{\mathcal T}
+\title{The sharp threshold bias of the Maker--Breaker triangle game}
+\author{written and refereed by AI agents; not checked by a person}\date{}
+\begin{document}\maketitle\sloppy
+\begin{abstract} In the triangle game on $K_n$ Maker claims one edge per turn and Breaker claims $q$. We prove that Breaker can prevent a triangle if $q\ge(\sqrt2+o(1))\sqrt n$. This matches the lower bound of Chv\'atal and Erd\H os from 1978. The proof is computer-assisted.\end{abstract}
+\section{Introduction}
+\subsection{The game and the result}
+Two players, Maker and Breaker, play on the edges of the complete graph $K_n$. In each turn Maker claims one unclaimed edge, and then Breaker claims up to $q$ unclaimed edges. Claims that are not used cannot be saved for later. Maker wins if he owns all three edges of a triangle. Let $q^*(n)$ be the smallest $q$ for which Breaker can prevent this.
+
+Chv\'atal and Erd\H os \cite{CE} introduced this game in 1978 and proved $\sqrt{2n-2}-\frac32\le q^*(n)\le2\sqrt n$. (In \cite{CE} Breaker moves first, and the lower bound reads $\sqrt{2n+2}-\frac52$; see \cite{LNR} for this form.) The upper bound was improved to $(2-\frac1{24})\sqrt n$ by Balogh and Samotij \cite{BS} and to $(\sqrt{8/3}+o(1))\sqrt n$ by Glazik and Srivastav \cite{GS}. Balogh and Samotij gave reasons to believe that $\sqrt2$ is the right constant. L\"uderssen, Nie\ss en and Rathke \cite{LNR} proved that it is, if Breaker may save unused claims for later turns; for the game without saving they call the exact value a longstanding open problem. We show that the constant is $\sqrt2$ in the original game, too.
+
+\begin{theorem}\label{T}$q^*(n)=(\sqrt2+o(1))\sqrt n$.\end{theorem}
+
+The lower bound is the one of \cite{CE}. What is proved here is the upper bound: for every $\eps>0$ and all large $n$ Breaker wins with $q\ge(\sqrt2+\eps)\sqrt n$. One step of the proof is done by a computer (Section \ref{A:seccert}).
+
+\subsection{Where $\sqrt2$ comes from}
+A \emph{threat} is an unclaimed edge that would complete a triangle for Maker. Breaker has to claim every threat at once. He survives as long as Maker never creates more than $q$ threats in one turn.
+
+Suppose Maker only plays edges at one vertex $a$. When $a$ has Maker degree $xq$, a new edge $ak$ creates up to $xq$ threats, one for each old neighbour of $a$. So Breaker has about $(1-x)q$ claims left, and he spends them on edges at $a$. Until the degree of $a$ is $q$, he claims about $\int_0^1(1-x)q\cdot q\dd x=q^2/2$ edges at $a$. If $q^2/2>n$, all edges at $a$ are gone before the degree is $q$, and the star is harmless. If $q^2/2<n$, Maker gets there and wins. So the natural parameter is
+\[\beta=q^2/n,\]
+and the star alone needs $\beta\ge2$. The question is whether Maker can do better by playing at many vertices, so that Breaker's claims have to serve several purposes at once.
+
+\subsection{The two parts of the proof}
+\emph{The group model.} Put the vertices into finitely many groups, and describe the position only by densities between the groups: $D_{ab}$ is the density of Maker's edges between the groups $a$ and $b$, $H_{ab}$ is the share of the pairs between $a$ and $b$ that are still unclaimed. A play between $a$ and $b$ closes unclaimed pairs at the ends by threats. Breaker spends all his other claims on pairs of the same kind as the one just played, that is between $a$ and $b$. This is the \emph{pair rule}. The number of threats that a play would create is $q\,S_{ab}$, where $S_{ab}$ is computed from $D$ and $H$.
+
+\emph{Part I} proves that for every $\beta>2$ the pair rule keeps $S_{ab}\le1-\eta$ for all pairs, with $\eta>0$ that depends only on $\beta$: not on the number of groups, nor their sizes, nor Maker's plan. The proof looks at the first moment at which a certain lower bound for $1-S_{ab}$ could fail. The same lower bound, used for all earlier plays, limits how densely Maker can have played between groups, on average over each row. Therefore he pays for hitting the same pairs again and again, at a rate that does not depend on $\beta$. What remains is a linear program for the two rows $a$ and $b$. It is solved by an explicit list of multipliers, which a computer checks.
+
+\emph{Part II} carries this over to the real board. The difficulty is that on the board there are no groups. Breaker sees only a graph, and Maker can decide late which vertices were ``of the same kind''. Breaker chooses his free claims by a potential function with one term for each of a huge number of tests. As a result his claims imitate Maker's graph on all large sets of vertices at the same time, including sets that show up only later. In the limit $n\to\infty$ almost every pair is then closed at least as fast as in the group model. A small share of the claims is kept for repairs, because a single vertex can be played out so quickly that the imitation has no time to react; for the one critical vertex the same bound is proved on average over partners of the same kind. Finally the position is compared with a finite plan in the group model for a slightly smaller $\beta$. The difference in $\beta$ gives a fixed gain at every step, and this gain pays for all errors, however many groups the finite plan has.
+
+\subsection{How the parts fit together, and notation}
+\begin{proof}[Proof of Theorem \ref{T}] Let $\eps>0$, and choose $\beta>2$ with $\sqrt\beta\le\sqrt2+\frac\eps2$. Theorem \ref{A:main} says that hypothesis $(H_\beta)$ of Part II holds with $\eta=\eta(\zeta)$, $\zeta=\sqrt{1-2/\beta}$. Theorem \ref{B:main} with $\frac\eps2$ in place of $\eps$ shows that Breaker wins for all large $n$ if $q\ge(\sqrt\beta+\frac\eps2)\sqrt n$. So $q^*(n)\le\lceil(\sqrt2+\eps)\sqrt n\rceil$ for large $n$.\end{proof}
+
+Part II uses Part I only through this statement. Each part has its own notation. In particular $\eta$ is a function in Part I and a constant in Part II, and $T_0$, $\lambda$, $\kappa$, $\theta$, $\rho$ have different meanings in the two parts. In Part II Breaker's number of claims is called $\hat q$, and $q$ is slightly smaller.
+
+\subsection{Status}
+This text was written by AI agents. It was refereed by AI agents that had not taken part in writing it: Part I once (\texttt{s1check/}), the two halves of Part II once each (\texttt{boardcheck1/}, \texttt{boardcheck2/}), Part II once more by proving every statement before looking at the printed proof (\texttt{fullcheck2/}), and the complete text once (\texttt{fullcheck1/}). All gaps that they found were small and are repaired here. The later repairs, in the introduction and in Part II, were checked by one more agent (\texttt{finalcheck/}); the proofs of Part I were not part of that check. No person has checked it. The computer step was confirmed by three programs that were written independently, one of them with rigorous rounding (Section \ref{A:seccert} and the end of Part I). The third one, \texttt{fullcheck1/check3.cpp}, was written from the text for the complete review. It checks the same 99 squares in extended precision, without rigorous rounding, and confirms all of them. The proof gives no explicit bound for $n$.
+
+Files: \texttt{pairrule/s1cert\_all.txt} is the list of multipliers, \texttt{pairrule/s1all.cpp}, \texttt{s1check/verify.cpp} (rigorous rounding) and \texttt{fullcheck1/check3.cpp} are the three programs.
+
+\part*{Part I. The pair rule in the group model}
+
+
+\section{Model and result}
+There are finitely many groups with masses $m_k>0$, $\sum m_k=1$; $\br{u}=\sum_km_ku_k$, $\br{u,v}=\sum_km_ku_kv_k$. $D$ and $H$ are symmetric matrices, $D=0$, $H=1$ at the start, with rows $D_a,H_a$. Put
+$$x_a=\br{D_a},\quad w_a=\br{H_a},\quad S_{ab}=\br{D_a,H_b}+\br{D_b,H_a},\quad(D^2)_{ab}=\br{D_a,D_b}.$$
+At each time Maker chooses a pair $ab$ with $H_{ab}>0$ ($a=b$ is allowed), and $D_{ab}$ grows at unit speed. Forced claims: every $H_{kl}$ gets the factor $\exp(-\beta\dd(D^2)_{kl})$. Free claims: in addition $H_{ab}$ falls at the rate $\beta(1-S_{ab})^+$ until it is $0$. This is the pair rule, without any change. Let $\zeta=\sqrt{1-2/\beta}$.
+
+For a pair $ab$ (at a given time) let
+$$e_{ab}=\max\big(\min(x_a,x_b),\,1-\max(x_a,x_b)\big).$$
+Let $\eta:[0,1]\to[0,1)$ be the piecewise linear function with $\eta(0)=0$ and
+$$\eta(.01)=.0036,\quad \eta(.05)=.0235,\quad \eta(.1)=.05,\quad\eta(.15)=.07,\quad \eta(e)=.085\ \text{ for }e\ge.2 .$$
+It is nondecreasing, $\lambda_0e\le\eta(e)<e$ for $0<e\le.2$ with $\lambda_0=.36$, and $\eta(e)=\lambda_0e$ for $e\le.01$.
+
+\begin{theorem}[computer-assisted]\label{A:main}
+Let $\beta>2$. For all masses, all plans of Maker, all pairs $a,b$ ($a=b$ allowed) and all times
+$$1-S_{ab}\ \ge\ \eta(e_{ab})\ \ge\ \eta(\zeta)>0 .$$
+\end{theorem}
+So no pair ever reaches $S=1$, and for fixed $\beta$ all pairs stay below $1-\eta(\zeta)$; for $\zeta\le.01$ this is $1-.36\,\zeta$. The proof is computer assisted: Proposition \ref{A:cert} rests on a finite certificate (file \texttt{s1cert\_all.txt}) checked by the program \texttt{s1all.cpp}; what is checked is stated in Section \ref{A:seccert}. All other statements are proved here by hand (Lemma \ref{A:axis} uses in addition a check of one explicit function of three variables). Statements that are only numerical are marked so. This program works in floating point arithmetic with an allowance for rounding. The check to rely on is a separate verifier, \texttt{s1check/verify.cpp}: it was written independently, uses other bounds, and rounds outwards in every operation (see Section \ref{A:secnum}). The theorem is about the group model only; nothing is claimed here about the game on a finite board.
+
+\section{Normalisation}
+Let $\lambda=2/\beta<1$, $m'=\lambda m$, $D'=D/\lambda$. Then $\br\cdot$ of a product with one factor $D$ does not change, so $x_a$ and $S_{ab}$ are the same; the free claims per $\dd D'$ have the rate $\beta\lambda(1-S)=2(1-S)$, and $\beta(D^2)=\beta\lambda (D'^2)'=2(D'^2)'$. So we get the same process with $\beta=2$ and total mass $2/\beta$. We add a group $O$ of mass $1-2/\beta=\zeta^2$ that Maker never plays: $D_O=0$ and $H_{kO}=1$ for ever, and nothing else changes. \emph{From now on $\beta=2$, $\sum m_k=1$, and there is an untouched group $O$ of mass $\zeta^2>0$.}
+
+\section{One row}
+Let $T_0$ be a time such that all $S_{kl}\le1$ up to $T_0$. Fix a group $a$. We parametrise its plays up to $T_0$ by the level $t=x_a\in[0,x_a(T_0)]$ (when $a$ plays with $k$, $\dd t=m_k\dd D_{ak}$); $k(t)$ is the partner. At the time of the play let
+$$A_t=\br{D_a,H_k},\quad C_t=\br{D_k,H_a},\quad\rho_t=1-S_{ak}=1-A_t-C_t\ge0,\qquad d_t=t-A_t .$$
+As $H\le1$, $0\le A_t\le t$. From now on $p=D_a$, $f=H_a$ mean the values at $T_0$, and $x_a=x_a(T_0)$. While $a$ plays with $k$ at level $t$, row $a$ changes as follows: $H_{ak}$ loses by free claims $2\rho_t\dd t/m_k$, and every $H_{aj}$ loses by the forced claims at least $2D_{kj}H_{aj}\dd t$ (the part $m_k\dd D_{ak}\,D_{kj}$ of $\dd(D^2)_{aj}$). We write
+$$1-f_j=r_j+c_j+\epsilon_j,\qquad c_j=\int 2D_{k(t)j}H_{aj}\dd t,$$
+where $r_j$ are the free closings, $c_j$ the own forced closings, and $\epsilon_j\ge0$ is the rest.
+Let $u_j=\int2D_{k(t)j}\dd t$, all taken at the time of the play. The following are immediate:
+\begin{gather}
+p_j=\int\frac{\dd r_j}{2\rho_t},\quad \br{c}=\int2C_t\dd t,\quad \br{f}+\br{\epsilon}+2\int d_t\dd t=(1-x_a)^2,\label{A:row1}\\
+H_{aj}\le(1-r_j)e^{-u_j}\ \text{at all times},\qquad c_j\le1-e^{-u_j}\label{A:row2}
+\end{gather}
+(in the first inequality of (\ref{A:row2}) $r_j,u_j$ are the values at that time).
+For the third equation in (\ref{A:row1}): $\br{r+c}=\int(2\rho_t+2C_t)\dd t=\int2(1-t+d_t)\dd t$. The equations for $r,c$ also hold when $\dd t$ is restricted to a subset of the plays. Because of the group $O$, $(1-x_a)^2\ge\br f\ge\zeta^2$, so
+\begin{equation}x_a\le1-\zeta<1.\label{A:star}\end{equation}
+Finally $H_{kl}\le\exp(-2(D^2)_{kl})$ at all times, because $H_{kl}$ starts at $1$.
+
+\section{What the hypothesis gives}
+Suppose from now on that
+\begin{equation}1-S_{kl}\ge\eta(e_{kl})\quad\text{for all pairs }kl\text{ and all times up to }T_0.\tag{H}\end{equation}
+\begin{lemma}\label{A:rho}In (\ref{A:row1}) $\rho_t\ge\eta(\min(t,1-t))$.\end{lemma}
+\begin{proof}Let $x$ be the level of the partner. If $x\le t$ then $e=\max(x,1-t)\ge1-t$; if $x>t$ then $e=\max(t,1-x)\ge t$.\end{proof}
+For $0<\rho_1\le.085$ let $L=1/(2\rho_1)$ and
+$$\nu=\nu(\rho_1)=\frac1{\rho_1}\int_0^{\rho_1}2\,\eta^{-1}(y)\dd y\ \le\ \rho_1/\lambda_0,\qquad\kappa=\kappa(\rho_1)=\rho_1(1-e^{-1/\rho_1}).$$
+\begin{lemma}\label{A:dense}For every group $k$ and every time up to $T_0$: $\br{(D_k-L)^+}\le\nu$.\end{lemma}
+\begin{proof}Consider the plays of $k$, parametrised by its level $t$. $H_{kj}$ loses at least $2\rho\dd D_{kj}$ by free claims in the plays of $kj$, so $\int2\rho\dd D_{kj}\le1$, and
+$$D_{kj}-L\le\int\Big(1-\frac\rho{\rho_1}\Big)\dd D_{kj}\le\int\Big(1-\frac{\rho}{\rho_1}\Big)^+\dd D_{kj}.$$
+Hence $\br{(D_k-L)^+}\le\int(1-\rho_t/\rho_1)^+\dd t=\rho_1^{-1}\int_0^{\rho_1}|\{t:\rho_t\le y\}|\dd y$. If $\rho_t\le y<\rho_1$, Lemma \ref{A:rho} gives $\min(t,1-t)\le\eta^{-1}(y)$, and the measure of such $t$ is at most $2\eta^{-1}(y)$.\end{proof}
+Split the hits of row $a$: $u=u^T+u^N$, $u^T_j=\int2\min(D_{k(t)j},L)\dd t$, $u^N_j=\int2(D_{k(t)j}-L)^+\dd t$.
+\begin{lemma}\label{A:pay}$\br{u^N}\le2\nu x_a$ (and $\le2\nu|I|$ if only the plays $t\in I$ are counted), and $\int d_t\dd t\ge\frac\kappa4\br{(u^T)^2}$.\end{lemma}
+\begin{proof}The first part is Lemma \ref{A:dense}. For the second, $m_jD_{aj}(t)$ is the measure of $\{s<t:k(s)=j\}$, so
+$$d_t=\int_0^t(1-H_{k(t)k(s)})\dd s\ge\int_0^t(1-e^{-\theta_{st}})\dd s,\qquad\theta_{st}=2\br{D^T_{k(s)}(s),D^T_{k(t)}(t)},$$
+where $D^T=\min(D,L)$ and the arguments $s,t$ denote the times of the plays ($D$ does not decrease). Here $\theta_{st}\le2L\,x_{k(t)}\le1/\rho_1$. As $1-e^{-\theta}$ is concave, $1-e^{-\theta}\ge\kappa\theta$ on $[0,1/\rho_1]$. So $\int d_t\dd t\ge\frac\kappa2\int\!\!\int\theta_{st}\dd s\dd t=\kappa\br{(\int D^T_{k(t)}\dd t)^2}=\frac\kappa4\br{(u^T)^2}$, the double integral being over $[0,x_a]^2$.\end{proof}
+The constant $\kappa$ does not depend on $\beta$. This is the point of the hypothesis (H).
+\begin{lemma}[coupling]\label{A:coup}Let $b$ be a second group, $q=D_b$, $g=H_b$ at $T_0$. For every set $I$ of plays of $a$
+$$\sum_jm_jq_j\int_I2D_{k(t)j}\dd t\le\int_I\ln\frac1{g_{k(t)}}\dd t .$$\end{lemma}
+\begin{proof}$2\br{q,D_{k(t)}(t)}\le2(D^2)_{bk(t)}(T_0)\le\ln(1/H_{bk(t)}(T_0))$.\end{proof}
+
+\section{Near the axes}
+Fix a pair $a,b$ with $x_a\ge x_b$ at $T_0$ and write $\delta=1-x_a>0$, $\varepsilon=x_b$, $e=e_{ab}=\max(\varepsilon,\delta)$. Let $r',c',d'_s,\rho'_s,A'_s,C'_s,c(s)$ be the quantities of row $b$ (level $s$, partner $c(s)$). With $P=\br{p,1-g}$ and $s_b=\br{q,f}=\int_0^{\varepsilon}f_{c(s)}\dd s$
+\begin{equation}1-S_{ab}=\delta+P-s_b .\label{A:def}\end{equation}
+\begin{lemma}\label{A:axis}If \textup{(H)} holds up to $T_0$ and $0<e\le1/256$, then $1-S_{ab}>\lambda_0e=\eta(e)$ at $T_0$.\end{lemma}
+\begin{proof}
+If $\varepsilon<(1-\lambda_0)\delta$, then $e=\delta$ and $1-S_{ab}\ge\delta-\varepsilon>\lambda_0\delta$. So let $\varepsilon\ge(1-\lambda_0)\delta$. Put $\Delta=2\int d_t\dd t$ (row $a$); by (\ref{A:row1}) $\br{f+\epsilon}=\delta^2-\Delta$.
+
+\emph{Bound for $s_b$.} $\br{r',f}=\int2\rho'_sf_{c(s)}\dd s\le\br f\le\delta^2-\Delta$. By Lemma \ref{A:rho} $\rho'_s\ge\lambda_0s$, and $\int_0^\varepsilon s f_{c(s)}\dd s\ge s_b^2/2$ since $0\le f\le1$. So $s_b\le\sqrt{(\delta^2-\Delta)/\lambda_0}$ and
+$$N:=\varepsilon-s_b=\int(1-f_{c(s)})\dd s\ \ge\ N_0:=\Big(\varepsilon-\sqrt{(\delta^2-\Delta)/\lambda_0}\Big)^+ .$$
+
+\emph{Bound for $P$.} $p_j\ge r_j/2$ because $\rho\le1$. Let $n=r'+c'\le1-g\le1$. With $r=1-f-\epsilon-c$
+$$P\ge\tfrac12\br{r,n}\ge\tfrac12\br n-\tfrac12(\delta^2-\Delta)-\tfrac12\br{c,n},\qquad\br n=\int2(1-A'_s)\dd s\ge2\varepsilon-\varepsilon^2 .$$
+Write $n=\int n_s\dd s$, $\br{n_s}=2(1-A_s')\le2$, and split $n=n^N+n^F$, $n^N=\int(1-f_{c(s)})n_s\dd s$, $n^F=\int f_{c(s)}n_s\dd s$.
+
+\emph{The part $n^N$.} $\br{n^N}\le2N$ and $n^N\le1$. By (\ref{A:row2}), Jensen's inequality for the concave function $1-e^{-u}$, and because $W(1-e^{-X/W})$ increases with $W$,
+$$\br{c,n^N}\le2N\big(1-e^{-X/(2N)}\big),\qquad X=\br{u,n^N}\le2\nu+\sqrt{\br{(u^T)^2}\,\br{n^N}}\le2\nu+\sqrt{\tfrac{2\Delta}\kappa\cdot2N},$$
+by Lemma \ref{A:pay}. So $N-\frac12\br{c,n^N}\ge N\exp(-\nu/N-\sqrt{\Delta/(\kappa N)})$. This increases with $N$.
+
+\emph{The part $n^F$.} $n^F_j=f_jr'_j+c^F_j$ with $c^F_j=\int f_{c(s)}2D_{c(s)j}H_{bj}\dd s$. First, $\br{c,fr'}\le\br f\le\delta^2-\Delta$. Second, let $v_j=\int f_{c(s)}2D_{c(s)j}\dd s$. Then $H_{bj}\le e^{-v_j}$ at the time of each play (with $v_j$ of that time), so $c^F\le w:=1-e^{-v}$, and as $v=-\ln(1-w)\ge w+w^2/2$,
+$$\tfrac12\br{w^2}\le\br{v-w}\le\br{v-c^F}=\int2f_{c(s)}(x_{c(s)}-C'_s)\dd s\le\int2f_{c(s)}(\rho'_s+A'_s)\dd s\le\delta^2+\varepsilon^2=:B .$$
+As $c\le1-e^{-u}\le u^T+\min(1,u^N)$ and $\min(1,u^N)^2\le u^N$, Lemma \ref{A:pay} (for a second value $\rho_1'$ with $\nu',\kappa'$) gives
+$$\br{c,c^F}\le\sqrt{\br{(u^T)^2}\,2B}+\sqrt{\br{u^N}\,2B}\le\sqrt{4\Delta B/\kappa'}+\sqrt{4\nu'B}.$$
+
+\emph{Together.} From (\ref{A:def}), for all $\rho_1,\rho_1'\in(0,.085]$,
+\begin{equation}1-S_{ab}\ge\delta-\tfrac{\varepsilon^2}2-(\delta^2-\Delta)+N_0\exp\Big(-\frac\nu{N_0}-\sqrt{\frac{\Delta}{\kappa N_0}}\Big)-\sqrt{\frac{\Delta B}{\kappa'}}-\sqrt{\nu'B}\label{A:ax}\end{equation}
+(the exponential term is $0$ if $N_0=0$). Put $\delta=de$, $\varepsilon=be$, $\max(d,b)=1$, $\Delta=\theta d^2e^2$, $\theta\in[0,1]$, $\rho_1=Ke$, $\rho'_1=K'e$, and use $\nu\le\rho_1/\lambda_0$. The right side of (\ref{A:ax}) divided by $e$ is at least
+\begin{align*}
+d&-e\Big(\tfrac{b^2}2+d^2(1-\theta)\Big)+n\exp\Big(-\frac K{\lambda_0n}-d\sqrt{\frac{\theta}{\bar Kn}}\Big)\\
+&-d\sqrt{\frac{(b^2+d^2)\theta e}{\bar K'}}-\sqrt{\frac{K'(b^2+d^2)e}{\lambda_0}},\qquad n=\Big(b-d\sqrt{\tfrac{1-\theta}{\lambda_0}}\Big)^+,
+\end{align*}
+with $\bar K=(1-10^{-4})K$, $\bar K'=(1-10^{-4})K'$. For fixed $K,K'$ this decreases in $e$, so $e=1/256$ is the worst case. On a box $[d_1,d_2]\times[b_1,b_2]\times[\theta_1,\theta_2]$ a lower bound is obtained by taking $d_1$ in the first term and otherwise the worst end of each interval. The program does this for $400\times400$ boxes on each of the two pieces $b=1,\ 0\le d\le1$ and $d=1,\ 1-\lambda_0\le b\le1$, with the best $K,K'$ from a list; the smallest value is $.391>.36=\lambda_0$.
+\end{proof}
+\begin{remark}The heart of the matter: a play of $b$ with a partner $c$ that $a$ keeps open ($f_c$ near $1$) must be very dense, so almost all its closings are hits on vertices still open to $b$; they are spread over many vertices, where $D_a\ge\frac12$, and cost $P$ as much as $s_b$ gains.\end{remark}
+
+\begin{lemma}\label{A:both}If \textup{(H)} holds up to $T_0$, let $\Phi(\delta)$ be the number $\mu$ with $4\int_0^{\mu/2}\eta(s)\dd s=\delta^2$ ($\eta(s)=.085$ also for $s>1$). Then $S_{ab}\le\Phi(1-x_a)+\Phi(1-x_b)$ for all $a,b$.\end{lemma}
+\begin{proof}As above $\int2\rho'_sf_{c(s)}\dd s=\br{r',f}\le\br f\le(1-x_a)^2$ and $\rho'_s\ge\eta(\min(s,1-s))$, $0\le f\le1$, $\int f_{c(s)}\dd s=s_b$. The left side is smallest if $f_{c(s)}=1$ on the levels $s<s_b/2$ and $s>1-s_b/2$ and $0$ elsewhere. So $4\int_0^{s_b/2}\eta\le(1-x_a)^2$, that is $s_b\le\Phi(1-x_a)$. In the same way $s_a=\br{p,g}\le\Phi(1-x_b)$.\end{proof}
+
+\section{The dual bound}
+Fix $a,b$, $T_0$ with (H) up to $T_0$. Rows $a$ and $b$ are treated alike; quantities of row $b$ get a prime or are called $q,g$ (for $p,f$).
+
+\emph{Classes.} Let $1=\phi_{-1}>\phi_0>\dots>\phi_{m-2}>\phi_{m-1}=0$. Class $i$ is the interval $[\phi_i,\phi_{i-1}]$. The plays of $a$ with partner $k$ are put into the class of $g_k$, the plays of $b$ with $c$ into the class of $f_c$ (borders arbitrary). Let $u^i,c^i$ be the hits and own forced closings by plays of class $i$.
+
+\emph{Multipliers.} For row $a$: real $\eta_a,\sigma_a$ and nonnegative $\omega,\ell^N,\alpha_i,\ell_i$ $(0\le i<m)$, $\gamma_i$ $(0\le i<m-1)$; put $\gamma_{m-1}=0$. For row $b$ another such set, with primes. For each group $j$ let $M_j$ be the sum of $p_jg_j+q_jf_j$, of
+\begin{align*}
+&\int\Big[-\eta_a-\sigma_at+2\omega(t-A_t)-2C_t\alpha_i+2\ell_i+2\nu\ell^N+\gamma_i\ln\tfrac1{g_j}\Big]\dd D_{aj}\\
+&\quad+\sum_i\big(\alpha_ic_j^i-\ell_iu_j^i-\gamma_iq_ju^i_j\big)-\tfrac\kappa2\omega(u^T_j)^2-\ell^Nu^N_j
+\end{align*}
+(the integral is over the plays of $aj$, $i$ is the class of $g_j$), and of the same expression for row $b$ (with $q,p,f$ for $p,q,g$).
+\begin{lemma}\label{A:dual}$\displaystyle S_{ab}\le\sum_jm_jM_j+\eta_ax_a+\tfrac12\sigma_ax_a^2+\eta_bx_b+\tfrac12\sigma_bx_b^2 .$\end{lemma}
+\begin{proof}$\sum_jm_j\dd D_{aj}$ over all $j$ is $\dd t$ on $[0,x_a]$. So $\sum m_jM_j-S_{ab}$ is, for row $a$, $-\eta_ax_a-\frac12\sigma_ax_a^2$ plus
+\begin{gather*}
+\omega\Big(2\!\int\! d_t\dd t-\tfrac\kappa2\br{(u^T)^2}\Big)+\ell^N(2\nu x_a-\br{u^N})+\sum_i\alpha_i\Big(\br{c^i}-\int_i2C_t\dd t\Big)\\+\sum_i\ell_i\Big(2|i|-\br{u^i}\Big)+\sum_i\gamma_i\Big(\int_i\ln\tfrac1{g_{k(t)}}\dd t-\br{q,u^i}\Big),
+\end{gather*}
+where $\int_i$ is over the plays of class $i$ and $|i|$ is their measure. These terms are $\ge0$ by Lemma \ref{A:pay}, (\ref{A:row1}), $\br{D_k}=x_k\le1$ and Lemma \ref{A:coup}. (In the class $m-1$, $\gamma=0$, so $g_k=0$ makes no problem.)\end{proof}
+So if $y_0\ge0$ and $M_j\le y_0$ for all $j$, then $S_{ab}\le y_0+$ the terms with $x_a,x_b$.
+
+\subsection*{The largest possible $M_j$}
+We drop the index $j$ and bound $M$ over all histories of one vertex, using only: (\ref{A:row1}), (\ref{A:row2}), $0\le A\le t\le x_a$, $\eta(\min(t,1-t))\le\rho\le1-A$, $C=1-A-\rho$, and the classes. Let
+\begin{gather*}
+h_i=\ell_i+q\gamma_i,\quad\varphi_a(z;q)=\max_i(\alpha_iz-h_i),\quad\pen_a(U)=\min_{0\le y\le U}\big(\tfrac\kappa2\omega y^2+\ell^N(U-y)\big),\\
+G_a(q;U)=\int_0^U\!\varphi_a(e^{-v};q)\dd v-\pen_a(U),\qquad T_i(z)=z+\gamma_i\ln(1/z)\ \ (T_{m-1}(z)=z),\\
+K_i(t,A,\rho)=-\eta_a-\sigma_at+2\omega(t-A)-2(1-A-\rho)\alpha_i+2\ell_i+2\nu\ell^N .
+\end{gather*}
+\emph{Corners.} Let $E$ be the finite set of points $(t,A,\rho)$: $(0,0,1),(x_a,0,1),(x_a,x_a,1-x_a)$ and $(t,A,\eta(\min(t,1-t)))$ with $A\in\{0,t\}$ and $t\in\{0,x_a\}$ or $t<x_a$ one of $e_i,1-e_i$, where $e_i$ are the knots of $\eta$. The set of admissible $(t,A,\rho)$ is a union of polytopes, on each of which $\eta(\min(t,1-t))$ is linear; each of its points is a convex combination of points of $E$.
+\begin{lemma}\label{A:ext}Suppose the condition
+\begin{equation}K_i(t,A,\rho)+T_i(z)\le0\quad\text{for }(t,A,\rho)\in E\text{ with }\rho=0,\text{ all }i,\ z\in\{\phi_i,\phi_{i-1}\}\label{A:rec}\end{equation}
+(for $i=m-1$: $z\in\{0,\phi_{m-2}\}$) and the same for row $b$. Then $M$ is at most the supremum of the following numbers ($U,V\ge0$).
+\begin{enumerate}
+\item[(0)] $G_a(0;U)+G_b(0;V)$.
+\item[(1)] $G_a(0;U)+G_b(p;V)+p\,[T_i(g)+K_i(t,A,\rho)]$ with $p=e^{-U}/(2\rho)$, $(t,A,\rho)\in E$, $\rho>0$, where $g$ lies in class $i$ and either $g=e^{-V}$, or $g\le e^{-V}$ is a border of class $i$; and the same with $a,b$ exchanged.
+\item[(2)] $G_a(q;U)+G_b(p;V)+p\,[T_i(g)+K_i(t,A,\rho)]+q\,[T'_{i'}(f)+K'_{i'}(t',A',\rho')]$ with $f,g\in\{0,\phi_0,\dots,\phi_{m-2}\}$, $g$ in class $i$, $f$ in class $i'$, $p=(e^{-U}-f)/(2\rho)\ge0$, $q=(e^{-V}-g)/(2\rho')\ge0$ and corners with $\rho,\rho'>0$.
+\end{enumerate}\end{lemma}
+\begin{proof}
+Fix the history of row $b$ and, for row $a$, the total number $U$ of own hits, and the class of each hit and whether it belongs to $u^T$ or $u^N$. Let $v\in[0,U]$ count the hits. The rest of the history of row $a$ is: free closings $\dd r$ at certain $v$ with certain $(t,A,\rho)$, and other closings. With $\dd r=e^{-v}\dd R$ the height is $H\le e^{-v}(1-R(v))$; other closings can be moved to the end, which only raises the terms $\alpha_ic^i$. So let $H=e^{-v}(1-R(v))$ and let $\epsilon\ge0$ be closed at the end: $f=e^{-U}(1-R(U))-\epsilon$.
+
+\emph{Corners.} Write each closing point as a convex combination of points of $E$; as $K_i$, $\rho$ and $1$ are affine, we can replace $\dd p=\dd r/(2\rho)$ by a measure on $E$ with the same $\int\rho\dd p$, $\int K_i\dd p$ and $\int\dd p$. Mass of $\dd p$ on a corner with $\rho=0$ does not close anything; by (\ref{A:rec}) (note that $T_i$ is convex on the class) and since the only other dependence on $p$ is through $-\gamma'_ip\,u'^i\le0$, we can drop it.
+
+\emph{One closing.} For given $B=e^{-U}R(U)+\epsilon$, that is given $f$, $M$ is an affine function of $(\dd R,\epsilon)$ [the $c^i$, $p$ and $\int K_i\dd p$ are]. So it is at most its value at a point where only $\epsilon$, or only one atom of $\dd R$ at one $v$ with one corner, is present. For such a type (with fixed $v$ and corner) $M$ is a convex function of $B$ (affine terms and $q\gamma'\ln(1/f)$), and $B$ runs over an interval given by $B\ge0$ and the class of $f$. So its maximum is at $B=0$ or with $f$ at a border of its class. So either row $a$ has no free closing ($p=0$) and $f=e^{-U}$ or a smaller border value; or it has one free closing, and $f$ is a border of its class. If $q=0$, then $f$ does not matter, $M$ is affine in $B$ on $[0,e^{-U}]$, and in the second case $f=0$.
+
+\emph{No hits after the closing.} Let the closing go from height $z+r$ to $z$. The terms of row $a$ apart from $p$ and $f$ are at most $\int_f^1\varphi_a(y;q)\frac{\dd y}y-\int_z^{z+r}\varphi_a(y;q)\frac{\dd y}y-\pen_a(U)$ with $U=\ln\frac1{z+r}+\ln\frac zf$. As $\varphi_a(y;q)/y=\max_i(\alpha_i-h_i/y)$ does not decrease in $y$, and $U$ and $\pen_a$ do not decrease, for fixed $r$ and $f$ the best value is $z=f$. (If $f=0$: after the closing $H=0$ and further hits only cost.) So all hits come first, their terms are at most $G_a(q;U)$, and $r=e^{-U}-f$.
+
+Now fix this history of row $a$ and do the same for row $b$. The result is (0), (1) or (2). In (1) row $b$ has $q=0$ and $g=e^{-V}$ or a border.
+\end{proof}
+
+\section{The certificate}\label{A:seccert}
+\begin{proposition}\label{A:cert}Suppose \textup{(H)} holds up to $T_0$, and $e_{ab}>1/256$ at $T_0$. Then $1-S_{ab}>\eta(e_{ab})$ at $T_0$.\end{proposition}
+\begin{proof}
+Let $x_a\ge x_b$. The square $[0,1]^2$ of $(x_a,x_b)$ is divided by a quadtree. A square $[a_1,a_2]\times[b_1,b_2]$ needs no work if $b_1\ge a_2$ (then $x_b\geq x_a$; equality only on the border, which belongs to a neighbour), or if $e\le1/256$ on all of it, or if $1-a_2-b_2>\eta(\max(b_2,1-a_1))$ (as $S_{ab}\le x_a+x_b$), or if $\Phi(1-a_1)+\Phi(1-b_1)<1-\eta(\max(b_2,1-a_1))$ (Lemma \ref{A:both}). For each other leaf of the tree the file \texttt{s1cert\_all.txt} contains $\rho_1\in(0,.085]$, class borders and multipliers as in the last section, given as decimal numbers. The program \texttt{s1all.cpp} checks:
+\begin{enumerate}
+\item the signs of the multipliers and (\ref{A:rec}), with $x_a=\bar a$, $x_b=b_2$, where $\bar a=a_2$ or (a flag in the file) $\bar a=1$; smaller $x_a,x_b$ give smaller sets of admissible $(t,A,\rho)$, so the bound of Lemma \ref{A:ext} for $(\bar a,b_2)$ holds on the whole square;
+\item with $Y_a(x)=\eta_ax+\frac12\sigma_ax^2$ and $Y$ the larger one of $\max_{x_a}Y_a+\max_{x_b}(Y_b+\eta(x_b))$ and $\max_{x_a}(Y_a(x_a)+\eta(1-x_a))+\max_{x_b}Y_b$ (maxima of piecewise quadratic functions over the sides of the square), that $y_0:=1-Y-3\cdot10^{-7}-(\text{tail})\ge0$;
+\item that all numbers (0), (1), (2) of Lemma \ref{A:ext} are at most $y_0$ for $0\le U,V\le32$.
+\end{enumerate}
+As $\eta(e_{ab})=\max(\eta(x_b),\eta(1-x_a))$, Lemmas \ref{A:dual} and \ref{A:ext} then give $S_{ab}+\eta(e_{ab})<1$.
+
+\emph{Item 3.} For each of the finitely many combinations of borders, classes and corners the number is a function $F(U,V)$ on a rectangle. $\int_0^U\varphi_a(e^{-v};q)\dd v$ is computed exactly from the upper envelope of the lines $\alpha_iz-h_i$. On a rectangle $R$ the program uses
+$$F\le F(\text{centre})+\tfrac12|\Delta U|\max_R|\partial_UF|+\tfrac12|\Delta V|\max_R|\partial_VF|$$
+and divides $R$ until the right side is $\le y_0$. The derivatives are
+\begin{align*}
+\partial_UF&=\varphi_a(e^{-U};q)-\pen_a'(U)-\frac{e^{-U}}{2\rho}\Big([T_i(g)+K_i]-\int_0^V\gamma'_{i(v)}\dd v\Big)
+\end{align*}
+and similarly $\partial_VF$, where $i(v)$ is the index of the maximal line in $\varphi_b(e^{-v};p)$. They are enclosed with the following monotonicities: $\varphi_a(z;q)$ increases in $z$ and decreases in $q$; $\pen_a'$ increases; $\int_0^V\gamma'_{i(v)}\dd v=-\partial_pG_b(p;V)$ increases in $V$ and decreases in $p$ (convexity of $G_b$ in $p$); $p$ and $q$ decrease in $U$ and $V$.
+
+\emph{Tail.} For $U>32$ the terms with $\varphi_a$ grow by at most $\max\alpha_i\,e^{-32}$ and $p\le e^{-32}/(2\min\rho)$; the program subtracts from $y_0$ the bound
+$$e^{-32}\big(2\max\alpha+(\max|K|+1+52\max\gamma)/\min\rho\big)$$ for the change of $F$ when $U$ or $V$ are cut at $32$.
+
+\emph{Rounding.} The program uses ordinary double precision, not interval arithmetic; it allows $10^{-7}$ in each comparison of item 1 and $3\cdot10^{-7}$ in $y_0$. That the rounding errors are smaller is not proved line by line. It is supported by a run of the same program in 80-bit arithmetic (section on the numbers).
+
+The program ends with \texttt{VERIFIED}; see the numbers below.
+\end{proof}
+
+\section{Proof of Theorem \ref{A:main}}
+Work in the normalised model. $D,H$ and so all $S_{kl}$ and $e_{kl}$ are continuous in time. At time $0$ all $S_{kl}=0$ and $\eta<1$. Suppose (H) fails at some time, and let $T_0$ be the supremum of the times up to which it holds. By continuity (H) holds up to and including $T_0$. There are only finitely many pairs, so there is a pair $ab$ for which $1-S_{ab}<\eta(e_{ab})$ at times arbitrarily close to $T_0$ after $T_0$, hence $1-S_{ab}\le\eta(e_{ab})$ at $T_0$. By (\ref{A:star}) $e_{ab}\ge1-\max(x_a,x_b)\ge\zeta>0$. If $e_{ab}\le1/256$ this contradicts Lemma \ref{A:axis}, if $e_{ab}>1/256$ it contradicts Proposition \ref{A:cert}. So (H) holds for ever. As $\eta$ does not decrease and $e_{ab}\ge\zeta$, the theorem follows. \qed
+
+\section{Numbers of the check}\label{A:secnum}
+Output of \texttt{s1all s1cert\_all.txt}: Lemma \ref{A:axis}: smallest value $.39101$ (needed: more than $.36$). Tree: 99 leaves with a certificate, sides between $1/4$ and $1/512$; $4.7\cdot10^7$ rectangles in item 3; \texttt{VERIFIED} (about 15 seconds). The hardest region is near $x_a,x_b\approx.7$--$.75$; there $S_{ab}\le.915$ is needed and the best bound of the linear program is about $.905$ (NUMERICAL). The check was repeated (a) with ten times larger allowances for rounding, a longer range of $U,V$ and other compiler options, (b) in 80-bit arithmetic: also \texttt{VERIFIED}, with the same subdivision in every square, and no $y_0$ changed by more than $5\cdot10^{-10}$. As a control, the claim was made too strong on purpose: with $y_0$ lowered by $.0005$, $.002$, $.01$ the program rejects $6$, $32$, $95$ of the $99$ squares.
+
+\emph{Tests, not part of the proof (NUMERICAL).}
+(i) A test program, written from the definition of $M_j$, produced $4.9\cdot10^6$ random and optimised histories of one vertex, on average $5\cdot10^4$ for each of the 99 squares: always $M<y_0$; the largest value of $M-y_0$ was $-.00027$. In $6\cdot10^4$ random points $(x_a,x_b)$ each was covered by a leaf or by one of the rules for skipping.
+
+(ii) Simulated plans (random and structured) at the steps $.01$, $.0025$, $.0005$ (about 27000, 11800 and 2900 plans): Lemma \ref{A:pay}, (\ref{A:ax}) and Lemma \ref{A:dual} hold without exception (at the coarser step $.02$ Lemma \ref{A:dual} was once violated by $.002$); $M_j\le y_0$ is violated by at most $.0093$, $.0018$, $.00006$ (relative to $1+y_0$), so the violations vanish with the step. In these plans almost no $D_{kj}$ exceeds $L$. A later search aimed at Lemma \ref{A:dense} (folder \texttt{s1check}, $\beta$ close to $2$) did reach $D_{kj}>L$; the left side of the lemma was at most $.24\,\nu$.
+
+(iii) The smallest $(1-S_{ab})/\eta(e_{ab})$ found is $1.905$ (at $\beta=2.001$, $x_a=.9$, $x_b=.005$). A star that is not yet complete ($x_a=.9$, $b$ untouched) already gives $.1/\eta(.1)=2$. The largest $S_{ab}$ found with $x_b>.02$ is $.90$. The search is weak: at all three steps the optimised plans did not even reach the values of the random ones. So nothing is known about how sharp $\eta$ is.
+
+\emph{Verifier with rigorous rounding.} Another AI agent re-derived all proofs of the group model part and wrote its own program from the text (\texttt{s1check/verify.cpp}). It rounds outwards in every operation and uses other bounds on the rectangles (in the variables $e^{-U},e^{-V}$; no tail is needed). It confirms Proposition \ref{A:cert} for all 99 squares ($3.8\cdot10^6$ rectangles) and the box check of Lemma \ref{A:axis}. The smallest distance between $y_0$ and the true supremum is $1.0\cdot10^{-5}$, in the square $[.99609,1]\times[.00781,.01172]$; the next one is $2.7\cdot10^{-4}$. What is still assumed: correct IEEE arithmetic, and an accuracy of $10^{-15}$ of the library functions exp and log (tested, not proved).
+
+
+
+\part*{Part II. From the group model to the board}
+
+
+\section{Statement}
+\emph{The board.} Maker and Breaker play on the edges (``pairs'') of $K_n$, with vertex set $V$. In each turn Maker plays one open pair, then Breaker claims up to $\hat q$ open pairs. A pair is \emph{open} if it is neither played nor claimed, otherwise it is \emph{closed}. Maker wins if he plays all three pairs of a triangle.
+
+\emph{The group model} is that of Part I, with the pair rule: finitely many groups with masses $m_k>0$, $\sum m_k=1$; symmetric matrices $D=0$, $H=1$ at the start; $S_{ab}=\sum_km_k(D_{ak}H_{bk}+D_{bk}H_{ak})$, $(D^2)_{ab}=\sum_km_kD_{ak}D_{bk}$. While Maker plays $ab$ (allowed if $H_{ab}>0$), $D_{ab}$ grows at unit speed, every $H_{kl}$ gets the factor $\exp(-\beta\dd(D^2)_{kl})$, and in addition $H_{ab}$ falls at the rate $\beta(1-S_{ab})^+$ until it is $0$.
+
+\medskip\noindent\textbf{Hypothesis $(H_\beta)$.} \emph{There is $\eta\in(0,1)$ such that $S_{ab}\le1-\eta$ for all numbers of groups, all masses, all plans of Maker, all pairs $a\ne b$ and all times.}
+
+\begin{theorem}[Transfer]\label{B:main} Let $\beta>0$ be such that $(H_\beta)$ holds, and let $\eps>0$. If $n$ is large and $\hat q\ge(\sqrt\beta+\eps)\sqrt n$, then Breaker can prevent a triangle.\end{theorem}
+
+Theorem \ref{A:main} says that $(H_\beta)$ holds for every $\beta>2$.
+
+\emph{Method.} Breaker's free claims form a dense weighted graph $\tD$ that imitates Maker's graph on all large sets (Section \ref{B:seccal}). We take limits of these dense graphs. In the limit almost every pair closes at least as fast as under the pair rule; for one marked vertex this is proved on average over partners of the same kind. A comparison principle (Section \ref{B:seccomp}) then bounds $S$ on the board by $S$ in a finite plan. Only one-sided inequalities are used, so errors do not grow with the number of groups. A single row needs extra care, because it can be played out in a very short time (Section \ref{B:seclast}).
+
+\medskip\noindent\textbf{List of steps.} Theorem \ref{B:cal}: calibration with tests that move. Lemma \ref{B:sets}: degrees and sets. Lemma \ref{B:load}: loads; test values move slowly. Lemma \ref{B:fast}: a fast row meets few fast partners. Lemma \ref{B:rep}: Maker's neighbourhoods look like $\tD$. Lemma \ref{B:bulk}: free claims and threats on all large sets. Lemma \ref{B:flag}: few flagged rows. Lemma \ref{B:last}: the last two windows of one row. Lemmas \ref{B:compact}--\ref{B:eqbulk}: limit and its equation. Lemma \ref{B:eqmark}: equation of the marked row. Proposition \ref{B:comp}: comparison with finite plans. Section \ref{B:secend}: conclusion.
+
+\subsection*{Constants and notation}
+By monotonicity (extra claims never hurt Breaker) it is enough to treat $\hat q=\lceil(\sqrt\beta+\eps)\sqrt n\rceil$. Fix $\theta>1$ and $\rho\in(0,1)$ with $(1+\rho)\theta\sqrt\beta<\sqrt\beta+\eps$, and put
+\[\beta'=\theta^2\beta,\qquad q=\lfloor\sqrt{\beta'n}\rfloor,\qquad\beta_n=q^2/n\to\beta'.\]
+For large $n$ Breaker has at least $(1+\rho)q$ claims per turn. Further constants:
+\[C_0=\frac{3}{\beta'\eta},\qquad T_0=\frac{2}{\eta\beta'},\qquad\Lambda=\frac5{\eta\beta'},\qquad T_1=T_0+\Lambda+1 .\]
+$C$ denotes constants that depend only on $\beta,\eta,\rho,\theta$. Slow sequences: $j=j_n=\lceil\ln\ln n\rceil$. Moreover $\ell=\lceil n^{1/10}\rceil$, $\Theta=\ln^5n$. Statements are for large $n$; this means extremely large, because constants are compared with $\ln\ln n$.
+
+Turns are numbered $0,1,2,\dots$; an index $t$ means the state at the start of turn $t$. $N_t(x)$, $O_t(x)$ are the sets of Maker neighbours and of open partners of $x$. For an open pair $xy$
+\[S_t(x,y)=\frac1q\big(|N_t(x)\cap O_t(y)|+|N_t(y)\cap O_t(x)|\big).\]
+If Maker plays $e_t=ab$, the new threats are the open pairs $bz$, $z\in N_t(a)$, and $az$, $z\in N_t(b)$. Their number is exactly $qS_t(a,b)$. We say that the pair $az$ with $z\in N_t(b)$ is closed \emph{by a play at $a$}.
+
+\emph{The critical time.} Let $t^*$ be the first $t$ such that some open pair has $S_t\ge1-\eta/2$; if there is none, $t^*$ is the end of the game. We describe Breaker's play for turns $t<t^*$, and we show that for large $n$ no open pair ever has $S_t\ge1-\eta/2$. Then all threats are always answered, and Maker never gets a triangle. \emph{All statements below are about turns before $t^*$.}
+
+For $t<t^*$ let $f_t=q(1-S_t(e_t))$, a whole number $>\eta q/2$, and
+\begin{equation}\label{B:g} g_t=\frac n{qf_t}=\frac1{\beta_n(1-S_t(e_t))}\le C_0 .\end{equation}
+
+\section{Calibration}\label{B:seccal}
+In turn $t$ Breaker claims the threats and then $f_t$ open pairs, the \emph{free claims} of the turn (if at most $f_t$ open pairs are left, he claims all of them and the game is over; the statements below are about the turns before this one). After that he makes at most $\rho q$ \emph{other claims}. (If these close the last open pairs, the game is over, too. Then $m_{t+1}$ in the proof below is not defined for this last turn, and we use the statements only up to the start of the turn.) Every turn gets one of $j$ classes: the class is the number of the interval of length $C_0/j$ in $[0,C_0]$ that contains $g_t$. It is known before the free claims are chosen.
+
+A \emph{test} is a sequence $F=(F_t)$ of functions on the pairs with values in $[-1,1]$, such that $F_t$ is determined by the history before turn $t$. Let $V_F=\sum_t\max|F_{t+1}(e)-F_t(e)|$, the maximum over the pairs $e$ that are open after turn $t$. Let $A_F=\sum_t\big(\sum_{e}|F_t(e)|+f_t|F_t(e_t)|\big)$, where $e$ runs over the free claims of turn $t$. At a given time both sums run over the turns so far.
+
+\begin{theorem}\label{B:cal} Let $\F$ be a finite set of tests with $-F\in\F$ for $F\in\F$, and $w_F=w_{-F}>0$, $\sum w_F\le1$. For large $n$ Breaker has a rule for the free claims such that at every time, for all $F\in\F$, with
+$\ \mathrm{err}_F=j^2q\ln\frac2{w_F}+\frac{24}jA_F+2jqV_F$:
+\begin{align}
+\Big|\sum_{\text{free claims }e}F_T(e)-\sum_tf_tF_t(e_t)\Big|&\le\mathrm{err}_F,\label{B:C1}\\
+\Big|\sum_{\text{free claims }e}g_TF_T(e)-\frac nq\sum_tF_t(e_t)\Big|&\le C_0\,\mathrm{err}_F.\label{B:C2}
+\end{align}
+Here $T$ is the turn in which $e$ was claimed.\end{theorem}
+\begin{proof} Let $c=1/j\le1/40$, $\ka=c/q$, $\gamma=23c$. For a class $i$ let $Z^i_F$ be the sum of $\Delta_F=\sum_eF_t(e)-f_tF_t(e_t)$ over the turns of class $i$, and $A_F^i$ the part of $A_F$ from these turns. We show for each class
+\begin{equation}\label{B:one}|Z^i_F|\le\tfrac qc\ln\tfrac2{w_F}+23cA^i_F+2qV_F .\end{equation}
+Fix $i$ and omit it. Let $\la_F=w_F\exp(\ka Z_F-\gamma\ka A_F-2c V_F)$ (values before turn $t$), $\Phi_t=\sum\la_F$, $G_t=\sum_F\ka\la_FF_t$, and let $m_t$ be the minimum of $G_t$ over the pairs open before turn $t$. \emph{Rule:} in a turn of class $i$ the free claims are the $f_t$ open pairs with the smallest $G_t$. A turn of another class is treated below as a turn with $f_t=0$ and no free claims.
+
+Let $v$ be the largest $G_t$ on the free claims; $v=m_t$ if there are none. All claimed pairs and $e_t$ were open before the turn, so $v\ge m_t$, $G_t(e_t)\ge m_t$ and $\sum_F\ka\la_F\Delta_F\le f_t(v-m_t)\le q(v-m_t)$. All pairs open after the turn have $G_t\ge v$. So $m_{t+1}\ge v-\delta$ with $\delta=\max|G_{t+1}-G_t|$ over the pairs open after the turn.
+
+Let $a_F\le2q$ and $\rho_F\le2$ be the changes of $A_F$ and $V_F$. Then $\la_F$ gets the factor $e^u$, $u=\ka\Delta_F-\gamma\ka a_F-2c\rho_F$, and $|u|\le2\ka a_F+2c\rho_F\le8c\le\frac15$. So $e^u\le1+u+u^2$, $|e^u-1|\le1.2|u|$, $e^u\le1.3$ and $u^2\le8\ka^2a_F^2+8c^2\rho_F^2\le16c\ka a_F+16c^2\rho_F$. Hence
+\begin{align*}
+\Phi_{t+1}-\Phi_t&\le\sum\ka\la_F\Delta_F+\sum\la_F\big((16c-\gamma)\ka a_F+(16c-2)c\rho_F\big),\\
+q\delta&\le q\sum\ka\la_F\big(1.2(2\ka a_F+2c\rho_F)+1.3\rho_F\big)=\sum\la_F\big(2.4c\,\ka a_F+(2.4c+1.3)c\rho_F\big).
+\end{align*}
+As $q(v-m_t)\le q(m_{t+1}-m_t)+q\delta$, and $16+2.4<23$, $18.4c-2+1.3<0$, we get $\Phi_{t+1}-\Phi_t\le q(m_{t+1}-m_t)$. At the start $G=0$ by symmetry, so $\Phi_t\le1+qm_t\le1+c\Phi_t$ and $\Phi_t\le2$. Each term is at most $2$; with $-F$ this is \eqref{B:one}.
+
+Summing \eqref{B:one} over the $j$ classes gives \eqref{B:C1}, with $23$ in place of $24$. For \eqref{B:C2} note $g_tf_t=n/q$. In a class $g_t=\bar g+O$, where $\bar g\le C_0$ is fixed and $|O|\le C_0/j$. So the difference in \eqref{B:C2} is at most $\sum_i(C_0|Z^i_F|+\frac{C_0}jA^i_F)$.\end{proof}
+
+
+\emph{Use.} All tests of this paper are put into one family $\F$. A test may contain parameters that are only known later (``after the fact''): then $\F$ contains the tests for all values of the parameters, and $\ln(1/w_F)$ is the logarithm of their number (plus $O(\ln n)$ for the kinds of tests). All tests are used only before $t^*$; for $t\ge t^*$ put $F_t=0$. A test must have values in $[-1,1]$ for every history. Where a formula below does not guarantee this, the test is the formula cut off at $\pm1$ (which does not increase its movement). There is no circle: Theorem \ref{B:cal} holds for the cut-off tests in every game, and \eqref{B:C1} after turn $t$ uses only the turns up to $t$. The tests in the proof of Lemma \ref{B:sets} have values in $[0,1]$ by definition and need no cut-off; they do not move before $t^*$. (Setting $F_t=0$ from $t^*$ on adds at most $1$ to $V_F$, for every test. This changes $\mathrm{err}_F$ by at most $2jq$, and at the times $\le t^*-1$ not at all.) Lemma \ref{B:load} uses only Lemma \ref{B:sets} and induction on the turn. By the degree bound of Lemma \ref{B:sets}(a) the cut-off then never takes effect before $t^*$, and the bounds for $V_F$ of the later tests follow from Lemma \ref{B:load}. Two cases occur.
+
+(B) \emph{Bulk tests}: $A_F\le n^2$ always holds, because there are at most $n^2/2$ free claims and $\sum f_t$ is the same number. If $\ln(1/w_F)\le Cn\ln n$ and $V_F\le Cnq/\ln^2n$, then $\mathrm{err}_F\le Cn^2/j=o(n^2)$.
+
+(R) \emph{Row tests}: $F_t$ vanishes outside the pairs at one vertex $x$. If $\ln(1/w_F)\le\ln^3n$ and $V_F\le n^{0.42}$, then $\mathrm{err}_F\le\frac{24}jA_F+o(n)$.
+
+\section{Breaker's strategy}\label{B:secstr}
+Let $\delta_n\to0$, $r_n\to\infty$, $\xi_n\to0$ be slow sequences. They are fixed before the game, such that the conditions in Lemma \ref{B:flag} and at the end of the proof of Lemma \ref{B:last} both hold; $\delta_n\ge1/\ln n$, $r_n\le\ln n$. Put
+\[\theta_n=\delta_n^{1/4},\qquad\sigma_n=\delta_n^{1/3},\qquad s_w=\lceil w\,\delta_nnq\rceil\quad(w=0,1,2,\dots).\]
+The $s_w$ are the \emph{checkpoints}. In turn $t<t^*$, after Maker's play $e_t=ab$, Breaker does the following.
+\begin{itemize}
+\item[(1)] He claims all threats ($qS_t(a,b)$ claims).
+\item[(2)] He makes $f_t=q(1-S_t(a,b))$ free claims by the rule of Theorem \ref{B:cal}.
+\item[(3)] \emph{Fast pairs.} For a checkpoint $s_w\le t<s_{w+2}$ let $\sigma^w_v$ be $\frac1q$ times the number of plays at $v$ in the turns $s_w,\dots,t$. A pair $vz$ is \emph{$w$-fast} if $\min(\sigma^w_v,\sigma^w_z)\ge\sigma_n$ and $\max(\sigma^w_v,\sigma^w_z)\ge\theta_n$. For $v=a$ and $v=b$ and each of the (at most two) $w$ he claims $\lceil\rho q/20\rceil$ open $w$-fast pairs at $v$ (all, if there are fewer).
+\item[(4)] \emph{Large $S$.} For $v=a,b$ he claims, among the open pairs $vy$ with present value $S\ge1-\frac34\eta$ (computed with Maker's graph after his move and with the pairs that are open after steps (1)--(3)), the $\lceil\rho q/20\rceil$ ones with the largest $S$ (all, if there are fewer).
+\item[(5)] \emph{Killing.} Let $s_w\le t<s_{w+1}$. He claims $\lceil\rho q/8\rceil$ open pairs at vertices that were flagged at $s_w$ (all, if there are fewer). Flags are defined in Section \ref{B:secbulk}.
+\item[(6)] \emph{Loads.} The load $P(x)$ is the set of $y$ such that $xy$ was closed since the last service of $x$. Breaker serves vertices in the order of decreasing $|P(x)|$ (loads at the start of step (6)), only those with $|P(x)|\ge\ell$. He stops before the first vertex with which the sum of the loads served in this turn would exceed $\Gamma=\rho q\ln^3n/16$ (he does not skip it to serve smaller loads). To \emph{serve} $x$ means: claim all open pairs $xk$ with $|N_{t+1}(k)\cap P(x)|\ge\Theta$, and set $P(x)=\emptyset$. Pairs closed in step (6) are put into the loads after the step.
+\end{itemize}
+Steps (3)--(5) need at most $4\cdot\frac{\rho q}{20}+2\cdot\frac{\rho q}{20}+\frac{\rho q}8+7<\frac{\rho q}2$ claims. Step (6) needs at most $\rho q/8$ claims (Lemma \ref{B:load}). So Breaker has enough claims.
+
+\emph{Clocks.} The clock of $x$ is
+\[c_x(t)=\frac t{nq}+\frac{|N_t(x)|}q+\frac{n-1-|O_t(x)|}n .\]
+It starts at $0$, is strictly increasing, and grows by at most $\frac1{nq}+\frac1q+\frac{3q}n=o(1)$ per turn. For a pair $xy$ closed in turn $T$ let $c^x(xy)=c_x(T)$, $c^y(xy)=c_y(T)$. If $xy$ is a free claim of turn $T$, put $g(xy)=g_T$. Let
+\[\tD_t(x,y)=g(xy)\ \text{ if $xy$ is a free claim of a turn $<t$, and $0$ otherwise.}\]
+We shall often use the \emph{strip bound}, true for every $x$ and all $0\le a<b$:
+\begin{equation}\label{B:strip}\frac1n\,\#\{y:\ xy\text{ closed},\ a<c^x(xy)\le b\}\le b-a+\frac{3q}n .\end{equation}
+Indeed, all but the closings of the last such turn are counted by the third term of the clock.
+
+\section{First consequences}
+\begin{lemma}\label{B:sets} (a) There are at most $T_0nq$ turns before $t^*$, and $|N_t(x)|\le\Lambda q$, $c_x(t)\le T_1$ for all $x$ and $t\le t^*$. For a row test at $x$, $A_F\le3n$. (b) For all $X,Y\subset V$ let $e(X,Y)$ be the number of $(x,y)\in X\times Y$ such that Maker has played $xy$. At every time $e(X,Y)\le\frac5{\eta q}|X||Y|+(|X|+|Y|)\ln^2n$.\end{lemma}
+\begin{proof} (a) Each turn has more than $\eta q/2$ free claims, so there are at most $\frac{n^2/2}{\eta q/2}=\frac{nq}{\eta\beta_n}\le T_0nq$ turns. Test: $F(e)=\one[x\in e]$, $n$ tests, $V_F=0$. Let $\mathrm{due}$ be the sum of $f_t$ over the plays at $x$. The free claims at $x$ are at most $n$. By \eqref{B:C1} $\mathrm{due}\le n+\frac{24}j(n+\mathrm{due})+o(n)$, so $\mathrm{due}\le1.1n$. So $|N_t(x)|\le\frac{2.2n}{\eta q}\le\Lambda q$, and $A_F\le n+\mathrm{due}\le3n$ for every row test. (b) Test $F(\{x,y\})=\frac12(\one_X(x)\one_Y(y)+\one_X(y)\one_Y(x))$, $V_F=0$, weight $\frac1{4}n^{-|X|-|Y|-3}$. The free claims give at most $\frac12|X||Y|$. So \eqref{B:C1} gives $\sum f_tF(e_t)\le(1+\frac{100}j)\frac12|X||Y|+2j^2q(|X|+|Y|+4)\ln n$ (we may assume $X,Y\neq\emptyset$), and the left side is at least $\frac{\eta q}4e(X,Y)$.\end{proof}
+
+\begin{lemma}[Loads]\label{B:load} Let $P_t(x)$ be the load at the end of turn $t$ without the pairs closed in step (6) of turn $t$. For all $t<t^*$ and $x$:
+\begin{itemize}
+\item[(a)] $|P_t(x)|\le2\ell$; the number of pairs at $x$ closed in step (6) of one turn is at most $q/\ln^2n$; step (6) needs at most $\rho q/8$ claims.
+\item[(b)] If $xk$ is open after turn $t$, then $\big||N_{t+1}(k)\cap O_{t+1}(x)\cap Y|-|N_t(k)\cap O_t(x)\cap Y|\big|\le\frac{3q}{\ln^2n}$ for every $Y\subset V$.
+\item[(c)] Let $O^u_t(x)\supseteq O_t(x)$ be $O_t(x)$ together with the load of $x$ at the start of turn $t$. Then $|O^u_t(x)\setminus O_t(x)|\le\frac{2q}{\ln^2n}$. The set $O^u_t(x)$ changes only in turns in which $x$ is served. There are at most $n/\ell$ such turns, and if $xk$ is open after such a turn, then $|N_{t+1}(k)\cap(O^u_t(x)\setminus O^u_{t+1}(x))|<\Theta$.
+\end{itemize}\end{lemma}
+\begin{proof} \emph{Cost of a service.} Every load is at most $3q$ at all times as long as (a) holds, since a turn closes at most $1+(1+\rho)q$ pairs. Let $P$ be a load and $K$ the set of the $k$ claimed in its service. Lemma \ref{B:sets}(b) gives $\Theta|K|\le e(K,P)\le\frac{15}\eta|K|+(|K|+|P|)\ln^2n$, so $|K|\le2|P|/\ln^3n$. So step (6) needs at most $2\Gamma/\ln^3n=\rho q/8$ claims. A vertex $x$ gets in step (6) at most $6q/\ln^3n$ closings from its own service, and at most one from every other vertex served; there are at most $\Gamma/\ell$ of them. Together this is less than $q/\ln^2n$.
+
+\emph{Proof of $|P_t(x)|\le2\ell$.} Suppose it fails, and let $t$ be the first turn with some $|P_t(x)|>2\ell$. Write $a_s(y)=|P_s(y)|$, and $a_s^-(y)$ for the load of $y$ at the start of step (6) of turn $s$. Then $a_s(y)$ is $a_s^-(y)$ or, if $y$ is served, $0$. The step from $a_{s-1}$ to $a_s^-$ adds in total at most $5q$ (both ends of the pairs closed in step (6) of turn $s-1$ and in steps (0)--(5) of turn $s$). Let $B_s$ be the set of vertices served in turn $s$; $a_{-1}=0$. Put $X_0=\{x\}$, $X_{i+1}=X_i\cup B_{t-i}$ and
+\[\alpha_i=2\ell-\sum_{h=1}^i\frac{5q}{|X_h|},\qquad M_i=\sum_{y\in X_i}a_{t-i}(y).\]
+\emph{Claim:} for $0\le i\le t+1$: $M_i\ge\alpha_i|X_i|$, $\alpha_i\ge\frac32\ell$, and $M_i\ge i\Gamma/4$. For $i=0$ this is the assumption. Let it hold for $i\le t$. Some $y\in X_i$ has $a_{t-i}(y)\ge\alpha_i\ge\ell$. This $y$ was not served in turn $t-i$ although its load was at least $\ell$. So the bound $\Gamma$ stopped the services: the loads served have a sum of at least $\Gamma-3q\ge\Gamma/2$, and each of them is at least $\max_{X_i}a_{t-i}\ge\alpha_i$. Vertices of $X_i\cap B_{t-i}$ have $a_{t-i}=0$. Therefore
+\[\sum_{y\in X_{i+1}}a^-_{t-i}(y)\ \ge\ M_i+\sum_{y\in B_{t-i}}a^-_{t-i}(y)\ \ge\ \max\big(\alpha_i|X_{i+1}|,\ M_i+\tfrac\Gamma2\big).\]
+Going back to $a_{t-i-1}$ costs at most $5q\le\Gamma/4$. This gives $M_{i+1}\ge\alpha_{i+1}|X_{i+1}|$ and $M_{i+1}\ge(i+1)\Gamma/4$. For $1\le h\le i+1$, as $a_{t-h}\le2\ell$, $|X_h|\ge M_h/(2\ell)\ge h\Gamma/(8\ell)$. So $\sum_{h\le i+1}\frac{5q}{|X_h|}\le\frac{40q\ell}\Gamma(1+\ln(i+1))\le\frac{640\,\ell}{\rho\ln^3n}(1+2\ln n)\le\frac\ell2$, that is $\alpha_{i+1}\ge\frac32\ell$. The claim is proved. For $i=t+1$ it says $\sum_{X_{t+1}}a_{-1}>0$, but $a_{-1}=0$. Contradiction.
+
+(b) $N(k)$ grows by at most one element. If $x$ is not served in turn $t$, the closings at $x$ in turn $t$ lie in $P_t(x)$ or were made in step (6); their number is at most $2\ell+q/\ln^2n$. If $x$ is served and $xk$ stays open, less than $\Theta$ of the closings before step (6) lie in $N_{t+1}(k)$. (c) The load at the start of a turn has at most $2\ell+q/\ln^2n$ elements. A service of $x$ removes at least $\ell$ elements from $O^u(x)$, and these sets are disjoint; the last statement is the rule of step (6).\end{proof}
+
+(In the proof ``steps (0)--(5)'' includes Maker's play.) Part (b) says that $S_t(x,y)$ changes by at most $6/\ln^2n$ per turn as long as $xy$ is open. Part (c) makes tests for \emph{single} rows cheap: between two services nothing moves, and a service moves $|N(k)\cap O^u(x)|$ by less than $\Theta$ for all $k$ that stay open.
+
+\begin{lemma}[Fast partners]\label{B:fast} Let $w\ge0$ and let $x$ be a vertex. Among the plays $xk$ in turns $s_w\le t<\min(s_{w+2},t^*)$ at most $3\sigma_nq$ are such that $k$ was played more than $2\theta_nq$ times in the turns $s_w,\dots,t-1$.\end{lemma}
+\begin{proof} In these turns there are at most $2\delta_nnq+2$ plays. So at most $\frac{5\delta_nn}{\sigma_n}$ vertices reach $\sigma^w\ge\sigma_n$, and at every vertex $v$ at most so many pairs become $w$-fast. Call a play at $v$ \emph{full} if after step (3) of this turn there is still an open $w$-fast pair at $v$. Then $\rho q/20$ such pairs at $v$ were claimed in this step. So $v$ has at most $E=\frac{5\delta_nn}{\sigma_n}\cdot\frac{20}{\rho q}\le C\delta_n^{2/3}q$ full plays, and $E+3\le\min(\sigma_n,\theta_n)q$ for large $n$.
+
+Let $xk$ be played in turn $t$, with $\sigma^w_k\ge2\theta_n$ before this play and $\sigma^w_x\ge\sigma_n$ before this play (the second condition excludes at most $\sigma_nq+1$ plays). Then $xk$ is $w$-fast before turn $t$; let $u<t$ be the turn in which it became $w$-fast. If $x$ was played in some turn of $[u,t)$, the last such play was full, as $xk$ was still open and $w$-fast after it. This happens for at most $E$ plays $xk$. Otherwise the play of turn $u$ was at $k$, and $\sigma^w_k$ reached $\sigma_n$ or $\theta_n$ in turn $u$. So $k$ was played at least $\theta_nq-2$ times in $[u,t)$, and all these plays were full, because $xk$ was open and $w$-fast after them. This contradicts $E<\theta_nq-2$. So the number of plays in question is at most $\sigma_nq+1+E\le3\sigma_nq$.\end{proof}
+
+\section{Bulk statements}\label{B:secbulk}
+We write $\eps_n$ for a sequence with $\eps_n\to0$ that depends only on $n$ and on the constants $\beta,\eta,\rho,\theta$, but \emph{not} on $\delta_n,r_n,\xi_n$. It may be enlarged a finite number of times.
+
+A \emph{cell} is an interval $I=(\frac{i-1}r,\frac ir]$, $1\le i\le T_1r+1$, where the first cell also contains $0$; $1\le r\le\ln n$. For a cell $I$ and $Y\subset V$ let $Y_I(t)=\{y\in Y:c_y(t)\in I\}$. Also $I=[0,\infty)$ is allowed.
+
+\begin{lemma}[Neighbourhoods look like $\tD$]\label{B:rep} For every $x\in V$, $Y\subset V$ and every cell $I$ (with $B_t=O_t(x)\cap Y_I(t)$)
+\[\sum_{k\in V}\ \max_{0\le t,t'\le t^*}\Big|\frac1q|N_t(k)\cap B_{t'}|-\frac1n\sum_{y\in B_{t'}}\tD_t(k,y)\Big|\ \le\ \eps_nn .\]
+\end{lemma}
+\begin{proof} For each $k$ let $(t_k,t_k')$ be a pair of times at which the maximum is attained, and $\sigma_k=\pm1$ the sign of the difference there. Test, for $k\neq y$:
+\[F_t(\{k,y\})=\tfrac12\big(\sigma_k\one[t<t_k]\one[y\in B_{t'_k}]+\sigma_y\one[t<t_y]\one[k\in B_{t'_y}]\big).\]
+The parameters are $x$, the $\sigma_k,t_k,t'_k$, the set $Y$, and the sets $B_{t'}$ for all $t'$; the latter are determined by $Y$ and by three times for every $y$ (when $xy$ is closed, when $c_y$ enters $I$, and when it leaves $I$). There are at most $n^{Cn}$ values. $F$ changes only at the times $t_k$, so $V_F\le 2n$. This is a bulk test. In \eqref{B:C2} the left side is half of $\sum_k\sigma_k\big(\sum_{y\in B_{t'_k}}\tD_{t_k}(k,y)-\frac nq|N_{t_k}(k)\cap B_{t'_k}|\big)$. Divide by $n$.\end{proof}
+
+By writing a function $\psi:V\to[0,1]$ as $\int_0^1\one[\psi>u]\dd u$ we get the same with weights $\psi(y)$. We use this for all bulk statements.
+
+For $x,y\in V$ and $c,c'\ge0$ let
+\begin{gather*}
+D^c(x,y)=\tD_{t^*}(x,y)\one[c^x(xy)\le c],\qquad H^c(x,y)=\one[xy\text{ is not closed with }c^x(xy)\le c],\\
+S(x,y;c,c')=\frac1n\sum_k\big(D^c(x,k)H^{c'}(y,k)+D^{c'}(y,k)H^c(x,k)\big).
+\end{gather*}
+These are the rows of $x$ and $y$ at the times when their clocks are $c$ and $c'$. By \eqref{B:strip}
+\begin{equation}\label{B:equi}|S(x,y;c,c')-S(x,y;b,b')|\le2C_0\big(|c-b|+|c'-b'|+\tfrac{6q}n\big).\end{equation}
+At time $t$ with $c_x(t)=c$: $\tD_t(x,\cdot)\le D^c(x,\cdot)$ and $H^c(x,\cdot)\le\one[\cdot\in O_t(x)]$, with equality for all but the at most $3q$ pairs at $x$ closed in turn $t$. So Lemma \ref{B:rep}, with $Y=V$ and $I=[0,\infty)$, gives for every $y$
+\begin{equation}\label{B:Srep}\sum_x\max_{t\le t^*}\Big|\frac{|N_t(x)\cap O_t(y)|}q-\frac1n\sum_kD^{c_x(t)}(x,k)H^{c_y(t)}(y,k)\Big|\le\eps_nn .\end{equation}
+
+\emph{Three balances.} Let $x\in V$, $\psi:V\to[0,1]$, a time $s$, cells $I,I'$. In all sums only closings in turns $<s$ are counted; $T$ is the turn of the closing in question.
+\begin{align*}
+\Delta^F_x(\psi;I,I')&=\frac1n\sum_{\substack{y:\ xy\text{ free}\\c^x\in I,\,c^y\in I'}}\psi(y)\big(1-\beta_ng(xy)(1-S_T(x,y))\big),\\
+\Delta^A_x(\psi;I)&=\frac1n\sum_{\substack{y:\ xy\text{ closed by}\\\text{a play at }x,\ c^x\in I}}\psi(y)-\frac{\beta_n}{n^2}\sum_{\substack{k:\ xk\text{ free}\\c^x(xk)\in I}}g(xk)\sum_{y\in O_T(x)}\tD_T(k,y)\psi(y),\\
+\Delta^B_x(\psi;I')&=\frac1n\sum_{\substack{y:\ xy\text{ closed by}\\\text{a play at }y,\ c^y\in I'}}\psi(y)-\frac{\beta_n}{n^2}\sum_{y}\psi(y)\sum_{\substack{k:\ yk\text{ free}\\c^y(yk)\in I'}}g(yk)\tD_T(k,x)\one[x\in O_T(y)].
+\end{align*}
+\begin{lemma}\label{B:bulk} For all $u,\psi:V\to[0,1]$, all $s\le t^*$ and all cells, $\big|\sum_xu(x)\Delta_x\big|\le\eps_nn$ for each of the three balances.\end{lemma}
+\begin{proof} All three are linear in $u$ and in $\psi$. So let $u=\one_X$, $\psi=\one_Y$.
+
+\emph{Free claims.} Let $\chi_t(x,y)=\one_X(x)\one_Y(y)\one[c_x(t)\in I,c_y(t)\in I',t<s]$. Tests:
+\[F_t(\{x,y\})=\tfrac12(\chi_t(x,y)+\chi_t(y,x)),\qquad F'_t=F_t\cdot(1-S_t).\]
+($S_t<1$ on open pairs; the values on closed pairs do not matter, put $S_t=0$ there.) The number of parameters is at most $4^nn^{C}$. The indicators change at most $4n+1$ times in total. By Lemma \ref{B:load}(b) $S_t$ changes by at most $6/\ln^2n$ per turn on pairs that stay open. So $V\le 5n+6T_0nq/\ln^2n$, and both are bulk tests. By \eqref{B:C1}, $f_t=q(1-S_t(e_t))$ and \eqref{B:C2}
+\[\sum_{\text{free }e}F_T(e)=q\sum_tF'_t(e_t)+o(n^2)=\frac{q^2}n\sum_{\text{free }e}g_TF'_T(e)+o(n^2).\]
+This is the claim for $\Delta^F$.
+
+\emph{Threats.} Let $I,I'$ be cells or $[0,\infty)$. Test
+\[F_t(\{x,k\})=\frac1{2\Lambda q}\big(\one_X(x)\one[c_x(t)\in I]\,|N_t(k)\cap O_t(x)\cap Y_{I'}(t)|+[x\leftrightarrow k]\big)\one[t<s],\]
+where $[x\leftrightarrow k]$ is the same term with $x$ and $k$ exchanged. Its movement: the indicators of $x$ change at most $2n+1$ times. By Lemma \ref{B:load}(b) the closings change $F$ by at most $\frac{3q}{\Lambda q\ln^2n}$ per turn. If a set $A_t$ of vertices $y$ enters or leaves $Y_{I'}$ in turn $t$, $F$ changes by at most $\frac{|A_t|}{\Lambda q}$, and $\sum_t|A_t|\le2n$. So it is a bulk test. The number of pairs $(x,y)\in X\times Y$ that are closed by a play at $x$ with $c^x\in I$, $c^y\in I'$ is $\sum_t\Lambda q\cdot2F_t(e_t)$. By \eqref{B:C2} this is, up to $\Lambda q\cdot\frac qn\cdot o(n^2)=o(n^2)$,
+\[\frac qn\sum_{x\in X}\ \sum_{\substack{k:\ xk\text{ free}\\c^x\in I}}g(xk)\,|N_T(k)\cap O_T(x)\cap Y_{I'}(T)| .\]
+By Lemma \ref{B:rep} (for each $x$; $g\le C_0$) we may replace $|N_T(k)\cap O_T(x)\cap Y_{I'}(T)|$ by $\frac qn\sum\tD_T(k,y)$ over the same $y$, with a total error of at most $n\cdot\frac qnC_0q\,\eps_nn$. With $I'=[0,\infty)$ this is the claim for $\Delta^A$. The claim for $\Delta^B$ follows, because the definitions give $\sum_xu(x)\Delta^B_x(\psi;I')=\sum_x\psi(x)\Delta^A_x(u;I')$.\end{proof}
+
+\emph{Cylinder functions.} Let $\varphi_1,\varphi_2,\dots$ be a sequence that is dense in the set of continuous functions $[0,T_1]^2\to[0,1]$ and closed under $\varphi(c,c')\mapsto\varphi(c',c)$, and $b_1,b_2,\dots$ an enumeration of the rational numbers in $[0,T_1]$. For a checkpoint $s$ and $z,y\in V$ consider
+\begin{equation}\label{B:kern}\varphi_i(c^z,c^y)\one[zy\text{ closed before }s],\quad\varphi_i(c^z,c^y)\frac{\tD_s(z,y)}{C_0},\quad\frac1{2T_0}\min\big(\tau_y(b_i),\tfrac s{nq}\big),\quad\frac{c_y(s)}{T_1},\end{equation}
+where $\tau_y(b)=\frac1{nq}\max\{t\le t^*:c_y(t)\le b\}$. Let $\alpha_1,\alpha_2,\dots$ be a list of all these functions $\alpha$ and of all $1-\alpha$. A \emph{shape} is $p\in\{1,\dots,r_n\}^{r_n}$. For $z\in V^{r_n}$ let $\psi_{p,z}(y)=\prod_{h=1}^{r_n}\alpha_{p_h}(z_h,y)\in[0,1]$. At time $s$ Breaker knows all these functions. (We put $\varphi_1=1$ and add the constant $1$ to the list as $\alpha_1$.)
+
+\emph{Flags.} At a checkpoint $s$ let $R_x(s)$ be the maximum of
+\[\frac1n\sum_y\max_{t\le s}\Big|\frac{|N_t(x)\cap O_t(y)|}q-\frac1n\sum_{k\in O_t(y)}\tD_t(x,k)\Big|\quad\text{and of all}\quad n^{-r_n}\sum_{z\in V^{r_n}}\big[\Delta_x(\psi_{p,z};\cdot)\big]^- ,\]
+where $\Delta_x$ is one of the three balances at time $s$, $p$ is a shape, and the cells have length $1/r_n$. The vertex $x$ is \emph{flagged} at $s$ if $R_x(s)>\xi_n$.
+\begin{lemma}\label{B:flag} The sequences can be chosen such that $r_n\to\infty$ ($r_n$ a power of $2$), $\xi_n=r_n^{-3}$, $\delta_n=r_n^{-8}$, and that every vertex that is flagged at a checkpoint $s_w$ has no open pair at time $s_{w+1}$ (if $s_{w+1}\le t^*$).\end{lemma}
+\begin{proof} For fixed $z$, $p$ and cells use Lemma \ref{B:bulk} with $\psi=\psi_{p,z}$ and $u=\one[\Delta_x<0]$: $\sum_x[\Delta_x]^-\le\eps_nn$. Average over $z$. For the first quantity sum over $x$ and use Lemma \ref{B:rep} for each $y$. So the number of flagged vertices is at most $\big(1+3r_n^{r_n}(T_1r_n+2)^2\big)\eps_nn/\xi_n$. As $\eps_n$ does not depend on $r_n$, we can let $r_n\to\infty$ so slowly that this is at most $\frac{\rho\beta'}{20}\delta_nn$, $r_n\le\ln n$ and $\delta_n\ge1/\ln n$. The flagged vertices have at most $\frac{\rho\beta'}{20}\delta_nn^2$ pairs. Step (5) claims $\rho q/8$ of them per turn, so all of them are closed after $\frac{8\rho\beta'\delta_nn^2}{20\rho q}+1<\delta_nnq-1$ turns (as $n^2/q=nq/\beta_n$).\end{proof}
+
+\section{The last two windows of one row}\label{B:seclast}
+Suppose $t^*$ is a time at which some open pair has $S\ge1-\eta/2$. Let $x$ be a vertex with an open pair at time $t^*$. Let $s_w<t^*\le s_{w+1}$, and $s^0=s_{\max(w-1,0)}$. Then $t^*-s^0\le2\delta_nnq+2$, and by Lemma \ref{B:flag} $x$ is not flagged at $s^0$ (at $s_0=0$ nobody is flagged, because nothing is closed). In the turns $s^0,\dots,t^*-1$ the vertex $x$ may be played up to $\Lambda q$ times. No new checkpoint helps, so we need tests for the single row.
+
+For $y\in V$ and $s^0\le t\le t^*$ put
+\[S^{fr}_t(x,y)=\frac1q\big(|N_t(x)\cap O_{s^0}(y)|+|N_{s^0}(y)\cap O^u_t(x)|\big).\]
+Here the data of the partner $y$ are frozen at $s^0$.
+
+\begin{lemma}\label{B:last} There is $\eps_n'\to0$ with $r_n\eps'_n\to0$ such that for every such $x$, all $\psi=\psi_{p,z}$ (formed at $s=s^0$) and all cells $I$ of length $1/r_n$, with sums only over closings in the turns $s^0\le T<t^*$:
+\begin{itemize}
+\item[(a)] for all $y\in V$, $s^0\le t\le t^*$: $\frac1q|(N_t(x)\setminus N_{s^0}(x))\cap O_{s^0}(y)|\le\frac1n\sum_{k\in O_{s^0}(y)}(\tD_t-\tD_{s^0})(x,k)+\eps'_n$;
+\item[(b)] $\displaystyle\frac1n\sum_{y:\,xy\text{ free},\,c^x\in I}\psi(y)\big(1-\beta_ng(xy)(1-S^{fr}_T(x,y))\big)\ge-\eps'_n$;
+\item[(c)] $\displaystyle\frac1n\sum_{\substack{y:\ xy\text{ closed by}\\\text{a play at }x,\,c^x\in I}}\psi(y)\ \ge\ \frac{\beta_n}{n^2}\sum_{\substack{k:\ xk\text{ free}\\c^x\in I}}g(xk)\sum_{y\in O_T(x)}\tD_{s^0}(k,y)\psi(y)-\eps'_n$.
+\end{itemize}\end{lemma}
+\begin{proof} For each checkpoint $s^0$, each $x$, and each $y$ or $(p,z,I)$ we use the following tests. All vanish outside the turns $s^0\le t<s^0+2\delta_nnq+2$ and outside the pairs $xk$ at $x$:
+\begin{gather*}
+F^1_t(xk)=\one[k\in O_{s^0}(y)],\qquad F^2_t(xk)=\psi(k)\one[c_x(t)\in I],\\
+F^3_t(xk)=F^2_t(xk)\,\frac{1-S^{fr}_t(x,k)}{1+2\Lambda},\qquad F^4_t(xk)=\frac{\one[c_x(t)\in I]}{\Lambda q}\sum_{y\in N_{s^0}(k)\cap O^u_t(x)}\psi(y).
+\end{gather*}
+They are known before turn $t$, since $\psi$ and the frozen data are known at $s^0$. Their number is at most $n^{r_n+C}r_n^{r_n}$, so $\ln(1/w)\le\ln^3n$. Movement on pairs that stay open: the indicators change at most $4$ times. $|N_t(x)\cap O_{s^0}(k)|$ changes by at most $1$, only when $x$ is played, that is at most $\Lambda q$ times. By Lemma \ref{B:load}(c) $|N_{s^0}(k)\cap O^u_t(x)|$ changes by at most $\Theta$, and at most $n/\ell$ times. So $V_F\le C+\frac{n\Theta}{\ell q}\le n^{0.42}$. These are row tests, and $A_F\le3n$, so $\mathrm{err}_F=o(n)$, uniformly.
+
+(a) is \eqref{B:C2} for $F^1$ (with the sums up to turn $t$), divided by $n$.
+
+(b) Let $\sum'$ be the sum over the plays $xk$ in the turns $s^0\le t<t^*$. By \eqref{B:C1} for $F^2$: $\sum_{y\text{ free},c^x\in I}\psi(y)=q\sum'F_t^2(xk)(1-S_t(x,k))+o(n)$. Moreover $O_t(k)\subset O_{s^0}(k)$, $O_t(x)\subset O^u_t(x)$, so
+\[S_t(x,k)\le S_t^{fr}(x,k)+\min\big(\Lambda,\tfrac1q|N_t(k)\setminus N_{s^0}(k)|\big).\]
+By Lemma \ref{B:fast} the last term is at most $2\theta_n$ for all but $3\sigma_nq$ of the at most $\Lambda q$ plays. So the sum is at least $q\sum'F^2_t(xk)(1-S^{fr}_t(x,k))-q\,(2\theta_n\Lambda q+3\sigma_n\Lambda q)-o(n)$. By \eqref{B:C2} for $F^3$ this is $\beta_n\sum_{y\text{ free}}g(xy)\psi(y)(1-S^{fr}_T(x,y))\one[c^x\in I]-o(n)$.
+
+(c) The left side times $n$ is $\sum'\one[c_x(t)\in I]\sum_{y\in N_t(k)\cap O_t(x)}\psi(y)$. We make it smaller by writing $N_{s^0}(k)$ for $N_t(k)$. Then we write $O^u_t(x)$ for $O_t(x)$; by Lemma \ref{B:load}(c) this costs at most $\Lambda q\cdot\frac{2q}{\ln^2n}=o(n)$. By \eqref{B:C2} for $F^4$ the result is $\frac qn\sum_{k\text{ free},c^x\in I}g(xk)\sum_{y\in N_{s^0}(k)\cap O^u_T(x)}\psi(y)-o(n)$. Now replace $O^u_T(x)$ by the smaller set $O_T(x)$ and use Lemma \ref{B:rep} with $t=s^0$, $t'=T$ (and weights $\psi$); the error is at most $\frac qnC_0q\,\eps_nn$.
+
+All errors are at most $n\cdot C(\eps_n+\frac1j+\theta_n+\sigma_n+o(1))$, where the $o(1)$ are at most $C/\ln\ln n$. As $\theta_n=r_n^{-2}$ and $\sigma_n=r_n^{-8/3}$, we get $r_n\eps'_n\to0$ if $r_n$ also grows slowly enough compared with $1/\eps_n$ and $\ln\ln n$.\end{proof}
+\begin{remark} Without step (3), part (b) is false: Maker can play each partner $k$ just before he plays $xk$. Then $S_t(x,k)$ is larger than for typical partners at each of his plays, and Breaker's free claims at $x$ go to the wrong places. Without step (6) the tests $F^3$, $F^4$ would move too fast: each single closing at $x$ could cost $1/q$, together $n/q$, which gives an error of order $n$.\end{remark}
+
+\section{The limit}\label{B:seclim}
+\textbf{Assumption for contradiction.} \emph{For infinitely many $n$ Maker can play such that at some time $t^*=t^*_n$ an open pair with $S\ge1-\eta/2$ exists.} We fix such plays. From now on $n$ runs through a sequence of such numbers, and we pass to subsequences without saying so. In Section \ref{B:secend} we choose for each $n$ a vertex $x^*=x^*_n$ that has an open pair at time $t^*$. All closings are those before $t^*$. Write $s^0$ for the checkpoint of Section \ref{B:seclast}.
+
+Functions on $V$ or $V^2$ are regarded as step functions on $[0,1]$ or $[0,1]^2$, where the $i$-th vertex is the interval $(\frac{i-1}n,\frac in]$. For a bounded measurable $W$ on $[0,1]^2$ let $\|W\|_\square=\sup|\int\!\!\int f(x)W(x,y)h(y)|$ over measurable $f,h:[0,1]\to[-1,1]$. ``Weakly'' means weak-* in $L^\infty$, that is tested with $L^1$ functions.
+
+\begin{lemma}[Compactness; Lov\'asz--Szegedy]\label{B:compact} Let $W^a_n$ $(a\in\mathbb N)$ be functions $V_n^2\to[0,1]$. There are a subsequence, numberings of the sets $V_n$ and measurable $W^a:[0,1]^2\to[0,1]$ with $\|W^a_n-W^a\|_\square\to0$ for every $a$.\end{lemma}
+\begin{proof} By the weak regularity lemma of Frieze and Kannan, used for $a\le i$ at the same time, there are for $i=1,2,\dots$ partitions $\mathcal P_{n,i}$ of $V_n$ into at most $m_i$ classes ($m_i$ does not depend on $n$), $\mathcal P_{n,i+1}$ refines $\mathcal P_{n,i}$, and $\|W^a_n-(W^a_n)_{\mathcal P_{n,i}}\|_\square\le\frac1i$ for $a\le i$; here $W_{\mathcal P}$ is the average over the products of classes. Number $V_n$ such that all classes of all $\mathcal P_{n,i}$, $i\le n$, are intervals, and corresponding classes come in the same order. Pass to a subsequence for which the lengths of all classes and all averages converge. Then $(W^a_n)_{\mathcal P_{n,i}}\to U^a_i$ in $L^1$, where $U^a_i$ is constant on products of the limit classes. The average of $U^a_{i+1}$ over the products of the $i$-th limit classes is $U_i^a$. So $(U^a_i)_i$ is a bounded martingale and converges in $L^1$ to some $W^a$. Now $\limsup_n\|W_n^a-W^a\|_\square\le\frac1i+\|U^a_i-W^a\|_1$ for all $i\ge a$.\end{proof}
+
+\noindent\textbf{Simple facts.} Let $\|W_n-W\|_\square\to0$, $\|W'_n-W'\|_\square\to0$, all functions bounded.
+\begin{itemize}
+\item[(i)] If $W_n(x,y)=u_n(x)$, then $W(x,y)=u(x)$ and $u_n\to u$ in $L^1$. Also $\int\!\!\int W_nh\to\int\!\!\int Wh$ for $h\in L^1([0,1]^2)$ (approximate $h$ by step functions).
+\item[(ii)] If $f_n\to f$ weakly, then $\int W_n(\cdot,y)f_n(y)\dd y\to\int W(\cdot,y)f(y)\dd y$ in $L^1$. Indeed $\int(W_n-W)(\cdot,y)f_n(y)\dd y$ has $L^1$ norm at most $\|f_n\|_\infty\|W_n-W\|_\square$, and $\int W(x,y)(f_n-f)(y)\dd y\to0$ for almost every $x$.
+\item[(iii)] If $v_n\to v$ in $L^1$, then $\int W_n(x,k)W_n'(y,k)v_n(k)\dd k\to\int W(x,k)W'(y,k)v(k)\dd k$ in $L^1(\dd x\dd y)$. Replace one factor at a time; for fixed $y$ the function $W'_n(y,\cdot)v_n$ is bounded, as in (ii).
+\item[(iv)] Let $K=[0,T_1]^2$. Let $\mu^n_{xy}$, $\mu_{xy}$ be measures on $K$ of bounded mass such that $\int\varphi_i\dd\mu^n_{xy}\to\int\varphi_i\dd\mu_{xy}$ in the norm $\|\cdot\|_\square$ for all $i$, and let $G$ be bounded and in $L^1([0,1]^2;C(K))$. Let $G_n$ be uniformly bounded Borel functions of $(x,y;c,c')$ (they may be step functions of the clocks) with $\int\!\!\int\sup_K|G_n-G|\to0$. Then $\int\!\!\int\!\!\int G_n(x,y;\cdot)\dd\mu^n_{xy}\to\int\!\!\int\!\!\int G\dd\mu_{xy}$. (Replace $G_n$ by $G$, then $G$ by a finite sum $\sum h_m(x,y)\varphi_{i_m}$, and use (i).) The same holds for measures $\mu_y^n$ that depend on one variable, with weak convergence.
+\end{itemize}
+
+\emph{Limit objects.} For a pair $xy$ closed before $t^*$ let $\delta_{xy}$ be the unit mass at $(c^x(xy),c^y(xy))\in K$. Let $P_n(x,y)=\delta_{xy}$ (and $0$ for pairs that are not closed), $D_n(x,y)=g(xy)\delta_{xy}$ for free claims, $E_n(x,y)=\delta_{xy}$ for free claims, $A_n(x,y)=\delta_{xy}$ if $xy$ was closed by a play at $x$, $B_n(x,y)=\delta_{xy}$ if $xy$ was closed by a play at $y$; otherwise these measures are $0$. So $E_n+A_n+B_n\le P_n$ and $D_n\le C_0E_n$. Apply Lemma \ref{B:compact} to the integrals of all $\varphi_i$ against these measures and to the functions $\frac{\tau_x(b_i)}{2T_0}$, $\frac{c_x(t^*)}{T_1}$. For almost every $(x,y)$ the limits of the integrals define positive functionals on $C(K)$, so there are measures $P_{xy},D_{xy},E_{xy},A_{xy},B_{xy}$ on $K$ with
+\[E_{xy}+A_{xy}+B_{xy}\le P_{xy},\quad P_{xy}(K)\le1,\quad D_{xy}\le C_0P_{xy},\]
+and exchanging $x$ and $y$ exchanges the coordinates of $K$ and the roles of $A$ and $B$. After passing to a further subsequence the functions $\tau_x$ converge for almost every $x$; $\tau_x^n(b')-\tau^n_x(b)\le b'-b+\frac1{nq}$ for $b<b'$, because the clock grows by at least $\frac1{nq}$ per turn. So the convergence is uniform in $b$, and the limit $\tau_x$ is nondecreasing and $1$-Lipschitz. Let $\sigma^*=\lim\frac{t^*}{nq}$, $e_x=\lim c_x(t^*)$. Then $\tau_x$ maps $[0,e_x]$ onto $[0,\sigma^*]$, $\tau_x=\sigma^*$ on $[e_x,T_1]$, and $P_{xy}$ lives on $[0,e_x]\times[0,e_y]$.
+
+\begin{lemma}\label{B:limprop} For almost all $x$, resp.\ $(x,y)$:
+\begin{itemize}
+\item[(a)] $\int P_{xy}((a,b)\times[0,T_1])\dd y\le b-a$ for all $a<b$. In particular, for each fixed $c$ and almost every $y$ the line $\{c\}\times[0,T_1]$ has $P_{xy}$-measure $0$.
+\item[(b)] $P_{xy}$ lives on $\Gamma_{xy}=\{(c,c')\in[0,e_x]\times[0,e_y]:\tau_x(c)=\tau_y(c')\}$.
+\item[(c)] Let $J_x$ be the (countable) set of the $s\in[0,\sigma^*]$ for which $\{c\le e_x:\tau_x(c)=s\}$ has positive length. For every $s$, $s\notin J_y$ for almost every $y$. So $J_x\cap J_y=\emptyset$ for almost every $(x,y)$.
+\end{itemize}\end{lemma}
+\begin{proof} (a) is the limit of \eqref{B:strip}, tested with continuous functions $\le\one_{(a,b)}$. (b) The clocks increase strictly, so $\tau^n_x(c^x(xy))=\frac T{nq}=\tau_y^n(c^y(xy))$ for a pair closed in turn $T$. So $\int\!\!\int\!\!\int|\tau_x^n(c)-\tau_y^n(c')|\dd P_n(x,y)=0$, and (iv) gives the same in the limit. (c) In one turn all clocks together grow by at most $\frac1q+\frac2q+\frac{6q}n$. So the average over $y$ of the length of $\{c\le c_y(t^*):s<\tau_y^n(c)<s'\}$ is at most $C(s'-s)+o(1)$, and in the limit at most $C(s'-s)$ (Fatou; also for intervals that contain $\sigma^*$). Let $s'-s\to0$. The last statement is Fubini's theorem.\end{proof}
+If $s\in J_x$ we say that $x$ \emph{jumps} at $s$.
+
+\emph{Rows.} Let $D^c(x,k)=D_{xk}([0,c]\times[0,T_1])$, $H^c(x,k)=1-P_{xk}([0,c]\times[0,T_1])$. By \eqref{B:strip} the functions with these names from Section \ref{B:secbulk} (now with an index $n$) converge to them in the norm $\|\cdot\|_\square$, for every $c$: compare $\one_{[0,c]}$ with a continuous function that differs from it on an interval of length $h$, and let $h\to0$. Let
+\[S(x,y;c,c')=\int\big(D^c(x,k)H^{c'}(y,k)+D^{c'}(y,k)H^c(x,k)\big)\dd k .\]
+By (iii) and \eqref{B:equi} $S_n\to S$ in $L^1([0,1]^2;C(K))$. In the limit $\int|D^c(x,k)-D^b(x,k)|\dd k\le C_0|c-b|$, the same for $H$ with constant $1$, and $S(x,y;\cdot)$ is Lipschitz with constant $2C_0$ in each variable.
+
+\begin{lemma}[Equation of the bulk]\label{B:eqbulk} For almost every $(x,y)$:
+\begin{itemize}
+\item[(E)] $E_{xy}\ge\beta'\,(1-S(x,y;\cdot))\,D_{xy}$ as measures on $K$;
+\item[(A)] $A_{xy}(U\times[0,T_1])\ge\beta'\int_UH^c(x,y)\,M_{xy}(\dd c)$ for all Borel sets $U$, where
+\[M_{xy}(U)=\int_0^1\int_{U\times[0,T_1]}D^{c''}(k,y)\,D_{xk}(\dd c,\dd c'')\dd k .\]
+\item[(B)] $B_{xy}([0,T_1]\times U)\ge\beta'\int_UH^{c'}(y,x)\,M_{yx}(\dd c')$ for all Borel sets $U$.
+\end{itemize}
+Moreover $M_{xy}(U)\le C_0^2|U|$.\end{lemma}
+\begin{proof} Let $u,v:[0,1]\to[0,1]$ be measurable, $\varphi=\varphi_i$. Let $u_n,v_n$ be the averages of $u,v$ over the intervals of the vertices.
+
+(E) Fix $r$, use Lemma \ref{B:bulk} for $\Delta^F$ with $u_n$, $\psi=v_n$ and all pairs of cells of length $1/r$, multiply with the minimum of $\varphi$ on the product of the cells and add. The error is at most $Cr^2\eps_n$ plus the oscillation of $\varphi$ on squares of side $1/r$, times $C$. By \eqref{B:Srep}, used for both terms of $S_T(x,y)$, $S_T(x,y)$ may be replaced by $S_n(x,y;c^x,c^y)$, since $\sum_{x,y}\max_T|S_T(x,y)-S_n(x,y;c_x(T),c_y(T))|\le2\eps_nn^2$. So
+\[\int\!\!\int u_nv_n\int\varphi\dd E_n=\beta_n\int\!\!\int u_nv_n\int\varphi(1-S_n)\dd D_n+o(1)\]
+(let $n\to\infty$, then $r\to\infty$). By (iv) this holds in the limit without $o(1)$. As $u,v,\varphi$ are arbitrary, (E) follows.
+
+(A) In the same way let $\varphi=\varphi(c)$ depend on the first clock only, and use $\Delta^A$. In turn $T$ let $c=c_x(T)$, $c''=c_k(T)$. Then $\one[y\in O_T(x)]=H^c_n(x,y)$ and $\tD_T(k,y)=D_n^{c''}(k,y)$ for all but $6q$ vertices $y$. So with
+\[L_n(x,k;c,c'')=\int D^{c''}_n(k,y)H^c_n(x,y)v_n(y)\dd y\]
+we get $\int\!\!\int u_nv_n\int\varphi\dd A_n=\beta_n\int\!\!\int u_n(x)\int\varphi(c)L_n(x,k;c,c'')\,D_n(x,k)(\dd c,\dd c'')\dd x\dd k+o(1)$. By (iii) and \eqref{B:strip} $L_n\to L$ in $L^1([0,1]^2;C(K))$, with the same formula for $L$. By (iv) the equation holds in the limit. By Fubini the right side is $\beta'\int\!\!\int uv\int\varphi(c)H^c(x,y)M_{xy}(\dd c)\dd x\dd y$. (B) is (A) with $x,y$ exchanged. $M_{xy}(U)\le C_0\int D_{xk}(U\times[0,T_1])\dd k\le C_0^2|U|$ by Lemma \ref{B:limprop}(a).\end{proof}
+
+\section{The marked row}\label{B:secmark}
+Consider the row of $x^*=x_n^*$. For a vertex $y$ let $P^*_{n,y}=P_n(x^*,y)$, and in the same way $D^*_{n,y},E^*_{n,y},A^*_{n,y},B^*_{n,y}$. The first coordinate is the clock of $x^*$. Pass to a subsequence such that the integrals of all $\varphi_i$ converge weakly as functions of $y$, $\tau_{x^*}\to\tau_*$ uniformly, $c_{x^*}(t^*)\to e_*$. We get measures $P^*_y,\dots$ for almost every $y$. (In general the convergence is not strong, and $D^*_y$ is an average over vertices of the same kind as $y$.) Again $\int P^*_y((a,b)\times[0,T_1])\dd y\le b-a$. Let $D^{*c}(k)=D^*_k([0,c]\times[0,T_1])$, $H^{*c}(k)=1-P^*_k([0,c]\times[0,T_1])$; these are the weak limits of the functions $D^c(x_n^*,k)$, $H^c(x_n^*,k)$. Let
+\[S^*(y;c,c')=\int\big(D^{*c}(k)H^{c'}(y,k)+D^{c'}(y,k)H^{*c}(k)\big)\dd k .\]
+By (ii) and \eqref{B:equi} the functions $S^*_n(y;\cdot)=S_n(x^*_n,y;\cdot)$ converge to $S^*$ in $L^1([0,1];C(K))$. The set $J_*$ of the jumps of $x^*$ is defined as before. It is countable, and Lemma \ref{B:limprop}(c) shows $J_*\cap J_y=\emptyset$ for almost every $y$.
+
+\begin{lemma}\label{B:Sup} There are $e_n(y)\ge0$ with $\frac1n\sum_ye_n(y)\to0$ and, for all $y$ and all $t\le t^*$ for which $x^*y$ is open, $S_t(x^*,y)\le S^*_n(y;c_{x^*}(t),c_y(t))+e_n(y)$. For $s^0\le t\le t^*$ the same holds with $S^{fr}_t(x^*,y)$ on the left.\end{lemma}
+\begin{proof} Let $\omega_y=c_y(t^*)-c_y(s^0)$. As in Lemma \ref{B:limprop}(c), $\frac1n\sum_y\omega_y\le C\delta_n$. At most $n\omega_y+1$ pairs at $y$ are closed in the turns $s^0,\dots,t^*-1$.
+
+\emph{The part $|N_t(y)\cap O_t(x^*)|/q$.} By \eqref{B:Srep} (with $y,x^*$ for $x,y$) it is the second part of $S^*_n$ up to an error with a small average. For $S^{fr}_t$ and $t\ge s^0$: $|N_{s^0}(y)\cap O^u_t(x^*)|\le|N_{s^0}(y)\cap O_t(x^*)|+2q/\ln^2n$, then Lemma \ref{B:rep} with the two times $s^0,t$, and $\tD_{s^0}\le\tD_t$.
+
+\emph{The part $|N_t(x^*)\cap O_t(y)|/q$.} For $t\le s^0$ use that $x^*$ is not flagged at $s^0$: the first quantity in $R_{x^*}(s^0)$ is at most $\xi_n$. For $t\ge s^0$ it is at most $|N_{s^0}(x^*)\cap O_{s^0}(y)|/q+|(N_t(x^*)\setminus N_{s^0}(x^*))\cap O_{s^0}(y)|/q$. By the case $t=s^0$ and Lemma \ref{B:last}(a) this is at most $\frac1n\sum_{k\in O_{s^0}(y)}\tD_t(x^*,k)$ plus an error with a small average. Replacing $O_{s^0}(y)$ by $O_t(y)$ changes this by at most $C_0(\omega_y+\frac1n)$. Finally replace $\tD_t,O_t$ by $D_n^c,H_n^{c'}$ (at most $6q$ vertices $k$ change).\end{proof}
+
+\emph{The $\sigma$-algebra $\cT$.} Let $\alpha_1,\alpha_2,\dots$ be the limits of the kernels in the list of Section \ref{B:secbulk} for $s=s^0$. They exist and are the limits of the same kernels for $s=t^*$ (with $c_y(s)$ replaced by $c_y(t^*)$): in the turns $s^0,\dots,t^*-1$ at most $(2\delta_nnq+2)3q=o(n^2)$ pairs are closed and $\frac1n\sum\omega_y\to0$. Let $\cT$ be the $\sigma$-algebra on $[0,1]$ generated by the functions $u_{i,\chi}(y)=\int\alpha_i(z,y)\chi(z)\dd z$, where $\chi$ runs over the step functions with rational steps and rational values in $[0,1]$. (On the finite board $\chi(z)$ for a vertex $z$ means the average of $\chi$ over the interval of $z$.) By differentiation in $z$, $\alpha_i$ is (up to null sets) measurable for $\mathcal B\otimes\cT$, where $\mathcal B$ are the Borel sets. The list is symmetric up to the exchange of $z$ and $y$ for the kernels of the pairs. So these are also measurable for $\cT\otimes\mathcal B$. The two conditional expectations commute, so these kernels are measurable for $\cT\otimes\cT$. Hence $\tau_y$, $e_y$, $D^c(z,y)$, $H^c(z,y)$ and the measures $P_{zy},D_{zy}$ are $\cT$-measurable in each variable.
+
+Let $\bar P_y=\mathbb E[P^*_y|\cT]$ (that is, $\int\varphi_i\dd\bar P_y=\mathbb E[\int\varphi_i\dd P^*_\cdot|\cT](y)$), and in the same way $\bar D_y,\bar E_y,\bar A_y,\bar B_y$, $\bar D^c$, $\bar H^c$. In $S^*$ the functions $D^{*c}$, $H^{*c}$ are integrated against $\cT$-measurable functions of $k$. So $S^*$ does not change if we put $\bar D^c,\bar H^c$ in their place, and $S^*(\cdot;c,c')$ is $\cT$-measurable.
+
+\begin{lemma}[Equation of the marked row]\label{B:eqmark} For almost every $y$: $\bar E_y+\bar A_y+\bar B_y\le\bar P_y$, $\bar P_y(K)\le1$, $\bar D_y\le C_0\bar P_y$, $\bar P_y$ lives on $\Gamma^*_y=\{(c,c')\in[0,e_*]\times[0,e_y]:\tau_*(c)=\tau_y(c')\}$, and
+\begin{itemize}
+\item[(E*)] $\bar E_y\ge\beta'(1-S^*(y;\cdot))\bar D_y$;
+\item[(A*)] $\bar A_y(U\times[0,T_1])\ge\beta'\int_U\bar H^c(y)M^*_y(\dd c)$, $\ M^*_y(U)=\int_0^1\int_{U\times[0,T_1]}D^{c''}(k,y)\,\bar D_k(\dd c,\dd c'')\dd k$;
+\item[(B*)] $\bar B_y([0,T_1]\times U)\ge\beta'\int_U\big(1-\bar P_y([0,T_1]\times[0,c'])\big)N_y(\dd c')$,
+\[N_y(U)=\int_0^1\int_{U\times[0,T_1]}\bar D_k([0,T_1]\times[0,c''])\,D_{yk}(\dd c',\dd c'')\dd k .\]
+\end{itemize}
+Moreover $M_y^*(U)\le C_0^2|U|$ and $N_y(U)\le C_0^2|U|$.\end{lemma}
+\begin{proof} The first statements are clear; for $\Gamma^*_y$ use the proof of Lemma \ref{B:limprop}(b), now with $\tau_{x^*}^n(c)$ and with (iv) in one variable, and note that $\tau_y$ is $\cT$-measurable. For the last ones use Lemma \ref{B:limprop}(a) for $P^*$ and for $P_{yk}$.
+
+\emph{Reduction.} Let $m\in\mathbb N$, $i_1,\dots,i_m$ indices, $\chi_1,\dots,\chi_m$ step functions as above. On the finite board let
+\begin{equation}\label{B:psi}\psi_n(y)=\prod_{h=1}^m\frac1n\sum_{z\in V}\alpha_{i_h}(z,y)\chi_h(z)=n^{-r_n}\sum_{z\in V^{r_n}}\chi_1(z_1)\cdots\chi_m(z_m)\,\psi_{p,z}(y)\end{equation}
+for the shape $p=(i_1,\dots,i_m,1,\dots,1)$, if $n$ is large (recall $\alpha_1=1$). By (ii) (with $f_n\to f$ in $L^1$) $\psi_n\to\psi=\prod u_{i_h,\chi_h}$ in $L^1$. We show below, for all these $\psi$, all $\varphi=\varphi_i$ in the first line, and all continuous $\varphi:[0,T_1]\to[0,1]$ in the other two lines (there $\varphi$ is a function of one clock),
+\begin{align}
+&\int\psi(y)\Big[\int\varphi\dd E^*_y-\beta'\int\varphi\,(1-S^*(y;\cdot))\dd D^*_y\Big]\dd y\ge0,\label{B:m1}\\
+&\int\psi(y)\Big[\int\varphi(c)\dd A^*_y-\beta'\int\varphi(c)H^{*c}(y)\,M^*_y(\dd c)\Big]\dd y\ge0,\label{B:m2}\\
+&\int\psi(y)\Big[\int\varphi(c')\dd B^*_y-\beta'\int\varphi(c')\big(1-P^*_y([0,T_1]\times[0,c'])\big)N^*_y(\dd c')\Big]\dd y\ge0,\label{B:m3}
+\end{align}
+with $D^*$ in place of $\bar D$ in $M^*$ and $N^*$. In $M^*$ and $N^*$ the measures $D^*_k$ are integrated against functions that are $\cT$-measurable in $k$ (for fixed $y$), so we may write $\bar D_k$. Let $\varrho(y)$ be one of the brackets. The products $\psi$ include all $\prod_hu_h^{a_h}(\bar\chi_h-u_h)^{b_h}$, where $u_h=\int\alpha\chi_h$, $\bar\chi_h=\int\chi_h$, because $1-\alpha$ is in the list. By Bernstein's theorem every nonnegative continuous function of finitely many $u_h\in[0,\bar\chi_h]$ is a uniform limit of combinations of these with nonnegative coefficients. So $\int\varrho f\ge0$ for all bounded $\cT$-measurable $f\ge0$, that is $\mathbb E[\varrho|\cT]\ge0$. Everything in the brackets that multiplies a starred quantity is $\cT$-measurable in $y$. So $\mathbb E[\varrho|\cT]$ is the bracket with bars, for almost every $y$ and all $\varphi_i$ (in \eqref{B:m2}, \eqref{B:m3}: all $\varphi$ in a countable dense set). This is (E*), (A*), (B*).
+
+\emph{Proof of \eqref{B:m1}.} Let $\varphi\in C(K)$, $\varphi\ge0$. \emph{Claims before $s^0$.} As $x^*$ is not flagged at $s^0$, \eqref{B:psi} gives $\Delta^F_{x^*}(\psi_n;I,I')\ge-\xi_n$ for all cells of length $1/r_n$. Multiply with the minimum of $\varphi$ on $I\times I'$ and add over all cells. The error is at most $C(r_n^2\xi_n+\omega_\varphi(2/r_n))\to0$, where $\omega_\varphi$ is the modulus of continuity. \emph{Claims from $s^0$ on.} Here $|c^y-c_y(s^0)|\le\omega_y$, so with an error that has a small average we may write $\varphi(c^x,c_y(s^0))$ for $\varphi(c^x,c^y)$. For given $\kappa_0>0$ choose $r$, numbers $b^i\in I_i$ for the cells $I_i$ of length $1/r$, and polynomials $B_i$ with $|\varphi(b^i,c')-B_i(c'/T_1)|\le\kappa_0$, where $B_i$ is a combination of $a^{h}(1-a)^{h'}$ with nonnegative coefficients. The functions $c_y(s^0)/T_1$ and $1-c_y(s^0)/T_1$ are in the list. So $\psi_n(y)B_i(c_y(s^0)/T_1)$ is a combination of functions \eqref{B:psi}, and we use Lemma \ref{B:last}(b) for it; a cell of length $1/r$ is a union of cells of length $1/r_n$ if $r$ divides $r_n$ (take $r_n$ and $r$ to be powers of $2$), and $r_n\eps'_n\to0$. In both parts Lemma \ref{B:Sup} allows to replace $S_T$, resp.\ $S^{fr}_T$, by $S_n^*(y;c^x,c^y)$ (this can only make $1-S$ smaller, up to the error; $g\le C_0$). Together
+\[\int\psi_n\int\varphi\dd E^*_{n,y}\dd y\ \ge\ \beta_n\int\psi_n\int\varphi\,(1-S^*_n(y;\cdot))\dd D^*_{n,y}\dd y-o(1)-C\kappa_0 .\]
+Now $n\to\infty$ with (iv) in one variable, then $\kappa_0\to0$.
+
+\emph{Proof of \eqref{B:m2}.} Claims and threats before $s^0$: $\Delta^A_{x^*}(\psi_n;I)\ge-\xi_n$. From $s^0$ on: Lemma \ref{B:last}(c). There $\tD_{s^0}(k,y)$ may be replaced by $\tD_T(k,y)$: the sum over $y$ changes by at most $C_0(n\omega_k+1)$, and $\frac1n\sum_k\omega_k\to0$, $g\le C_0$. As in the proof of Lemma \ref{B:eqbulk}(A) we get
+\[\int\psi_n\int\varphi(c)\dd A^*_{n,y}\dd y\ge\beta_n\int\!\int\varphi(c)L^*_n(k;c,c'')\dd D^*_{n,k}\dd k-o(1),\]
+\[L_n^*(k;c,c'')=\int D^{c''}_n(k,y)H_n^{*c}(y)\psi_n(y)\dd y .\]
+Here $H_n^{*c}(y)=H_n^c(x^*_n,y)$, and $H^{*c}_n\psi_n\to H^{*c}\psi$ weakly. By (ii) and \eqref{B:strip} $L^*_n\to L^*$ in $L^1([0,1];C(K))$, with the same formula for $L^*$. Use (iv) and Fubini.
+
+\emph{Proof of \eqref{B:m3}.} Use $\Delta^B_{x^*}(\psi_n;I')\ge-\xi_n$ at time $s^0$. If we count the later claims $yk$, too, the subtracted sum grows by at most $\frac C{n}\sum_y(\omega_y+\frac1n)\to0$. So, with $T$ the turn in which $yk$ was claimed,
+\[\int\psi_n\int\varphi(c')\dd B^*_{n,y}\dd y\ge\frac{\beta_n}{n^2}\sum_y\psi_n(y)\sum_{k:\,yk\text{ free}}\varphi(c^y(yk))\,g(yk)\,\tD_T(k,x^*)\one[x^*\in O_T(y)]-o(1).\]
+Choose points $0=a_0<a_1<\dots<a_N=T_1$ (the last clocks are $\leq T_1$) such that the lines $[0,T_1]\times\{a_i\}$, $0<i<N$, have measure $0$ for $\int P^*_y\dd y$; this excludes only countably many points. If $c^y(yk)\in(a_{i-1},a_i]$ and $c^k(yk)\in(a_{l-1},a_l]$, then
+\[\one[x^*\in O_T(y)]\ge1-P^*_{n,y}([0,T_1]\times[0,a_i]),\qquad\tD_T(k,x^*)\ge D^*_{n,k}([0,T_1]\times[0,a_{l-1}]),\]
+because the claim $kx^*$ was made before turn $T$ if the clock of $k$ was at most $a_{l-1}$. For $l=1$ we use only $\tD_T(k,x^*)\ge0$, because the limit measures may charge the line on which the clock of $k$ is $0$. So we put $0$ in place of $D^*_{n,k}([0,T_1]\times[0,a_0])$ and of $D^*_k([0,T_1]\times[0,a_0])$ here and below. By the choice of the $a_i$ the right sides converge weakly as functions of $y$ and of $k$. The functions $D_n(y,k)((a_{i-1},a_i]\times(a_{l-1},a_l])$ converge in $\|\cdot\|_\square$ by \eqref{B:strip} in both coordinates. So by (ii) we can take the limit for each $i,l$:
+\begin{multline*}\int\psi\int\varphi(c')\dd B_y^*\dd y\ \ge\ \beta'\int\!\!\int\psi(y)\sum_{i,l}\Big(\min_{[a_{i-1},a_i]}\varphi\Big)\big(1-P^*_y([0,T_1]\times[0,a_i])\big)\\
+\cdot D^*_k([0,T_1]\times[0,a_{l-1}])\,D_{yk}\big((a_{i-1},a_i]\times(a_{l-1},a_l]\big)\dd y\dd k .\end{multline*}
+Refine the points $a_i$ to a dense set. The integrand converges at every $(c',c'')$ with $c',c''>0$ to $\varphi(c')(1-P^*_y([0,T_1]\times[0,c']))D^*_k([0,T_1]\times[0,c''))$. For fixed $k$ the last factor differs from $D^*_k([0,T_1]\times[0,c''])$ only for countably many $c''$. For almost every $y$ the measure $D_{yk}$ does not charge these lines, nor the lines $c'=0$ and $c''=0$, by Lemma \ref{B:limprop}(a) for the rows $k$ and $y$. This is \eqref{B:m3}.\end{proof}
+
+\section{Comparison with finite plans}\label{B:seccomp}
+Let $m\ge2$ and let $y_1,\dots,y_m$ be independent uniform points of $[0,1]$. The index $0$ stands for the marked row. For $i\ne k$ in $\{0,\dots,m\}$ let $P_{ik},D_{ik}$ be the measures of the pair, with the clock of $i$ as first coordinate: $P_{ik}=P_{y_iy_k}$ for $i,k\ge1$, $P_{0k}=\bar P_{y_k}$, and $P_{k0}$ is $P_{0k}$ with exchanged coordinates; the same for $D$. Rows: $D^c_i(z)=D^c(y_i,z)$, $H^c_i(z)=H^c(y_i,z)$ for $i\ge1$, $D^c_0=\bar D^c$, $H^c_0=\bar H^c$. For the partner $k=0$ we put $D^c_i(y_0)=D_{i0}([0,c]\times[0,T_1])$ and $H^c_i(y_0)=1-P_{i0}([0,c]\times[0,T_1])$; this is the notation of (B*). Write $\tau_i,e_i,J_i$ (with $\tau_0=\tau_*$, $e_0=e_*$, $J_0=J_*$). All statements ``for almost every'' of Lemmas \ref{B:limprop}--\ref{B:eqmark} hold almost surely for all indices and pairs of indices.
+
+\emph{The common path.} Almost surely the sets $J_i$ are pairwise disjoint. For $s\in[0,\sigma^*]$ the set $\{c\le e_i:\tau_i(c)=s\}$ is a point, except for at most one $i$, for which it is an interval. So for every $\la\in[0,\sum e_i]$ there is exactly one point $(c_0(\la),\dots,c_m(\la))$ with $\sum c_i(\la)=\la$ and $\tau_0(c_0)=\dots=\tau_m(c_m)=:s(\la)$. All $c_i(\la)$ are nondecreasing and $1$-Lipschitz. Every point of $\Gamma_{ik}$ (the set on which $P_{ik}$ lives) is $(c_i(\la),c_k(\la))$ for some $\la$. Put
+\begin{gather*}
+D_{ik}(\la)=D_{ik}([0,c_i(\la)]\times[0,c_k(\la)]),\qquad H_{ik}(\la)=1-P_{ik}([0,c_i(\la)]\times[0,c_k(\la)]),\\
+S_{ik}(\la)=\int(D_i^{c_i}H_k^{c_k}+D_k^{c_k}H_i^{c_i})(z)\dd z,\qquad Q_{ik}(\la)=\int D_i^{c_i}(z)D_k^{c_k}(z)\dd z,
+\end{gather*}
+with $c_i=c_i(\la)$ and $c_k=c_k(\la)$. $D_{ik}$ is nondecreasing, $H_{ik}$ nonincreasing, both are right-continuous, $0\le D_{ik}\le C_0$; $S_{ik}$ and $Q_{ik}$ are Lipschitz with a constant $C$. If $k$ does not jump at $s(\la)$, then
+\begin{equation}\label{B:rowpath}D_{ik}(\la)=D_i^{c_i(\la)}(y_k),\qquad H_{ik}(\la)=H_i^{c_i(\la)}(y_k),\end{equation}
+because a point $(c,c')\in\Gamma_{ik}$ with $c\le c_i(\la)$ has $\tau_k(c')\le s(\la)$, so $c'\le c_k(\la)$.
+
+\begin{lemma}\label{B:path} Almost surely for all $i\ne k$ and $\la_1<\la_2$
+\[H_{ik}(\la_1)-H_{ik}(\la_2)\ \ge\ \beta'\int_{(\la_1,\la_2]}(1-S_{ik})\dd D_{ik}+\beta'\int_{\la_1}^{\la_2}H_{ik}\dd Q_{ik}.\]\end{lemma}
+\begin{proof} The left side is the $P_{ik}$-measure of the part of $\Gamma_{ik}$ that belongs to $(\la_1,\la_2]$, so it is at least the sum of the measures $E,A,B$ of this part. (E), (E*) give the first integral. Let $M_{ik}$ be the measure of (A), (A*) for the row $i$ and the partner $k$, that is
+\[M_{ik}(U)=\int_0^1\int_{U\times[0,T_1]}D_{zk}([0,c'']\times[0,T_1])\,D_{iz}(\dd c,\dd c'')\dd z ,\]
+where the index $z$ stands for the point $z\in[0,1]$. For $i,k\ge1$ this is the definition in Lemma \ref{B:eqbulk}; for $i=0$ it is $M^*_{y_k}$; for $k=0$ it is $N_{y_i}$. A point of $\Gamma_{ik}$ whose first coordinate lies strictly between $c_i(\la_1)$ and $c_i(\la_2)$ belongs to $(\la_1,\la_2]$. $M_{ik}$ has no atoms. So the part $A$ is at least $\beta'\int H_{ik}(\la)\dd M_{ik}([0,c_i(\la)])$ over $(\la_1,\la_2]$: by \eqref{B:rowpath} the factor $H_i^c(y_k)$ is $H_{ik}(\la)$ if $c=c_i(\la)$ and $k$ does not jump at $s(\la)$; the other values $c$ form a countable set, since $J_i\cap J_k=\emptyset$. In the same way the part $B$ is at least $\beta'\int H_{ik}(\la)\dd M_{ki}([0,c_k(\la)])$. It remains to show
+\begin{equation}\label{B:QM}Q_{ik}(\la)=M_{ik}([0,c_i(\la)])+M_{ki}([0,c_k(\la)]).\end{equation}
+Take $z\in[0,1]$ and the common path of $i,k,z$ (parameter $\nu$). The nondecreasing functions $D_{iz}(\nu)$, $D_{kz}(\nu)$ have for almost every $z$ no common point of discontinuity. Indeed, such a point would give one value $c''$ of the clock of $z$ such that both $D_{iz}$ and $D_{kz}$ charge the line on which this clock is $c''$. For fixed $z$ and one of the rows $i,k$ (row $0$, if it is one of them) there are countably many such $c''$, and by Lemma \ref{B:limprop}(a) for the row $z$ almost every choice of the other point $y_k$ avoids them; use Fubini. So $D_{iz}D_{kz}$ at a time $\nu_1$ is $\int_{\nu\le\nu_1}D_{kz}\dd D_{iz}+\int_{\nu\le\nu_1}D_{iz}\dd D_{kz}$. Let $\nu_1$ belong to $\la$; almost every $z$ does not jump at $s(\la)$. Then the left side is $D_i^{c_i}(z)D_k^{c_k}(z)$ by \eqref{B:rowpath}. In the first integral $D_{iz}$ is integrated over $c\le c_i(\la)$, and at a point with clocks $(c,c'')$ of $(i,z)$ the factor is $D_{kz}(\nu)=D_{zk}([0,c'']\times[0,T_1])$, unless $k$ jumps at the time $s(\nu)$. The exceptions do not matter: if $s\in J_k$, then $i$ does not jump at $s$, so $s$ belongs to one value $c$ of the clock of $i$, and for almost every $z$ the measure $D_{iz}$ does not charge the countably many lines obtained in this way (Lemma \ref{B:limprop}(a) for the row $i$). Integration over $z$ gives \eqref{B:QM}.\end{proof}
+
+\begin{lemma}[Sampling]\label{B:lln} With a probability that tends to $1$ for $m\to\infty$, for all $i\neq k$ and all $\la$ the averages $\frac1m\sum_{l\ne0,i,k}$ of
+\[D_{il}(\la),\qquad D_{il}(\la)H_{kl}(\la),\qquad D_{il}(\la)D_{kl}(\la)\]
+differ by at most $Cm^{-1/4}$ from $\int D^{c_i}_i$, $\int D_i^{c_i}H_k^{c_k}$, $\int D_i^{c_i}D_k^{c_k}$ (with $c_i=c_i(\la)$, $c_k=c_k(\la)$).\end{lemma}
+\begin{proof} Fix $i,k$ and condition on $y_i,y_k$. For fixed $c,c'$ the numbers $D_i^c(y_l)H_k^{c'}(y_l)$, $l\ne0,i,k$, are independent and lie in $[0,C_0]$. By Hoeffding's inequality their average differs from the integral by more than $C_0m^{-1/4}$ with probability at most $2\exp(-\sqrt m)$, if $m$ is large. Use this for all $c,c'$ in a grid of width $m^{-1/4}$. The products are monotone in $c$ and in $c'$, and the integrals are Lipschitz, so the estimate holds for all $c,c'$ with an error $Cm^{-1/4}$. There are $O(m^{2.5})$ events. The other two cases are the same. By \eqref{B:rowpath} $D_{il}(\la)=D_i^{c_i(\la)}(y_l)$, except for the one $l$ that may jump at $s(\la)$; this costs $C/m$.\end{proof}
+
+\begin{proposition}\label{B:comp} Let $(H_\beta)$ hold with $\eta$, and $\beta'=\theta^2\beta$, $\theta>1$. With a probability that tends to $1$ for $m\to\infty$, $\ \theta S_{ik}(\la)\le1-\eta+Cm^{-1/4}$ for all $i\ne k$ and all $\la$.\end{proposition}
+\begin{proof} Assume that the event of Lemma \ref{B:lln} holds, and let $e=m^{-1/4}$. We define a finite plan with groups $0,1,\dots,m$, masses $\mu_0=m^{-2}$, $\mu_l=(1-m^{-2})/m$. Its quantities have an upper index $m$. Let $\la_r=re$, $r=0,1,\dots$ (up to the end of the path, the last step may be shorter). In step $r$ (from $\la_{r-1}$ to $\la_r$) Maker plays all pairs $ik$, $i<k$, one after the other, each until $D^m_{ik}=\theta D_{ik}(\la_r)$. No pair $ii$ is played. This is allowed as long as $H^m_{ik}>0$ during these plays; we show this, and
+\begin{equation}\label{B:ind}H^m_{ik}\ge H_{ik}(\la_r)-C_1e\qquad\text{after step }r,\text{ for all }i\neq k.\end{equation}
+The constants $C_1,C_2,\dots$ do not depend on $m$ and $r$. At the start all is clear.
+
+\emph{Preparation.} Let $Q^m_{ik}=\sum_l\mu_lD^m_{il}D^m_{kl}$. After step $r$, by Lemma \ref{B:lln}, $|Q^m_{ik}-\theta^2Q_{ik}(\la_r)|\le Ce$. As $Q_{ik}$ is Lipschitz and $Q^m$ is monotone,
+\begin{equation}\label{B:Qm}|\beta Q_{ik}^m-\beta'Q_{ik}(\la_r)|\le C_3e\quad\text{during the steps }r\text{ and }r+1.\end{equation}
+$C_3$ does not depend on $C_1$. In step $r+1$ the row $k$ of $D^m$ grows by $\sum_l\mu_l\Delta D^m_{kl}\le Ce$ (Lemma \ref{B:lln} and \eqref{B:equi}).
+
+\emph{$S^m$ during step $r+1$.} Assume \eqref{B:ind} for $r$. In step $r+1$ the entries $H^m_{kl}$, $l\ne k$, lose on average, $\sum_{l\ne k}\mu_l(\cdot)$, at most $\beta\sum_l\mu_l\Delta D^m_{kl}+\beta\sum_{l\ne k}\mu_l\Delta Q^m_{kl}\le Ce$. And $D^m_{il}\ge\theta D_{il}(\la_r)$. So at every moment of step $r+1$, for $i\ne k$, leaving out the terms $l=0,i,k$,
+\[S^m_{ik}\ \ge\ \theta S_{ik}(\la_r)-C_2e .\]
+By $(H_\beta)$ $S^m_{ik}\le1-\eta$. So $\theta S_{ik}(\la_r)\le1-\eta+C_2e$. This is the claim of the proposition at $\la_r$. In particular $\theta S_{ik}(\la_r)<1$ for large $m$.
+
+\emph{$H^m$ during step $r+1$.} Let $U^m_{ik}=H^m_{ik}\exp(\beta Q^m_{ik})$. By the pair rule $U^m_{ik}$ changes only while $ik$ is played, and then $\dd U^m_{ik}=-e^{\beta Q_{ik}^m}\beta(1-S_{ik}^m)^+\dd D^m_{ik}$, as long as $H^m_{ik}>0$. Let $\Delta_h=D_{ik}(\la_h)-D_{ik}(\la_{h-1})$. At every moment of step $r+1$ up to which $H^m_{ik}>0$, by the bounds above for the steps $1,\dots,r+1$,
+\begin{equation}\label{B:Um}U^m_{ik}\ \ge\ 1-\sum_{h=1}^{r+1}e^{\beta'Q_{ik}(\la_{h-1})+C_3e}\,\beta\theta\,\big(1-\theta S_{ik}(\la_{h-1})+C_2e\big)\Delta_h .\end{equation}
+On the other side let $U_{ik}(\la)=H_{ik}(\la)\exp(\beta'Q_{ik}(\la))$. By Lemma \ref{B:path}, since $Q_{ik}$ is continuous, $\dd U_{ik}\le-e^{\beta'Q_{ik}}\beta'(1-S_{ik})\dd D_{ik}$. In step $h$ $S_{ik}(\la)\le S_{ik}(\la_{h-1})+Ce$ and $1-S_{ik}(\la_{h-1})-Ce\ge1-\frac1\theta-Ce>0$. So
+\[U_{ik}(\la_{r+1})\ \le\ 1-\sum_{h=1}^{r+1}e^{\beta'Q_{ik}(\la_{h-1})}\beta'\big(1-S_{ik}(\la_{h-1})-Ce\big)\Delta_h .\]
+Here is the main point: as $\beta'=\theta^2\beta$,
+\[\beta'(1-S)-\beta\theta(1-\theta S)=\beta\theta(\theta-1)=:2\kappa>0\qquad\text{for every }S .\]
+So for large $m$ the errors with $e$ are absorbed, and at the moment considered
+\begin{equation}\label{B:gain}U^m_{ik}\ \ge\ U_{ik}(\la_{r+1})+\kappa\sum_{h\le r+1}e^{\beta'Q_{ik}(\la_{h-1})}\Delta_h\ \ge\ U_{ik}(\la_{r+1})+\kappa D_{ik}(\la_{r+1}).\end{equation}
+(If $D_{ik}$ has an atom at $\la=0$, it is $0$ almost surely by Lemma \ref{B:limprop}(a).) Also $U^m_{ik}\ge1-C_4D_{ik}(\la_{r+1})$ by \eqref{B:Um}. Since $U_{ik}\ge0$, both bounds together give $U^m_{ik}\ge\frac{\kappa}{\kappa+C_4}>0$. So $H^m_{ik}$ does not reach $0$ in step $r+1$, and all plays of this step are allowed. After step $r+1$, by \eqref{B:gain} and \eqref{B:Qm},
+\[H^m_{ik}=U^m_{ik}e^{-\beta Q^m_{ik}}\ge U_{ik}(\la_{r+1})e^{-\beta'Q_{ik}(\la_{r+1})-C_3e}\ge H_{ik}(\la_{r+1})-C_3e .\]
+So \eqref{B:ind} holds for $r+1$ with $C_1=C_3$. The constant $C_2$ depends on $C_1$, but $C_1$ does not depend on $C_2$; the errors with $C_2e$ are paid by the gain $\kappa$. The induction is complete. Between the points $\la_r$ use that $S_{ik}$ is Lipschitz.\end{proof}
+
+\begin{corollary}\label{B:Sstar} For almost every $y$: $S^*(y;c,c')\le\frac{1-\eta}\theta$ for all $(c,c')\in\Gamma^*_y$.\end{corollary}
+\begin{proof} $\Gamma^*_{y_1}$ is the set of the points $(c_0(\la),c_1(\la))$, and $S^*(y_1;c_0(\la),c_1(\la))=S_{01}(\la)$. Whether the claim holds for $y_1$ does not depend on $m$. Let $m\to\infty$ in Proposition \ref{B:comp}.\end{proof}
+
+\section{Conclusion}\label{B:secend}
+\begin{proof}[Proof of Theorem \ref{B:main}] Consider the situation of Section \ref{B:seclim}: at time $t^*$ the pair $x'y'$ is open and $S_{t^*}(x',y')\ge1-\frac\eta2$. The number $qS_t(x',y')$ grows only in turns in which $x'$ or $y'$ is played, and then by at most $1$. Let $t_1$ be the last time before $t^*$ with $S_{t_1}(x',y')<1-\frac34\eta$. In the turns $t_1,\dots,t^*-1$ there are at least $\eta q/4$ plays at $x'$ or $y'$. So one of the two, call it $x^*$, is played in at least $\eta q/8$ of these turns. Let $y^*$ be the other one. This is the vertex $x^*$ of Sections \ref{B:seclim} and \ref{B:secmark}; the pair $x^*y^*$ is open at $t^*$.
+
+Let $t_1\le t<t^*$ be a turn in which $x^*$ is played. At the time of step (4) the pair $x^*y^*$ has a value $\ge S_{t+1}(x^*,y^*)\ge1-\frac34\eta$, and it is not claimed. So Breaker claims $\lceil\rho q/20\rceil$ other pairs $x^*y$, each with a value at least $1-\frac34\eta$. Then $S_t(x^*,y)\ge1-\frac34\eta-\frac1q$, because in turn $t$ the value grew by at most $\frac1q$. All these $y$ are different. So there is a set $Y^*$ of at least $\frac{\eta\rho}{160}q^2\ge\frac{\eta\rho\beta'}{200}n$ vertices $y$, and for each a time $t(y)<t^*$ at which $x^*y$ was open with $S_{t(y)}(x^*,y)\ge1-\frac34\eta-\frac1q$.
+
+For $y\in Y^*$ let $c=c_{x^*}(t(y))$, $c'=c_y(t(y))$. By Lemma \ref{B:Sup} $S_{t(y)}(x^*,y)\le S^*_n(y;c,c')+e_n(y)$, and $S^*_n\to S^*$ in $L^1([0,1];C(K))$. So for all but $o(n)$ vertices $y\in Y^*$ (seen as points of $[0,1]$)
+\[S^*(y;c,c')\ge1-\tfrac34\eta-o(1).\]
+Moreover $\tau^n_{x^*}(c)=\tau^n_y(c')=\frac{t(y)}{nq}$, $c\le e_*+o(1)$, and $c'\le e_y+o(1)$ for all but $o(n)$ vertices $y$. The functions $\tau^n_{x^*}$ and $\tau^n_y$ converge uniformly (for almost every $y$). Therefore the distance of $(c,c')$ to the closed set $\Gamma_y^*$ is $o(1)$ for all but $o(n)$ of the $y\in Y^*$. To see this, let $d_n(y)$ be this distance for $y\in Y^*=Y^*_n$ and $0$ for the other $y$. For almost every fixed $y$ every limit point of the points $(c,c')$, along those $n$ with $y\in Y^*_n$, lies in $\Gamma^*_y$. So $d_n\to0$ almost everywhere, and hence in measure. As $S^*(y;\cdot)$ is Lipschitz, Corollary \ref{B:Sstar} gives $S^*(y;c,c')\le\frac{1-\eta}\theta+o(1)<1-\eta+o(1)$. This contradicts the last display, since $|Y^*|\ge\frac{\eta\rho\beta'}{200}n$.
+
+So for large $n$ no open pair ever has $S\ge1-\frac\eta2$. Then $f_t\ge1$ in every turn, all threats are claimed at once, and Breaker needs at most $(1+\rho)q\le\hat q$ claims per turn. Maker never completes a triangle.\end{proof}
+
+\section{What this proof relies on}
+\begin{itemize}
+\item $(H_\beta)$ is a hypothesis. The margin $\eta$ must not depend on the number of groups or on the masses: Proposition \ref{B:comp} uses plans with $m\to\infty$ groups, one of them of mass $m^{-2}$, and at most $Cm^{3.25}$ plays. The errors do not add up over the (at most $Cm^{5/4}$) steps: the sampling error of Lemma \ref{B:lln} holds for all $\la$ at once, and in \eqref{B:Um} the error of step $h$ is multiplied by $\Delta_h$, where $\sum_h\Delta_h\le C_0$.
+\item Standard facts that are cited: the weak regularity lemma of Frieze and Kannan, martingale convergence, Hoeffding's inequality, Bernstein polynomials.
+\item No bound for $n$ is given; the proof uses compactness.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{CE} V. Chv\'atal, P. Erd\H os, Biased positional games, Annals of Discrete Mathematics 2 (1978), 221--229.
+\bibitem{BS} J. Balogh, W. Samotij, On the Chv\'atal--Erd\H os triangle game, Electronic Journal of Combinatorics 18 (2011), P72.
+\bibitem{GS} C. Glazik, A. Srivastav, A new bound for the Maker--Breaker triangle game, European Journal of Combinatorics 104 (2022), 103536; arXiv:1812.01382.
+\bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
+\end{thebibliography}
+\end{document}
