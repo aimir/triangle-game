@@ -1,8 +1,14 @@
 # When the proofs in this repository were finished
 
-On 29 December 2026 Peter Graham published a proof of the same theorem, q*(n) = (√2 + o(1))·√n, also checked in Lean:
-[doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000). We found our proof independently. This repository was
-private until after that date, so this page says what was in it at which time, and how you can check that yourself.
+Two people proved the same theorem, q*(n) = (√2 + o(1))·√n, independently and at the same time, both with the help of AI and both with a proof checked
+in Lean:
+
+- **Peter Graham**, *Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n*, published on 29 December 2026:
+  [doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000).
+- **Amir Sarid**, in this repository.
+
+Graham's proof was public first. This repository was still private then, so this page says what was in it at which time, and how you can check
+that yourself.
 
 | Time (UTC) | What happened | Recorded by |
 |---|---|---|
@@ -10,7 +16,7 @@ private until after that date, so this page says what was in it at which time, a
 | 29 Dec 2026, 00:33:10 | The finished Lean proof is pushed here: `formal/` in commit `3157c96` | GitHub |
 | 29 Dec 2026, 01:20:38 | Graham's paper and Lean proof are published | Zenodo |
 
-So both were in this repository before Graham's record was public. Graham's was public first.
+So both of our proofs were in this repository before Graham's record was public.
 
 ## How to check the times
 
