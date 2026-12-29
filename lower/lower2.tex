@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\geometry{margin=1.05in}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem*{remark}{Remark}
+\newcommand{\G}{\Gamma}
+\title{The Maker--Breaker triangle game: $q^*(n)-\sqrt{2n}$ is unbounded}\author{Amir Sarid\\ \small\texttt{https://orcid.org/0000-0002-8352-1500}}\date{29 December 2026}
+\begin{document}\maketitle\sloppy
+Maker claims one edge of $K_n$ per turn and starts, Breaker answers with at most $q$ edges. Maker wants a triangle. Let $q^*(n)$ be the smallest $q$ for which Breaker wins. Maker can simply play a star \cite{CE}. This gives $q^*(n)\ge\sqrt{2n-2}-\frac32$, and in the version in which Breaker may save claims for later turns this is the exact answer \cite{LNR}. In the original game $q^*(n)=(\sqrt2+o(1))\sqrt n$ \cite{G,S}, and in \cite{L} we proved $q^*(n)\ge\sqrt{2n}-\frac12-o(1)$. Now we show that no bounded error term is possible.
+
+\begin{theorem}\label{T1} $q^*(n)-\sqrt{2n}\to\infty$ for $n\to\infty$.\end{theorem}
+
+So there is no upper bound of the form $q^*(n)\le\sqrt{2n}+O(1)$. The proof gives no useful rate; the growth that comes out of it is extremely slow. The first step of the proof alone gives a weaker, but explicit bound:
+
+\begin{theorem}\label{T2} If $q\ge10^6$ and $n\ge\frac{q^2}2+100\,q^{3/4}$, then Maker wins. Hence $q^*(n)\ge\sqrt{2n}-C\,n^{-1/8}$ with a constant $C$.\end{theorem}
+
+\paragraph{The idea.} For a vertex $v$ let $d(v)$ be the number of Maker's edges and $c(v)$ the number of Breaker's edges at $v$. We call
+\[z(v)=d(v)-\frac{c(v)}q\]
+the \emph{lead} of $v$. Suppose that after $o(q)$ turns Maker has a vertex with lead $A$ and with only $o(\sqrt q)$ Maker edges. Then he plays the star there. Under a mild extra condition (Lemma \ref{star}) this wins for $q$ up to $\sqrt{2n}-\frac32+A-o(1)$. So the question is how large a lead he can get at a vertex with few Maker edges. (At a vertex with many Maker edges the lead alone says little. In a star Breaker answers the threats at the other ends of the edges, so the centre gets a lead even if Breaker is not behind. There we use the number $\Psi$ of the next section.)
+
+Maker plays $k$ edges from a new vertex $x$ to new vertices $y_1,\dots,y_k$. We call $x$ a \emph{hub} and the $y_i$ its \emph{leaves}. Apart from the answers to threats, Breaker must claim almost only edges at $x$; otherwise he falls far behind in the star at $x$. So, if $k$ is much smaller than $q$, all but a few leaves have lead almost $1$, and in the whole phase Breaker has only $O(q)$ claims for other purposes. Let $W$ be an older set of vertices. If $k|W|$ is much larger than $q$, then Breaker cannot close the pairs between $W$ and the leaves. Now Maker plays an open pair $yw$ with a leaf $y$ and $w\in W$. This adds $1$ to both leads, and Breaker can take away only $1$ in total. If $w$ had lead $1$, then one of the two has lead $\frac32$ now. This is Theorem \ref{T2}.
+
+For larger leads there is a second effect. Suppose that Breaker answers only at $w$. Then $y$ has lead $2$ and is still open to all of $W$, and this is dangerous for Breaker. He can stop it by closing $y$ to all of $W$. But these $|W|$ claims are missing at $w$, so the lead of $w$ has grown by $|W|/q$. If $W$ has a fixed share of $q$ vertices, then this is a fixed amount, and Maker can repeat it. It costs him only a small number of turns, because he can do it with a small part of the vertices.
+
+\section{The star}
+A pair is \emph{open} if nobody has claimed it. A \emph{threat} is an open pair that completes a triangle of Maker. If there is a threat when it is Maker's turn, then he wins. So \textbf{we always assume that Breaker answers all threats at once.} Let
+\[\Psi(v)=q\,d(v)-c(v)-\tfrac12d(v)^2=q\,z(v)-\tfrac12d(v)^2 .\]
+
+\begin{lemma}\label{star} Suppose that it is Maker's turn and that there is no threat. Let $x$ be a vertex and $P$ a set of $p$ vertices that contains $x$ and all Maker neighbours of $x$. Let $v_0$ be one of these neighbours, or let there be no $v_0$. Suppose that Breaker has claimed at most
+\begin{itemize}\itemsep0pt
+\item $A_0$ pairs that have no end in $P$,
+\item $A_1$ pairs between $V\setminus P$ and the Maker neighbours of $x$ other than $v_0$,
+\item $B$ pairs between $V\setminus P$ and $v_0$ ($B=0$ if there is no $v_0$).
+\end{itemize}
+Let $\G=4000+60\sqrt{A_0}+16A_1^{2/3}+36\sqrt B$. If
+\begin{equation}\label{cond}n\ \ge\ \frac{q^2+3q}2+2-\Psi(x)+p+\G,\end{equation}
+then Maker wins.\end{lemma}
+\begin{proof} Maker plays only pairs $xy$ with $y\notin P$. Count these turns by $j=1,2,\dots$. Before turn $j$ let $N_j$ be the set of the Maker neighbours of $x$, $d_j=|N_j|$, $R_j$ the set of the $y\notin P$ for which $xy$ is open, $L_j=|R_j|$, and $u_j=q+1-d_j$. The \emph{waste} of $y\in R_j$ is the number of the $v\in N_j$ for which Breaker has claimed $yv$. The \emph{degree} of $y\in R_j$ is the number of the $r\in R_j$ for which Breaker has claimed $yr$. A nonnegative function on $R_j$ is larger than three times its average on less than a third of $R_j$. So there is a $y_j\in R_j$ for which waste and degree are both at most three times the average. Maker plays $xy_j$. Let $w_j$ be the waste and $f_j$ the degree of $y_j$.
+
+\emph{The count at $x$.} If $y_jv$ with $v\in N_j$ belongs to Maker, he has a triangle. So there are $d_j-w_j$ threats at $y_j$, and Breaker must claim all of them. (There may be more threats, at $x$. We do not need them; the answers to them are claims at $x$.) Let $g_j$ be the number of his other claims in this turn that do not contain $x$. Then he makes at most $q-(d_j-w_j)-g_j$ claims at $x$, and
+\[L_{j+1}\ \ge\ L_j-1-(q-d_j+w_j-g_j)\ =\ L_j-u_j-w_j+g_j .\]
+Let $X_j=L_j-\frac{u_j(u_j+1)}2$, $W_j=\sum_{i<j}w_i$ and $G_j=\sum_{i<j}g_i$. As $u_{j+1}=u_j-1$, we get $X_{j+1}\ge X_j-w_j+g_j$, so $X_j\ge X_1+G_j-W_j$. With $d=d(x)$ we have $L_1\ge n-1-d-c(x)-p$ and
+\[\frac{(q+1-d)(q+2-d)}2=\frac{q^2+3q}2+1-qd-\frac{3d}2+\frac{d^2}2 ,\]
+so $X_1\ge n-\frac{q^2+3q}2-2+\Psi(x)+\frac d2-p\ge\G$ by \eqref{cond}. Hence
+\begin{equation}\label{X}X_j\ \ge\ \G+G_j-W_j .\end{equation}
+
+\emph{Bounds for the average waste and degree.} Let $F_j$ be the number of Breaker's pairs inside $R_j$. Before the star there were at most $A_0$ of them. The answers to threats in turn $i<j$ contain $y_i\notin R_j$. So $F_j\le A_0+G_j$, and
+\[f_j\ \le\ 3\cdot\frac{2F_j}{L_j}\ \le\ \frac{6(A_0+G_j)}{L_j}.\]
+Now count Breaker's pairs $rv$ with $r\in R_j$, $v\in N_j$. At most $B$ of them contain $v_0$ and were claimed before the star. Let $D_j$ be the number of the others. If such a pair was claimed during the star, then it was counted by a $g_i$, because the answers to threats have both ends in $N_j$. This gives at most $G_j$ pairs. If it was claimed before the star and $v$ was a neighbour of $x$ already then, it is one of $A_1$ pairs. If it was claimed before the star and $v=y_i$ with $i<j$, then $r$ and $y_i$ were in $R_i$, and the pair is counted by $f_i$. So
+\[D_j\ \le\ A_1+G_j+\sum_{i<j}f_i ,\qquad w_j\ \le\ \frac{3D_j}{L_j}+3\min\Big(1,\frac B{L_j}\Big).\]
+
+\emph{Claim:} $W_j\le\frac12(\G+G_j)$ for all $j$ such that Breaker has answered all threats in the turns before. This is clear for $j=1$. Suppose that it is true for all $i\le j$. By \eqref{X}, $X_i\ge\frac12(\G+G_i)$, so
+\begin{equation}\label{L}L_i\ \ge\ \tfrac12\big(\G+G_i+u_i(u_i+1)\big)\ >\ 0\qquad(i\le j).\end{equation}
+The $u_i$ are different integers. For $s\ge4$ we have
+\[\sum_{u\in\mathbb Z}\frac1{s+u(u+1)}\ =\ 2\sum_{u\ge0}\frac1{s-\frac14+(u+\frac12)^2}\ \le\ \frac2s+2\int_{0}^\infty\frac{dt}{s-\frac14+t^2}\ =\ \frac2s+\frac{\pi}{\sqrt{s-\frac14}}\ \le\ \frac5{\sqrt s}.\]
+As $\frac t{t+s}$ increases with $t$, this and \eqref{L} give
+\[\sum_{i\le j}\frac1{L_i}\ \le\ \frac{10}{\sqrt\G},\qquad \sum_{i\le j}\frac{G_i}{L_i}\ \le\ \sum_{i\le j}\frac{2G_j}{G_j+\G+u_i(u_i+1)}\ \le\ \frac{10\,G_j}{\sqrt{G_j+\G}}\ \le\ 10\sqrt{G_j}.\]
+So $\sum_{i\le j}f_i\le60\big(\frac{A_0}{\sqrt\G}+\sqrt{G_j}\big)$, and
+\[\sum_{i\le j}\frac{3D_i}{L_i}\ \le\ \frac{30A_1}{\sqrt\G}+30\sqrt{G_j}+\frac{1800A_0}{\G}+\frac{1800\sqrt{G_j}}{\sqrt\G}\ \le\ \frac{30A_1}{\sqrt\G}+\frac{1800A_0}{\G}+60\sqrt{G_j},\]
+because $\G\ge3600$. Let $\varphi(t)=\min(1,2B/t^2)$. By \eqref{L}, $L_i\ge\frac12(u_i+\frac12)^2$, so
+\[\sum_{i\le j}\min\Big(1,\frac B{L_i}\Big)\ \le\ 2\sum_{u\ge0}\varphi(u+\tfrac12)\ \le\ 2+2\int_0^\infty\varphi(t)\,dt\ =\ 2+4\sqrt{2B}\ \le\ 2+6\sqrt B .\]
+Finally $60\sqrt{G_j}\le1800+\frac12G_j$. Together
+\[W_{j+1}=\sum_{i\le j}w_i\ \le\ \frac{30A_1}{\sqrt\G}+\frac{1800A_0}\G+1806+18\sqrt B+\frac{G_j}2 .\]
+Here $\G\ge16A_1^{2/3}$ gives $\frac{30A_1}{\sqrt\G}\le8A_1^{2/3}$, and $\G\ge60\sqrt{A_0}$ gives $\frac{1800A_0}\G\le30\sqrt{A_0}$. So the sum of the first four terms is at most $\frac\G2$. As $G_j\le G_{j+1}$, the claim is true for $j+1$.
+
+\emph{End.} So $L_j>0$ in every turn, and Maker can always continue. But $L_j$ gets smaller in every turn. Hence in some turn Breaker does not answer all threats, and Maker wins.\end{proof}
+
+\section{Hubs}
+A vertex is \emph{fresh} if it is in no claimed edge. In one turn at most $2(q+1)$ vertices stop being fresh.
+
+A \emph{hub phase} of length $k$ is this: Maker takes a fresh vertex $x$ and plays $k$ edges $xy_1,\dots,xy_k$, where $y_i$ is fresh when it is played. A claim of Breaker during this phase is \emph{extra} if it does not contain $x$ and is not a pair of two leaves of $x$.
+
+\begin{lemma}\label{hub} Let $A>0$ and $1\le k\le q$. In a hub phase of length $k$ either there is a turn after which $\Psi(x)\ge Aq$, and up to then there were at most $(A+\frac32)q$ extra claims; or there are at most $(A+\frac12)q$ extra claims in the whole phase.\end{lemma}
+\begin{proof} In turn $i$ the vertex $y_i$ is fresh, so the $i-1$ pairs $y_iy_j$ with $j<i$ are open. They are threats, and Breaker must claim them now. Let $e_i$ be the number of extra claims in this turn and $E_i=e_1+\dots+e_i$. Then Breaker makes at most $q-(i-1)-e_i$ claims at $x$. After turn $i$ we have $c(x)\le iq-\frac{i(i-1)}2-E_i$ and
+\[\Psi(x)\ =\ iq-c(x)-\frac{i^2}2\ \ge\ E_i-\frac i2 .\]
+If $E_i\ge Aq+\frac i2$ for some $i$, then take the smallest such $i$. We have $\Psi(x)\ge Aq$ and $E_i\le E_{i-1}+q\le(A+\frac32)q$. Otherwise $E_k\le Aq+\frac k2$.\end{proof}
+
+If the first case happens, we call $x$ a \emph{winning hub}, and Maker stops the phase at this moment.
+
+\section{The first step: proof of Theorem \ref{T2}}
+Let $q\ge10^6$, $n\ge\frac{q^2}2+100q^{3/4}$, $A=\frac32$ and $k=\lceil4\sqrt q\,\rceil$. Maker plays a hub phase of length $k$ with a hub $x$, and then another one with a hub $x'$. Let $H$ and $Y$ be the sets of the leaves. All this and one more turn are at most $2k+1$ turns, and $2(q+1)(2k+1)<\frac{q^2}2<n$, so there are always fresh vertices. Let $P$ be the set of all vertices that Maker has touched; $p\le2k+2$.
+
+\emph{One of the hubs is a winning hub.} Then we use Lemma \ref{star} for this hub, without a $v_0$. Its leaves were fresh, so all claims between them and $V\setminus P$ are extra claims of this phase. So $A_1\le3q$, and $A_0\le6q$.
+
+\emph{No winning hub.} Then there are at most $4q$ extra claims, $2q$ in each phase. Let $e(v)$ be the number of those that contain $v$. We have $\sum e(v)\le8q$, so there are at most $\frac45\sqrt q\le\frac k4$ vertices with $e(v)>10\sqrt q$. Take these away from $H$ and $Y$. There remain at least $(\frac34k)^2\ge9q$ pairs $hy$ with $h\in H$, $y\in Y$. A claim of Breaker on such a pair was made in the second phase, because $y$ was fresh before, and it was an extra claim. There are at most $2q$ of these. So one of the pairs is open. Breaker has claimed at most $k-1$ pairs of two leaves at each of the two vertices, and perhaps $x'h$. So $c(h),c(y)\le k+10\sqrt q$. Maker plays $hy$. No claim of Breaker contains both $h$ and $y$. So after his answer
+\[\Psi(h)+\Psi(y)\ \ge\ 2\cdot2q-2(k+10\sqrt q)-q-2\cdot2 ,\]
+and one of the two has $\Psi\ge\frac32q-k-10\sqrt q-2$. We use Lemma \ref{star} for this vertex. Let $v_0$ be its hub. There are at most $kq$ claims at $v_0$ from its own phase, and at most $4q$ others. So $B\le kq+4q$. The other neighbour has at most $k+10\sqrt q+q\le2q$ claims, so $A_1\le2q$. Moreover $A_0\le6q$.
+
+In all cases \eqref{cond} is true if
+\[n\ \ge\ \tfrac{q^2}2+k+10\sqrt q+4+(2k+2)+4000+60\sqrt{6q}+16(3q)^{2/3}+36\sqrt{kq+4q}.\]
+The last term is at most $72q^{3/4}+81\sqrt q$, and for $q\ge10^6$ the whole right side is at most $\frac{q^2}2+100q^{3/4}$. So Maker wins.
+
+For the second statement let $\eta=200\,n^{-1/8}$ and $q=\lfloor\sqrt{2n}-\eta\rfloor$. For large $n$ we have $q\ge10^6$, $\eta\le1$ and $\frac{q^2}2\le n-\eta\sqrt{n/2}\le n-100(2n)^{3/8}\le n-100q^{3/4}$. (Here $\frac{200}{\sqrt2}>100\cdot2^{3/8}$.) So Maker wins, and $q^*(n)\ge q+1>\sqrt{2n}-\eta$. For the finitely many other $n$ we enlarge $C$.\qed
+
+\section{One round}
+From now on a real number $A\ge1$ is fixed, and ``winning hub'' is meant with this $A$. We always assume $n\ge\frac{q^2}3$. \emph{Constants} may depend on $A$, but never on $q$ and $n$.
+
+Maker will only play hub phases and pairs of two leaves. So each vertex that he has touched is a hub, or it is a leaf of exactly one hub, and a hub has no Maker edges except those to its leaves. We call a position with Maker to move a \emph{$D$-position} if it was reached in this way and every leaf has at most $D$ Maker edges. All positions will be reached after at most $\frac q{20}$ turns. Then at most $2(q+1)\frac q{20}=\frac{q^2+q}{10}$ vertices are not fresh, so for large $q$ there are always enough fresh vertices.
+
+Let $a\ge\frac12$ be given, and let
+\[b=a+\tfrac14,\qquad g=\lfloor a\rfloor+1 .\]
+In the next lemma one should think of sets $W_1,\dots,W_g$ whose vertices have lead at least $a$. Maker plays a new leaf first against $W_1$, then against $W_2$, and so on.
+
+\begin{lemma}\label{round} For all $\omega\in(0,\frac12]$, $\varepsilon\in(0,1)$, $D\ge1$ there are constants $\omega'>0$, $D'$, $q_0$ with the following property. Let $q\ge q_0$. Take a $D$-position after at most $\frac q{20}-\varepsilon q$ turns, disjoint sets $W_1,\dots,W_g$ of leaves with
+\[\omega q\le|W_1|\le|W_2|\le\dots\le|W_g|\le\tfrac q2 ,\]
+and numbers $\ell_j\in[a-\frac18,b)$ with $z(v)\ge\ell_j$ for all $v\in W_j$. Then Maker can play at most $\varepsilon q$ turns such that he has a winning hub, or such that he has a $D'$-position and a set $O$ of at least $\omega'q$ leaves with
+\begin{itemize}\itemsep0pt
+\item[(I)] $z(v)\ge b$ for all $v\in O$, or
+\item[(II)] for some $j<g$: $O\subset W_j$ and $z(v)\ge\ell_j+\dfrac{|W_{j+1}|}{4gq}$ for all $v\in O$.
+\end{itemize}\end{lemma}
+\begin{proof} Let
+\[\zeta=\frac{\min(\omega,\varepsilon)}{64g},\qquad k=\lceil\zeta q\rceil,\qquad M=\Big\lfloor\frac{\zeta^2q}{8g}\Big\rfloor .\]
+We take $q_0$ so large that the estimates with ``$q$ large'' below are true. Maker starts with a hub phase of length $k$. Let $x$ be the hub and $Y$ the set of the leaves. If $x$ becomes a winning hub, we are done. Otherwise Maker plays $M$ \emph{cycles}. We describe them below. In a cycle Maker plays at most $g$ pairs, and each of them consists of a vertex $y\in Y$ and a vertex of some $W_i$. The number of turns is at most $k+gM\le\varepsilon q$.
+
+\emph{Extra claims and clean vertices.} In a turn in which Maker plays a pair $yw$ in a cycle, a claim of Breaker is \emph{extra} if it contains neither $y$ nor $w$. In the hub phase we use the old definition. By Lemma \ref{hub} there are at most $(A+1)q+gMq$ extra claims in the whole round. At any time let $e(v)$ be the number of the extra claims at $v$ since the start of the round. We call $v$ \emph{used} if it was played in a cycle, and \emph{clean} if it is not used and $e(v)\le\zeta q$. The number of the vertices in $Y\cup W_1\cup\dots\cup W_g$ that are not clean is always at most
+\[(g+1)M+\frac{2(A+1)q+2gMq}{\zeta q}\ \le\ \frac{\zeta q}4+\frac{2(A+1)}\zeta+\frac{\zeta q}4\ <\ \zeta q\qquad(q\text{ large}).\]
+So $W_j$ always has more than $|W_j|-\zeta q$ clean vertices, and there is always a clean vertex in $Y$. How many claims has a clean vertex $v$ received since the start of the round? At most $\zeta q$ extra ones; at most $k-1\le\zeta q$ on pairs of two leaves of $x$ if $v\in Y$, and at most one, $xv$, if $v\in W_j$; and at most $2$ in every turn of a cycle, on the pairs of $v$ with the two vertices that Maker has just played. The last ones are at most $2gM\le\zeta q$. So for large $q$ there are at most $3\zeta q$ claims, and
+\begin{equation}\label{clean}z(v)\ge\ell_j-3\zeta\quad\text{for clean }v\in W_j,\qquad c(v)\le3\zeta q\ \text{ and }\ z(v)\ge1-3\zeta\quad\text{for clean }v\in Y.\end{equation}
+
+\emph{A cycle.} Maker takes a clean $y\in Y$. For $i=1,2,\dots,g$ he does this: if there is a clean $w_i\in W_i$ such that $yw_i$ is open, he plays $yw_i$; otherwise the cycle ends. Let $j$ be the number of pairs played; we say that the cycle has \emph{type} $j$. We have $j\ge1$: a claim on a pair of $y$ and an unused vertex of $W_1$, made before the cycle, is extra. So there are at most $\zeta q$ of them, and $W_1$ has more than $|W_1|-\zeta q\ge\zeta q$ clean vertices. If $j<g$, then after the last turn of the cycle Breaker has closed all pairs between $y$ and the clean vertices of $W_{j+1}$. (None of them belongs to Maker, because the neighbours of $y$ are $x,w_1,\dots,w_j$.) So
+\begin{equation}\label{closed}c(y)\ \ge\ |W_{j+1}|-\zeta q\qquad\text{at the end of a cycle of type }j<g .\end{equation}
+
+\emph{The sum of the leads in a cycle.} Let $p_i$ be the number of Breaker's claims at $y$ and $\beta_i$ the number of the extra claims in the turn of $yw_i$, and $\beta=\sum\beta_i$. No claim contains both $y$ and $w_i$. So at most $q-p_i-\beta_i$ claims are made at $w_i$ in this turn. By \eqref{clean}, right after this turn
+\[z(w_i)\ \ge\ \ell_i-3\zeta+1-\frac{q-p_i-\beta_i}q\ =\ \ell_i-3\zeta+\frac{p_i+\beta_i}q .\]
+At the end of the cycle $c(y)\le3\zeta q+\sum p_i$. In a cycle of type $j<g$ we use \eqref{closed} and get
+\begin{equation}\label{typej}\sum_{i\le j}\big(z(w_i)-\ell_i\big)\ \ge\ \frac{|W_{j+1}|}q-7g\zeta+\frac\beta q .\end{equation}
+In a cycle of type $g$ we have $z(y)=g+1-\frac{c(y)}q\ge g+1-3\zeta-\frac1q\sum p_i$ at the end. So
+\begin{equation}\label{typeg}\big(z(y)-b\big)+\big(z(w_g)-b\big)+\sum_{i<g}\big(z(w_i)-\ell_i\big)\ \ge\ g+1-2b+\ell_g-7g\zeta+\frac\beta q\ \ge\ \frac38-7g\zeta+\frac\beta q ,\end{equation}
+because $2b-\ell_g\le a+\frac58$ and $g>a$.
+
+\emph{Excess.} Let $U$ be the set of all $w_i$ of all cycles and of the $y$ of the cycles of type $g$. These vertices are all different, and $|U|\le(g+1)M\le2gM$. For $v\in U$ we define the \emph{excess}
+\[E(v)=z(v)-\ell_i-\frac{|W_{i+1}|}{4gq}\ \text{ if }v\in W_i,\ i<g,\qquad E(v)=z(v)-b\ \text{ if }v\in W_g\cup Y .\]
+We take the sum of $E$ over the vertices of one cycle, for $w_i$ right after its turn and for $y$ at the end of the cycle. In type $j<g$ we have $\sum_{i\le j}\frac{|W_{i+1}|}{4gq}\le\frac{|W_{j+1}|}{4q}$, because the sizes do not decrease. So by \eqref{typej} the sum is at least $\frac{3|W_{j+1}|}{4q}-7g\zeta+\frac\beta q\ge\frac{3\omega}4-7g\zeta+\frac\beta q$. In type $g$ we use $|W_{i+1}|\le\frac q2$; by \eqref{typeg} the sum is at least $\frac38-\frac18-7g\zeta+\frac\beta q$. As $7g\zeta<\frac\omega8$ and $\omega\le\frac12$, in both cases it is at least $\frac\omega4+\frac\beta q$.
+
+\emph{Losses.} After this moment a vertex $v\in U$ is not played again in this round. How much lead can the vertices of $U$ lose until the end of the round? In each later turn there are at most $2$ claims on pairs of $v$ with the two vertices just played. This makes at most $2gM$ claims at $v$. All other claims are extra. Those with both ends in $U$ are at most $|U|\le2gM$ at $v$. Those with exactly one end in $U$ are at most $\sum\beta$ in total, where the sum is over all cycles. So the total loss is at most
+\[|U|\cdot\frac{4gM}q+\frac1q\sum\beta\ \le\ |U|\,\zeta+\frac1q\sum\beta .\]
+The terms with $\beta$ cancel: what Breaker spends on lowering old vertices is missing at the vertices just played. At the end of the round
+\[\sum_{v\in U}E(v)\ \ge\ M\Big(\frac\omega4-2g\zeta\Big)\ \ge\ \frac{M\omega}8 .\]
+
+\emph{Conclusion.} At the end every leaf has at most $D'=D+g+1$ Maker edges, and $E(v)\le z(v)\le d(v)\le D'$, because $\ell_i\ge a-\frac18>0$. So at least $\frac{M\omega}{8D'}$ vertices of $U$ have $E(v)\ge0$. Each of them is in $W_i$ for some $i<g$, or in $W_g\cup Y$. So one of these $g$ classes has at least $\frac{M\omega}{8gD'}$ of them. This is $O$. For large $q$ it has at least $\omega'q$ vertices with $\omega'=\frac{\zeta^2\omega}{100g^2D'}$.\end{proof}
+
+\section{Many rounds}
+In case (II) a part of $W_j$ gets a larger lead, and the gain depends only on the size of $W_{j+1}$. So Maker can repeat this with smaller and smaller sets $W_j$ while $W_{j+1}$ stays. After a constant number of rounds he has a lead of $b$. The next lemma does this for one $j$ after the other. For $1\le i\le g$ let
+\[c_i=\frac1{g\,4^i},\qquad \eta_i=2^{-i-2}.\]
+
+\begin{lemma}\label{many} Let $1\le i\le g$. For all $\omega\in(0,\frac12]$, $\varepsilon\in(0,1)$, $D\ge1$ there are constants $\omega'>0$, $D'$, $q_0$ with the following property. Let $q\ge q_0$. Take a $D$-position after at most $\frac q{20}-\varepsilon q$ turns, disjoint sets $W_i,\dots,W_g$ of leaves with $\omega q\le|W_i|\le\dots\le|W_g|\le\frac q2$, and numbers $\ell_j\in[a-\eta_i,b)$ with $z(v)\ge\ell_j$ for all $v\in W_j$. Then Maker can play at most $\varepsilon q$ turns such that he has a winning hub, or such that he has a $D'$-position and a set $O$ of at least $\omega'q$ leaves with
+\begin{itemize}\itemsep0pt
+\item[(I)] $z(v)\ge b$ for all $v\in O$, or
+\item[(II)] for some $j$ with $i\le j<g$: $O\subset W_j$ and $z(v)\ge\ell_j+c_i\dfrac{|W_{j+1}|}q$ for all $v\in O$.
+\end{itemize}\end{lemma}
+\begin{proof} For $i=1$ this is Lemma \ref{round}. Suppose that it is true for some $i<g$. We prove it for $i+1$. Let $\omega,\varepsilon,D$ be given, and let
+\[r=\frac{c_i\,\omega}2,\qquad N=\Big\lceil\frac1r\Big\rceil,\qquad \tau=\min\Big(\frac{c_i\,\omega}4,\,\eta_{i+1}\Big),\qquad \varepsilon_1=\min\Big(\frac\varepsilon N,\,\frac{\tau\omega}{16N}\Big).\]
+Let $W_{i+1},\dots,W_g$ and $\ell_{i+1},\dots,\ell_g\ge a-\eta_{i+1}$ be as in the lemma for $i+1$. Maker chooses a set $U_0\subset W_{i+1}$ with $|U_0|=\lceil|W_{i+1}|/8\rceil$ and puts $\lambda_0=\ell_{i+1}$. He will use the lemma for $i$ at most $N$ times, each time with at most $\varepsilon_1q$ turns, and get sets $U_0\supset U_1\supset\dots$ with
+\[z(v)\ \ge\ \lambda_s=\lambda_0+s\,r\qquad\text{for all }v\in U_s .\]
+
+\emph{Step $s$.} Suppose that he has $U_s$. If $\lambda_s\ge b$, then (I) is true with $O=U_s$, and he stops. As $\lambda_0\ge a-\frac18$ and $Nr\ge1$, this happens for some $s\le N$ at the latest. Otherwise, for $j\ge i+1$ let $W_j^s$ be a set of $\lceil|W_j|/2\rceil$ vertices of $W_j\setminus U_0$ that Maker has not played since the start and at which Breaker has made at most $\tau q$ claims since the start. Such sets exist: there were at most $N\varepsilon_1q$ turns. So Maker has played at most $2N\varepsilon_1q\le\frac{\omega q}8$ vertices, and at most $2N\varepsilon_1q^2/(\tau q)\le\frac{\omega q}8$ vertices have received more than $\tau q$ claims. This is together at most $\frac14|W_j|$. And $\frac18+\frac14<\frac12$, so enough vertices remain for large $q$. The vertices of $W_j^s$ have lead at least $\ell_j-\tau$.
+
+Now Maker uses the lemma for $i$, with $\varepsilon_1$, for the sets $U_s,W^s_{i+1},\dots,W^s_g$ and the numbers $\lambda_s,\ell_{i+1}-\tau,\dots,\ell_g-\tau$. This is allowed: before this step there were at most $\frac q{20}-\varepsilon q+s\varepsilon_1q\le\frac q{20}-\varepsilon_1q$ turns, because $(s+1)\varepsilon_1\le N\varepsilon_1\le\varepsilon$. The sizes do not decrease along the list, and they are all at least $|U_s|\ge\omega_sq$ (for $\omega_s$ see below). All the numbers are at least $a-\eta_{i+1}-\tau\ge a-2\eta_{i+1}=a-\eta_i$. If he gets a winning hub or (I), we are done. Suppose that he gets (II) with some $j\ge i+1$. Then $O\subset W_j$, and for $v\in O$
+\[z(v)\ \ge\ \ell_j-\tau+c_i\,\frac{|W^s_{j+1}|}q\ \ge\ \ell_j-\frac{c_i\,\omega}4+c_i\,\frac{|W_{j+1}|}{2q}\ \ge\ \ell_j+c_{i+1}\,\frac{|W_{j+1}|}q ,\]
+because $|W_{j+1}|\ge\omega q$ and $c_{i+1}=\frac{c_i}4$. This is (II) for $i+1$. Suppose that he gets (II) with $j=i$. Then $O\subset U_s$, and $z(v)\ge\lambda_s+c_i|W^s_{i+1}|/q\ge\lambda_s+r$ for $v\in O$. He puts $U_{s+1}=O$ and goes to step $s+1$.
+
+\emph{Constants.} We have $|U_s|\ge\omega_sq$ with $\omega_0=\frac\omega8$, and $\omega_{s+1}$ is the constant $\omega'$ (or a smaller number) that the lemma for $i$ gives for $\omega_s$, $\varepsilon_1$ and $D_s$; here $D_0=D$, and $D_{s+1}\ge D_s$ is the constant $D'$ that it gives. The numbers $N$, $\tau$ and $\varepsilon_1$ do not depend on $s$. So these are at most $N+1$ constants, and none of them depends on $q$. We take the smallest $\omega_s$, the largest $D_s$ and the largest $q_0$. The number of turns is at most $N\varepsilon_1q\le\varepsilon q$.\end{proof}
+
+For $i=g$ there is only one set $W_g$, and (II) is impossible. So a set with lead $a$ gives a set with lead $a+\frac14$:
+
+\begin{lemma}\label{levels} Let $a\in\{\frac12,\frac34,1,\frac54,\dots\}$. For all $\varepsilon\in(0,\frac1{20})$ there are constants $\omega>0$, $D$, $q_0$ with the following property. If $q\ge q_0$, then Maker can play from the empty board at most $\varepsilon q$ turns such that he has a winning hub, or such that he has a $D$-position and at least $\omega q$ leaves with $z(v)\ge a$.\end{lemma}
+\begin{proof} Let $a=\frac12$. Maker plays a hub phase of length $k=\lceil\varepsilon q\rceil-1$. If he has no winning hub, there are at most $(A+1)q$ extra claims. So at most $8(A+1)$ leaves are in more than $\frac q4$ of them. The other leaves have at most $k+\frac q4\le\frac q2$ claims, and lead at least $\frac12$. For large $q$ these are more than $\frac{\varepsilon q}2$ leaves.
+
+Suppose that the lemma is true for $a$. We use it with $\frac\varepsilon2$. We get a constant $\omega$, which we may take in $(0,\frac14]$, and a set $W_g$ of $\lceil\omega q\rceil\le\frac q2$ leaves with lead at least $a$. Then we use Lemma \ref{many} with $i=g$, $\ell_g=a$ and $\frac\varepsilon2$. This is allowed, since $\frac\varepsilon2q\le\frac q{20}-\frac\varepsilon2q$. We get a set of leaves with lead at least $a+\frac14$.\end{proof}
+
+\section{Proof of Theorem \ref{T1}}
+Let $\delta\in(0,1)$. We show: \emph{there is a $q_1$ such that Maker wins for all $q\ge q_1$ and all $n$ with}
+\begin{equation}\label{final}n\ \ge\ \frac{q^2}2-\Big(A-\frac32\Big)q+\delta q .\end{equation}
+For large $q$ we have $n\ge\frac{q^2}3$. The statement for a larger $A$ is stronger, so we may assume that $4A$ is an integer. Let $\varepsilon=\min\big(\frac1{40},\frac{\delta^2}{200^2}\big)$. Maker plays as in Lemma \ref{levels} with $a=A$. Let $P$ be the set of all vertices that he has touched, so $p\le2\varepsilon q$. Breaker has made at most $\varepsilon q^2$ claims.
+
+\emph{Maker has a winning hub $x$.} We use Lemma \ref{star} without a $v_0$. The neighbours of $x$ are leaves that were fresh when they were played. So all claims between them and $V\setminus P$ are extra claims of this hub phase, and $A_1\le(A+\frac32)q$. And $\Psi(x)\ge Aq$.
+
+\emph{Maker has a set $H$ of at least $\omega q$ leaves with $z\ge A$.} Every leaf has at most $D$ Maker neighbours, so
+\[\sum_{x\in H}\ \sum_{v}c(v)\ \le\ D\sum_{v\in V}c(v)\ \le\ 2D\varepsilon q^2 ,\]
+where the inner sum is over the Maker neighbours $v$ of $x$ that are leaves. So there is an $x\in H$ for which the inner sum is at most $\frac{2D\varepsilon}\omega q$. We use Lemma \ref{star} for this $x$, and $v_0$ is the hub of $x$. Then $A_1\le\frac{2D\varepsilon}\omega q$ and $B\le\varepsilon q^2$. And $\Psi(x)\ge Aq-\frac{D^2}2$.
+
+In both cases $A_0\le\varepsilon q^2$. So there is a constant $K$ (it depends on $A$ and $\delta$, but not on $q$ and $n$) with
+\[\frac{q^2+3q}2+2-\Psi(x)+p+\G\ \le\ \frac{q^2+3q}2-Aq+2\varepsilon q+96\sqrt\varepsilon\,q+Kq^{2/3}\ \le\ \frac{q^2}2-\Big(A-\frac32\Big)q+\delta q\]
+for large $q$, because $2\varepsilon+96\sqrt\varepsilon\le98\sqrt\varepsilon\le\frac\delta2$. So \eqref{cond} is true, and Maker wins.
+
+Now let $s=A-\frac32-\delta$ and $q=\lfloor\sqrt{2n}+s\rfloor$. For large $n$ we have $0\le q-s\le\sqrt{2n}$, so $\frac{q^2}2-sq\le\frac{(q-s)^2}2\le n$, and this is \eqref{final}. So Maker wins if $n$ is large, and then he wins also for all smaller $q$. Hence $q^*(n)>\sqrt{2n}+A-\frac32-\delta$ for all large $n$. As $A$ was arbitrary, Theorem \ref{T1} is proved.\qed
+
+\begin{corollary} For all but finitely many $n$ the threshold of the original game is larger than the one of the game in which Breaker may save claims. The difference tends to infinity.\end{corollary}
+\begin{proof} The second threshold is $\big\lceil\sqrt{2n-2}-\frac32\big\rceil<\sqrt{2n}$ \cite{LNR}.\end{proof}
+
+\section{Remarks}
+\textbf{Where a Breaker with saved claims escapes.} In all steps we use that Breaker makes at most $q$ claims in the turn in which Maker plays a pair. A Breaker who may save claims can answer only the threats at the beginning, and spend the rest at the centre when he sees the star.
+
+\textbf{The number of turns.} A long first phase is necessary. Let $t$ be the number of its turns. Breaker can close all pairs between the vertices that Maker has touched. This costs at most $4t$ claims per turn. Then every new edge of Maker has a new end. If it has an old end, Breaker makes his other claims there. So the lead of a vertex grows by at most $\frac{4t}q$ per turn, and no lead is larger than $1+\frac{4t^2}q$. With $o(\sqrt q)$ turns Maker cannot get more than $1+o(1)$ in this way. With about $8\sqrt q$ turns he gets $\frac32-o(1)$ (Theorem \ref{T2}).
+
+\textbf{The rate.} This part is not a result. In Lemma \ref{many} the number $N$ of repetitions is about $1/\omega$, and each repetition makes the sets smaller. This is nested about $A$ times. So the $q_0$ that we get for the lead $A$ grows extremely fast with $A$, and our lower bound for $q^*(n)-\sqrt{2n}$ grows extremely slowly. We have not tried to improve this. The best upper bound that we know is $q^*(n)\le\sqrt{2n}+O(n^{1/2-c})$ with a very small $c>0$ (folder \texttt{polyrate} of the repository). We do not know whether $q^*(n)-\sqrt{2n}$ grows like a power of $n$.
+
+\section*{Status}
+This text was written by AI agents under the direction of the author. No person has checked it yet, and it is not proved in Lean. It is part of the repository \texttt{https://github.com/aimir/triangle-game}, folder \texttt{lower}.
+
+\begin{thebibliography}{9}
+\bibitem{CE} V. Chv\'atal, P. Erd\H os, \emph{Biased positional games}, Ann. Discrete Math. 2 (1978), 221--229.
+\bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
+\bibitem{G} P. Graham, Breaker wins the Chv\'atal--Erd\H os triangle game once the bias passes about $\sqrt2\cdot\sqrt n$, Zenodo (2026), doi:10.5281/zenodo.25735000.
+\bibitem{S} A. Sarid, \emph{The sharp threshold bias of the Maker--Breaker triangle game}, 2026, \texttt{paper/sqrt2.pdf} in the same repository.
+\bibitem{L} A. Sarid, \emph{A better lower bound for the Maker--Breaker triangle game}, 2026, \texttt{lower/lower.pdf} in the same repository.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+q=   400 k= 40: worst Psi/q for Maker = 1.381 (x1 1.22, y1 1.13, pair 1.38; closed share 0.08; eA=0.010 eB=0.010 mode 0); (1.5-Psi/q)*sqrt q = 2.38
+q=  2500 k=100: worst Psi/q for Maker = 1.455 (x1 1.44, y1 1.42, pair 1.45; closed share 0.12; eA=0.005 eB=0.005 mode 0); (1.5-Psi/q)*sqrt q = 2.27
+q= 10000 k=200: worst Psi/q for Maker = 1.478 (x1 1.38, y1 1.35, pair 1.48; closed share 0.10; eA=0.002 eB=0.002 mode 0); (1.5-Psi/q)*sqrt q = 2.18
+loss of the final star, and net gain if Psi = 1.5q - 2.4 sqrt q:
+   q=    400 loss    289 = 0.723 q = 3.23 q^(3/4);  net gain 0.66 q
+   q=   2500 loss    962 = 0.385 q = 2.72 q^(3/4);  net gain 1.07 q
+   q=  10000 loss   2485 = 0.248 q = 2.48 q^(3/4);  net gain 1.23 q
+   q= 100000 loss  12676 = 0.127 q = 2.25 q^(3/4);  net gain 1.37 q
+   q=1000000 loss  67583 = 0.068 q = 2.14 q^(3/4);  net gain 1.43 q

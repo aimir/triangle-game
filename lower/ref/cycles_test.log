@@ -1,0 +1,7 @@
+part 1: 60 random positions, g=1..4: raise identity exact in every cycle; positions without a raised vertex or with a too small sum: 0 ; least (sum - need)/cycle 0.172
+part 2: Breaker close    extras 0.00: after 10 rounds, 0.22 q turns: mean lead of W_1 2.47, mean of the 20 largest leads 2.47, |W_1|=347 (level reached)
+part 2: Breaker close    extras 0.05: after  7 rounds, 0.15 q turns: mean lead of W_1 2.44, mean of the 20 largest leads 2.47, |W_1|=477 (level reached)
+part 2: Breaker open     extras 0.00: after  1 rounds, 0.04 q turns: mean lead of W_1 2.00, mean of the 20 largest leads 2.49, |W_1|=900 (level reached)
+part 2: Breaker open     extras 0.05: after  1 rounds, 0.04 q turns: mean lead of W_1 2.02, mean of the 20 largest leads 2.54, |W_1|=900 (level reached)
+part 2: Breaker adaptive extras 0.00: after  9 rounds, 0.20 q turns: mean lead of W_1 2.38, mean of the 20 largest leads 2.46, |W_1|=386 (level reached)
+part 2: Breaker adaptive extras 0.05: after  7 rounds, 0.16 q turns: mean lead of W_1 2.40, mean of the 20 largest leads 2.63, |W_1|=477 (level reached)

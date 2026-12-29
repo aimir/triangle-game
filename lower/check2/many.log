@@ -1,0 +1,20 @@
+q=20000 a=1.00 |W|=0.40q close     pre=0: lead >= 1.261 on 40 vertices (needed 1.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 40, 0], steps {2: 1}
+q=20000 a=1.00 |W|=0.40q closeall  pre=0: lead >= 1.307 on 40 vertices (needed 1.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 40, 0], steps {2: 1}
+q=20000 a=1.00 |W|=0.40q split     pre=0: lead >= 1.496 on 40 vertices (needed 1.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 40, 0], steps {2: 1}
+q=20000 a=1.00 |W|=0.40q closelast pre=0: lead >= 1.496 on 40 vertices (needed 1.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 40, 0], steps {2: 1}
+q=20000 a=1.00 |W|=0.40q atw       pre=0: lead >= 2.993 on 40 vertices (needed 1.25), max degree 3; rounds 1, turns 0.01q, cycle types [0, 0, 40], steps {2: 0}
+q=20000 a=1.00 |W|=0.40q olds      pre=0: lead >= 1.596 on 72 vertices (needed 1.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 4, 36], steps {2: 0}
+q=20000 a=1.00 |W|=0.40q rand      pre=0: lead >= 1.796 on 14 vertices (needed 1.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 30, 10], steps {2: 0}
+q=20000 a=2.00 |W|=0.50q close     pre=0: lead >= 2.285 on 60 vertices (needed 2.25), max degree 11; rounds 7, turns 0.05q, cycle types [0, 420, 0, 0], steps {2: 7, 3: 0}
+q=20000 a=2.00 |W|=0.50q closeall  pre=0: lead >= 2.286 on 60 vertices (needed 2.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 60, 0, 0], steps {2: 1, 3: 0}
+q=20000 a=2.00 |W|=0.50q split     pre=0: lead >= 2.491 on 60 vertices (needed 2.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 0, 60, 0], steps {2: 0, 3: 1}
+q=20000 a=2.00 |W|=0.50q closelast pre=0: lead >= 2.491 on 60 vertices (needed 2.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 0, 60, 0], steps {2: 0, 3: 1}
+q=20000 a=2.00 |W|=0.50q atw       pre=0: lead >= 3.987 on 60 vertices (needed 2.25), max degree 4; rounds 1, turns 0.01q, cycle types [0, 0, 0, 60], steps {2: 0, 3: 0}
+q=8000 a=2.00 |W|=0.50q greedy    pre=0: lead >= 2.345 on 24 vertices (needed 2.25), max degree 6; rounds 2, turns 0.02q, cycle types [0, 0, 48, 0], steps {2: 2, 3: 0}
+q=8000 a=2.00 |W|=0.50q greedy    pre=0.9: lead >= 2.343 on 24 vertices (needed 2.25), max degree 6; rounds 2, turns 0.02q, cycle types [0, 0, 48, 0], steps {2: 2, 3: 0}
+q=8000 a=2.00 |W|=0.50q rand      pre=0.5: lead >= 2.992 on 7 vertices (needed 2.25), max degree 5; rounds 3, turns 0.02q, cycle types [0, 21, 20, 9], steps {2: 2, 3: 0}
+q=8000 a=2.00 |W|=0.50q olds      pre=0: lead >= 2.443 on 44 vertices (needed 2.25), max degree 5; rounds 1, turns 0.01q, cycle types [0, 0, 2, 22], steps {2: 0, 3: 0}
+q=8000 a=2.00 |W|=0.50q close     pre=0.9: lead >= 2.276 on 24 vertices (needed 2.25), max degree 11; rounds 7, turns 0.06q, cycle types [0, 168, 0, 0], steps {2: 7, 3: 0}
+q=20000 a=3.00 |W|=0.50q close     pre=0: lead >= 3.256 on 19 vertices (needed 3.25), max degree 46; rounds 42, turns 0.12q, cycle types [0, 798, 0, 0, 0], steps {2: 42, 3: 0, 4: 0}
+q=20000 a=3.00 |W|=0.50q closelast pre=0: lead >= 3.496 on 19 vertices (needed 3.25), max degree 5; rounds 1, turns 0.00q, cycle types [0, 0, 0, 19, 0], steps {2: 0, 3: 0, 4: 1}
+q=20000 a=3.00 |W|=0.50q split     pre=0: lead >= 3.496 on 19 vertices (needed 3.25), max degree 5; rounds 1, turns 0.00q, cycle types [0, 0, 0, 19, 0], steps {2: 0, 3: 0, 4: 1}

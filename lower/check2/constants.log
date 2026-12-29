@@ -1,0 +1,15 @@
+ok   series sum <= 5/sqrt(s) max of sum*sqrt(s) = 3.2446
+ok   sum of min(1,B/L) <= 2+6 sqrt(B) max ratio 0.9425
+ok   induction step W <= (Gamma+G)/2 max ratio 1.0000
+ok   identity (q+1-d)(q+2-d)/2
+ok   Theorem 2, right side <= 100 q^(3/4) max ratio 0.8803 (at q=1e6: 0.8803)
+     the inequality alone already holds from q ~ 3.55e+04 on
+ok   fresh vertices in Th. 2
+ok   (3k/4)^2>=9q > 2q, 0.8 sqrt q <= k/4
+ok   200/sqrt2 > 100*2^(3/8)
+ok   cycle of type j<g: sum of E >= omega/4 + beta/q min ratio 2.845
+ok   cycle of type g: sum of E >= omega/4 + beta/q min ratio 1.871
+ok   after the losses >= omega/8 min ratio 1.750
+ok   4gM/q <= zeta min ratio 9.0
+ok   lemma many: played, over-claimed, N steps, gain, turns 9.000 1.000 2.667 1.000 1.000
+ok   2 eps + 96 sqrt eps <= delta/2

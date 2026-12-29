@@ -1,0 +1,6 @@
+ok   (1) sum min(1,2B/(u+1/2)^2) <= 2+6 sqrt B
+ok   (2) W <= (Gamma+G)/2
+ok   (3) first step, q from 1e6 to 1e40
+ok   (4) one round
+ok   (5) many rounds
+ALL OK

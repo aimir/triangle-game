@@ -1,0 +1,4 @@
+q=1000: after 100 turns (0.100 q) the centre has lead 4.95, Psi/q=-0.05000; plain star needs n >= q^2/2+1.5030 q (3/2 for the empty board)
+q=10000: after 464 turns (0.046 q) the centre has lead 10.74, Psi/q=-0.02320; plain star needs n >= q^2/2+1.5003 q (3/2 for the empty board)
+q=1000000: after 10000 turns (0.010 q) the centre has lead 50.00, Psi/q=-0.00500; plain star needs n >= q^2/2+1.5000 q (3/2 for the empty board)
+q=100000000: after 215443 turns (0.002 q) the centre has lead 232.08, Psi/q=-0.00108; plain star needs n >= q^2/2+1.5000 q (3/2 for the empty board)

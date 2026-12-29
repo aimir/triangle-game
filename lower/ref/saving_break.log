@@ -1,0 +1,15 @@
+least n with which Maker's plan wins; star = plan without first phase
+q=  150 T= 8 star    11478 | no saving    11343 (gain 0.900 q) | saving    11478 (gain 0.000 q)
+q=  300 T= 9 star    45453 | no saving    45173 (gain 0.933 q) | saving    45453 (gain 0.000 q)
+q= 1000 T=10 star   501503 | no saving   500532 (gain 0.971 q) | saving   501503 (gain 0.000 q)
+q= 3000 T=12 star  4504503 | no saving  4501543 (gain 0.987 q) | saving  4504503 (gain 0.000 q)
+q=500000, n=125000698739 = the smallest n allowed by the condition of the theorem:
+   no saving -> Maker's plan wins: True   z(x) at the start of the star 1.000101, saved claims 0 = 0.00 q
+   saving -> Maker's plan wins: False   z(x) at the start of the star 19.000000, saved claims 9499829 = 19.00 q
+known threshold with saving at this n: ceil(sqrt(2n-2)-3/2) = 500000 <= q, so there Breaker wins and the theorem is false with saving.
+Conclusion of 'Falling behind' with saving: Breaker waits T-1 turns, then spreads Tq claims over the T+1 vertices of Maker's tree:
+   T=1: all z = T/(T+1) = 0.5000, the lemma says some z >= 1-2^-T = 0.5000 holds
+   T=2: all z = T/(T+1) = 0.6667, the lemma says some z >= 1-2^-T = 0.7500 FAILS
+   T=3: all z = T/(T+1) = 0.7500, the lemma says some z >= 1-2^-T = 0.8750 FAILS
+   T=5: all z = T/(T+1) = 0.8333, the lemma says some z >= 1-2^-T = 0.9688 FAILS
+   T=9: all z = T/(T+1) = 0.9000, the lemma says some z >= 1-2^-T = 0.9980 FAILS

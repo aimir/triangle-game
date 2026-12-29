@@ -1,16 +1,29 @@
-# A better lower bound
+# Lower bounds: Maker gets arbitrarily far beyond the star
 
-`lower.pdf` (4 pages) proves that Maker wins the original game a little beyond the star bound of Chvátal and Erdős:
+**Theorem** (`lower2.pdf`, 10 pages). q*(n) − √(2n) → ∞. So there is no upper bound of the form √(2n) + O(1).
+There is also an explicit bound: q*(n) ≥ √(2n) − C·n^(-1/8).
 
-    q*(n)  >=  sqrt(2n) - 1/2 - C * n^(-1/6) * (ln n)^(2/3),
-
-compared with sqrt(2n-2) - 3/2 for the star. As far as we know the star was the best lower bound since 1978.
+For comparison: the star of Chvátal and Erdős (1978) gives √(2n−2) − 3/2. As far as we know nobody had a better lower bound before December 2026.
 
 **Why it matters.** Lüderssen, Nießen and Rathke (arXiv 2609.38138) showed that the star bound is the exact threshold if Breaker may save
-claims for later turns. So the two games have different thresholds, for all n outside a set of density 0.
+claims for later turns. In the original game the leading term is the same, √(2n). But now we know that the two thresholds are different for all large n, and that their
+difference tends to infinity.
 
-**The idea.** After Maker's first edge ab Breaker does not know whether a or b will be the centre of a star. One of the two gets at most half
-of his claims, and Maker goes on there. After a few such turns there is a vertex that is almost q claims behind, and there Maker plays the star.
+**The idea.** Say that a vertex with few Maker edges has *lead* A if Breaker has claimed A·q fewer edges there than q for each of Maker's edges. A star that starts at such a vertex
+wins for q up to about √(2n) + A − 3/2. So Maker wants a large lead at one vertex, after few turns.
 
-**How far to trust this.** Written by AI agents. No person has checked it yet, and it is not proved in Lean. The error term is small only for very large n
-(with the constants in the paper the bound beats the star from about n = 6.5·10^10 on).
+He first plays many edges from a new vertex x. Breaker must answer at x, so the other ends of these edges are left almost alone: almost all of them have a lead close to 1.
+Let y be one of them, and let W be an older set of vertices with a larger lead. There are too many pairs between W and all these new vertices, and Breaker cannot close them all.
+So Maker can play y against some w in W, then against another one, and so on. Each edge gives +1 to both ends, and Breaker can take away only 1 in total. If he lets y
+grow, then y overtakes W after a few turns. If he stops y by closing it to all of W, then these |W| claims are missing at the vertex that was just played, and its lead grows by |W|/q.
+In both cases Maker gains a fixed amount, and he can repeat this as often as he likes.
+
+**What is missing.** The proof gives no useful speed: the difference grows extremely slowly. The best upper bound that we have is √(2n) + C·n^(1/2−c) (`polyrate/`). The truth lies somewhere between.
+
+**How far to trust this.** Written by AI agents. No person has checked it yet, and it is not proved in Lean.
+
+| File | What it is |
+|---|---|
+| `lower2.pdf` (`.tex`) | The theorem above |
+| `lower.pdf` (`.tex`) | The first, simpler version (4 pages): q*(n) ≥ √(2n) − 1/2 − C·n^(-1/6)·(ln n)^(2/3). A good start for reading |
+| `ref/`, `check2/` | Reports on both texts, with scripts and logs |

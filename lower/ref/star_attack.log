@@ -1,0 +1,148 @@
+q=300 d0=2   columns: Breaker, ties, smallest slack with which Maker wins, slack/A^(2/3), slack/Gamma, waste
+A=600  Gamma=711
+  1 clique(s) of 35, g 0.0           ties Maker    slack     35  0.492  0.049  waste 595 g 0
+  1 clique(s) of 35, g 0.0           ties Breaker  slack     35  0.492  0.049  waste 595 g 0
+  1 clique(s) of 35, g 0.1           ties Maker    slack     35  0.492  0.049  waste 595 g 0
+  1 clique(s) of 35, g 0.1           ties Breaker  slack     35  0.492  0.049  waste 595 g 0
+  K_{4,150}, g 0.0                   ties Maker    slack     50  0.703  0.070  waste 52 g 0
+  K_{4,150}, g 0.0                   ties Breaker  slack      5  0.070  0.007  waste 150 g 0
+  K_{4,150}*, g 0.0                  ties Maker    slack      1  0.014  0.001  waste 0 g 0
+  K_{4,150}*, g 0.0                  ties Breaker  slack     60  0.843  0.084  waste 60 g 0
+  K_{8,75}, g 0.0                    ties Maker    slack     39  0.548  0.055  waste 48 g 0
+  K_{8,75}, g 0.0                    ties Breaker  slack      9  0.127  0.013  waste 75 g 0
+  K_{8,75}*, g 0.0                   ties Maker    slack      1  0.014  0.001  waste 0 g 0
+  K_{8,75}*, g 0.0                   ties Breaker  slack     66  0.928  0.093  waste 80 g 0
+  K_{16,37}, g 0.0                   ties Maker    slack      1  0.014  0.001  waste 0 g 0
+  K_{16,37}, g 0.0                   ties Breaker  slack     17  0.239  0.024  waste 37 g 0
+  K_{16,37}*, g 0.0                  ties Maker    slack      1  0.014  0.001  waste 0 g 0
+  K_{16,37}*, g 0.0                  ties Breaker  slack     38  0.534  0.053  waste 48 g 0
+  BEST for Breaker: K_{5,120}*, g 0.0, ties Breaker : slack = 0.928 A^(2/3) = 0.093 Gamma
+A=2700  Gamma=1939
+  1 clique(s) of 73, g 0.0           ties Maker    slack     73  0.376  0.038  waste 2628 g 0
+  1 clique(s) of 73, g 0.0           ties Breaker  slack     73  0.376  0.038  waste 2628 g 0
+  1 clique(s) of 73, g 0.1           ties Maker    slack     72  0.371  0.037  waste 2629 g 1
+  1 clique(s) of 73, g 0.1           ties Breaker  slack     72  0.371  0.037  waste 2629 g 1
+  K_{6,450}, g 0.0                   ties Maker    slack    132  0.681  0.068  waste 138 g 0
+  K_{6,450}, g 0.0                   ties Breaker  slack      7  0.036  0.004  waste 299 g 0
+  K_{6,450}*, g 0.0                  ties Maker    slack      1  0.005  0.001  waste 0 g 0
+  K_{6,450}*, g 0.0                  ties Breaker  slack    160  0.825  0.083  waste 174 g 0
+  K_{13,207}, g 0.0                  ties Maker    slack    105  0.542  0.054  waste 182 g 0
+  K_{13,207}, g 0.0                  ties Breaker  slack     14  0.072  0.007  waste 207 g 0
+  K_{13,207}*, g 0.0                 ties Maker    slack      1  0.005  0.001  waste 0 g 0
+  K_{13,207}*, g 0.0                 ties Breaker  slack    180  0.928  0.093  waste 234 g 0
+  K_{27,100}, g 0.0                  ties Maker    slack      1  0.005  0.001  waste 0 g 0
+  K_{27,100}, g 0.0                  ties Breaker  slack     28  0.144  0.014  waste 100 g 0
+  K_{27,100}*, g 0.0                 ties Maker    slack      1  0.005  0.001  waste 0 g 0
+  K_{27,100}*, g 0.0                 ties Breaker  slack    101  0.521  0.052  waste 108 g 0
+  BEST for Breaker: K_{9,300}*, g 0.0, ties Breaker : slack = 0.933 A^(2/3) = 0.093 Gamma
+q=300 d0=2   columns: Breaker, ties, smallest slack with which Maker wins, slack/A^(2/3), slack/Gamma, waste
+A=10000  Gamma=4642
+  1 clique(s) of 141, g 0.0          ties Maker    slack    141  0.304  0.030  waste 9870 g 0
+  1 clique(s) of 141, g 0.0          ties Breaker  slack    141  0.304  0.030  waste 9870 g 0
+  1 clique(s) of 141, g 0.1          ties Maker    slack    135  0.291  0.029  waste 9456 g 6
+  1 clique(s) of 141, g 0.1          ties Breaker  slack    135  0.291  0.029  waste 9456 g 6
+  K_{10,1000}, g 0.0                 ties Maker    slack    316  0.681  0.068  waste 360 g 0
+  K_{10,1000}, g 0.0                 ties Breaker  slack     11  0.024  0.002  waste 299 g 0
+  K_{10,1000}*, g 0.0                ties Maker    slack      1  0.002  0.000  waste 0 g 0
+  K_{10,1000}*, g 0.0                ties Breaker  slack    396  0.853  0.085  waste 440 g 0
+  K_{21,476}, g 0.0                  ties Maker    slack    245  0.528  0.053  waste 399 g 0
+  K_{21,476}, g 0.0                  ties Breaker  slack     22  0.047  0.005  waste 299 g 0
+  K_{21,476}*, g 0.0                 ties Maker    slack      1  0.002  0.000  waste 0 g 0
+  K_{21,476}*, g 0.0                 ties Breaker  slack    422  0.909  0.091  waste 546 g 0
+  K_{43,232}, g 0.0                  ties Maker    slack      1  0.002  0.000  waste 0 g 0
+  K_{43,232}, g 0.0                  ties Breaker  slack     44  0.095  0.009  waste 232 g 0
+  K_{43,232}*, g 0.0                 ties Maker    slack      1  0.002  0.000  waste 0 g 0
+  K_{43,232}*, g 0.0                 ties Breaker  slack    233  0.502  0.050  waste 258 g 0
+  BEST for Breaker: K_{15,666}*, g 0.0, ties Breaker : slack = 0.939 A^(2/3) = 0.094 Gamma
+A=100000  Gamma=21544
+  1 clique(s) of 447, g 0.0          ties Maker    slack    447  0.207  0.021  waste 99681 g 0
+  1 clique(s) of 447, g 0.0          ties Breaker  slack    447  0.207  0.021  waste 99681 g 0
+  1 clique(s) of 447, g 0.1          ties Maker    slack    417  0.194  0.019  waste 93111 g 30
+  1 clique(s) of 447, g 0.1          ties Breaker  slack    417  0.194  0.019  waste 93111 g 30
+  K_{23,4347}, g 0.0                 ties Maker    slack   1473  0.684  0.068  waste 1725 g 0
+  K_{23,4347}, g 0.0                 ties Breaker  slack     24  0.011  0.001  waste 299 g 0
+  K_{23,4347}*, g 0.0                ties Maker    slack      1  0.000  0.000  waste 0 g 0
+  K_{23,4347}*, g 0.0                ties Breaker  slack   1864  0.865  0.087  waste 2116 g 0
+  K_{46,2173}, g 0.0                 ties Maker    slack   1092  0.507  0.051  waste 1794 g 0
+  K_{46,2173}, g 0.0                 ties Breaker  slack     47  0.022  0.002  waste 299 g 0
+  K_{46,2173}*, g 0.0                ties Maker    slack      1  0.000  0.000  waste 0 g 0
+  K_{46,2173}*, g 0.0                ties Breaker  slack   1964  0.912  0.091  waste 2668 g 0
+  K_{92,1086}, g 0.0                 ties Maker    slack      1  0.000  0.000  waste 0 g 0
+  K_{92,1086}, g 0.0                 ties Breaker  slack     93  0.043  0.004  waste 299 g 0
+  K_{92,1086}*, g 0.0                ties Maker    slack      1  0.000  0.000  waste 0 g 0
+  K_{92,1086}*, g 0.0                ties Breaker  slack   1087  0.505  0.050  waste 1196 g 0
+  BEST for Breaker: K_{32,3125}*, g 0.0, ties Breaker : slack = 0.929 A^(2/3) = 0.093 Gamma
+q=150 d0=8   columns: Breaker, ties, smallest slack with which Maker wins, slack/A^(2/3), slack/Gamma, waste
+A=1200  Gamma=1129
+  1 clique(s) of 49, g 0.0           ties Maker    slack     49  0.434  0.043  waste 1176 g 0
+  1 clique(s) of 49, g 0.0           ties Breaker  slack     49  0.434  0.043  waste 1176 g 0
+  1 clique(s) of 49, g 0.1           ties Maker    slack     49  0.434  0.043  waste 1176 g 0
+  1 clique(s) of 49, g 0.1           ties Breaker  slack     49  0.434  0.043  waste 1176 g 0
+  K_{5,240}, g 0.0                   ties Maker    slack     76  0.673  0.067  waste 85 g 0
+  K_{5,240}, g 0.0                   ties Breaker  slack      6  0.053  0.005  waste 143 g 0
+  K_{5,240}*, g 0.0                  ties Maker    slack      1  0.009  0.001  waste 0 g 0
+  K_{5,240}*, g 0.0                  ties Breaker  slack     96  0.850  0.085  waste 105 g 0
+  K_{10,120}, g 0.0                  ties Maker    slack     65  0.576  0.058  waste 100 g 0
+  K_{10,120}, g 0.0                  ties Breaker  slack     11  0.097  0.010  waste 120 g 0
+  K_{10,120}*, g 0.0                 ties Maker    slack      1  0.009  0.001  waste 0 g 0
+  K_{10,120}*, g 0.0                 ties Breaker  slack    106  0.939  0.094  waste 150 g 0
+  K_{21,57}, g 0.0                   ties Maker    slack      1  0.009  0.001  waste 0 g 0
+  K_{21,57}, g 0.0                   ties Breaker  slack     22  0.195  0.019  waste 57 g 0
+  K_{21,57}*, g 0.0                  ties Maker    slack      1  0.009  0.001  waste 0 g 0
+  K_{21,57}*, g 0.0                  ties Breaker  slack     58  0.514  0.051  waste 63 g 0
+  BEST for Breaker: K_{7,171}*, g 0.0, ties Breaker : slack = 0.939 A^(2/3) = 0.094 Gamma
+A=3000  Gamma=2080
+  1 clique(s) of 77, g 0.0           ties Maker    slack     77  0.370  0.037  waste 2926 g 0
+  1 clique(s) of 77, g 0.0           ties Breaker  slack     77  0.370  0.037  waste 2926 g 0
+  1 clique(s) of 77, g 0.1           ties Maker    slack     75  0.361  0.036  waste 2851 g 2
+  1 clique(s) of 77, g 0.1           ties Breaker  slack     75  0.361  0.036  waste 2851 g 2
+  K_{7,428}, g 0.0                   ties Maker    slack    141  0.678  0.068  waste 161 g 0
+  K_{7,428}, g 0.0                   ties Breaker  slack      8  0.038  0.004  waste 143 g 0
+  K_{7,428}*, g 0.0                  ties Maker    slack      1  0.005  0.000  waste 0 g 0
+  K_{7,428}*, g 0.0                  ties Breaker  slack    176  0.846  0.085  waste 182 g 0
+  K_{14,214}, g 0.0                  ties Maker    slack    109  0.524  0.052  waste 154 g 0
+  K_{14,214}, g 0.0                  ties Breaker  slack     15  0.072  0.007  waste 143 g 0
+  K_{14,214}*, g 0.0                 ties Maker    slack      1  0.005  0.000  waste 0 g 0
+  K_{14,214}*, g 0.0                 ties Breaker  slack    190  0.913  0.091  waste 280 g 0
+  K_{28,107}, g 0.0                  ties Maker    slack      1  0.005  0.000  waste 0 g 0
+  K_{28,107}, g 0.0                  ties Breaker  slack     29  0.139  0.014  waste 107 g 0
+  K_{28,107}*, g 0.0                 ties Maker    slack      1  0.005  0.000  waste 0 g 0
+  K_{28,107}*, g 0.0                 ties Breaker  slack    108  0.519  0.052  waste 140 g 0
+  BEST for Breaker: K_{10,300}*, g 0.0, ties Breaker : slack = 0.942 A^(2/3) = 0.094 Gamma
+q=500 d0=9   columns: Breaker, ties, smallest slack with which Maker wins, slack/A^(2/3), slack/Gamma, waste
+A=4500  Gamma=2726
+  1 clique(s) of 95, g 0.0           ties Maker    slack     95  0.349  0.035  waste 4465 g 0
+  1 clique(s) of 95, g 0.0           ties Breaker  slack     95  0.349  0.035  waste 4465 g 0
+  1 clique(s) of 95, g 0.1           ties Maker    slack     92  0.338  0.034  waste 4373 g 3
+  1 clique(s) of 95, g 0.1           ties Breaker  slack     92  0.338  0.034  waste 4373 g 3
+  K_{8,562}, g 0.0                   ties Maker    slack    189  0.693  0.069  waste 216 g 0
+  K_{8,562}, g 0.0                   ties Breaker  slack      9  0.033  0.003  waste 492 g 0
+  K_{8,562}*, g 0.0                  ties Maker    slack      1  0.004  0.000  waste 0 g 0
+  K_{8,562}*, g 0.0                  ties Breaker  slack    237  0.870  0.087  waste 264 g 0
+  K_{16,281}, g 0.0                  ties Maker    slack    145  0.532  0.053  waste 224 g 0
+  K_{16,281}, g 0.0                  ties Breaker  slack     17  0.062  0.006  waste 281 g 0
+  K_{16,281}*, g 0.0                 ties Maker    slack      1  0.004  0.000  waste 0 g 0
+  K_{16,281}*, g 0.0                 ties Breaker  slack    249  0.914  0.091  waste 368 g 0
+  K_{33,136}, g 0.0                  ties Maker    slack      1  0.004  0.000  waste 0 g 0
+  K_{33,136}, g 0.0                  ties Breaker  slack     34  0.125  0.012  waste 136 g 0
+  K_{33,136}*, g 0.0                 ties Maker    slack      1  0.004  0.000  waste 0 g 0
+  K_{33,136}*, g 0.0                 ties Breaker  slack    137  0.503  0.050  waste 165 g 0
+  BEST for Breaker: K_{11,409}*, g 0.0, ties Breaker : slack = 0.932 A^(2/3) = 0.093 Gamma
+A=40000  Gamma=11696
+  1 clique(s) of 283, g 0.0          ties Maker    slack    283  0.242  0.024  waste 39903 g 0
+  1 clique(s) of 283, g 0.0          ties Breaker  slack    283  0.242  0.024  waste 39903 g 0
+  1 clique(s) of 283, g 0.1          ties Maker    slack    265  0.227  0.023  waste 37410 g 18
+  1 clique(s) of 283, g 0.1          ties Breaker  slack    265  0.227  0.023  waste 37410 g 18
+  K_{17,2352}, g 0.0                 ties Maker    slack    800  0.684  0.068  waste 935 g 0
+  K_{17,2352}, g 0.0                 ties Breaker  slack     18  0.015  0.002  waste 492 g 0
+  K_{17,2352}*, g 0.0                ties Maker    slack      1  0.001  0.000  waste 0 g 0
+  K_{17,2352}*, g 0.0                ties Breaker  slack   1021  0.873  0.087  waste 1156 g 0
+  K_{34,1176}, g 0.0                 ties Maker    slack    596  0.510  0.051  waste 1156 g 0
+  K_{34,1176}, g 0.0                 ties Breaker  slack     35  0.030  0.003  waste 492 g 0
+  K_{34,1176}*, g 0.0                ties Maker    slack      1  0.001  0.000  waste 0 g 0
+  K_{34,1176}*, g 0.0                ties Breaker  slack   1072  0.917  0.092  waste 1632 g 0
+  K_{68,588}, g 0.0                  ties Maker    slack      1  0.001  0.000  waste 0 g 0
+  K_{68,588}, g 0.0                  ties Breaker  slack     69  0.059  0.006  waste 492 g 0
+  K_{68,588}*, g 0.0                 ties Maker    slack      1  0.001  0.000  waste 0 g 0
+  K_{68,588}*, g 0.0                 ties Breaker  slack    589  0.504  0.050  waste 680 g 0
+  BEST for Breaker: K_{23,1739}*, g 0.0, ties Breaker : slack = 0.925 A^(2/3) = 0.093 Gamma

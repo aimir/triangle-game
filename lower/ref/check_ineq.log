@@ -1,0 +1,16 @@
+ok   sum bound, s>=4 (max ratio true/bound 0.649)
+ok   value at s=4 is 4.245 <=5
+ok   sqrt(10) t+50<=5t at t=150^(2/3)=28.231 (needs t>=27.208)
+ok   10 sqrt G <= 50+G/2
+ok   identity n-1 >= (q^2+q)/2+2-d/2+d^2/2+Gamma, exact, all d<=T
+ok   (cond) => n>2T(q+1), q=150..3e5 and powers of 2 up to 2^200
+ok     text version: 75q>=2.02Tq for T<=37, 2(q+1)<=2.02q for q>=150
+   (C, eta) needed for n=10^k: {6: (7.75, 4.4622), 8: (7.45, 2.4119), 10: (7.6, 1.3252), 12: (7.45, 0.6809), 15: (7.4, 0.2482), 20: (7.3, 0.0435), 30: (7.3, 0.0012), 60: (7.25, 0.0), 100: (7.2, 0.0)}  (limit of C: 7.17)
+   (cond) beats the star for some q from 361550 and always from about 361500 ; n ~ 6.5e+10 .. 6.5e+10
+   n=4 exact q*=1  star bound 1  sqrt(2n)-1/2=2.33 <-- error term is needed here
+   n=5 exact q*=2  star bound 2  sqrt(2n)-1/2=2.66 <-- error term is needed here
+   n=6 exact q*=2  star bound 2  sqrt(2n)-1/2=2.96 <-- error term is needed here
+   n=7 exact q*=2  star bound 2  sqrt(2n)-1/2=3.24 <-- error term is needed here
+   n=8 exact q*=3  star bound 3  sqrt(2n)-1/2=3.50 <-- error term is needed here
+   n=9 exact q*=3  star bound 3  sqrt(2n)-1/2=3.74 <-- error term is needed here
+ALL OK

@@ -1,0 +1,7 @@
+q=150 d0=8 A=150: Gamma=282, slack without free claims 58 (0.205 Gamma), best with free claims 58 (0.205 Gamma, g=3000 from L<=8)
+q=150 d0=8 A=1200: Gamma=1129, slack without free claims 258 (0.228 Gamma), best with free claims 258 (0.228 Gamma, g=3000 from L<=33)
+q=300 d0=9 A=2700: Gamma=1939, slack without free claims 460 (0.237 Gamma), best with free claims 460 (0.237 Gamma, g=3000 from L<=58)
+q=300 d0=2 A=300: Gamma=448, slack without free claims 94 (0.210 Gamma), best with free claims 94 (0.210 Gamma, g=3000 from L<=13)
+q=300 d0=2 A=100000: Gamma=21544, slack without free claims 5541 (0.257 Gamma), best with free claims 5541 (0.257 Gamma, g=1000 from L<=646)
+q=500 d0=9 A=4500: Gamma=2726, slack without free claims 659 (0.242 Gamma), best with free claims 659 (0.242 Gamma, g=3000 from L<=81)
+q=500 d0=9 A=1000000: Gamma=100000, slack without free claims 25369 (0.254 Gamma), best with free claims 25369 (0.254 Gamma, g=3000 from L<=2999)

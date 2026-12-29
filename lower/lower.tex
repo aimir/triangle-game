@@ -62,9 +62,9 @@ The right side is $\frac C{\sqrt2}\,n^{1/3}(\ln n)^{2/3}-1$, and $\frac{T^2}2+10
 \begin{corollary} For all $n$ outside a set of density $0$ the threshold of the original game is larger than the one of the game in which Breaker may save claims.\end{corollary}
 \begin{proof} The second threshold is $b(n)=\big\lceil\sqrt{2n-2}-\frac32\big\rceil$ \textup{(L\"uderssen, Nie\ss en, Rathke)}. If $q^*(n)\le b(n)$, then $\sqrt{2n}-\frac12-\eta\le b(n)<\sqrt{2n-2}-\frac12$. So the integer $b(n)$ has a distance of at most $\eta\to0$ from $\sqrt{2n}-\frac12$. This happens only for a share of the $n$ that tends to $0$.\end{proof}
 
-\begin{remark} The error term is not small for moderate $n$: with the constants in \eqref{cond} the theorem is better than the star only for $q>3.6\cdot10^5$. For $n\le9$ the star bound is the exact value; we checked this by computer.
+\begin{remark} The error term is not small for moderate $n$: with the constants in \eqref{cond} the theorem is better than the star only for $q>3.6\cdot10^5$. For $n\le10$ the star bound is the exact value; we checked this by computer.
 
-We do not know whether Maker can gain more with a longer first phase, and in particular whether $q^*(n)-\sqrt{2n}$ is bounded. The best upper bound that we know is $q^*(n)\le\sqrt{2n}+O(n^{1/2-c})$ with a very small $c>0$ (folder \texttt{polyrate} of the repository).
+With a longer first phase Maker can gain more: in \texttt{lower/lower2.pdf} in the same repository we show that $q^*(n)-\sqrt{2n}\to\infty$. The best upper bound that we know is $q^*(n)\le\sqrt{2n}+O(n^{1/2-c})$ with a very small $c>0$ (folder \texttt{polyrate} of the repository).
 \end{remark}
 \section*{Status}
 This text was written by AI agents under the direction of the author. No person has checked it yet, and it is not proved in Lean. It is part of the repository \texttt{https://github.com/aimir/triangle-game}, folder \texttt{lower}.
