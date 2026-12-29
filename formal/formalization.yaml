@@ -9,8 +9,8 @@ project:
     cannot be saved for later turns. Let q*(n) be the least q with which Breaker wins. Chvátal and Erdős showed in 1978
     that q*(n) lies between about √2·√n and 2√n. This project proves in Lean that q*(n)/√n tends to √2. The theorem has
     three parts: for every ε > 0 and all large n Breaker wins if q ≥ (√2 + ε)√n; Maker wins if n ≥ 4 and
-    q < √(2n − 2) − 3/2; and therefore q*(n)/√n tends to √2. Peter Graham proved the same theorem independently and
-    published a proof first.
+    q < √(2n − 2) − 3/2; and therefore q*(n)/√n tends to √2. Peter Graham proved the same theorem independently at
+    the same time.
   authors:
     - name: "Amir Sarid"
       orcid: "0000-0002-8352-1500"
@@ -44,8 +44,9 @@ sources:
     id: "https://doi.org/10.5281/zenodo.25735000"
     relationship: "independently-proves"
     note: >-
-      Parallel work with the same theorem, published on 29 December 2026, before this repository was public. The two proofs
-      were found independently. TIMELINE.md in the repository root says when the proofs here were finished.
+      Parallel work with the same theorem, found independently. The proofs here were pushed to GitHub first (28 and 29 December
+      2026, in a repository that was still private); Graham's proof was published first (Zenodo, 29 December 2026). TIMELINE.md in the
+      repository root gives the times and shows how to check them.
     author_endorsement: "not-contacted"
   - title: "Biased positional games"
     authors:

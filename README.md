@@ -9,10 +9,11 @@ Full proof: `paper/sqrt2.pdf` (28 pages, one step by computer: `paper/check/`). 
 
 **Who did this, and parallel work.** This proof is the work of Amir Sarid
 ([ORCID 0000-0002-8352-1500](https://orcid.org/0000-0002-8352-1500)), who directed the AI agents that wrote the proof and the Lean
-code. At the same time and independently, Peter Graham proved the same theorem, also with AI models and also checked in Lean. Graham's
-proof was published first, on 29 December 2026: *Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n*,
-[doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000). `TIMELINE.md` says when the proofs in this repository were finished
-and how to check that. Graham's paper also cites a preprint by S. Nesan of 27 December 2026 with the constant ≈ 1.6125.
+code. At the same time and independently, Peter Graham proved the same theorem, also with AI models and also checked in Lean.
+**Sarid pushed first, Graham published first:** the first complete written proof was pushed to this repository on 28 December 2026 at 18:20 UTC and the Lean
+proof on 29 December at 00:33 UTC. Graham's proof appeared on Zenodo on 29 December at 01:20 UTC: *Breaker wins the Chvátal–Erdős triangle game once the bias passes
+about √2·√n*, [doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000). `TIMELINE.md` shows how to check these times.
+Graham's paper also cites a preprint by S. Nesan of 27 December 2026 with the constant ≈ 1.6125.
 
 **How far to trust this.** The proof was written by AI agents and refereed several times by AI agents that had not written it (see item 39; items 35 to 37 are about the older proof).
 **No person has checked the present text yet.** Before it is announced anywhere, an expert should read it.

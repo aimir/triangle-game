@@ -22,7 +22,7 @@ Chv\'atal and Erd\H os \cite{CE} introduced this game in 1978 and proved $\sqrt{
 The lower bound is the one of \cite{CE}. What is proved here is the upper bound: for every $\eps>0$ and all large $n$ Breaker wins with $q\ge(\sqrt2+\eps)\sqrt n$.
 
 \subsection{Parallel work}
-Peter Graham \cite{G} proved Theorem \ref{T} independently and at the same time. Graham's proof was published first, on 29 December 2026, while the present proof was still in a private repository. Like ours, it was found with the help of AI models and is, as \cite{G} says, checked in Lean. According to \cite{G}, S. Nesan \cite{N} had shown two days earlier that the constant is at most about $1.6125$.
+Peter Graham \cite{G} proved Theorem \ref{T} independently and at the same time. Our proof was pushed to GitHub first: the first complete written version, which is longer than the present one, on 28 December 2026 at 18:20 UTC, and the Lean proof on 29 December at 00:33 UTC, in a repository that was still private. Graham's proof was published first, on Zenodo on 29 December at 01:20 UTC. The file \texttt{TIMELINE.md} of our repository (see Section \ref{status}) shows how to check these times. Like ours, Graham's proof was found with the help of AI models and is, as \cite{G} says, checked in Lean. According to \cite{G}, S. Nesan \cite{N} had shown two days earlier that the constant is at most about $1.6125$.
 
 \subsection{Where $\sqrt2$ comes from}
 A \emph{threat} is an unclaimed edge that would complete a triangle for Maker. Breaker has to claim every threat at once. He survives as long as Maker never creates more than $q$ threats in one turn.
@@ -45,7 +45,7 @@ Each of these has a short proof (Section \ref{A:facts}). In Section \ref{A:corne
 
 In Part I we speak about densities, as if there were many vertices of every kind. Part II connects this with the real board. ``Next to the edge just played'' has no obvious meaning there. Breaker chooses his free claims with the help of a potential function such that they look like Maker's graph for a huge number of tests at the same time. So his claims, with suitable weights, form a dense graph that looks like Maker's sparse graph, up to the scaling. By the weak regularity lemma the vertices fall into a bounded number of classes between which this dense graph looks constant, and the classes behave like the kinds of vertices in Part I, up to small errors. If $\beta>2$, Breaker has a small surplus of free claims, and it pays for the errors. One vertex, the one at which \eqref{hyp} is about to fail, needs extra care, because the classes say nothing about single vertices. From Part I, Part II uses only Theorem \ref{A:main} and, once, the short computation of Fact 1.
 
-\subsection{Status}
+\subsection{Status}\label{status}
 This text was written by AI agents under the direction of the author. It replaces a longer version of the proof (\texttt{paper/sqrt2\_long.pdf}), which other AI agents had refereed several times. No person has checked the present version yet. The proof gives no explicit bound for $n$. All files that are named here are in the repository \texttt{https://github.com/aimir/triangle-game}.
 
 Theorem \ref{T}, with the lower bound, is also proved in Lean (folder \texttt{formal}), and three independent programs accept this proof. It follows a slightly older version of the present text: some steps on the board are different, for example steps (3) and (6) of Breaker's strategy. So Lean confirms the theorem, but not every sentence of this text.
