@@ -15,7 +15,7 @@ and it needs only Mathlib. The game is encoded as in
 [formal-conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/778.lean).
 
 The proof here belongs to the work of Amir Sarid. Peter Graham proved the same theorem independently, also with a proof in Lean
-([doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000)). Sarid's proof was pushed to GitHub first, Graham's was published first;
+([doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000)). Sarid's proof was pushed to GitHub first;
 `TIMELINE.md` in the main folder shows how to check this.
 `formalization.yaml` has the authors, sources and limits of this project in the form that the
 [Palomar registry](https://palomar-registry.org) asks for.

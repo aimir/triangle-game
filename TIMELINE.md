@@ -1,20 +1,21 @@
-# Who pushed first, who published first
+# Who pushed the proof to GitHub first
 
 Two people proved the same theorem, q*(n) = (√2 + o(1))·√n, independently and at the same time, both with the help of AI and both with a proof checked
 in Lean:
 
-- **Amir Sarid**, in this repository, **pushed first**: the written proof on 28 December 2026, the Lean proof in the night after.
-- **Peter Graham published first**: *Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n*, on Zenodo on 29 December 2026,
+- **Amir Sarid**, in this repository. The written proof was pushed on 28 December 2026, the Lean proof in the night after.
+- **Peter Graham**: *Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n*, 29 December 2026,
   [doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000).
 
-This repository was still private then. So this page says what was in it at which time, and how you can check that yourself.
+**Sarid pushed the proof to GitHub first.** This repository was private at that time, so this page says what was in it when, and how you can check
+that yourself.
 
 | Time (UTC) | What happened | Recorded by |
 |---|---|---|
 | **28 Dec 2026, 18:20:35** | **Sarid pushes the first complete written proof:** `paper/sqrt2.pdf` in commit `05a72b6` | GitHub's push log |
 | **29 Dec 2026, 00:33:10** | **Sarid pushes the finished Lean proof:** `formal/` in commit `3157c96` | GitHub's push log |
 | 29 Dec 2026, 01:17 | Graham commits the proof in the repository [6/clank-lab](https://github.com/6/clank-lab/tree/triangle-game-v1/results/triangle-game) | date of the commit |
-| 29 Dec 2026, 01:20:38 | Graham's paper and Lean proof are published | Zenodo |
+| 29 Dec 2026, 01:20:38 | Zenodo creates the record of Graham's paper and Lean proof | Zenodo |
 
 ## How to check the times
 

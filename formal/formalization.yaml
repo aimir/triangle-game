@@ -45,8 +45,8 @@ sources:
     relationship: "independently-proves"
     note: >-
       Parallel work with the same theorem, found independently. The proofs here were pushed to GitHub first (28 and 29 December
-      2026, in a repository that was still private); Graham's proof was published first (Zenodo, 29 December 2026). TIMELINE.md in the
-      repository root gives the times and shows how to check them.
+      2026, in a repository that was private at that time). TIMELINE.md in the repository root gives the times and shows how to check
+      them.
     author_endorsement: "not-contacted"
   - title: "Biased positional games"
     authors:
