@@ -1,4 +1,4 @@
-# Who pushed the proof to GitHub first
+# When the proofs were pushed to GitHub
 
 Two people proved the same theorem, q*(n) = (√2 + o(1))·√n, independently and at the same time, both with the help of AI and both with a proof checked
 in Lean:
@@ -7,14 +7,15 @@ in Lean:
 - **Peter Graham**: *Breaker wins the Chvátal–Erdős triangle game once the bias passes about √2·√n*, 29 December 2026,
   [doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000).
 
-**Sarid pushed the proof to GitHub first.** This repository was private at that time, so this page says what was in it when, and how you can check
-that yourself.
+**Sarid pushed both proofs to GitHub before Graham's proof first appeared in its public repository, on 29 December 2026 at 01:17:34 UTC:** the
+written proof about 7 hours before, the Lean proof 44 minutes before. Sarid's repository was private at that time, so this page says what was in it
+when, and how you can check that yourself.
 
 | Time (UTC) | What happened | Recorded by |
 |---|---|---|
 | **28 Dec 2026, 18:20:35** | **Sarid pushes the first complete written proof:** `paper/sqrt2.pdf` in commit `05a72b6` | GitHub's push log |
 | **29 Dec 2026, 00:33:10** | **Sarid pushes the finished Lean proof:** `formal/` in commit `3157c96` | GitHub's push log |
-| 29 Dec 2026, 01:17 | Graham commits the proof in the repository [6/clank-lab](https://github.com/6/clank-lab/tree/triangle-game-v1/results/triangle-game) | date of the commit |
+| 29 Dec 2026, 01:17:34 | Graham's proof is pushed to its public repository, [6/clank-lab](https://github.com/6/clank-lab/tree/triangle-game-v1/results/triangle-game) | GitHub's push log |
 | 29 Dec 2026, 01:20:38 | Zenodo creates the record of Graham's paper and Lean proof | Zenodo |
 
 ## How to check the times
@@ -33,13 +34,22 @@ The answer should be these two lines:
 
 The same log is on the website under "Activity" on the page of the repository.
 
-**Graham's proof.** The first command lists the commits that changed the folder of Graham's proof, with their dates. The second one is GitHub's
-push log of that repository. The third one gives the time of the Zenodo record:
+**Graham's proof.** Graham's results are pushed to the public repository as numbered releases, each on a branch of its own. The triangle game is
+release 320. GitHub's log of that repository has its push:
+
+    curl -s 'https://api.github.com/repos/6/clank-lab/activity?ref=refs/heads/release-320-push-public' \
+      | jq -r '.[] | [.timestamp, .activity_type, .ref] | @tsv'
+
+The line to look for is this one:
+
+    2026-12-29T01:17:34Z  branch_creation  refs/heads/release-320-push-public
+
+The log does not name the results. That release 320 is the triangle game follows from two other times. The first command lists the commits that
+changed the folder of Graham's proof, with their dates. The second one gives the time of the Zenodo record, 01:20:38 UTC; the push that belongs to it,
+`release-320-push-public-doi`, came 25 seconds later:
 
     curl -s 'https://api.github.com/repos/6/clank-lab/commits?path=results/triangle-game&sha=triangle-game-v1&per_page=100' \
       | jq -r '.[] | [.commit.committer.date, .sha] | @tsv'
-    curl -s 'https://api.github.com/repos/6/clank-lab/activity?per_page=100' \
-      | jq -r '.[] | [.timestamp, .ref, .after] | @tsv'
     curl -s 'https://zenodo.org/api/records/25735000' | jq -r .created
 
 ## How to check what was in the commits
@@ -57,7 +67,8 @@ The last command lets three independent programs check the Lean proof. `formal/R
 
 ## What this does not show
 
-- It shows who pushed first, not who finished first. Work can be finished before it is pushed, and we do not know when Graham's was. The PDF on Zenodo gives
+- It does not show who finished first. A proof can be finished, or pushed to a private repository, before it appears in a public one, and we do not know
+  when Graham's was. The PDF on Zenodo gives
   29 December, 00:03:50 UTC, as the time when it was made, and it already says that Lean checks the theorem.
 - The written proof of 28 December is longer than the present one. It was refereed by AI agents only, and Lean has not checked all of it. The Lean proof
   follows a simpler version, which was written later in the same night (`simplify/v2/sqrt2.tex` with `formal/part2/finite.pdf`).
