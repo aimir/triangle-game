@@ -45,7 +45,7 @@ In Part I we speak about densities, as if there were many vertices of every kind
 \subsection{Status}
 This text was written by AI agents. It is a draft that is meant to replace a longer version of the proof (\texttt{paper/sqrt2.pdf}), which other AI agents had refereed several times. No person has checked the present version. The proof gives no explicit bound for $n$.
 
-Part I and the calibration theorem of Part II were refereed by AI agents that had not taken part in writing them (\texttt{check/report\_part1.md}, \texttt{check/report\_part2.md}); they found no serious gap. The rest of Part II is newer. An earlier version of it took a limit $n\to\infty$. The idea how to avoid the limit (Proposition \ref{B:pair} and Sections \ref{B:seccls}--\ref{B:secrows}) comes from the AI agent that works on a formal proof. The present text of these sections, and the simpler steps (3) and (6) of the strategy, have not been checked by anybody but the author yet.
+All parts were refereed by AI agents that had not taken part in writing them. They found no serious error in the present argument, and their corrections are made. The reports are in the folder \texttt{check}. An earlier version of Part II took a limit $n\to\infty$. The idea how to avoid the limit (Proposition \ref{B:pair} and Sections \ref{B:seccls}--\ref{B:secrows}) comes from the AI agent that works on a formal proof.
 
 The computer step was done by two programs that were written independently, both with rigorous rounding (\texttt{check/README.md}).
 
@@ -67,17 +67,17 @@ For $\beta=2$ the two rates are $2(1-S_{ak})$ and $2D_kH_a$. For $\beta>2$ we ge
 \subsection{Definition and main inequality}
 On the board there are no groups. In Part II we shall obtain rows from averages over classes of vertices. So we list now what we use. Let $\Omega$ be a finite set (the ``kinds'' of vertices) whose elements have positive masses with sum $1$. Let $\br\cdot$ be the mean, and $\br{u,v}=\br{uv}$. Throughout
 \[h(x)=\tfrac12x(1-x).\]
-A \emph{row} $a$ of level $x\in[0,1]$ describes finitely many plays (none, if $x=0$). The interval $[0,x]$ is divided into finitely many intervals. For the levels $t$ in one of them there are a \emph{partner} $k(t)\in\Omega$ and functions $E_t\ge0$, $0\le G_t\le1$ and $0\le H_a^t\le1$ on $\Omega$, which do not depend on $t$ as long as $t$ stays inside this interval. (The finitely many end points of the intervals do not matter.) $E_t,G_t$ are the functions $D$ and $H$ of the partner at the time of this play; so $\br{E_t}$ is the level of the partner. $H_a^t$ is nonincreasing in $t$. At the end there is one more function $H_a^x\ge0$, which is not larger than the functions $H_a^t$ before. We require three things.
+A \emph{row} $a$ of level $x\in[0,1]$ describes the plays at one vertex, one play for each level $t\in[0,x]$. The plays come in finitely many blocks: the interval $[0,x]$ is divided into finitely many intervals. For the levels $t$ in one of them there are a \emph{partner} $k(t)\in\Omega$ and functions $E_t\ge0$, $0\le G_t\le1$ and $0\le H_a^t\le1$ on $\Omega$, which do not depend on $t$ as long as $t$ stays inside this interval. (The finitely many end points of the intervals do not matter.) $E_t,G_t$ are the functions $D$ and $H$ of the partner at the time of this play; so $\br{E_t}$ is the level of the partner. $H_a^t$ is nonincreasing in $t$. At the end there is one more function $H_a^x\ge0$, which is not larger than the functions $H_a^t$ before. We require three things.
 \begin{itemize}
 \item[(R1)] $D_a^t$ is the density of the partners: $\br{D_a^t,\varphi}=\int_0^t\varphi(k(s))\dd s$ for all $\varphi\ge0$. In particular $\br{D_a^t}=t$. The pair $(D_a^x,H_a^x)$ is called the \emph{last state} of the row.
-\item[(R2)] Let $A_t=\br{D_a^t,G_t}$, $C_t=\br{E_t,H_a^t}$ and $\rho_t=\max\big(1-A_t-C_t,\,h(t)\big)$. Then
+\item[(R2)] Let $A_t=\br{D_a^t,G_t}$, $C_t=\br{E_t,H_a^t}$ and $\rho_t=\max\big(1-A_t-C_t,\,h(t)\big)$. Then for all $0\le t\le x$
 \[H_a^t\ \le\ 1-r_a^t-\int_0^t2E_sH_a^s\dd s ,\]
 where $r_a^t$ is the density of the free claims: $\br{r_a^t,\varphi}=\int_0^t2\rho_s\,\varphi(k(s))\dd s$ for all $\varphi\ge0$.
 \item[(R3)] $(E_t,G_t)$ is the last state of a row with (R1) and (R2), and $G_t(k(s))\le\exp(-2\br{E_s,E_t})$ for $s<t$.
 \end{itemize}
 In (R2) $1-A_t-C_t$ is $1-S$ for the play at level $t$. By the maximum in $\rho_t$, (R2) contains the hypothesis that in every earlier play Breaker had at least $h(t)q$ free claims. There is ``$\le$'' in (R2), because pairs at $a$ may also be closed by plays at their other end. (R3) says that the pair of two partners is closed at least by the hits: each common neighbour would complete a triangle. On the board two such vertices have on average $2\br{E_s,E_t}$ common neighbours, which is a bounded number, and each new one closes its share of the pairs that are still open. This gives the exponential function.
 
-The last state of a row may be lowered: if $0\le f\le H_a^x$, then $(D_a^x,f)$ is the last state of a row, too. Indeed (R2) is an upper bound for $H_a^x$, and the single value at the level $x$ does not enter the integrals.
+If we stop a row at a level $t<x$, we get a row with the last state $(D_a^t,H_a^t)$. The last state of a row may be lowered: if $0\le f\le H_a^x$, then $(D_a^x,f)$ is the last state of a row, too. Indeed (R2) is an upper bound for $H_a^x$, and the single value at the level $x$ does not enter the integrals.
 
 Now consider two rows $a$ and $b$ at the same moment, of levels $x$ and $y$. We write a prime for everything that belongs to $b$. So
 \[p=D_a^x,\quad f=H_a^x,\qquad p'=D_b^y,\quad f'=H_b^y,\qquad S=\br{p,f'}+\br{p',f},\]
@@ -202,27 +202,27 @@ Breaker answers all threats. By \eqref{B:hyp} he then has at least $\eta q$ clai
 \[C_0=\frac1{\eta\beta},\qquad\Lambda=2C_0,\qquad T_1=3C_0+2 .\]
 $C$ denotes constants that depend only on $\beta$ and $\rho$. We fix numbers
 \begin{equation}\label{B:order}\tfrac1n\ \ll\ \nu,\xi\ \ll\ \tfrac1M\ \ll\ \eps\ \ll\ \tfrac1R\ \ll\ \mu\ \ll\ 1 .\end{equation}
-This means that we choose $\mu$ sufficiently small, depending on $\beta$ and $\rho$; then $\frac1R$ sufficiently small, depending on $\beta,\rho$ and $\mu$; and so on. Here $\mu$ is the error that the surplus can pay for, $R$ (a whole number) is the number of cells per unit of the clock, $\eps$ is the quality of the classes and $M=M(R,\eps)$ their number, $\xi$ is the threshold for flags, and $\nu$ is the length of a window. We write $o(1)$ for a quantity that is bounded by a function of $n$ and of the other constants which tends to $0$ for $n\to\infty$; it does not depend on the course of the game. Moreover $j=\lceil\ln\ln n\rceil$, $\ell=\lceil n^{1/10}\rceil$ and $\Theta=\ln^5n$.
+This means that we choose $\mu$ sufficiently small, depending on $\beta$ and $\rho$; then $\frac1R$ sufficiently small, depending on $\beta,\rho$ and $\mu$; and so on. Here $\mu$ is the error that the surplus can pay for, $R$ (a whole number) is the number of cells per unit of the clock, $\eps$ is the quality of the classes and $M=M(R,\eps)$ their number, $\xi$ is the threshold for flags, and $\nu$ is the length of a window. We write $o(1)$ for a quantity that is bounded by a function of $n$ and of the other constants which tends to $0$ for $n\to\infty$; it does not depend on the course of the game. Moreover $j_0=\lceil\ln\ln n\rceil$, $\ell=\lceil n^{1/10}\rceil$ and $\Theta=\ln^5n$. (The multipliers of the table in Part I do not occur in Part II. So $\ell$, $\sigma$, $\gamma$ and $\omega$ have a new meaning here. $\rho$ without an index is the constant from above.)
 
 For $t<t^*$ let $f_t=q(1-S_t(e_t))$, a whole number $\ge\eta q$, and
 \begin{equation}\label{B:g} g_t=\frac n{qf_t}=\frac1{\beta_n(1-S_t(e_t))}\le C_0 .\end{equation}
 
 \section{Calibration}\label{B:seccal}
-In turn $t$ Breaker claims the threats and then $f_t$ open pairs, the \emph{free claims} of the turn (if at most $f_t$ open pairs are left, he claims all of them and the game is over; the statements below are about the turns before this one). After that he makes at most $\rho q$ \emph{other claims}. (If these close the last open pairs, the game is over, too. Then $m_{t+1}$ in the proof below is not defined for this last turn, and we use the statements only up to the start of the turn.) Every turn gets one of $j$ classes: the class is the number of the interval of length $C_0/j$ in $[0,C_0]$ that contains $g_t$. It is known before the free claims are chosen.
+In turn $t$ Breaker claims the threats and then $f_t$ open pairs, the \emph{free claims} of the turn (if at most $f_t$ open pairs are left, he claims all of them and the game is over; the statements below are about the turns before this one). After that he makes at most $\rho q$ \emph{other claims}. (If these close the last open pairs, the game is over, too. Then $m_{t+1}$ in the proof below is not defined for this last turn, and we use the statements only up to the start of the turn.) Every turn gets one of $j_0$ types: the type is the number of the interval of length $C_0/j_0$ in $[0,C_0]$ that contains $g_t$. It is known before the free claims are chosen.
 
 A \emph{test} is a sequence $F=(F_t)$ of functions on the pairs with values in $[-1,1]$, such that $F_t$ is determined by the history before turn $t$. Let $V_F=\sum_t\max|F_{t+1}(e)-F_t(e)|$, the maximum over the pairs $e$ that are open after turn $t$. Let $A_F=\sum_t\big(\sum_{e}|F_t(e)|+f_t|F_t(e_t)|\big)$, where $e$ runs over the free claims of turn $t$. At a given time both sums run over the turns so far.
 
 \begin{theorem}\label{B:cal} Let $\F$ be a finite set of tests with $-F\in\F$ for $F\in\F$, and $w_F=w_{-F}>0$, $\sum w_F\le1$. For large $n$ Breaker has a rule for the free claims such that at every time, for all $F\in\F$, with
-$\ \mathrm{err}_F=j^2q\ln\frac2{w_F}+\frac{24}jA_F+2jqV_F$:
+$\ \mathrm{err}_F=j_0^2q\ln\frac2{w_F}+\frac{24}{j_0}A_F+2j_0qV_F$:
 \begin{align}
 \Big|\sum_{\text{free claims }e}F_T(e)-\sum_tf_tF_t(e_t)\Big|&\le\mathrm{err}_F,\label{B:C1}\\
 \Big|\sum_{\text{free claims }e}g_TF_T(e)-\frac nq\sum_tF_t(e_t)\Big|&\le C_0\,\mathrm{err}_F.\label{B:C2}
 \end{align}
 Here $T$ is the turn in which $e$ was claimed.\end{theorem}
 So the free claims imitate Maker's plays in all tests at once; \eqref{B:C1} counts each play as often as there are free claims in its turn, and \eqref{B:C2} counts all plays with the same weight. The idea of the proof is this. A potential $\Phi$ measures how far the tests are off. For each open pair $e$ let $G(e)$ be the amount by which a free claim at $e$ would increase $\Phi$; a play of Maker at $e$ in a turn with $f$ free claims decreases $\Phi$ by $fG(e)$. Breaker claims the pairs with the smallest $G$. Let $m$ be the smallest $G$ before the turn and $v$ the largest $G$ of a pair that he claims. Then the turn raises $\Phi$ by at most $f(v-m)\le q(v-m)$, and afterwards all open pairs have $G\ge v$, up to the small amount by which $G$ has changed. So $\Phi-qm$ does not grow. As $qm$ is at most a small multiple of $\Phi$, $\Phi$ stays bounded.
-\begin{proof} Let $c=1/j\le1/40$, $\ka=c/q$, $\gamma=23c$. For a class $i$ let $X^i_F$ be the sum of $\Delta_F=\sum_eF_t(e)-f_tF_t(e_t)$ over the turns of class $i$, and $A_F^i$ the part of $A_F$ from these turns. We show for each class
+\begin{proof} Let $c=1/j_0\le1/40$, $\ka=c/q$, $\gamma=23c$. For a type $i$ let $X^i_F$ be the sum of $\Delta_F=\sum_eF_t(e)-f_tF_t(e_t)$ over the turns of type $i$, and $A_F^i$ the part of $A_F$ from these turns. We show for each type
 \begin{equation}\label{B:one}|X^i_F|\le\tfrac qc\ln\tfrac2{w_F}+23cA^i_F+2qV_F .\end{equation}
-Fix $i$ and omit it. Let $\la_F=w_F\exp(\ka X_F-\gamma\ka A_F-2c V_F)$ (values before turn $t$), $\Phi_t=\sum\la_F$, $G_t=\sum_F\ka\la_FF_t$, and let $m_t$ be the minimum of $G_t$ over the pairs open before turn $t$. \emph{Rule:} in a turn of class $i$ the free claims are the $f_t$ open pairs with the smallest $G_t$. A turn of another class is treated below as a turn with $f_t=0$ and no free claims.
+Fix $i$ and omit it. Let $\la_F=w_F\exp(\ka X_F-\gamma\ka A_F-2c V_F)$ (values before turn $t$), $\Phi_t=\sum\la_F$, $G_t=\sum_F\ka\la_FF_t$, and let $m_t$ be the minimum of $G_t$ over the pairs open before turn $t$. \emph{Rule:} in a turn of type $i$ the free claims are the $f_t$ open pairs with the smallest $G_t$. A turn of another type is treated below as a turn with $f_t=0$ and no free claims.
 
 Let $v$ be the largest $G_t$ on the free claims; $v=m_t$ if there are none. All claimed pairs and $e_t$ were open before the turn, so $v\ge m_t$, $G_t(e_t)\ge m_t$ and $\sum_F\ka\la_F\Delta_F\le f_t(v-m_t)\le q(v-m_t)$. All pairs open after the turn have $G_t\ge v$. So $m_{t+1}\ge v-d$ with $d=\max|G_{t+1}-G_t|$ over the pairs open after the turn.
 
@@ -233,24 +233,26 @@ qd&\le q\sum\ka\la_F\big(1.2(2\ka a_F+2c\rho_F)+1.3\rho_F\big)=\sum\la_F\big(2.4
 \end{align*}
 As $q(v-m_t)\le q(m_{t+1}-m_t)+qd$, and $16+2.4<23$, $18.4c-2+1.3<0$, we get $\Phi_{t+1}-\Phi_t\le q(m_{t+1}-m_t)$. At the start $G=0$ by symmetry, so $\Phi_t\le1+qm_t\le1+c\Phi_t$ and $\Phi_t\le2$. Each term is at most $2$; with $-F$ this is \eqref{B:one}.
 
-Summing \eqref{B:one} over the $j$ classes gives \eqref{B:C1}, with $23$ in place of $24$. For \eqref{B:C2} note $g_tf_t=n/q$. In a class $g_t=\bar g+O$, where $\bar g\le C_0$ is fixed and $|O|\le C_0/j$. So the difference in \eqref{B:C2} is at most $\sum_i(C_0|X^i_F|+\frac{C_0}jA^i_F)$.\end{proof}
+Summing \eqref{B:one} over the $j_0$ types gives \eqref{B:C1}, with $23$ in place of $24$. For \eqref{B:C2} note $g_tf_t=n/q$. In one type $g_t=\bar g+O$, where $\bar g\le C_0$ is fixed and $|O|\le C_0/j_0$. So the difference in \eqref{B:C2} is at most $\sum_i(C_0|X^i_F|+\frac{C_0}{j_0}A^i_F)$.\end{proof}
 
+
+\emph{Ordered pairs.} Often a test is given as a function $F_t(x,k)$ of \emph{ordered} pairs. Then we mean the test $F_t(\{x,k\})=\frac12\big(F_t(x,k)+F_t(k,x)\big)$. For it the sums over the free claims in \eqref{B:C1} and \eqref{B:C2} are half of the sums over all $(x,k)$ for which $xk$ is a free claim, and a play $e_t=ab$ counts in both orders: $F_t(e_t)=\frac12\big(F_t(a,b)+F_t(b,a)\big)$.
 
 \emph{Use.} All tests of this paper are put into one family $\F$. A test may contain parameters that are only known later (``after the fact''): then $\F$ contains the tests for all values of the parameters, and $\ln(1/w_F)$ is the logarithm of their number (plus $O(\ln n)$ for the kinds of tests). We only follow the game up to $t^*$, so ``every time'' means every time $\le t^*$. A test must have values in $[-1,1]$ for every history. For the tests below that have $\Lambda q$ in the denominator this needs $|N_t(x)|\le\Lambda q$, which is Lemma \ref{B:sets}(a). Therefore we cut these tests off at $1$; this does not increase their movement. There is no circle: Theorem \ref{B:cal} holds for the cut-off tests, the tests in the proof of Lemma \ref{B:sets} need no cut-off, and by this lemma the cut-off never takes effect. The bounds for $V_F$ follow from Lemma \ref{B:load}, whose proof uses only Lemma \ref{B:sets}. Two cases occur.
 
-\emph{Bulk tests}: $A_F\le n^2$ always holds, because there are at most $n^2/2$ free claims and $\sum f_t$ is the same number. If $\ln(1/w_F)\le Cn\ln n$ and $V_F\le Cnq/\ln^2n$, then $\mathrm{err}_F\le Cn^2/j=o(n^2)$.
+\emph{Bulk tests}: $A_F\le n^2$ always holds, because there are at most $n^2/2$ free claims and $\sum f_t$ is the same number. If $\ln(1/w_F)\le Cn\ln n$ and $V_F\le Cnq/\ln^2n$, then $\mathrm{err}_F\le Cn^2/j_0=o(n^2)$.
 
-\emph{Row tests}: $F_t$ vanishes outside the pairs at one vertex $x$. If $\ln(1/w_F)\le\ln^3n$ and $V_F\le n^{0.42}$, then $\mathrm{err}_F\le\frac{24}jA_F+o(n)$.
+\emph{Row tests}: $F_t$ vanishes outside the pairs at one vertex $x$. If $\ln(1/w_F)\le\ln^3n$ and $V_F\le n^{0.42}$, then $\mathrm{err}_F\le\frac{24}{j_0}A_F+o(n)$.
 
 \section{Breaker's strategy}\label{B:secstr}
 Let $\theta=\nu^{1/3}$ and $s_w=\lceil w\,\nu nq\rceil$ for $w=0,1,2,\dots$. The $s_w$ are the \emph{checkpoints}, and the turns $s_w\le t<s_{w+1}$ are the $w$-th \emph{window}. In turn $t<t^*$, after Maker's play $e_t=ab$, Breaker does the following.
 \begin{itemize}
 \item[(1)] He claims all threats ($qS_t(a,b)$ claims).
 \item[(2)] He makes $f_t=q(1-S_t(a,b))$ free claims by the rule of Theorem \ref{B:cal}.
-\item[(3)] \emph{Fast pairs.} Let $s_w\le t<s_{w+2}$. A pair is \emph{$w$-fast} if each of its two ends was played at least $\theta q$ times in the turns $s_w,\dots,t$. For $v=a$ and $v=b$ and each of the (at most two) $w$ he claims $\lceil\rho q/20\rceil$ open $w$-fast pairs at $v$ (all, if there are fewer).
+\item[(3)] \emph{Fast pairs.} Let $s_w\le t<s_{w+2}$. A pair is \emph{$w$-fast} if each of its two ends was played at least $\theta q$ times in the turns $s_w,\dots,t$. For $v=a$ and $v=b$ and each of the (at most two) $w$ he claims $\lceil\rho q/20\rceil$ open $w$-fast pairs at $v$ (all, if there are fewer). These claims are made one after the other, so no pair counts for two of them.
 \item[(4)] \emph{Large $Z$.} For $v=a,b$ he claims $\lceil\rho q/20\rceil$ open pairs $vy$ with $Z\ge1-\frac34\delta$ (all, if there are fewer). Here $Z$ is computed with Maker's graph after his move and with the pairs that are open after steps (1)--(3).
 \item[(5)] \emph{Killing.} Let $s_w\le t<s_{w+1}$. He claims $\lceil\rho q/8\rceil$ open pairs at vertices that were flagged at $s_w$ (all, if there are fewer). Flags are defined in Section \ref{B:seclast}.
-\item[(6)] \emph{Loads.} The load $P(x)$ is the set of $y$ such that $xy$ was closed since the last service of $x$. Breaker serves the $\Gamma=\lceil10\,q\ln n/\ell\rceil$ vertices with the largest loads, but only those with $|P(x)|\ge\ell$. To \emph{serve} $x$ means: claim all open pairs $xk$ with $|N_{t+1}(k)\cap P(x)|\ge\Theta$, and set $P(x)=\emptyset$. Pairs closed in step (6) are put into the loads after the step.
+\item[(6)] \emph{Loads.} The load $P(x)$ is the set of $y$ such that $xy$ was closed since the last service of $x$. Breaker serves the $\Gamma=\lceil10\,q\ln n/\ell\rceil$ vertices with the largest loads, but only those with $|P(x)|\ge\ell$. To \emph{serve} $x$ means: claim all open pairs $xk$ with $|N_{t+1}(k)\cap P(x)|\ge\Theta$, and set $P(x)=\emptyset$. All services of a turn use the loads at the start of the step, so their order does not matter. Pairs closed in step (6) are put into the loads after the step.
 \end{itemize}
 Steps (3)--(5) need at most $4\cdot\frac{\rho q}{20}+2\cdot\frac{\rho q}{20}+\frac{\rho q}8+7<\frac{\rho q}2$ claims. Step (6) needs at most $\rho q/8$ claims (Lemma \ref{B:load}). So Breaker has enough claims.
 
@@ -267,18 +269,18 @@ Indeed, all but the closings of the last such turn are counted by the third term
 \section{First consequences}
 \begin{lemma}\label{B:sets} (a) There are at most $C_0nq$ turns before $t^*$, and $|N_t(x)|\le\Lambda q$, $c_x(t)\le T_1$ for all $x$ and $t\le t^*$. For a row test at $x$, $A_F\le3n$. (b) For all $X,Y\subset V$ let $e(X,Y)$ be the number of $(x,y)\in X\times Y$ such that Maker has played $xy$. At every time $e(X,Y)\le\frac2{\eta q}|X||Y|+(|X|+|Y|)\ln^2n$. (c) For all $x\in V$ and $t\le t^*$
 \begin{equation}\label{B:lev}\la_t(x)=\frac1n\sum_y\tD_t(x,y)+o(1).\end{equation}\end{lemma}
-\begin{proof} (a) Each turn has at least $\eta q$ free claims, so there are at most $\frac{n^2/2}{\eta q}=\frac{nq}{2\eta\beta_n}\le C_0nq$ turns. Test: $F(e)=\one[x\in e]$, $n$ tests, $V_F=0$. Let $\mathrm{due}$ be the sum of $f_t$ over the plays at $x$. The free claims at $x$ are at most $n$. By \eqref{B:C1} $\mathrm{due}\le n+\frac{24}j(n+\mathrm{due})+o(n)$, so $\mathrm{due}\le1.1n$. So $|N_t(x)|\le\frac{1.1n}{\eta q}\le\Lambda q$, and $A_F\le n+\mathrm{due}\le3n$ for every row test. (b) Test $F(\{x,y\})=\frac12(\one_X(x)\one_Y(y)+\one_X(y)\one_Y(x))$, $V_F=0$, weight $\frac1{4}n^{-|X|-|Y|-3}$. The free claims give at most $\frac12|X||Y|$. So \eqref{B:C1} gives $\sum f_tF(e_t)\le(1+\frac{100}j)\frac12|X||Y|+2j^2q(|X|+|Y|+4)\ln n$ (we may assume $X,Y\neq\emptyset$), and the left side is at least $\frac{\eta q}2e(X,Y)$. (c) is \eqref{B:C2} for the test in (a), divided by $n$.\end{proof}
+\begin{proof} (a) Each turn has at least $\eta q$ free claims, so there are at most $\frac{n^2/2}{\eta q}=\frac{nq}{2\eta\beta_n}\le C_0nq$ turns. Test: $F(e)=\one[x\in e]$, $n$ tests, $V_F=0$. Let $\mathrm{due}$ be the sum of $f_t$ over the plays at $x$. The free claims at $x$ are at most $n$. By \eqref{B:C1} $\mathrm{due}\le n+\frac{24}{j_0}(n+\mathrm{due})+o(n)$, so $\mathrm{due}\le1.1n$. So $|N_t(x)|\le\frac{1.1n}{\eta q}\le\Lambda q$, and $A_F\le n+\mathrm{due}\le3n$ for every row test. (b) Test $F(x,y)=\one_X(x)\one_Y(y)$ for ordered pairs, $V_F=0$, weight $\frac1{4}n^{-|X|-|Y|-3}$. The free claims give at most $\frac12|X||Y|$. So \eqref{B:C1} gives $\sum f_tF(e_t)\le(1+\frac{100}{j_0})\frac12|X||Y|+2j_0^2q(|X|+|Y|+4)\ln n$ (we may assume $X,Y\neq\emptyset$), and the left side is at least $\frac{\eta q}2e(X,Y)$. (c) is \eqref{B:C2} for the test in (a), divided by $n$.\end{proof}
 
 \begin{lemma}[Loads]\label{B:load} Let $P_t(x)$ be the load at the end of turn $t$ without the pairs closed in step (6) of turn $t$. For all $t<t^*$ and $x$:
 \begin{itemize}
 \item[(a)] $|P_t(x)|\le2\ell$; the number of pairs at $x$ closed in step (6) of one turn is at most $q/\ln^2n$; step (6) needs at most $\rho q/8$ claims.
 \item[(b)] If $xk$ is open after turn $t$, then the sets $N_t(k)\cap O_t(x)$ and $N_{t+1}(k)\cap O_{t+1}(x)$ differ in at most $2q/\ln^2n$ elements.
-\item[(c)] Let $O^u_t(x)\supseteq O_t(x)$ be $O_t(x)$ together with the load of $x$ at the start of turn $t$. Then $|O^u_t(x)\setminus O_t(x)|\le\frac{2q}{\ln^2n}$. The set $O^u_t(x)$ changes only in turns in which $x$ is served. There are at most $n/\ell$ such turns, and if $xk$ is open after such a turn, then $|N_{t+1}(k)\cap(O^u_t(x)\setminus O^u_{t+1}(x))|<\Theta$.
+\item[(c)] Let $O^u_t(x)\supseteq O_t(x)$ be $O_t(x)$ together with the load of $x$ at the start of turn $t$; here $t=t^*$ is allowed. Then $|O^u_t(x)\setminus O_t(x)|\le\frac{2q}{\ln^2n}$. The set $O^u_t(x)$ changes only in turns in which $x$ is served. There are at most $n/\ell$ such turns, and if $xk$ is open after such a turn, then $|N_{t+1}(k)\cap(O^u_t(x)\setminus O^u_{t+1}(x))|<\Theta$.
 \end{itemize}\end{lemma}
 Part (b) says that $S_t(x,y)$ changes by at most $4/\ln^2n$ per turn as long as $xy$ is open. Part (c) makes tests for \emph{single} rows cheap: between two services nothing moves, and a service moves $|N(k)\cap O^u(x)|$ by less than $\Theta$ for all $k$ that stay open.
 \begin{proof} (a) Induction on $t$. Let (a) be true before turn $t$. At the start of step (6) of turn $t$ every load is at most $4q$.
 
-\emph{Cost of a service.} Let $P$ be a load and $W$ the set of the $k$ that are claimed in its service. By Lemma \ref{B:sets}(b) $\Theta|W|\le e(W,P)\le\frac8\eta|W|+(|W|+|P|)\ln^2n$. So $|W|\le2|P|/\ln^3n$.
+\emph{Cost of a service.} Let $P$ be a load and $W$ the set of the $k$ that are claimed in its service. Maker's move in turn $t$ raises $e(W,P)$ by at most $2$. So by Lemma \ref{B:sets}(b) for the time $t$ we have $\Theta|W|\le\frac8\eta|W|+(|W|+|P|)\ln^2n+2$. So $|W|\le2|P|/\ln^3n$.
 
 \emph{Size of the loads.} This is the usual argument for a game in which one player pours water into cups and the other one empties the fullest cups. Let $b_t(y)=(|P_t(y)|-\ell)^+$, and let $b^-_t(y)$ be the same number at the start of step (6) of turn $t$. The step from $b_{t-1}$ to $b_t^-$ adds at most $5q$ in total, because less than $\frac52q$ pairs are closed in between. Then the $\Gamma$ largest numbers are replaced by $0$ (or all positive ones, if there are fewer; then $b_t=0$). Let $A_m(t)$ be the mean of the $m$ largest numbers $b_t(y)$. For $m\le n-\Gamma$ these $m$ vertices can be chosen among those that were not served in turn $t$. The served ones had at least as large values $b_t^-$. So
 \[A_m(t)\ \le\ A_{m+\Gamma}(t-1)+\frac{5q}{m+\Gamma} .\]
@@ -296,9 +298,8 @@ Let $xk$ be played in turn $t$, where before this turn $k$ was played more than 
 \section{Statements about most vertices}\label{B:secbulk}
 \begin{lemma}[Neighbourhoods look like $\tD$]\label{B:rep} For each $y\in V$ let $r_y$ be a time and $\varphi_y$ a nondecreasing function of the time with values in $[0,1]$. They may depend on the whole course of the game. Then
 \[\sum_{k\in V}\ \max_{t,t'\le t^*}\Big|\frac1q\sum_{\substack{y\in N_t(k)\\t'<r_y}}\varphi_y(t')-\frac1n\sum_{y:\,t'<r_y}\tD_t(k,y)\,\varphi_y(t')\Big|\ =\ o(n) .\]\end{lemma}
-We shall use this for a fixed vertex $x$ and $r_y=1+{}$the turn in which $xy$ is closed. Then $t'<r_y$ means $y\in O_{t'}(x)$. The simplest case is $\varphi_y=1$: for almost all $k$ the set $N_t(k)$, seen inside $O_{t'}(x)$, has the size that $\tD_t(k,\cdot)$ predicts.
-\begin{proof} First let $\varphi_y(t')=\one[a_y\le t']$ with times $a_y$, and $Y_{t'}=\{y:a_y\le t'<r_y\}$. For each $k$ let $(t_k,t_k')$ be a pair of times at which the maximum is attained, and $\epsilon_k=\pm1$ the sign of the difference there. Test, for $k\neq y$:
-\[F_t(\{k,y\})=\tfrac12\big(\epsilon_k\one[t<t_k]\one[y\in Y_{t'_k}]+\epsilon_y\one[t<t_y]\one[k\in Y_{t'_y}]\big).\]
+We shall use this for a fixed vertex $x$ and $r_y=1+{}$the turn in which $xy$ is closed ($r_y=\infty$ if this never happens, and $r_x=0$). Then $t'<r_y$ means $y\in O_{t'}(x)$. The simplest case is $\varphi_y=1$: for almost all $k$ the set $N_t(k)$, seen inside $O_{t'}(x)$, has the size that $\tD_t(k,\cdot)$ predicts.
+\begin{proof} First let $\varphi_y(t')=\one[a_y\le t']$ with times $a_y$, and $Y_{t'}=\{y:a_y\le t'<r_y\}$. For each $k$ let $(t_k,t_k')$ be a pair of times at which the maximum is attained, and $\epsilon_k=\pm1$ the sign of the difference there. Test for ordered pairs: $F_t(k,y)=\epsilon_k\one[t<t_k]\one[y\in Y_{t'_k}]$.
 The parameters are the numbers $a_y,r_y,t_y,t'_y,\epsilon_y$ for all $y$. There are at most $n^{Cn}$ values. $F$ changes only at the times $t_k$, so $V_F\le 2n$. This is a bulk test. In \eqref{B:C2} the left side is half of $\sum_k\epsilon_k\big(\sum_{y\in Y_{t'_k}}\tD_{t_k}(k,y)-\frac nq|N_{t_k}(k)\cap Y_{t'_k}|\big)$. Divide by $n$.
 
 In general $\varphi_y(t')=\int_0^1\one[\varphi_y(t')>u]\dd u$, and for each $u$ there is a time $a_y(u)$ such that $\varphi_y(t')>u$ if and only if $t'\ge a_y(u)$. Use the first case for each $u$ and integrate; the maximum of an integral is at most the integral of the maxima.\end{proof}
@@ -314,15 +315,15 @@ The first one compares the number of free claims with the number $\beta(1-S)$ pe
 \begin{lemma}\label{B:bulk} For all $u,\psi:V\to[0,1]$, all $s\le t^*$ and all cells, $\sum_xu(x)\Delta^{\mathrm{free}}_x(\psi;I)=o(n)$ and $\sum_xu(x)\Delta^{\mathrm{hit}}_x(\psi;I)=o(n)$.\end{lemma}
 \begin{proof} Both are linear in $u$ and in $\psi$. So let $u=\one_X$, $\psi=\one_Y$.
 
-\emph{Free claims.} Let $\chi_t(x,y)=\one_X(x)\one_Y(y)\one[c_x(t)\in I,\,t<s]$. Tests:
-\[F_t(\{x,y\})=\tfrac12(\chi_t(x,y)+\chi_t(y,x)),\qquad F'_t=F_t\cdot(1-S_t).\]
+\emph{Free claims.} Tests for ordered pairs:
+\[F_t(x,y)=\one_X(x)\one_Y(y)\one[c_x(t)\in I,\,t<s],\qquad F'_t=F_t\cdot(1-S_t).\]
 ($S_t<1$ on open pairs; the values on closed pairs do not matter, put $S_t=0$ there.) The number of parameters is at most $4^nn^{C}$. The indicators change at most $2n+1$ times in total. By Lemma \ref{B:load}(b) $S_t$ changes by at most $4/\ln^2n$ per turn on pairs that stay open. So the movement of both tests is at most $3n+4C_0nq/\ln^2n$, and both are bulk tests. By \eqref{B:C1}, $f_t=q(1-S_t(e_t))$ and \eqref{B:C2}
 \[\sum_{\text{free }e}F_T(e)=q\sum_tF'_t(e_t)+o(n^2)=\frac{q^2}n\sum_{\text{free }e}g_TF'_T(e)+o(n^2).\]
 This is the first claim.
 
-\emph{Hits.} Test
-\[F_t(\{x,k\})=\frac1{2\Lambda q}\big(\one_X(x)\one[c_x(t)\in I]\,|N_t(k)\cap O_t(x)\cap Y|+[x\leftrightarrow k]\big)\one[t<s],\]
-where $[x\leftrightarrow k]$ is the same term with $x$ and $k$ exchanged. The indicators of $x$ change at most $2n+1$ times in total. By Lemma \ref{B:load}(b) the closings change $F$ by at most $\frac{2q}{\Lambda q\ln^2n}$ per turn. So it is a bulk test. The number of pairs $(x,y)\in X\times Y$ that are closed by a play at $x$ with $c^x\in I$ is $\sum_t\Lambda q\cdot2F_t(e_t)$. By \eqref{B:C2} this is, up to $\Lambda q\cdot\frac qn\cdot o(n^2)=o(n^2)$,
+\emph{Hits.} Test for ordered pairs:
+\[F_t(x,k)=\frac1{\Lambda q}\,\one_X(x)\one[c_x(t)\in I,\,t<s]\,|N_t(k)\cap O_t(x)\cap Y| .\]
+The indicators change at most $2n+1$ times in total. By Lemma \ref{B:load}(b) the closings change $F$ by at most $\frac{2q}{\Lambda q\ln^2n}$ per turn. So it is a bulk test. The number of pairs $(x,y)\in X\times Y$ that are closed by a play at $x$ with $c^x\in I$ is $\Lambda q\sum_t2F_t(e_t)$. By \eqref{B:C2} this is, up to $\Lambda q\cdot\frac qn\cdot o(n^2)=o(n^2)$,
 \[\frac qn\sum_{x\in X}\ \sum_{\substack{k:\ xk\text{ free}\\c^x\in I}}g(xk)\,|N_T(k)\cap O_T(x)\cap Y| .\]
 By Lemma \ref{B:rep} (for each $x$; $g\le C_0$) we may replace $|N_T(k)\cap O_T(x)\cap Y|$ by $\frac qn\sum\tD_T(k,y)$ over the same $y$, with a total error of at most $n\cdot\frac qnC_0q\cdot o(n)=o(n^2)$. This is the second claim.\end{proof}
 
@@ -332,31 +333,24 @@ In the group picture every common neighbour closes the pair at a constant rate, 
 \begin{proposition}\label{B:pair} For all $X,Y\subset V$ and all times $t_x\le t^*$ $(x\in X)$
 \[\sum_{x\in X}\ \sum_{y\in Y\cap O_{t_x}(x)}W_{t_x}(x,y)\ \le\ |X||Y|+o(n^2) .\]\end{proposition}
 The idea is that the threats close the pairs exactly as fast as the weights of the open pairs grow.
-\begin{proof} For $T\le t^*$ let $\Phi_T$ be the sum of $W_{T_x}(x,y)$ over all $x\in X$, $y\in Y\cap O_{T_x}(x)$, where $T_x=\min(T,t_x)$. Then $\Phi_0\le|X||Y|$, since $Q_0=0$, and the left side is $\Phi_{t^*}$. Let us see how $\Phi$ changes in turn $t$. All sums over $(x,y)$ are over $x\in X$, $y\in Y$ with $t<t_x$.
-\begin{equation}\label{B:p1}\Phi_{t+1}-\Phi_t=-\sum_{xy\text{ closed in turn }t}W_t(x,y)+\sum_{y\in O_{t+1}(x)}\big(W_{t+1}(x,y)-W_t(x,y)\big).\end{equation}
+\begin{proof} For $T\le t^*$ let $\Phi_T$ be the sum of $W_{T_x}(x,y)$ over all $x\in X$, $y\in Y\cap O_{T_x}(x)$, where $T_x=\min(T,t_x)$. Then $\Phi_0\le|X||Y|$, since $Q_0=0$, and the left side is $\Phi_{t^*}$. In turn $t$ only the terms with $t<t_x$ change. An unordered pair $xy$ occurs among them
+\[\chi_t(x,y)=\one[x\in X,\,y\in Y,\,t<t_x]+\one[y\in X,\,x\in Y,\,t<t_y]\ \in\{0,1,2\}\]
+times. Let $w_t(x,y)=\chi_t(x,y)W_t(x,y)$; this is symmetric. The weights $W$ never decrease. So, with sums over unordered pairs,
+\begin{equation}\label{B:p1}\Phi_{t+1}-\Phi_t\ \le\ -\sum_{\substack{xy\text{ a threat}\\\text{of turn }t}}w_t(x,y)\ +\sum_{\substack{xy\text{ open}\\\text{at time }t}}\chi_t(x,y)\big(W_{t+1}(x,y)-W_t(x,y)\big).\end{equation}
+Both sums can be written with the vertices $k$ that join $x$ and $y$. For $x,k\in V$ let
+\[c_t(x,k)=\sum_{y\in O_t(x)\cap N_t(k)}w_t(x,y),\qquad c'_t(x,k)=\sum_{y\in O_t(x)}\tD_t(k,y)\,w_t(x,y).\]
 
-\emph{The weights.} Let $u_t(x)\le q$ be the number of free claims at $x$ in turn $t$; $\sum_xu_t(x)\le2q$. The growth of $Q$ is
-\[\Delta Q(x,y)=\frac1n\sum_z\big(\Delta(x,z)\,\tD_t(y,z)+\tD_t(x,z)\,\Delta(y,z)+\Delta(x,z)\Delta(y,z)\big),\qquad\Delta=\tD_{t+1}-\tD_t .\]
-It is at most $\frac Cn(u_t(x)+u_t(y))$. So $\sum_{x,y}\Delta Q(x,y)^2\le\frac C{n^2}\cdot n\sum_xu_t(x)^2\le\frac{Cq^2}n\le C$, and the third product contributes to $\sum_{x,y}\Delta Q$ at most $\frac{C_0^2}n\sum_zu_t(z)^2\le C$. As $W_{t+1}\le W_t(1+\beta_n\Delta Q+C\Delta Q^2)$, the second sum in \eqref{B:p1} is at most
-\[\frac{\beta_ng_t}n\sum_{\{x,k\}\text{ free claim of turn }t}\big(a'_t(x,k)+a'_t(k,x)+b'_t(x,k)+b'_t(k,x)\big)+C,\]
-where
-\begin{align*}
-a'_t(x,k)&=\one[x\in X,\,t<t_x]\sum_{y\in Y\cap O_t(x)}\tD_t(k,y)W_t(x,y),\\
-b'_t(x,k)&=\one[x\in Y]\sum_{y\in X\cap O_t(x),\,t<t_y}\tD_t(k,y)W_t(x,y).
-\end{align*}
-Here $a'$ belongs to the claims at the first vertex of the pair, and $b'$ to those at the second one. All turns together give the error $C\cdot C_0nq=o(n^2)$.
+\emph{The threats.} If Maker plays $xk$, the threats are the pairs $xy$ with $y\in O_t(x)\cap N_t(k)$ and the pairs $ky$ with $y\in O_t(k)\cap N_t(x)$. So the first sum in \eqref{B:p1} is $c_t(x,k)+c_t(k,x)$.
 
-\emph{The threats.} In the first sum of \eqref{B:p1} we keep only the threats. If Maker plays $\{x,k\}$, these are the pairs $xy$ with $y\in N_t(k)\cap O_t(x)$ and the pairs $ky$ with $y\in N_t(x)\cap O_t(k)$. So the first sum is at least $a_t(x,k)+a_t(k,x)+b_t(x,k)+b_t(k,x)$ with
-\begin{align*}
-a_t(x,k)&=\one[x\in X,\,t<t_x]\sum_{y\in Y\cap O_t(x)\cap N_t(k)}W_t(x,y),\\
-b_t(x,k)&=\one[x\in Y]\sum_{y\in X\cap O_t(x)\cap N_t(k),\,t<t_y}W_t(x,y).
-\end{align*}
+\emph{The weights.} With $\Delta=\tD_{t+1}-\tD_t$ the growth of $Q$ in turn $t$ is
+\[\Delta Q(x,y)=\frac1n\sum_z\big(\Delta(x,z)\,\tD_t(y,z)+\tD_t(x,z)\,\Delta(y,z)+\Delta(x,z)\Delta(y,z)\big).\]
+The first product is a new claim $xz$ with an old claim $yz$. As $w_t$ is symmetric, the first two products together give
+\[\sum_{\{x,y\}\text{ open}}w_t(x,y)\,\frac1n\sum_z\big(\Delta(x,z)\,\tD_t(y,z)+\tD_t(x,z)\,\Delta(y,z)\big)=\frac{g_t}n\sum_{\substack{(x,k):\ xk\text{ a free}\\\text{claim of turn }t}}c'_t(x,k),\]
+where the last sum is over ordered pairs. The rest is small: let $u_t(x)\le q$ be the number of free claims at $x$ in turn $t$; $\sum_xu_t(x)\le2q$. Then $\Delta Q(x,y)\le\frac Cn(u_t(x)+u_t(y))$, so $\sum_{x,y}\Delta Q(x,y)^2\le\frac C{n}\sum_xu_t(x)^2\le\frac{Cq^2}n\le C$, and the third product contributes to $\sum_{x,y}\Delta Q$ at most $\frac{C_0^2}n\sum_zu_t(z)^2\le C$. As $W_{t+1}\le W_t(1+\beta_n\Delta Q+C\Delta Q^2)$, the second sum in \eqref{B:p1} is at most $\frac{\beta_ng_t}n\sum c'_t(x,k)+C$, with the same sum as above. All turns together give the error $C\cdot C_0nq=o(n^2)$.
 
-\emph{They cancel.} Let $C_1$ be an upper bound for all $W_t$. Test:
-\[F_t(\{x,k\})=\frac1{4C_1\Lambda q}\big(a_t(x,k)+a_t(k,x)+b_t(x,k)+b_t(k,x)\big).\]
-The parameters $X,Y,(t_x)$ have at most $n^{Cn}$ values. The movement is small enough for a bulk test. Indeed, the indicators $\one[t<t_x]$ change at most $n$ times, and each time $F$ changes by at most $1$. By Lemma \ref{B:load}(b) the sets $N_t(k)\cap O_t(x)$ change $F$ by at most $C/\ln^2n$ per turn as long as $xk$ is open. And $Q_t(x,y)$ grows by at most $Cq/n$ per turn, so the weights change $F$ by at most $C\cdot C_0nq\cdot\frac qn\le Cn$ in total. Thus \eqref{B:C2}, multiplied with $4C_1\Lambda q\cdot\frac qn\le C$, gives for the plays $e_t=\{x_t,k_t\}$
-\begin{multline*}\sum_{t}\big(a_t(x_t,k_t)+a_t(k_t,x_t)+b_t(x_t,k_t)+b_t(k_t,x_t)\big)\\\ge\ \frac qn\sum_{\{x,k\}\text{ free}}g_T\big(a_T(x,k)+a_T(k,x)+b_T(x,k)+b_T(k,x)\big)-o(n^2),\end{multline*}
-where $T$ is the turn of the claim. Now use Lemma \ref{B:rep} for each fixed $x$, with $t'=t$ and $\varphi_y(t)=W_t(x,y)/C_1$ on $Y$ (for $a$) or on $X$ (for $b$) and $0$ elsewhere. This is nondecreasing in $t$. The time $r_y$ is $1+{}$the turn in which $xy$ is closed, for $b$ the minimum of this and $t_y$. The lemma says that $\sum_k\max_t\big|\frac1qa_t(x,k)-\frac1na_t'(x,k)\big|=o(n)$, and the same for $b$. So on the right side we may write $\frac qng_T\cdot\frac qna'_T=\frac{\beta_ng_T}na'_T$ for $\frac qng_Ta_T$, and the same for $b$; every pair is claimed at most once, so the error is at most $\frac qnC_0\cdot q\cdot n\cdot o(n)=o(n^2)$. Hence the threats lower $\Phi$ at least by as much as the growth of the weights raises it, up to $o(n^2)$.\end{proof}
+\emph{They cancel.} Let $C_1$ be an upper bound for all $W_t$. Test for ordered pairs: $F_t(x,k)=c_t(x,k)/(2C_1\Lambda q)$. The parameters $X,Y,(t_x)$ have at most $n^{Cn}$ values. The movement is small enough for a bulk test. Indeed, the indicators $\one[t<t_x]$ change at most $n$ times, and each time $F$ changes by at most $1$. By Lemma \ref{B:load}(b) the sets $O_t(x)\cap N_t(k)$ change $F$ by at most $C/\ln^2n$ per turn as long as $xk$ is open. And $Q_t(x,y)$ grows by at most $Cq/n$ per turn, so the weights change $F$ by at most $C\cdot C_0nq\cdot\frac qn\le Cn$ in total. Thus \eqref{B:C2}, multiplied with $4C_1\Lambda q\cdot\frac qn\le C$, gives for the plays $e_t=x_tk_t$
+\[\sum_{t}\big(c_t(x_t,k_t)+c_t(k_t,x_t)\big)\ \ge\ \frac qn\sum_{(x,k):\ xk\text{ free}}g_T\,c_T(x,k)-o(n^2),\]
+where $T$ is the turn of the claim. The left side is the sum of all threats in \eqref{B:p1}. On the right side we use Lemma \ref{B:rep} for each fixed $x$, with $t'=t$ and $\varphi_y(t)=W_t(x,y)/C_1$, once for each of the two terms of $\chi_t$. For the first term let $\varphi_y=0$ outside $Y$, and let $r_y$ be $1+{}$the turn in which $xy$ is closed. For the second term let $\varphi_y=0$ outside $X$, and let $r_y$ be the minimum of this number and $t_y$. The lemma says $\sum_k\max_t\big|\frac1qc_t(x,k)-\frac1nc'_t(x,k)\big|=o(n)$. So we may write $\frac qng_T\cdot\frac qnc'_T=\frac{\beta_ng_T}nc'_T$ for $\frac qng_Tc_T$; every pair is claimed at most once, so the error is at most $\frac qnC_0\cdot q\cdot n\cdot o(n)=o(n^2)$. Hence the threats lower $\Phi$ at least by as much as the growth of the weights raises it, up to $o(n^2)$.\end{proof}
 
 \section{Classes of vertices}\label{B:seccls}
 For $W:V^2\to\mathbb R$ let $\|W\|_\square=\max_{X,Y\subset V}\frac1{n^2}\big|\sum_{x\in X,y\in Y}W(x,y)\big|$. Then $\frac1{n^2}|\sum u(x)W(x,y)v(y)|\le4\|W\|_\square$ for all $u,v:V\to[-1,1]$. For a partition $\mathcal P$ of $V$ let $W_{\mathcal P}(x,y)$ be the average of $W$ over $K\times L$, where $K,L$ are the classes of $x,y$.
@@ -575,7 +569,7 @@ As before a prime means the same for the row $b$; for example $\gamma'$ is the n
 \begin{equation}\label{A:cond}K\ge\alpha,\qquad\sigma\ge\alpha_1>0,\qquad\sigma\ge\tfrac12(K-\alpha),\qquad\gamma+2\alpha_1\le1,\qquad\ell+\omega z>0 .\end{equation}
 As $L(g)\le1-g$, this gives $N(g)\ge2\alpha_1(1-g)\ge0$.
 
-\emph{A small normalisation.} In (R2) $\rho_t+C_t\ge1-A_t$, and $\rho_t\le1-A_t$ because $h(t)\le1-t\le1-A_t$. We keep $\rho_t$ and multiply $E_t$ with a number in $[0,1]$ such that $\rho_t+C_t=1-A_t$. Then (R2) stays true, and so do Lemmas \ref{A:hits}, \ref{A:pay}, \ref{A:coup}, because $u$ and $v$ become smaller. We do this for both rows. Let
+\emph{A small normalisation.} In (R2) $\rho_t+C_t\ge1-A_t$, and $\rho_t\le1-A_t$ because $h(t)\le1-t\le1-A_t$. We keep $\rho_t$ and multiply $E_t$ with a number in $[0,1]$ such that $\rho_t+C_t=1-A_t$. Then (R2) stays true, and so do Lemmas \ref{A:hits}, \ref{A:pay}, \ref{A:coup}, because $u$ and $v$ become smaller. We do this for both rows. (The new $E_t$ may depend on $t$ inside an interval, and it need not belong to a row. From now on we use only (R1), (R2) and the inequalities of these three lemmas.) Let
 \[r=r_a^x,\qquad c=\int_0^x2E_tH_a^t\dd t,\qquad\epsilon=1-f-r-c\ge0 .\]
 
 \emph{Step 1: the sum.} By (R1) $\br{p,f'}=\int_0^xf'(k(t))\dd t$. We add to it
