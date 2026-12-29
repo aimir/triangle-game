@@ -1,0 +1,8 @@
+A t in [0,0.33334]: 1000 of 1000 sampled certified boxes re-verified with mpmath.iv
+A t in [0.33333,1]: 1000 of 1000 sampled certified boxes re-verified with mpmath.iv
+B t in [0.0001,0.001]: 1000 of 1000 sampled certified boxes re-verified with mpmath.iv
+B t in [0.001,0.05]: 1000 of 1000 sampled certified boxes re-verified with mpmath.iv
+B t in [0.05,0.33334]: 1000 of 1000 sampled certified boxes re-verified with mpmath.iv
+B t in [0.33333,0.5715]: 1000 of 1000 sampled certified boxes re-verified with mpmath.iv
+cross-check: all sampled boxes re-verified (6000 boxes)
+FULL mpmath.iv re-verification: 279741 boxes, 0 not re-verified, 19s

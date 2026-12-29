@@ -1,0 +1,77 @@
+== basic facts and identities (whole domain, 1e-12<t<1)
+kappa in {t/4,0}, k=K-1=kappa/(K+1), 0<=k<=t/8                      1500000  ok 
+(I1) A=rho^2+t^2+delta(2t-kappa(D+z))  [vs 1-g, abs err 1e-13]      1500000  ok 
+(I1) consequences: 2t-kappa(D+z)>=3t/2, A>=rho^2+t^2>=t^2, nu0>=z(t-kappa z/2)>=0  1500000  ok 
+0<=g<1, 0<A<=1                                                      1500000  ok 
+(I2) g-2z(1-rho)=P1+P2                                              1500000  ok 
+(I3) P2 = KQ^2(k+2delta/(D+R)-Q^2/(D+R)^2)                          1500000  ok 
+(I3) P2 >= 2delta Q^2/(D+R)-Q^4/(D+R)^2                             1500000  ok 
+Omega=(delta+D-Q)/2>=0; Omega=0 only at z=Q=D                       1500000  ok 
+== series bounds (S)
+Lambda2(x)>=x^2/2 on [0,1)                                          3000000  ok 
+Lambda2 nondecreasing (sorted sample)                               2999999  ok 
+Lambda2(x)/x^2 nondecreasing on (1e-5,1)                            2035807  ok 
+(S) L(nu)-nu=Lambda2(2nu)/2>=nu^2+4nu^3/3 on [0,1/2)                3000000  ok 
+== tangent bound (T), admissible y (constraint 2yz Omega<=t^2), 1e-8<t<1
+(T) 2(L(nu)-P) >= Delta-U                                           1500000  ok 
+0<=2W<=min(2z Omega,t^2)                                            1500000  ok 
+Delta=-log A-2P0 = Lambda2(g)+P1+P2                                 1500000  ok 
+== corner z=Q=D
+corner: nu0=(1-t^2)/2, rho=0, Omega=0                               1500000  ok 
+corner: -log t > 1-t                                                1500000  ok 
+== (A): z<=3t/4, all y in [0,1]
+(A,t<=1/3) identity: z^2 F = nu^2+4nu^3/3-(P-nu), k D/z=D/(3 sigma(K+1))   709664  ok 
+(A,t<=1/3) z/(D+R) <= sigma                                         1500000  ok 
+(A,t<=1/3) F>0                                                      1500000  ok min F=0.0397
+(A,t>=1/3) identity: z^2 F = nu^2+4nu^3/3-(P-nu), k D/z=D/(3 sigma(K+1))  1096955  ok 
+(A,t>=1/3) z/(D+R) <= sigma                                         1500000  ok 
+(A,t>=1/3) F>0                                                      1500000  ok min F=0.1087
+== (B): 3t/4<=z<=D, t<4/7: Delta>U
+(B,t<1e-4) Delta>U                                                  1500000  ok min (Delta-U)/(zt min(z,t))=0.516
+(B,1e-4<=t<=1/3) Delta>U                                            1500000  ok min (Delta-U)/(zt min(z,t))=0.448
+(B,1/3<=t<4/7) Delta>U                                              1500000  ok min (Delta-U)/(zt min(z,t))=0.401
+== (B), t<1e-4, hand proof
+facts: D>0.9999, K^2<1.0001, KD<1, k<=t/8                           1500000  ok 
+Case1: U<=2z rho                                                     122350  ok 
+Case1: delta<=D-Q=R^2/(D+Q)<=R^2/D                                   122350  ok 
+Case1: A<=K^2R^2+t^2+2t delta<=R^2(K^2+2t/D)+t^2<=0.1296*1.0004+1e-8<0.1297<e^-2   122350  ok 
+Case1: Delta-U >= -log A - 2 > 0                                     122350  ok 
+Case2: D-Q>=R^2/2>=0.0648, Omega>=(D-Q)/2>=0.0324, U<=t^2 rho/Omega<31t^2   651022  ok 
+Case2: g>=Q^2, P1>=-t^2/64, Delta>=Lambda2(Q^2)-t^2/64-Q^4/(D+R)^2   651022  ok 
+Case2: r>=R>=0.36, r-R<2.8t, (1+r)-(D+R)<3.8t<=2.8t(1+r)             651022  ok 
+Case2: Q^4/(D+R)^2 <= (1-r)^2/(1-2.8t)^2 <= (1+6t)(1-r)^2            651022  ok 
+Case2: Lambda2(Q^2)=-2log r-(1-r^2)>=2(1-r)^2, 1-r>=1/800            651022  ok 
+Case2: final chain Delta-U >= (1-6t)(1-r)^2-t^2/64-31t^2 > 0         651022  ok 
+Case3: R^2>0.9973, D+R>1.99, (D+R)^2>3.9                             726628  ok 
+Case3: g=g0+K^2Q^2, g0>=7zt/4                                        726628  ok 
+Case3: Lambda2(g)>=g^2/2>=49/32 z^2t^2+7/4 ztQ^2+Q^4/2               726628  ok 
+Case3: P2>=-Q^4/3.9>-Q^4/2, P1>=t/4 z delta - t^2 z/64               726628  ok 
+Case3: U<=t^2(rho-Omega)_+/Omega, rho-Omega<=t/8+z/2+Q/2, Omega>0.4749   726628  ok 
+Case3: (*) Delta-U >= RHS(*)                                         726628  ok 
+Case3a (delta>=12t): t/8<=z/6, negative terms<=2.48t^2z<3t^2z<=t/4 z delta   682736  ok 
+Case3b (delta<12t): z>0.9987, t/8<0.00002z, 49/32 z^2t^2>1.529zt^2    43892  ok 
+Case3b: RHS(*) >= lb >= 0.46zt^2-(1.053t^2)^2/(7zt) >= 0.45t^2-0.17t^3 > 0    43892  ok 
+cases cover everything: R<=0.36 or Q>=0.05 or Q<=0.05               1500000  ok 
+== exact algebra (sympy, general K, R^2=D^2-Q^2)
+sympy: (I1) 1-g = rho^2+t^2+delta(2t-kappa(D+z))                          1  ok 
+sympy: (I2) g-2z(1-rho) = P1+P2                                           1  ok 
+sympy: (I3) P2 = KQ^2(k+2delta/(D+R)-Q^2/(D+R)^2)                         1  ok 
+sympy: P-nu = (1-y)z(KQ^2/(D+R)-kD)+yz(z+Q)/2-K^2Q^2/2+kappa z^2/2        1  ok 
+sympy: z^2 F = nu^2+4nu^3/3-(P-nu)  (Q=theta z)                           1  ok 
+sympy: corner z=Q=D: nu=(1-t^2)/2 for every K                             1  ok 
+== the lemma itself
+L(nu)>P  (float, 1e-4<=t<1, z>1e-7, admissible y)                   1183119  ok min (L-P)/(zt min(z,t))=0.258
+1-2nu>=t^2 (L finite)                                               1500000  ok 
+[question 4] L_6(nu)>P with L_6 = partial sum r<=6 (numerical only)  1183119  ok min (L6-P)/(zt min(z,t))=0.258
+L(nu)>P  (mpmath 50 digits, 1e-12<t<1e-4, z from ~1e-6 t to D)        20000  ok min (L-P)/(zt min(z,t))=0.258
+== rigorous interval certificate (ia_check.py), for completeness
+region A  t in [0,0.33334]  K-regime 1 : VERIFIED, 13682 boxes, 0.0s
+region A  t in [0.33333,1]  K-regime 2 : VERIFIED, 5197 boxes, 0.0s
+region B  t in [0.0001,0.001]  K-regime 1 : VERIFIED, 110484 boxes, 0.2s
+region B  t in [0.001,0.05]  K-regime 1 : VERIFIED, 14524 boxes, 0.1s
+region B  t in [0.05,0.33334]  K-regime 1 : VERIFIED, 26237 boxes, 0.1s
+region B  t in [0.33333,0.5715]  K-regime 2 : VERIFIED, 109617 boxes, 0.4s
+ALL VERIFIED total boxes 279741
+interval certificate ia_check.py                                          1  ok 
+
+ALL CHECKS PASSED

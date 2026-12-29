@@ -1,0 +1,7 @@
+region A  t in [0,0.33334]  K-regime 1 : VERIFIED, 13682 boxes, 0.0s
+region A  t in [0.33333,1]  K-regime 2 : VERIFIED, 5197 boxes, 0.0s
+region B  t in [0.0001,0.001]  K-regime 1 : VERIFIED, 110484 boxes, 0.3s
+region B  t in [0.001,0.05]  K-regime 1 : VERIFIED, 14524 boxes, 0.0s
+region B  t in [0.05,0.33334]  K-regime 1 : VERIFIED, 26237 boxes, 0.1s
+region B  t in [0.33333,0.5715]  K-regime 2 : VERIFIED, 109617 boxes, 0.3s
+ALL VERIFIED total boxes 279741

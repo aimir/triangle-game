@@ -13,13 +13,13 @@
 \newcounter{fact}
 \newenvironment{facts}[1]{\begin{list}{(#1\arabic{fact})}{\usecounter{fact}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{4pt}\setlength{\leftmargin}{2.6em}\setlength{\labelwidth}{2.1em}}}{\end{list}}
 \title{A short proof for the triangle game}
-\author{Working draft, incomplete: Lemma~\ref{calc} is not proved yet}
+\author{Working draft}
 \date{29 December 2026}
 \emergencystretch=2em
 \begin{document}
 \maketitle
 
-\paragraph{Status.} This is a draft, written by AI agents and not checked by a person. \textbf{It is not a complete proof:} Lemma~\ref{calc}, an inequality in four real variables, has only been tested numerically. Everything else in the proof of the upper bound is proved here. Theorem~\ref{main} itself does not depend on this draft: it is proved in \cite{S} and in \cite{G}, the first of them also in Lean in this repository, and the second one, as \cite{G} says, in Lean as well.
+\paragraph{Status.} This is a draft, written by AI agents and not checked by a person. One step, Lemma~\ref{calc}, is an inequality in four real variables. Its proof is partly by hand and partly by a computer check with rigorous interval arithmetic that takes about one second. Theorem~\ref{main} has two other proofs, \cite{S} and \cite{G}, the first of them also in Lean in the same repository, and the second one, as \cite{G} says, in Lean as well.
 
 \section{The result and the idea}
 
@@ -37,7 +37,7 @@ Chv\'atal and Erd\H os \cite{CE} proved the lower bound: Maker plays all edges a
 
 \paragraph{Sources.} There are two earlier proofs, found independently by Sarid \cite{S} and by Graham \cite{G}. In both, Breaker's free claims imitate Maker's edges on all pairs of sets at once, and the claims are then charged to the room that they need. The present text follows the architecture of Graham's proof. From it come the step to an ordinary partner (Section~\ref{sec:direct}), the tests (T4), fact (F4) with the logarithm, and in the proof of Proposition~\ref{star} the choice of $J$ (there as a weight function), the factor $K$ and Lemma~\ref{chord}. The use of special tests for single vertices and single pairs, which stop at a time that depends on the play, is close to the flags and windows in Sarid's proof.
 
-The following is new. The table $e_{ij}$ records exactly which pairs of leaves are open. So it is symmetric by definition, and the equality \eqref{x} replaces a comparison of densities at different times. The tests (T1)--(T3) give (F1)--(F3) without a partition of the vertices. A partition is needed only for (F4), and only for Maker's graph; we prove the regularity lemma for it in the form in which it is used. Finally, with a smaller $K$ the final inequality, Lemma~\ref{calc}, has room to spare. We hope that this makes a proof by hand possible.
+The following is new. The table $e_{ij}$ records exactly which pairs of leaves are open. So it is symmetric by definition, and the equality \eqref{x} replaces a comparison of densities at different times. The tests (T1)--(T3) give (F1)--(F3) without a partition of the vertices. A partition is needed only for (F4), and only for Maker's graph; we prove the regularity lemma for it in the form in which it is used. Finally, with a smaller $K$ the final inequality, Lemma~\ref{calc}, has room to spare. This makes the computer check short, and we hope that it can be replaced by a proof by hand.
 
 \section{The star at an ordinary vertex}\label{sec:star}
 
@@ -67,7 +67,7 @@ The first three say that Breaker's claims at $w$ need room. In (F1) this is the 
 For every $a\in(0,1)$ there are $\kappa>0$ and $k$ such that no star satisfies \textup{(F1)--(F4)}.
 \end{proposition}
 
-The proof needs two elementary statements. The second one is pure calculus, and it is \emph{not proved yet}.
+The proof needs two elementary statements. The second one is pure calculus.
 
 \begin{lemma}\label{chord}
 Let $0\le Q\le z\le D$, $R=\sqrt{D^2-Q^2}$ and $\Omega=D-\frac{z+Q}2>0$. If $0\le O\le D-z$ and $0\le X\le z$, then
@@ -79,14 +79,14 @@ We may assume $X\ge Q$ and put $v=\frac{X-Q}2$, so $X^2-Q^2=4v(Q+v)$. Let $P=O^2
 If $v=v_1$, then $P=(O+z)^2-Q^2$, and the derivative in $O$ has the sign of $(O+z)(v_1-z)+Q^2=Q^2-(O+z)\frac{z+Q}2\le0$.
 \end{proof}
 
-\begin{lemma}[not proved yet, only tested numerically]\label{calc}
-Put $K=1+\frac t8$ for $0<t<\frac15$ and $K=1$ for $\frac15\le t<1$. Let $D=1-t$, $0<Q\le z\le D$, $0\le y\le1$, and $R=\sqrt{D^2-Q^2}$, $\Omega=D-\frac{z+Q}2$. If $2yz\Omega\le t^2$, then
+\begin{lemma}\label{calc}
+Put $K=\sqrt{1+\frac t4}$ for $0<t\le\frac13$ and $K=1$ for $\frac13<t<1$. Let $D=1-t$, $0<Q\le z\le D$, $0\le y\le1$, and $R=\sqrt{D^2-Q^2}$, $\Omega=D-\frac{z+Q}2$. If $2yz\Omega\le t^2$, then
 \begin{equation}\label{final}
 L(\nu)>z\bigl(1-KR(1-y)\bigr),\qquad \nu=zt+\tfrac12K^2Q^2-\tfrac12(K^2-1)z^2+yz\Omega .
 \end{equation}
-\textup{(}At $t=\frac15$ this holds with both values of $K$.\textup{)}
+\textup{(}At $t=\frac13$ this holds with both values of $K$.\textup{)}
 \end{lemma}
-The factor $K$ is needed for small $z$. If $K=1$ and $Q$ and $t$ are small, missing pairs can raise the right side by about $\frac14t^2z$ more than the left, but the second order gain in $L$ is only about $z^2t^2$. With $K>1$ we win in addition about $(K-1)z(D-z)$.
+The proof is in the appendix; for a part of the parameters it uses a computer check. The factor $K$ is needed for small $z$. If $K=1$ and $Q$ and $t$ are small, missing pairs can raise the right side by about $\frac14t^2z$ more than the left, but the second order gain in $L$ is only about $z^2t^2$. With $K>1$ we win in addition about $(K-1)z(D-z)$.
 
 \begin{proof}[Proof of Proposition~\ref{star}]
 Let $t=1-D\ge0$. By \eqref{x} and (F1),
@@ -119,7 +119,7 @@ Indeed, for $W\ge z\Omega$ or $\Omega=0$ this is trivial, since $s_j\ge0$, and $
 \[\int_Jm=z-\int_Jc-\int_Jx\ \ge\ zt+\tfrac12z^2-\tfrac12K^2(z^2-Q^2)+W\ \ge\ \nu\]
 with $\nu$ from \eqref{final}.
 
-\emph{Contradiction.} We have $\nu\ge zt-\frac12(K^2-1)z^2\ge0$, and $L_k$ is increasing on $[0,\infty)$. So (F4) and \eqref{cost} give $L_k(\nu)\le z(1-KR(1-y))+3\kappa$. But the numbers $(t,z,Q,y)$ lie in the compact set given by $t\ge\sqrt{a/2}$, $\frac{\sqrt{a}}2\le Q\le z\le D$, $0\le y\le1$, $2yz\Omega\le t^2$ (treat $t\le\frac15$ and $t\ge\frac15$ separately). There $L(\nu)-z(1-KR(1-y))>0$ by Lemma~\ref{calc}. The functions $L_k$ are continuous and increase to $L$, so by compactness there are $k$ and $\xi>0$, depending only on $a$, with $L_k(\nu)-z(1-KR(1-y))\ge\xi$ on this set. So every $\kappa<\frac\xi3$ gives a contradiction.
+\emph{Contradiction.} We have $\nu\ge zt-\frac12(K^2-1)z^2\ge0$, and $L_k$ is increasing on $[0,\infty)$. So (F4) and \eqref{cost} give $L_k(\nu)\le z(1-KR(1-y))+3\kappa$. But the numbers $(t,z,Q,y)$ lie in the compact set given by $t\ge\sqrt{a/2}$, $\frac{\sqrt{a}}2\le Q\le z\le D$, $0\le y\le1$, $2yz\Omega\le t^2$ (treat $t\le\frac13$ and $t\ge\frac13$ separately). There $L(\nu)-z(1-KR(1-y))>0$ by Lemma~\ref{calc}. The functions $L_k$ are continuous and increase to $L$, so by compactness there are $k$ and $\xi>0$, depending only on $a$, with $L_k(\nu)-z(1-KR(1-y))\ge\xi$ on this set. So every $\kappa<\frac\xi3$ gives a contradiction.
 \end{proof}
 
 From now on $a$ is fixed, and $\kappa,k$ are the numbers from Proposition~\ref{star}. We may assume that $\kappa\le\frac a{16}$.
@@ -280,7 +280,157 @@ By Propositions~\ref{star} and \ref{ordinary}, no vertex ever has $\lambda n$ da
 \bibitem{GS} C. Glazik, A. Srivastav, A new bound for the Maker--Breaker triangle game, European Journal of Combinatorics 104 (2022), 103536; arXiv:1812.01382.
 \bibitem{G} P. Graham, Breaker wins the Chv\'atal--Erd\H os triangle game once the bias passes about $\sqrt2\cdot\sqrt n$, Zenodo (2026), doi:10.5281/zenodo.25735000.
 \bibitem{LNR} S. L\"uderssen, F. Nie\ss en, S. Rathke, Maker Breaker games on a budget, arXiv:2609.38138 (2026).
-\bibitem{S} A. Sarid, The sharp threshold bias of the Maker--Breaker triangle game, \texttt{github.com/aimir/triangle-game} (2026).
+\bibitem{S} \raggedright A. Sarid, The sharp threshold bias of the Maker--Breaker triangle game, \texttt{github.com/aimir/triangle-game} (2026).
 \end{thebibliography}
+
+\appendix
+\section{Proof of Lemma~\ref{calc}}
+The proof is by hand for $z\ge\frac34t$, $t<10^{-4}$, and it reduces the rest to two inequalities that are checked by computer with rigorous interval arithmetic. The letters $A,P,U,\beta,\delta,g,k$ have a meaning of their own in this appendix.
+
+\paragraph{Notation.}
+Let $\beta:=K^2-1\in\{t/4,\,0\}$ and $k:=K-1=\beta/(K+1)$, so $0\le k\le t/8$ and $k^2\le t^2/64$.
+Put $\rho:=KR$, $\delta:=D-z\ge 0$, and
+\[
+  \nu_0:=zt+\tfrac12K^2Q^2-\tfrac12\beta z^2,\qquad g:=2\nu_0,\qquad A:=1-g,\qquad W:=yz\Omega,
+\]
+\[
+  P:=z\bigl(1-\rho(1-y)\bigr),\qquad P_0:=z(1-\rho),
+\]
+so that $\nu=\nu_0+W$ and the claim reads $L(\nu)>P$.
+Note $\Omega=\frac12\delta+\frac12(D-Q)\ge0$, with $\Omega=0$ only if $z=Q=D$,
+and $0\le 2W\le\min\{2z\Omega,\,t^2\}$ (by $y\le1$ and by hypothesis).
+$L$ is convex and nondecreasing on $[0,\infty)$ (value $+\infty$ on $[\frac12,\infty)$);
+if $\nu\ge\frac12$ there is nothing to prove.
+
+\paragraph{Three identities.}
+\begin{align}
+  A&=\rho^2+t^2+\delta\bigl(2t-\beta(D+z)\bigr), \tag{I1}\\
+  g-2z(1-\rho)&=P_1+P_2,\qquad P_1:=\beta z\delta-k^2zD,\quad P_2:=KQ^2\Bigl(K-\frac{2z}{D+R}\Bigr), \tag{I2}\\
+  P_2&=KQ^2\Bigl(k+\frac{2\delta}{D+R}-\frac{Q^2}{(D+R)^2}\Bigr)\ \ge\ \frac{2\delta Q^2}{D+R}-\frac{Q^4}{(D+R)^2}. \tag{I3}
+\end{align}
+For (I1) use $K^2Q^2=K^2D^2-\rho^2$ and $1-D^2=2t-t^2$:
+$A=1-2zt-K^2D^2+\rho^2+\beta z^2=\rho^2+2t-t^2-2zt-\beta(D^2-z^2)$, and $2t-2zt-t^2=2t\delta+t^2$.
+For (I2) use $Q^2/(D+R)=D-R$, so $P_2=K^2Q^2-2Kz(D-R)$; then
+$P_1+P_2-(g-2z+2z\rho)=zD(\beta-k^2-2k)=0$ because $\beta=(1+k)^2-1$.
+For (I3) write $2z=2D-2\delta$ and $2D/(D+R)=1+(D-R)/(D+R)=1+Q^2/(D+R)^2$; for the inequality,
+$KQ^2k-KQ^4/(D+R)^2=kQ^2\bigl(K-Q^2/(D+R)^2\bigr)-Q^4/(D+R)^2$ with $K\ge1\ge Q^2/(D+R)^2$, and $2K\delta\ge2\delta$.
+
+Since $\beta(D+z)\le\frac t4\cdot 2$, (I1) gives $A\ge\rho^2+t^2\ge t^2>0$; also $\nu_0\ge z(t-\beta z/2)\ge0$.
+Hence $0\le g<1$ and $0<A\le1$.
+
+\paragraph{Series bounds.}
+For $0\le x<1$ let $\Lambda_2(x):=-\log(1-x)-x=\sum_{r\ge2}x^r/r$. Then $\Lambda_2$ is increasing,
+$\Lambda_2(x)\ge x^2/2$, and $\Lambda_2(x)/x^2$ is increasing. For $0\le\nu<\frac12$,
+\begin{equation}
+  L(\nu)-\nu=\tfrac12\Lambda_2(2\nu)=\sum_{r\ge2}\frac{(2\nu)^r}{2r}\ \ge\ \nu^2+\tfrac43\nu^3. \tag{S}
+\end{equation}
+
+\paragraph{Tangent bound.}
+Let
+\[
+  \Delta:=-\log A-2P_0\overset{\text{(I2)}}{=}\Lambda_2(g)+P_1+P_2,\qquad
+  U:=\min\Bigl\{\,2z\Bigl(\rho-\frac{\Omega}{A}\Bigr)_{\!+},\ t^2\Bigl(\frac{\rho}{\Omega}-\frac1A\Bigr)_{\!+}\Bigr\}
+\]
+(the second entry is $+\infty$ if $\Omega=0$). Then, for every admissible $y$,
+\begin{equation}
+  2\bigl(L(\nu)-P\bigr)\ \ge\ \Delta-U. \tag{T}
+\end{equation}
+Indeed, if $\Omega=0$ then $z=Q=D$, $R=\rho=0$, $\nu=\nu_0$, $P=P_0$, and $2(L(\nu)-P)=\Delta\ge\Delta-U$.
+If $\Omega>0$, put $b:=\rho/\Omega$, so $P=P_0+yz\rho=P_0+bW$. As $L$ is convex with $L'(\nu_0)=1/A$,
+$L(\nu)\ge L(\nu_0)+W/A$, hence
+$2(L(\nu)-P)\ge\Delta-2W(b-\frac1A)\ge\Delta-2W(b-\frac1A)_+$, and
+$2W(b-\frac1A)_+\le\min\{2z\Omega(b-\frac1A)_+,\,t^2(b-\frac1A)_+\}=U$.
+
+\medskip
+Consequently the lemma follows from the two statements
+\begin{align}
+ &\text{(A)}\quad \nu^2+\tfrac43\nu^3>P-\nu\quad\text{for all }y\in[0,1]\ \ \text{(constraint not used)},\qquad\text{if } z\le\tfrac34t;\notag\\
+ &\text{(B)}\quad \Delta>U,\qquad\text{if } z\ge\tfrac34t.\notag
+\end{align}
+(For (A) use (S); for (B) use (T).) Region (B) is empty for $t\ge\frac47$, since then $\frac34t\ge D$.
+
+\emph{The corner $z=Q=D$.} Here $\nu=\nu_0=Dt+\frac12D^2(K^2-\beta)=\frac12(1-t^2)$ for both choices of $K$,
+and the claim is $-\log t>1-t$; it is contained in (B) for $t<\frac47$ and in (A) for $t\ge\frac47$.
+
+\paragraph{Proof of (A).}
+Let $Q=\theta z$, $\theta\in(0,1]$. From $D-KR=KQ^2/(D+R)-kD$ we get
+\[
+  P-\nu=(1-y)z\Bigl(\frac{KQ^2}{D+R}-kD\Bigr)+yz\,\frac{z+Q}2-\frac{K^2Q^2}2+\frac{\beta z^2}2 .
+\]
+Divide (A) by $z^2$ and put $\hat\nu:=\nu/z=t+\frac12(K^2\theta^2-\beta)z+y\bigl(D-\frac12z(1+\theta)\bigr)$:
+(A) is equivalent to
+\[
+  F:=\hat\nu^2+\tfrac43 z\hat\nu^3+(1-y)\frac{kD}{z}-(1-y)\frac{K\theta^2z}{D+R}-\frac{\beta}{2}+\frac{K^2\theta^2}2-\frac{y(1+\theta)}2\ >\ 0 .
+\]
+For $t\le\frac13$ write $z=\frac34\sigma t$ with $\sigma\in(0,1]$; then $kD/z=D/(3\sigma(K+1))$ does not depend on the
+size of $t$, and every other term of $F$ is a continuous function of $(t,\sigma,\theta,y)\in[0,\frac13]\times[0,1]^3$.
+The term $(1-y)kD/z$ is nonnegative and decreasing in $\sigma$, so on a box it is bounded below by its value at the
+largest $\sigma$ (and by $0$). For $t\ge\frac13$ ($K=1$, $k=\beta=0$) write $z=\sigma\min\{\frac34t,D\}$, $\sigma\in(0,1]$;
+$F$ is continuous on $[\frac13,1]\times[0,1]^3$. In both cases $z\le D$, hence $z/(D+R)\le\sigma$.
+On these two compact parameter boxes $F>0$ was verified by interval arithmetic (see below).
+The smallest value of $F$ that we found is about $0.040$, for $t\to0$. (For orientation: as $t\to0$ with $\sigma=1$ and the
+worst $\theta=y/2$, $F\to\frac78y^2-\frac23y+\frac16\ge\frac5{126}$.)
+
+\paragraph{Proof of (B) for $t\ge10^{-4}$.}
+Here $\frac34t\le z\le D$, $0\le Q\le z$, and $10^{-4}\le t<\frac47$. We verified $\Delta>U$ by interval arithmetic,
+evaluating $\Delta$ in the cancellation-free form $\Lambda_2(g)+P_1+P_2$, with $\Lambda_2(g)\ge\Lambda_2(g_-)$ for
+$g\ge g_-\ge0$, where $\Lambda_2(g_-)$ is computed as $g_-^2\lambda(g_-)$, $\lambda(x):=\Lambda_2(x)/x^2=\sum_{r\ge2}x^{r-2}/r$
+(for $x<0.02$ bounded below by $\frac12+\frac x3+\frac{x^2}4+\frac{x^3}5$).
+
+\paragraph{Proof of (B) for $t<10^{-4}$ (by hand).}
+Here $K=\sqrt{1+t/4}$, $\beta=t/4$, $k\le t/8$, $D>0.9999$, $K^2<1.0001$, and $KD\le(1+\frac t8)(1-t)<1$, so $\rho\le1$.
+
+\emph{Case 1: $R\le0.36$.} Since $\Omega/A\ge0$, $U\le2z\rho$, so $\Delta-U\ge-\log A-2P_0-2z\rho=-\log A-2z\ge-\log A-2$.
+By (I1), $A\le K^2R^2+t^2+2t\delta$, and $\delta\le D-Q=R^2/(D+Q)\le R^2/D$, so
+$A\le R^2(K^2+2t/D)+t^2\le0.1296\cdot1.0004+10^{-8}<0.1297<e^{-2}$. Hence $\Delta-U>0$.
+
+\emph{Case 2: $R\ge0.36$ and $Q\ge\frac1{20}$.} We have $D-Q=R^2/(D+Q)\ge R^2/2\ge0.0648$, so $\Omega\ge\frac12(D-Q)\ge0.0324$ and
+$U\le t^2\rho/\Omega<31t^2$. In $\Delta=\Lambda_2(g)+P_1+P_2$ use $g=Q^2+\beta Q^2+z(2t-\beta z)\ge Q^2$ ($\Lambda_2$ is increasing), $P_1\ge-k^2zD\ge-t^2/64$ and (I3):
+$\Delta\ge\Lambda_2(Q^2)-\frac{t^2}{64}-\frac{Q^4}{(D+R)^2}$.
+Let $r:=\sqrt{1-Q^2}$, so $Q^2=(1-r)(1+r)$ and $r\ge R\ge0.36$. From $r^2-R^2=1-D^2\le2t$ we get $r-R\le2t/0.72<2.8t$, hence
+$(1+r)-(D+R)=t+(r-R)<3.8t\le2.8t(1+r)$, i.e.\ $D+R\ge(1+r)(1-2.8t)$, and
+$\frac{Q^4}{(D+R)^2}\le\frac{(1-r)^2}{(1-2.8t)^2}\le(1+6t)(1-r)^2$.
+Moreover $\Lambda_2(Q^2)=-2\log r-(1-r^2)\ge2(1-r)^2$, because $f(r):=-2\log r-(1-r^2)-2(1-r)^2$ has $f(1)=0$ and
+$f'(r)=-2(1-r)^2/r\le0$. With $1-r=Q^2/(1+r)\ge Q^2/2\ge\frac1{800}$:
+\[
+ \Delta-U\ \ge\ (1-6t)(1-r)^2-\tfrac{t^2}{64}-31t^2\ \ge\ \frac{1-6\cdot10^{-4}}{640000}-31.1\cdot10^{-8}\ >\ 1.5\cdot10^{-6}-3.2\cdot10^{-7}>0 .
+\]
+
+\emph{Case 3: $Q\le\frac1{20}$.} Then $R^2\ge D^2-\frac1{400}>0.9973$, so $D+R>1.99$ and $(D+R)^2>3.9$.
+Write $g=g_0+K^2Q^2$ with $g_0:=zt(2-\frac z4)\ge\frac74zt$. Then
+$\Lambda_2(g)\ge\frac12g^2\ge\frac12g_0^2+g_0Q^2+\frac12Q^4\ge\frac{49}{32}z^2t^2+\frac74ztQ^2+\frac12Q^4$, and by (I3)
+$P_2\ge-Q^4/3.9>-\frac12Q^4$; also $P_1\ge\frac t4z\delta-\frac{t^2}{64}z$.
+Since $A\le1$, $U\le t^2(\rho-\Omega)_+/\Omega$, and $\rho-\Omega\le KD-D+\frac{z+Q}2\le\frac t8+\frac z2+\frac Q2$, while
+$\Omega=\frac12\delta+\frac12(D-Q)\ge\frac12(0.9999-0.05)>0.4749$, i.e.\ $1/\Omega<2.106$. Altogether
+\[
+  \Delta-U\ \ge\ \tfrac{49}{32}z^2t^2+\tfrac74ztQ^2+\tfrac t4z\delta-\tfrac{t^2}{64}z-2.106\,t^2\Bigl(\frac t8+\frac z2+\frac Q2\Bigr). \tag{$*$}
+\]
+(3a) $\delta\ge12t$: use $\frac t8\le\frac z6$ (as $z\ge\frac34t$) and $Q\le z$: the negative terms are at most
+$t^2z\bigl(\frac1{64}+2.106(\frac16+\frac12+\frac12)\bigr)<2.48\,t^2z<3t^2z\le\frac t4z\delta$.
+(3b) $\delta<12t$: then $z>D-12t>0.9987$, so $\frac t8<0.00002\,z$ and $\frac{49}{32}z^2t^2>1.529\,zt^2$; the right side of $(*)$ is at least
+$zt^2\bigl(1.529-\frac1{64}-2.106\cdot0.50002\bigr)+\frac74ztQ^2-1.053\,t^2Q
+\ge0.46\,zt^2-\frac{(1.053\,t^2)^2}{7zt}\ge0.45\,t^2-0.17\,t^3>0$.
+
+This proves (B) for $t<10^{-4}$, and with it the lemma, up to the two interval computations.
+
+\paragraph{Computations.}
+Both checks use outward-rounded interval arithmetic in IEEE double precision (every $+,-,\times,\div,\sqrt{\ }$ result,
+which IEEE~754 rounds correctly, is widened by one ulp; the only transcendental function, $\log(1+x)$, is used only
+for $x\le-0.02$ and its value is shrunk by the relative factor $1-2^{-40}$). Boxes are bisected until the lower
+bound is positive.
+
+\emph{(A):} $F>0$ on $(t,\sigma,\theta,y)\in[0,0.33334]\times[0,1]^3$ with $K=\sqrt{1+t/4}$ ($13\,682$ boxes), and on
+  $[0.33333,1]\times[0,1]^3$ with $K=1$ ($5\,197$ boxes). The term $(1-y)kD/z\ge0$ is bounded below by
+  $(1-y)_-D_-/(3\sigma_+(K_++1))$, and $z/(D+R)$ is replaced by its enclosure intersected with $[0,\sigma]$.
+
+\emph{(B):} $\Delta-U>0$ on $\{10^{-4}\le t\le0.33334,\ \frac34t\le z\le D,\ 0\le Q\le z\}$ with $K=\sqrt{1+t/4}$
+  ($151\,245$ boxes) and on $\{0.33333\le t\le0.5715,\ \dots\}$ with $K=1$ ($109\,617$ boxes); boxes in
+  $(t,\ (z-\frac34t)/(D-\frac34t),\ Q/z)$.
+
+Total running time is about one second (\texttt{short/lemma4/ia\_check.py} in the repository \cite{S}).
+At $t=\frac13$ both values of $K$ are covered.
+As an independent check, all $279\,741$ certified boxes were verified a second time with the interval arithmetic of
+\texttt{mpmath} (80-bit, directed rounding, rigorous logarithm), using formulas typed in again; that run also checks
+that the boxes tile the parameter domains (\texttt{ia\_mpmath\_crosscheck.py} in the same folder, about 20 seconds).
 
 \end{document}
