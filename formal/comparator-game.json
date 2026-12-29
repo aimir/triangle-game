@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeGame",
+  "solution_module": "SolutionGame",
+  "theorem_names": [
+    "TriangleGame.triangle_game_threshold"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
