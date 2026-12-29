@@ -2,8 +2,14 @@
 
 **Result.** The sharp constant is √2: q*(n) = (√2 + o(1))·√n. Breaker (q edges per turn, no banking) prevents a triangle on K_n
 once q ≥ (√2 + ε)·√n and n is large. This matches the lower bound of Chvátal and Erdős (1978); the best published upper bound
-that we know of is √(8/3) ≈ 1.633 (Glazik, Srivastav 2022). Lüderssen, Nießen and Rathke (arXiv 2609.38138, September 2026) have √2 for the version with banking, and call the exact value in the original game a longstanding open problem.
+before December 2026 was √(8/3) ≈ 1.633 (Glazik, Srivastav 2022). Lüderssen, Nießen and Rathke (arXiv 2609.38138, September 2026) have √2 for the version with banking, and call the exact value in the original game a longstanding open problem.
 Full proof: `paper/sqrt2.pdf` (28 pages, one step by computer: `paper/check/`). An older and more complicated proof is `paper/sqrt2_long.pdf`.
+
+**The theorem is also proved in Lean**, see `formal/README.md`.
+
+**Other proofs.** Peter Graham published a proof of the same theorem on 29 December 2026, also checked in Lean
+([doi:10.5281/zenodo.25735000](https://doi.org/10.5281/zenodo.25735000)). We found ours independently; `TIMELINE.md` says when it was
+finished and how to check that. Graham's paper also cites a preprint by S. Nesan of 27 December 2026 with the constant ≈ 1.6125.
 
 **How far to trust this.** The proof was written by AI agents and refereed several times by AI agents that had not written it (see item 39; items 35 to 37 are about the older proof).
 **No person has checked the present text yet.** Before it is announced anywhere, an expert should read it.
